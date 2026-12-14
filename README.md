@@ -128,8 +128,24 @@ dart run build_runner build
 
 4. Run the app:
 ```bash
-flutter run
+flutter run --dart-define-from-file=config/dart_defines.local.json
 ```
+
+### Local secrets (required for AI/sync features)
+
+Client config is supplied at build time via `--dart-define`, never committed:
+
+```bash
+cp config/dart_defines.example.json config/dart_defines.local.json
+# fill AI_URL, DB_URL, APP_TOKEN with your private values, then build/run with:
+flutter build apk --release --dart-define-from-file=config/dart_defines.local.json
+```
+
+Server-side keys live as Cloudflare Worker secrets (`APP_TOKEN`,
+`JWT_SECRET`, `OPENROUTER_KEY` — set with `wrangler secret put` in
+`proxy/` and `proxy-db/`). The `strive-db` worker uses Cloudflare D1;
+apply its schema with `npx wrangler d1 execute strive-db --remote --file=./schema.sql`
+from the `proxy-db/` folder.
 
 ## 📁 Project Structure
 
