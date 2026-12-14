@@ -1,4 +1,4 @@
-import { createConnection } from 'mysql2/promise';
+// Data layer: Cloudflare D1 (SQLite) via the env.DB binding (see wrangler.toml).
 
 function json(obj, status = 200) {
   return new Response(JSON.stringify(obj), {
@@ -15,17 +15,6 @@ function preflight() {
       'Access-Control-Allow-Methods': 'POST, GET, PUT, DELETE, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type, Authorization',
     },
-  });
-}
-
-async function openDb(env) {
-  return createConnection({
-    host: env.HYPERDRIVE.host,
-    user: env.HYPERDRIVE.user,
-    password: env.HYPERDRIVE.password,
-    database: env.HYPERDRIVE.database,
-    port: env.HYPERDRIVE.port,
-    disableEval: true,
   });
 }
 
@@ -97,8 +86,6 @@ function allowRequest(ip) {
 }
 
 const MAX_STATE_BYTES = 200 * 1024;
-
-let crashesTableReady = false;
 
 const PROGRAM_ATTRS = [
   'academics', 'discipline', 'digital', 'fitness', 'sleep', 'confidence',
@@ -247,7 +234,6 @@ export default {
       const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
       if (!allowRequest(ip)) return json({ error: 'slow_down' }, 429);
     }
-    let db;
     try {
       if (request.method === 'POST' && url.pathname === '/crash') {
         const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
@@ -258,34 +244,27 @@ export default {
         let body = {};
         try { body = await request.json(); } catch (_) {}
         const text = String(body.text || '').slice(0, 8000);
-        db = await openDb(env);
-        if (!crashesTableReady) {
-          try {
-            await db.query(
-              `CREATE TABLE IF NOT EXISTS crashes (
-                 id BIGINT AUTO_INCREMENT PRIMARY KEY,
-                 payload TEXT,
-                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-               )`);
-            crashesTableReady = true;
-          } catch (_) {}
-        }
-        await db.query('INSERT INTO crashes (payload, created_at) VALUES (?, NOW())', [text]);
+        await env.DB.prepare(
+          `CREATE TABLE IF NOT EXISTS crashes (
+             id INTEGER PRIMARY KEY AUTOINCREMENT,
+             payload TEXT,
+             created_at TEXT DEFAULT CURRENT_TIMESTAMP
+           )`).run();
+        await env.DB.prepare('INSERT INTO crashes (payload, created_at) VALUES (?, CURRENT_TIMESTAMP)').bind(text).run();
         return json({ ok: true });
       }
       if (request.method === 'POST' && url.pathname === '/auth/signup') {
         const { email, password } = await request.json();
         const normEmail = String(email || '').trim().toLowerCase();
         if (!normEmail || !password || password.length < 6) return json({ error: 'Invalid input' }, 400);
-        db = await openDb(env);
         const salt = bytesToHex(crypto.getRandomValues(new Uint8Array(16)));
         const hash = await pbkdf2(String(password), salt);
         const id = crypto.randomUUID();
         try {
-          await db.query('INSERT INTO users (id, email, pw_hash) VALUES (?, ?, ?)',
-            [id, normEmail, `100000$${salt}$${hash}`]);
+          await env.DB.prepare('INSERT INTO users (id, email, pw_hash) VALUES (?, ?, ?)')
+            .bind(id, normEmail, `100000$${salt}$${hash}`).run();
         } catch (e) {
-          if (String(e.message).includes('Duplicate')) return json({ error: 'exists' }, 409);
+          if (/unique|duplicate/i.test(String(e.message))) return json({ error: 'exists' }, 409);
           throw e;
         }
         const token = await signJwt(
@@ -295,9 +274,8 @@ export default {
 
       if (request.method === 'POST' && url.pathname === '/auth/login') {
         const { email, password } = await request.json();
-        db = await openDb(env);
-        const [rows] = await db.query('SELECT id, pw_hash FROM users WHERE email = ?',
-          [String(email || '').trim().toLowerCase()]);
+        const { results: rows } = await env.DB.prepare('SELECT id, pw_hash FROM users WHERE email = ?')
+          .bind(String(email || '').trim().toLowerCase()).all();
         if (!rows.length) return json({ error: 'invalid' }, 401);
         const [iters, salt, hash] = rows[0].pw_hash.split('$');
         const check = await pbkdf2(String(password || ''), salt);
@@ -310,17 +288,15 @@ export default {
       if (request.method === 'DELETE' && url.pathname === '/auth/account') {
         const user = await authUser(request, env);
         if (!user) return json({ error: 'unauthorized' }, 401);
-        db = await openDb(env);
-        await db.query('DELETE FROM snapshots WHERE user_id = ?', [user.uid]);
-        await db.query('DELETE FROM users WHERE id = ?', [user.uid]);
+        await env.DB.prepare('DELETE FROM snapshots WHERE user_id = ?').bind(user.uid).run();
+        await env.DB.prepare('DELETE FROM users WHERE id = ?').bind(user.uid).run();
         return json({ ok: true });
       }
 
       if (request.method === 'GET' && url.pathname === '/state') {
         const user = await authUser(request, env);
         if (!user) return json({ error: 'unauthorized' }, 401);
-        db = await openDb(env);
-        const [rows] = await db.query('SELECT data, rev FROM snapshots WHERE user_id = ?', [user.uid]);
+        const { results: rows } = await env.DB.prepare('SELECT data, rev FROM snapshots WHERE user_id = ?').bind(user.uid).all();
         if (!rows.length) return json({ empty: true });
         return json({ rev: rows[0].rev, data: JSON.parse(rows[0].data) });
       }
@@ -340,13 +316,14 @@ export default {
         }
         const { data, rev } = parsed;
         if (typeof data !== 'string') return json({ error: 'data must be string' }, 400);
-        db = await openDb(env);
-        await db.query(
+        await env.DB.prepare(
           `INSERT INTO snapshots (user_id, data, rev) VALUES (?, ?, ?)
-           ON DUPLICATE KEY UPDATE data = IF(VALUES(rev) > rev, VALUES(data), data),
-           rev = IF(VALUES(rev) > rev, VALUES(rev), rev)`,
-          [user.uid, data, Number(rev) || 1]);
-        const [rows] = await db.query('SELECT rev FROM snapshots WHERE user_id = ?', [user.uid]);
+           ON CONFLICT(user_id) DO UPDATE SET
+             data = CASE WHEN excluded.rev > snapshots.rev THEN excluded.data ELSE snapshots.data END,
+             rev = CASE WHEN excluded.rev > snapshots.rev THEN excluded.rev ELSE snapshots.rev END,
+             updated_at = CURRENT_TIMESTAMP`)
+          .bind(user.uid, data, Number(rev) || 1).run();
+        const { results: rows } = await env.DB.prepare('SELECT rev FROM snapshots WHERE user_id = ?').bind(user.uid).all();
         return json({ rev: rows.length ? rows[0].rev : Number(rev) || 1 });
       }
 
@@ -356,10 +333,8 @@ export default {
 
       return json({ error: 'Not found' }, 404);
     } catch (e) {
+      console.error('proxy-db error:', e && e.message ? e.message : String(e));
       return json({ error: "Server error" }, 500);
-    } finally {
-      if (db && ctx?.waitUntil) ctx.waitUntil(db.end().catch(() => {}));
-      else if (db) db.end().catch(() => {});
     }
   },
 };

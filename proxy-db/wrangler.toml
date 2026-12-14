@@ -3,9 +3,10 @@ main = "src/index.js"
 compatibility_date = "2026-08-01"
 compatibility_flags = ["nodejs_compat"]
 
-[[hyperdrive]]
-binding = "HYPERDRIVE"
-id = "fe09f7fb28664f718df442bb903d182d"
+[[d1_databases]]
+binding = "DB"
+database_name = "strive-db"
+database_id = "00d5694f-f940-446a-99cd-68d81bf55bfc"
 
 [triggers]
 crons = ["0 */6 * * *"]
