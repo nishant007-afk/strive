@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Purple rounded rectangle background -->
+    <path
+        android:fillColor="#5B5CFF"
+        android:pathData="M24,24 L84,24 Q90,24 90,30 L90,78 Q90,84 84,84 L24,84 Q18,84 18,78 L18,30 Q18,24 24,24 Z"/>
+    <!-- White S letter - centered, shifted slightly down -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M65,43 C65,39 62,36 58,36 L45,36 C41,36 38,39 38,43 L38,46 C38,50 41,53 45,53 L59,53 C63,53 66,56 66,60 L66,63 C66,67 63,70 59,70 L46,70 C42,70 39,67 39,63"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"/>
+</vector>

@@ -1,0 +1,102 @@
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'app_theme_colors.dart';
+
+/// Unified layout system used across every screen.
+/// Replaces cards with consistent margins, spacing, dividers and section titles.
+class AppLayout {
+  // Page margins, the single source of truth for horizontal/vertical page inset.
+  static const double pageHorizontal = 20.0;
+  static const double pageVertical = 16.0;
+
+  /// Standard padding for a screen's scrollable body (same on every page).
+  static const EdgeInsets pagePadding = EdgeInsets.symmetric(
+    horizontal: pageHorizontal,
+    vertical: pageVertical,
+  );
+
+  // Spacing scale (consistent gaps between elements everywhere).
+  static const double xs = 4.0;
+  static const double sm = 8.0;
+  static const double md = 12.0;
+  static const double lg = 16.0;
+  static const double xl = 24.0;
+  static const double xxl = 32.0;
+
+  /// Vertical gap between two major sections on a page.
+  static const double sectionGap = xl;
+
+  /// Vertical gap between sibling items inside a section.
+  static const double itemGap = md;
+
+  const AppLayout._();
+}
+
+/// Small, muted, uppercase heading that introduces a group of content.
+/// Renders with the standard page horizontal margin so titles align with content.
+class SectionTitle extends StatelessWidget {
+  final String title;
+  final EdgeInsetsGeometry padding;
+  final Widget? trailing;
+
+  const SectionTitle(
+    this.title, {
+    super.key,
+    this.padding = const EdgeInsets.only(bottom: AppLayout.sm),
+    this.trailing,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: padding,
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              title.toUpperCase(),
+              style: GoogleFonts.poppins(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                letterSpacing: 0.8,
+                color: AppThemeColors.textTertiary(context),
+              ),
+            ),
+          ),
+          if (trailing != null) trailing!,
+        ],
+      ),
+    );
+  }
+}
+
+/// Thin separator used between list rows / content blocks.
+/// Inset by the page margin so it aligns with content (not the screen edge).
+class AppDivider extends StatelessWidget {
+  final bool inset;
+  final double? height;
+
+  const AppDivider({super.key, this.inset = false, this.height});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: inset
+          ? const EdgeInsets.symmetric(horizontal: AppLayout.pageHorizontal)
+          : EdgeInsets.zero,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Divider(
+            height: height ?? 1,
+            thickness: 0.5,
+            color: AppThemeColors.border(context),
+          ),
+          const SizedBox(height: 8),
+        ],
+      ),
+    );
+  }
+}
+

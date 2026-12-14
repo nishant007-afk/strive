@@ -1,0 +1,712 @@
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'app_colors.dart';
+
+class AppTheme {
+  // Surfaces: background vs slightly-lifted card only. Borders are reserved
+  // exclusively for input outlines and hairline dividers.
+  static const Color _darkCardToken = Color(0xFF17171F);
+
+  static WidgetStateProperty<IconThemeData> _navIcons(Color selected, Color unselected) {
+    return WidgetStateProperty.resolveWith((states) {
+      final color =
+          states.contains(WidgetState.selected) ? selected : unselected;
+      return IconThemeData(size: 24, color: color);
+    });
+  }
+
+  static WidgetStateProperty<TextStyle> _navLabels(Color selected, Color unselected, TextStyle base) {
+    return WidgetStateProperty.resolveWith((states) {
+      final color =
+          states.contains(WidgetState.selected) ? selected : unselected;
+      return base.copyWith(color: color);
+    });
+  }
+
+  static NavigationBarThemeData _navBarTheme({
+    required Color background,
+    required Color selected,
+    required Color unselected,
+    required TextTheme txt,
+  }) {
+    return NavigationBarThemeData(
+      height: 72,
+      elevation: 0,
+      backgroundColor: background,
+      indicatorColor: selected.withOpacity(.12),
+      indicatorShape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
+      iconTheme: _navIcons(selected, unselected),
+      labelTextStyle: _navLabels(selected, unselected, txt.labelMedium!),
+    );
+  }
+
+  // Dark Theme (Default)
+  static ThemeData darkTheme() {
+    final txt = _darkTextTheme();
+    return ThemeData(
+      useMaterial3: true,
+      brightness: Brightness.dark,
+      scaffoldBackgroundColor: AppColors.darkSurface,
+      primaryColor: AppColors.primary,
+      colorScheme: const ColorScheme.dark(
+        primary: AppColors.primary,
+        primaryContainer: AppColors.primaryDark,
+        secondary: AppColors.secondary,
+        secondaryContainer: AppColors.secondaryLight,
+        tertiary: AppColors.accent,
+        surface: AppColors.darkSurface,
+        error: AppColors.danger,
+        onPrimary: Colors.white,
+        onSecondary: Colors.white,
+        onTertiary: Colors.white,
+        onSurface: AppColors.darkText,
+        outline: AppColors.darkBorder,
+      ),
+      textTheme: txt,
+      cardTheme: CardThemeData(
+        color: Colors.transparent,
+        shadowColor: Colors.black.withOpacity(0.4),
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: const BorderSide(
+            color: Color(0x1AFFFFFF), // subtle transparent hairline
+            width: 0.5,
+          ),
+        ),
+      ),
+      appBarTheme: AppBarTheme(
+        backgroundColor: AppColors.darkBackground,
+        elevation: 0,
+        centerTitle: false,
+        titleTextStyle: GoogleFonts.plusJakartaSans(
+          fontSize: 24,
+          fontWeight: FontWeight.w700,
+          color: AppColors.darkText,
+        ),
+        iconTheme: const IconThemeData(color: AppColors.darkText),
+      ),
+      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+        backgroundColor: AppColors.darkSurface,
+        selectedItemColor: AppColors.primary,
+        unselectedItemColor: AppColors.darkTextTertiary,
+        type: BottomNavigationBarType.fixed,
+        elevation: 20,
+      ),
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: AppColors.primary,
+        foregroundColor: Colors.white,
+        elevation: 0,
+        focusElevation: 0,
+        hoverElevation: 0,
+        highlightElevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(18),
+          side: const BorderSide(
+            color: Color(0x1AFFFFFF),
+            width: 0.5,
+          ),
+        ),
+        extendedPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+        extendedTextStyle: txt.labelLarge?.copyWith(letterSpacing: 0.2),
+        extendedIconLabelSpacing: 12,
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: AppColors.darkCard.withOpacity(0.8),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(18),
+          borderSide: BorderSide.none,
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(18),
+          borderSide: const BorderSide(
+            color: Color(0x1AFFFFFF),
+            width: 0.5,
+          ),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(18),
+          borderSide: const BorderSide(
+            color: AppColors.primary,
+            width: 2,
+          ),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(18),
+          borderSide: const BorderSide(
+            color: AppColors.danger,
+            width: 1.5,
+          ),
+        ),
+        hintStyle: GoogleFonts.inter(color: AppColors.darkTextTertiary),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+        labelStyle: GoogleFonts.inter(
+          color: AppColors.darkTextSecondary,
+          fontSize: 14,
+        ),
+        floatingLabelStyle: GoogleFonts.inter(
+          color: AppColors.primary,
+          fontSize: 12.5,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ButtonStyle(
+          backgroundColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.disabled)) {
+              return AppColors.darkBorder.withOpacity(0.5);
+            }
+            if (states.contains(WidgetState.pressed)) {
+              return AppColors.primaryDark;
+            }
+            if (states.contains(WidgetState.hovered)) {
+              return AppColors.primaryLight;
+            }
+            return AppColors.primary;
+          }),
+          foregroundColor: WidgetStateProperty.all(Colors.white),
+          elevation: WidgetStateProperty.all(0),
+          overlayColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.pressed)) {
+              return Colors.white.withOpacity(0.1);
+            }
+            if (states.contains(WidgetState.hovered)) {
+              return Colors.white.withOpacity(0.05);
+            }
+            return Colors.transparent;
+          }),
+          padding: WidgetStateProperty.all(
+            const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
+          ),
+          minimumSize: WidgetStateProperty.all(const Size(72, 56)),
+          shape: WidgetStateProperty.all(
+            RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(18),
+              side: const BorderSide(
+                color: Color(0x1AFFFFFF),
+                width: 0.5,
+              ),
+            ),
+          ),
+          textStyle: WidgetStateProperty.all(
+            txt.labelLarge?.copyWith(letterSpacing: 0.2),
+          ),
+          shadowColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.hovered) || states.contains(WidgetState.focused)) {
+              return AppColors.electricIndigoGlowColor;
+            }
+            return Colors.transparent;
+          }),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: ButtonStyle(
+          padding: WidgetStateProperty.all(
+            const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          ),
+          minimumSize: WidgetStateProperty.all(const Size(40, 42)),
+          textStyle: WidgetStateProperty.all(txt.labelLarge),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: ButtonStyle(
+          foregroundColor: WidgetStateProperty.all(AppColors.darkText),
+          backgroundColor: WidgetStateProperty.all(Colors.transparent),
+          elevation: WidgetStateProperty.all(0),
+          padding: WidgetStateProperty.all(
+            const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+          ),
+          minimumSize: WidgetStateProperty.all(const Size(64, 52)),
+          shape: WidgetStateProperty.all(
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          ),
+          overlayColor:
+              WidgetStateProperty.all(AppColors.primary.withOpacity(.08)),
+          textStyle: WidgetStateProperty.all(txt.labelLarge),
+        ),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: ButtonStyle(
+          backgroundColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.disabled)) {
+              return AppColors.darkBorder.withOpacity(0.5);
+            }
+            if (states.contains(WidgetState.pressed)) {
+              return AppColors.primaryDark;
+            }
+            return AppColors.primary;
+          }),
+          foregroundColor: WidgetStateProperty.all(Colors.white),
+          elevation: WidgetStateProperty.all(0),
+          overlayColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.pressed)) {
+              return Colors.white.withOpacity(0.1);
+            }
+            return Colors.transparent;
+          }),
+          padding: WidgetStateProperty.all(
+            const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
+          ),
+          minimumSize: WidgetStateProperty.all(const Size(72, 56)),
+          shape: WidgetStateProperty.all(
+            RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(18),
+              side: const BorderSide(
+                color: Color(0x1AFFFFFF),
+                width: 0.5,
+              ),
+            ),
+          ),
+          textStyle: WidgetStateProperty.all(
+            txt.labelLarge?.copyWith(letterSpacing: 0.2),
+          ),
+        ),
+      ),
+      chipTheme: ChipThemeData(
+        labelPadding: const EdgeInsets.symmetric(horizontal: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
+        shape: const StadiumBorder(),
+        labelStyle: txt.labelMedium,
+        side: BorderSide.none,
+        backgroundColor: AppColors.darkCard.withOpacity(0.8),
+        selectedColor: AppColors.primary.withOpacity(.15),
+      ),
+      navigationBarTheme: _navBarTheme(
+        background: AppColors.darkCard,
+        selected: AppColors.primary,
+        unselected: AppColors.darkTextTertiary,
+        txt: txt,
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: AppColors.darkSurfaceElevated.withOpacity(0.92),
+        elevation: 0,
+        shadowColor: Colors.black.withOpacity(0.5),
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(28),
+          side: const BorderSide(
+            color: Color(0x1AFFFFFF), // subtle transparent hairline
+            width: 0.5,
+          ),
+        ),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: AppColors.darkSurfaceElevated.withOpacity(0.92),
+        elevation: 0,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
+          side: const BorderSide(
+            color: Color(0x1AFFFFFF), // subtle transparent hairline
+            width: 0.5,
+          ),
+        ),
+      ),
+      dividerTheme: const DividerThemeData(
+        color: AppColors.darkBorder,
+        thickness: 0.7,
+        space: 1,
+      ),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(
+        color: AppColors.primary,
+      ),
+      sliderTheme: const SliderThemeData(
+        activeTrackColor: AppColors.primary,
+        inactiveTrackColor: AppColors.darkBorder,
+        thumbShape: RoundSliderThumbShape(enabledThumbRadius: 10),
+      ),
+      tabBarTheme: TabBarThemeData(
+        labelStyle: txt.labelLarge,
+        unselectedLabelStyle: txt.labelLarge?.copyWith(fontWeight: FontWeight.w400),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: AppColors.darkCardElevated,
+        contentTextStyle: GoogleFonts.inter(color: Colors.white),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        behavior: SnackBarBehavior.floating,
+        elevation: 4,
+      ),
+    );
+  }
+
+  // Light Theme
+  static ThemeData lightTheme() {
+    final txt = _lightTextTheme();
+    return ThemeData(
+      useMaterial3: true,
+      brightness: Brightness.light,
+      scaffoldBackgroundColor: AppColors.lightSurface,
+      primaryColor: AppColors.primary,
+      colorScheme: const ColorScheme.light(
+        primary: AppColors.primary,
+        primaryContainer: AppColors.primaryLight,
+        secondary: AppColors.secondary,
+        secondaryContainer: AppColors.secondaryLight,
+        tertiary: AppColors.accent,
+        surface: AppColors.lightSurface,
+        error: AppColors.danger,
+        onPrimary: Colors.white,
+        onSecondary: Colors.white,
+        onTertiary: Colors.white,
+        onSurface: AppColors.lightText,
+        outline: AppColors.lightBorder,
+      ),
+      textTheme: txt,
+      cardTheme: CardThemeData(
+        color: Colors.transparent,
+        shadowColor: Colors.black.withOpacity(0.08),
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(
+            color: AppColors.lightBorder.withOpacity(0.4),
+            width: 0.5,
+          ),
+        ),
+      ),
+      appBarTheme: AppBarTheme(
+        backgroundColor: AppColors.lightBackground,
+        elevation: 0,
+        centerTitle: false,
+        titleTextStyle: GoogleFonts.plusJakartaSans(
+          fontSize: 24,
+          fontWeight: FontWeight.w700,
+          color: AppColors.lightText,
+        ),
+        iconTheme: const IconThemeData(color: AppColors.lightText),
+      ),
+      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+        backgroundColor: AppColors.lightSurface,
+        selectedItemColor: AppColors.primary,
+        unselectedItemColor: AppColors.lightTextTertiary,
+        type: BottomNavigationBarType.fixed,
+        elevation: 20,
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: AppColors.lightCardElevated.withOpacity(0.8),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(18),
+          borderSide: BorderSide.none,
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(18),
+          borderSide: BorderSide(
+            color: AppColors.lightBorder.withOpacity(0.5),
+            width: 0.5,
+          ),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(18),
+          borderSide: const BorderSide(
+            color: AppColors.primary,
+            width: 2,
+          ),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(18),
+          borderSide: const BorderSide(
+            color: AppColors.danger,
+            width: 1.5,
+          ),
+        ),
+        hintStyle: GoogleFonts.inter(color: AppColors.lightTextTertiary),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+        labelStyle: GoogleFonts.inter(
+          color: AppColors.lightTextSecondary,
+          fontSize: 14,
+        ),
+        floatingLabelStyle: GoogleFonts.inter(
+          color: AppColors.primary,
+          fontSize: 12.5,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ButtonStyle(
+          backgroundColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.disabled)) {
+              return AppColors.lightBorder;
+            }
+            if (states.contains(WidgetState.pressed)) {
+              return AppColors.primaryDark;
+            }
+            if (states.contains(WidgetState.hovered)) {
+              return AppColors.primaryLight;
+            }
+            return AppColors.primary;
+          }),
+          foregroundColor: WidgetStateProperty.all(Colors.white),
+          elevation: WidgetStateProperty.all(0),
+          overlayColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.pressed)) {
+              return Colors.black.withOpacity(0.08);
+            }
+            if (states.contains(WidgetState.hovered)) {
+              return Colors.black.withOpacity(0.04);
+            }
+            return Colors.transparent;
+          }),
+          padding: WidgetStateProperty.all(
+            const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
+          ),
+          minimumSize: WidgetStateProperty.all(const Size(72, 56)),
+          shape: WidgetStateProperty.all(
+            RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(18),
+              side: BorderSide(
+                color: AppColors.lightBorder.withOpacity(0.3),
+                width: 0.5,
+              ),
+            ),
+          ),
+          textStyle: WidgetStateProperty.all(
+            txt.labelLarge?.copyWith(letterSpacing: 0.2),
+          ),
+          shadowColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.hovered) || states.contains(WidgetState.focused)) {
+              return AppColors.electricIndigo.withOpacity(0.3);
+            }
+            return Colors.transparent;
+          }),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: ButtonStyle(
+          padding: WidgetStateProperty.all(
+            const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          ),
+          minimumSize: WidgetStateProperty.all(const Size(40, 42)),
+          textStyle: WidgetStateProperty.all(txt.labelLarge),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: ButtonStyle(
+          foregroundColor: WidgetStateProperty.all(AppColors.lightText),
+          backgroundColor: WidgetStateProperty.all(Colors.transparent),
+          elevation: WidgetStateProperty.all(0),
+          padding: WidgetStateProperty.all(
+            const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+          ),
+          minimumSize: WidgetStateProperty.all(const Size(64, 52)),
+          shape: WidgetStateProperty.all(
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          ),
+          overlayColor:
+              WidgetStateProperty.all(AppColors.primary.withOpacity(.08)),
+          textStyle: WidgetStateProperty.all(txt.labelLarge),
+        ),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: ButtonStyle(
+          backgroundColor: WidgetStateProperty.all(AppColors.primary),
+          foregroundColor: WidgetStateProperty.all(Colors.white),
+          elevation: WidgetStateProperty.all(0),
+          padding: WidgetStateProperty.all(
+            const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+          ),
+          minimumSize: WidgetStateProperty.all(const Size(64, 52)),
+          shape: WidgetStateProperty.all(
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          ),
+          textStyle: WidgetStateProperty.all(txt.labelLarge),
+        ),
+      ),
+      chipTheme: ChipThemeData(
+        labelPadding: const EdgeInsets.symmetric(horizontal: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
+        shape: const StadiumBorder(),
+        labelStyle: txt.labelMedium,
+        side: BorderSide.none,
+        backgroundColor: AppColors.lightCard,
+        selectedColor: AppColors.primary.withOpacity(.15),
+      ),
+      navigationBarTheme: _navBarTheme(
+        background: AppColors.lightCard,
+        selected: AppColors.primary,
+        unselected: AppColors.lightTextTertiary,
+        txt: txt,
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: AppColors.lightSurface.withOpacity(0.95),
+        elevation: 0,
+        shadowColor: Colors.black.withOpacity(0.1),
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(28),
+          side: BorderSide(
+            color: AppColors.lightBorder.withOpacity(0.5),
+            width: 0.5,
+          ),
+        ),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: AppColors.lightSurface.withOpacity(0.95),
+        elevation: 0,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
+          side: BorderSide(
+            color: AppColors.lightBorder.withOpacity(0.5),
+            width: 0.5,
+          ),
+        ),
+      ),
+      dividerTheme: const DividerThemeData(
+        color: AppColors.lightBorder,
+        thickness: 0.7,
+        space: 1,
+      ),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(
+        color: AppColors.primary,
+      ),
+      sliderTheme: const SliderThemeData(
+        activeTrackColor: AppColors.primary,
+        inactiveTrackColor: AppColors.lightBorder,
+        thumbShape: RoundSliderThumbShape(enabledThumbRadius: 10),
+      ),
+      tabBarTheme: TabBarThemeData(
+        labelStyle: txt.labelLarge,
+        unselectedLabelStyle: txt.labelLarge?.copyWith(fontWeight: FontWeight.w400),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: AppColors.lightCardElevated,
+        contentTextStyle: GoogleFonts.inter(color: AppColors.lightText),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        behavior: SnackBarBehavior.floating,
+        elevation: 4,
+      ),
+    );
+  }
+
+  // AMOLED Theme
+  static ThemeData amoledTheme() {
+    final dark = darkTheme();
+    return dark.copyWith(
+      scaffoldBackgroundColor: AppColors.amoledBackground,
+      colorScheme: dark.colorScheme.copyWith(
+        surface: AppColors.amoledSurface,
+      ),
+      cardTheme: dark.cardTheme?.copyWith(
+        color: AppColors.amoledCard,
+      ),
+      appBarTheme: dark.appBarTheme.copyWith(
+        backgroundColor: AppColors.amoledBackground,
+      ),
+      bottomNavigationBarTheme: dark.bottomNavigationBarTheme.copyWith(
+        backgroundColor: AppColors.amoledSurface,
+      ),
+      inputDecorationTheme: dark.inputDecorationTheme.copyWith(
+        fillColor: AppColors.amoledCard,
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: const BorderSide(color: AppColors.amoledBorder),
+        ),
+      ),
+    );
+  }
+
+  static TextTheme _darkTextTheme() {
+    return TextTheme(
+      displayLarge: GoogleFonts.plusJakartaSans(
+        fontSize: 40, fontWeight: FontWeight.w800, letterSpacing: -1.5,
+        color: AppColors.darkText,
+      ),
+      displayMedium: GoogleFonts.plusJakartaSans(
+        fontSize: 32, fontWeight: FontWeight.w800, letterSpacing: -1.0, color: AppColors.darkText,
+      ),
+      headlineLarge: GoogleFonts.plusJakartaSans(
+        fontSize: 24, fontWeight: FontWeight.w600, color: AppColors.darkText,
+      ),
+      headlineMedium: GoogleFonts.plusJakartaSans(
+        fontSize: 20, fontWeight: FontWeight.w600, color: AppColors.darkText,
+      ),
+      titleLarge: GoogleFonts.plusJakartaSans(
+        fontSize: 21, fontWeight: FontWeight.w700, color: AppColors.darkText,
+      ),
+      titleMedium: GoogleFonts.plusJakartaSans(
+        fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.darkText,
+      ),
+      titleSmall: GoogleFonts.plusJakartaSans(
+        fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.darkText,
+      ),
+      bodyLarge: GoogleFonts.inter(
+        fontSize: 15, fontWeight: FontWeight.w400, height: 1.5,
+        color: AppColors.darkText,
+      ),
+      bodyMedium: GoogleFonts.inter(
+        fontSize: 14, fontWeight: FontWeight.w400, height: 1.5,
+        color: AppColors.darkTextSecondary,
+      ),
+      bodySmall: GoogleFonts.inter(
+        fontSize: 12.5, fontWeight: FontWeight.w400,
+        color: AppColors.darkTextTertiary,
+      ),
+      labelLarge: GoogleFonts.plusJakartaSans(
+        fontSize: 13.5, fontWeight: FontWeight.w600, color: AppColors.darkText,
+      ),
+      labelMedium: GoogleFonts.plusJakartaSans(
+        fontSize: 12, fontWeight: FontWeight.w600,
+        color: AppColors.darkTextSecondary,
+      ),
+      labelSmall: GoogleFonts.plusJakartaSans(
+        fontSize: 11, fontWeight: FontWeight.w600, letterSpacing: 0.6,
+        color: AppColors.darkTextTertiary,
+      ),
+    );
+  }
+
+  static TextTheme _lightTextTheme() {
+    return TextTheme(
+      displayLarge: GoogleFonts.plusJakartaSans(
+        fontSize: 40, fontWeight: FontWeight.w800, letterSpacing: -1.5,
+        color: AppColors.lightText,
+      ),
+      displayMedium: GoogleFonts.plusJakartaSans(
+        fontSize: 32, fontWeight: FontWeight.w800, letterSpacing: -1.0, color: AppColors.lightText,
+      ),
+      headlineLarge: GoogleFonts.plusJakartaSans(
+        fontSize: 24, fontWeight: FontWeight.w600, color: AppColors.lightText,
+      ),
+      headlineMedium: GoogleFonts.plusJakartaSans(
+        fontSize: 20, fontWeight: FontWeight.w600, color: AppColors.lightText,
+      ),
+      titleLarge: GoogleFonts.plusJakartaSans(
+        fontSize: 21, fontWeight: FontWeight.w700, color: AppColors.lightText,
+      ),
+      titleMedium: GoogleFonts.plusJakartaSans(
+        fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.lightText,
+      ),
+      titleSmall: GoogleFonts.plusJakartaSans(
+        fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.lightText,
+      ),
+      bodyLarge: GoogleFonts.inter(
+        fontSize: 15, fontWeight: FontWeight.w400, height: 1.5,
+        color: AppColors.lightText,
+      ),
+      bodyMedium: GoogleFonts.inter(
+        fontSize: 14, fontWeight: FontWeight.w400, height: 1.5,
+        color: AppColors.lightTextSecondary,
+      ),
+      bodySmall: GoogleFonts.inter(
+        fontSize: 12.5, fontWeight: FontWeight.w400,
+        color: AppColors.lightTextTertiary,
+      ),
+      labelLarge: GoogleFonts.plusJakartaSans(
+        fontSize: 13.5, fontWeight: FontWeight.w600, color: AppColors.lightText,
+      ),
+      labelMedium: GoogleFonts.plusJakartaSans(
+        fontSize: 12, fontWeight: FontWeight.w600,
+        color: AppColors.lightTextSecondary,
+      ),
+      labelSmall: GoogleFonts.plusJakartaSans(
+        fontSize: 11, fontWeight: FontWeight.w600, letterSpacing: 0.6,
+        color: AppColors.lightTextTertiary,
+      ),
+    );
+  }
+}

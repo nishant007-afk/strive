@@ -1,0 +1,421 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:fl_chart/fl_chart.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_theme_colors.dart';
+import '../../core/theme/app_layout.dart';
+import '../../core/navigation/route_transitions.dart';
+import '../../data/providers/app_state.dart';
+import '../life_score/life_score_page.dart';
+
+class _Eyebrow extends StatelessWidget {
+  final String text;
+  const _Eyebrow(this.text);
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(text.toUpperCase(),
+        style: GoogleFonts.poppins(
+            fontSize: 11,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 1.2,
+            color: AppThemeColors.textTertiary(context)));
+  }
+}
+
+class AnalyticsScreen extends StatelessWidget {
+  const AnalyticsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppThemeColors.background(context),
+      appBar: AppBar(
+        backgroundColor: AppThemeColors.background(context),
+        elevation: 0,
+        leading: IconButton(
+          onPressed: () => Navigator.pop(context),
+          icon: Icon(Icons.arrow_back_ios_new_rounded,
+              color: AppThemeColors.text(context)),
+        ),
+        title: Text(
+          'Analytics',
+          style: GoogleFonts.poppins(
+            fontSize: 22,
+            fontWeight: FontWeight.w700,
+            color: AppThemeColors.text(context),
+          ),
+        ),
+      ),
+      body: Consumer<AppState>(
+        builder: (context, appState, _) {
+          return SingleChildScrollView(
+            padding: AppLayout.pagePadding,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Weekly XP headline
+                const SizedBox(height: 4),
+                Text('${_weekXpTotal(appState)}',
+                    style: GoogleFonts.poppins(
+                        fontSize: 44,
+                        fontWeight: FontWeight.w800,
+                        height: 1,
+                        color: AppThemeColors.text(context))),
+                const SizedBox(height: 10),
+                const _Eyebrow('XP This Week'),
+                const SizedBox(height: 16),
+                _buildWeeklyChart(context, appState)
+                    .animate().fadeIn(delay: 200.ms),
+                const SizedBox(height: 28),
+
+                // Key Metrics (bento 2x2)
+                const _Eyebrow('Key Metrics'),
+                const SizedBox(height: 12),
+                _buildInlineStats(context, appState)
+                    .animate().fadeIn(delay: 300.ms),
+                const SizedBox(height: 28),
+
+                // Habit Consistency
+                const _Eyebrow('Habit Consistency'),
+                const SizedBox(height: 12),
+                _buildHabitConsistency(context, appState)
+                    .animate().fadeIn(delay: 400.ms),
+                const SizedBox(height: 28),
+
+                // Life Score
+                _buildLifeScore(context, appState),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildLifeScore(BuildContext context, AppState appState) {
+    // Same formula as LifeScorePage.
+    final user = appState.currentUser;
+    final discipline = (appState.habitCompletionRate * 100).clamp(0, 100).toInt();
+    final productivity = (appState.dailyProgress * 100).clamp(0, 100).toInt();
+    final consistency = ((user?.currentStreak ?? 0) * 3.5).clamp(0, 100).toInt();
+    final totalHabits = appState.habits.where((h) => h.isActive).length;
+    final health = totalHabits > 0 ? (appState.activeHabitsCompletedToday / totalHabits * 100).clamp(0, 100).toInt() : 50;
+    final learning = (totalHabits * 8).clamp(0, 100).toInt();
+    final recovery = ((user?.currentStreak ?? 0) > 3 ? 80 : 40);
+    final score = ((discipline + productivity + consistency + health + learning + recovery) / 6).clamp(0, 100).toInt();
+
+    Color tierColor;
+    String tier;
+    if (score >= 80) {
+      tierColor = AppColors.mintEmerald;
+      tier = 'Excellent';
+    } else if (score >= 60) {
+      tierColor = AppColors.electricIndigo;
+      tier = 'Good';
+    } else if (score >= 40) {
+      tierColor = AppColors.warning;
+      tier = 'Fair';
+    } else {
+      tierColor = AppColors.danger;
+      tier = 'Needs Work';
+    }
+
+    const eyebrow = _Eyebrow('Life Score');
+    const gap = SizedBox(height: 12);
+    final content = Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: () => Navigator.push(
+            context, SlideUpRoute(page: const LifeScorePage())),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 52),
+          child: Row(
+            children: [
+              Text('$score',
+                  style: GoogleFonts.poppins(
+                      fontSize: 28,
+                      fontWeight: FontWeight.w800,
+                      height: 1,
+                      color: tierColor)),
+              const SizedBox(width: 6),
+              Text('/100',
+                  style: GoogleFonts.poppins(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 1.2,
+                      color: AppThemeColors.textTertiary(context))),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(tier,
+                        softWrap: true,
+                        style: GoogleFonts.poppins(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: AppThemeColors.text(context))),
+                    const SizedBox(height: 2),
+                    Text('Tap for detailed breakdown',
+                        softWrap: true,
+                        style: GoogleFonts.inter(
+                            fontSize: 12,
+                            color: AppThemeColors.textTertiary(context))),
+                  ],
+                ),
+              ),
+              Icon(Icons.arrow_forward_ios_rounded,
+                  size: 14, color: AppThemeColors.textTertiary(context)),
+            ],
+          ),
+        ),
+      ),
+    ).animate().fadeIn(delay: 600.ms);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [eyebrow, gap, content],
+    );
+  }
+
+  List<int> _weekXp(AppState appState) {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final dayDates = List<DateTime>.generate(
+        7, (i) => today.subtract(Duration(days: 6 - i)));
+    final perDay = List<int>.filled(7, 0);
+
+    for (final e in appState.rpg.xpEvents) {
+      final t = DateTime.tryParse(e['t'] as String? ?? '');
+      if (t == null) continue;
+      for (var i = 0; i < 7; i++) {
+        final d = dayDates[i];
+        if (t.year == d.year && t.month == d.month && t.day == d.day) {
+          perDay[i] += ((e['xp'] as num?)?.toInt() ?? 0);
+          break;
+        }
+      }
+    }
+    return perDay;
+  }
+
+  int _weekXpTotal(AppState appState) =>
+      _weekXp(appState).reduce((a, b) => a + b);
+
+  Widget _buildWeeklyChart(BuildContext context, AppState appState) {
+    final perDay = _weekXp(appState);
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final dayDates = List<DateTime>.generate(
+        7, (i) => today.subtract(Duration(days: 6 - i)));
+
+    final maxVal = perDay.reduce((a, b) => a > b ? a : b);
+    final maxY = (((maxVal <= 0 ? 50 : maxVal) / 50).ceil() * 50).toDouble();
+    const labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+    return SizedBox(
+      height: 200,
+      child: BarChart(
+        BarChartData(
+          alignment: BarChartAlignment.spaceAround,
+          maxY: maxY,
+          barTouchData: BarTouchData(enabled: true),
+          titlesData: FlTitlesData(
+            show: true,
+            bottomTitles: AxisTitles(
+              sideTitles: SideTitles(
+                showTitles: true,
+                interval: 1,
+                getTitlesWidget: (value, meta) {
+                  final idx = value.toInt().clamp(0, 6);
+                  return Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text(
+                      labels[dayDates[idx].weekday - 1],
+                      style: GoogleFonts.inter(
+                          fontSize: 12, color: AppThemeColors.textTertiary(context)),
+                    ),
+                  );
+                },
+              ),
+            ),
+            leftTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+            rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+            topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+          ),
+          borderData: FlBorderData(show: false),
+          gridData: FlGridData(
+            show: true,
+            drawVerticalLine: false,
+            horizontalInterval: maxY / 4,
+            getDrawingHorizontalLine: (value) => FlLine(
+              color: AppThemeColors.border(context).withOpacity(0.3),
+              strokeWidth: 1,
+            ),
+          ),
+          barGroups: List.generate(7, (index) {
+            final v = perDay[index].toDouble();
+            return BarChartGroupData(
+              x: index,
+              barRods: [
+                BarChartRodData(
+                  toY: maxY,
+                  width: 20,
+                  borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(4)),
+                  rodStackItems: [
+                    BarChartRodStackItem(
+                        0, v, AppColors.electricIndigo),
+                    BarChartRodStackItem(
+                        v,
+                        maxY,
+                        AppThemeColors.border(context)
+                            .withOpacity(0.35)),
+                  ],
+                ),
+              ],
+            );
+          }),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildStatCell(String label, String value, BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppThemeColors.card(context),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(value,
+              style: GoogleFonts.poppins(
+                  fontSize: 24,
+                  fontWeight: FontWeight.w800,
+                  height: 1,
+                  color: AppThemeColors.text(context))),
+          const SizedBox(height: 8),
+          Text(label.toUpperCase(),
+              style: GoogleFonts.poppins(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 1.2,
+                  color: AppThemeColors.textTertiary(context))),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildInlineStats(BuildContext context, AppState appState) {
+    return Column(
+      children: [
+        Row(
+          children: [
+            Expanded(
+                child: _buildStatCell(
+                    'Total Tasks',
+                    '${appState.currentUser?.totalTasksCompleted ?? 0}',
+                    context)),
+            const SizedBox(width: 12),
+            Expanded(
+                child: _buildStatCell(
+                    'Total Habits',
+                    '${appState.currentUser?.totalHabitsCompleted ?? 0}',
+                    context)),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            Expanded(
+                child: _buildStatCell(
+                    'Active Habits',
+                    '${appState.habits.where((h) => h.isActive).length}',
+                    context)),
+            const SizedBox(width: 12),
+            Expanded(
+                child: _buildStatCell('Current Level',
+                    '${appState.currentUser?.level ?? 1}', context)),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildHabitConsistency(BuildContext context, AppState appState) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          height: 180,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              PieChart(
+                PieChartData(
+                  sections: [
+                    PieChartSectionData(
+                      value: (appState.habitCompletionRate * 100),
+                      color: AppColors.mintEmerald,
+                      radius: 26,
+                      showTitle: false,
+                    ),
+                    PieChartSectionData(
+                      value: ((1 - appState.habitCompletionRate) * 100)
+                          .clamp(0, 100)
+                          .toDouble(),
+                      color: AppThemeColors.border(context).withOpacity(0.5),
+                      radius: 26,
+                      showTitle: false,
+                    ),
+                  ],
+                  sectionsSpace: 4,
+                  centerSpaceRadius: 56,
+                ),
+              ),
+              Text(
+                '${(appState.habitCompletionRate * 100).toStringAsFixed(0)}%',
+                style: GoogleFonts.poppins(
+                    fontSize: 28,
+                    fontWeight: FontWeight.w800,
+                    color: AppThemeColors.text(context)),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            _buildLegendItem(context, 'Completed', AppColors.mintEmerald),
+            _buildLegendItem(context, 'Remaining',
+                AppThemeColors.border(context).withOpacity(0.5)),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildLegendItem(BuildContext context, String label, Color color) {
+    return Row(
+      children: [
+        Container(
+          width: 12,
+          height: 12,
+          decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(3)),
+        ),
+        const SizedBox(width: 6),
+        Text(label,
+            style: GoogleFonts.poppins(fontSize: 12, color: AppThemeColors.textSecondary(context))),
+      ],
+    );
+  }
+}
