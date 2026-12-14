@@ -146,7 +146,7 @@ class _NewFocusAreaPageState extends State<NewFocusAreaPage> {
                 backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
                 disabledBackgroundColor:
-                    AppThemeColors.border(context).withOpacity(0.4),
+                    AppThemeColors.border(context).withValues(alpha: 0.4),
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12)),
               ),

@@ -54,7 +54,7 @@ class _FormShell extends StatelessWidget {
                 backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
                 disabledBackgroundColor:
-                    AppThemeColors.border(context).withOpacity(0.4),
+                    AppThemeColors.border(context).withValues(alpha: 0.4),
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12)),
               ),
@@ -276,7 +276,7 @@ class _SubjectFormPageState extends State<SubjectFormPage> {
                       const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
                   decoration: BoxDecoration(
                     color: _grade == g
-                        ? _gradeColor(g).withOpacity(0.15)
+                        ? _gradeColor(g).withValues(alpha: 0.15)
                         : AppThemeColors.card(context),
                     borderRadius: BorderRadius.circular(22),
                     border: Border.all(
@@ -366,7 +366,7 @@ class _AddStudyQuestPageState extends State<AddStudyQuestPage> {
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                   decoration: BoxDecoration(
                     color: _difficulty == d
-                        ? AppColors.study.withOpacity(0.15)
+                        ? AppColors.study.withValues(alpha: 0.15)
                         : Colors.transparent,
                     borderRadius: BorderRadius.circular(22),
                     border: Border.all(

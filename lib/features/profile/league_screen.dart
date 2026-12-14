@@ -27,7 +27,7 @@ class _Eyebrow extends StatelessWidget {
 Widget _hairline(BuildContext context) => Divider(
     height: 1,
     thickness: 0.5,
-    color: AppThemeColors.border(context).withOpacity(0.6));
+    color: AppThemeColors.border(context).withValues(alpha: 0.6));
 
 class LeagueScreen extends StatelessWidget {
   const LeagueScreen({super.key});
@@ -157,7 +157,7 @@ class _CurrentLeagueSection extends StatelessWidget {
               Container(
                 height: 6,
                 decoration: BoxDecoration(
-                  color: AppThemeColors.border(context).withOpacity(0.5),
+                  color: AppThemeColors.border(context).withValues(alpha: 0.5),
                   borderRadius: BorderRadius.circular(3),
                 ),
               ),
@@ -282,7 +282,7 @@ class _LeagueRow extends StatelessWidget {
                       child: LinearProgressIndicator(
                         value: _leagueFill(league, level),
                         backgroundColor:
-                            AppThemeColors.border(context).withOpacity(0.5),
+                            AppThemeColors.border(context).withValues(alpha: 0.5),
                         valueColor:
                             AlwaysStoppedAnimation<Color>(league.color),
                         minHeight: 3,

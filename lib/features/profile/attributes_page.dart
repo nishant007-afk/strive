@@ -10,7 +10,7 @@ import '../../data/providers/app_state.dart';
 Widget _hairline(BuildContext context) => Divider(
     height: 1,
     thickness: 0.5,
-    color: AppThemeColors.border(context).withOpacity(0.6));
+    color: AppThemeColors.border(context).withValues(alpha: 0.6));
 
 class AttributesPage extends StatelessWidget {
   const AttributesPage({super.key});

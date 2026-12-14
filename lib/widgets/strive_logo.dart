@@ -45,7 +45,7 @@ class StriveLogo extends StatelessWidget {
                 ),
                 // Inner glow
                 BoxShadow(
-                  color: Colors.white.withOpacity(0.08),
+                  color: Colors.white.withValues(alpha: 0.08),
                   blurRadius: 2,
                   offset: const Offset(0, -1),
                 ),
@@ -63,7 +63,7 @@ class StriveLogo extends StatelessWidget {
                   borderRadius: BorderRadius.circular(borderRadius),
                   boxShadow: [
                     BoxShadow(
-                      color: AppColors.electricIndigo.withOpacity(0.25),
+                      color: AppColors.electricIndigo.withValues(alpha: 0.25),
                       blurRadius: 80,
                       spreadRadius: 2,
                     ),
@@ -122,7 +122,7 @@ class _StriveSPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     // Create glow effect using shadow path
     final glowPaint = Paint()
-      ..color = glowColor.withOpacity(0.3)
+      ..color = glowColor.withValues(alpha: 0.3)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 5
       ..strokeCap = StrokeCap.round

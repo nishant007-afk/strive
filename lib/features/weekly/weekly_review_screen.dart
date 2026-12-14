@@ -317,7 +317,7 @@ class WeeklyReviewScreen extends StatelessWidget {
                                       decoration: BoxDecoration(
                                         color: d == 6
                                             ? _accent
-                                            : Colors.white.withOpacity(0.18),
+                                            : Colors.white.withValues(alpha: 0.18),
                                         borderRadius:
                                             BorderRadius.circular(3),
                                       ),

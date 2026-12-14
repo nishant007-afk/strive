@@ -61,16 +61,16 @@ class _HabitCardState extends State<HabitCard>
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: isCompleted
-              ? AppColors.mintEmerald.withOpacity(0.08)
+              ? AppColors.mintEmerald.withValues(alpha: 0.08)
               : widget.isSelected
-                  ? AppColors.primary.withOpacity(0.08)
+                  ? AppColors.primary.withValues(alpha: 0.08)
                   : AppThemeColors.card(context),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: isCompleted
-                ? AppColors.mintEmerald.withOpacity(0.3)
+                ? AppColors.mintEmerald.withValues(alpha: 0.3)
                 : widget.isSelected
-                    ? AppColors.primary.withOpacity(0.4)
+                    ? AppColors.primary.withValues(alpha: 0.4)
                     : AppThemeColors.border(context),
             width: 1,
           ),
@@ -111,7 +111,7 @@ class _HabitCardState extends State<HabitCard>
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
                     color: isCompleted
-                        ? AppColors.mintEmerald.withOpacity(0.4)
+                        ? AppColors.mintEmerald.withValues(alpha: 0.4)
                         : AppThemeColors.border(context),
                     width: 1,
                   ),

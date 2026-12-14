@@ -34,7 +34,7 @@ class AppTheme {
       height: 72,
       elevation: 0,
       backgroundColor: background,
-      indicatorColor: selected.withOpacity(.12),
+      indicatorColor: selected.withValues(alpha: .12),
       indicatorShape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
       ),
@@ -68,7 +68,7 @@ class AppTheme {
       textTheme: txt,
       cardTheme: CardThemeData(
         color: Colors.transparent,
-        shadowColor: Colors.black.withOpacity(0.4),
+        shadowColor: Colors.black.withValues(alpha: 0.4),
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
@@ -116,7 +116,7 @@ class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.darkCard.withOpacity(0.8),
+        fillColor: AppColors.darkCard.withValues(alpha: 0.8),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(18),
           borderSide: BorderSide.none,
@@ -158,7 +158,7 @@ class AppTheme {
         style: ButtonStyle(
           backgroundColor: WidgetStateProperty.resolveWith((states) {
             if (states.contains(WidgetState.disabled)) {
-              return AppColors.darkBorder.withOpacity(0.5);
+              return AppColors.darkBorder.withValues(alpha: 0.5);
             }
             if (states.contains(WidgetState.pressed)) {
               return AppColors.primaryDark;
@@ -172,10 +172,10 @@ class AppTheme {
           elevation: WidgetStateProperty.all(0),
           overlayColor: WidgetStateProperty.resolveWith((states) {
             if (states.contains(WidgetState.pressed)) {
-              return Colors.white.withOpacity(0.1);
+              return Colors.white.withValues(alpha: 0.1);
             }
             if (states.contains(WidgetState.hovered)) {
-              return Colors.white.withOpacity(0.05);
+              return Colors.white.withValues(alpha: 0.05);
             }
             return Colors.transparent;
           }),
@@ -225,7 +225,7 @@ class AppTheme {
             RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           ),
           overlayColor:
-              WidgetStateProperty.all(AppColors.primary.withOpacity(.08)),
+              WidgetStateProperty.all(AppColors.primary.withValues(alpha: .08)),
           textStyle: WidgetStateProperty.all(txt.labelLarge),
         ),
       ),
@@ -233,7 +233,7 @@ class AppTheme {
         style: ButtonStyle(
           backgroundColor: WidgetStateProperty.resolveWith((states) {
             if (states.contains(WidgetState.disabled)) {
-              return AppColors.darkBorder.withOpacity(0.5);
+              return AppColors.darkBorder.withValues(alpha: 0.5);
             }
             if (states.contains(WidgetState.pressed)) {
               return AppColors.primaryDark;
@@ -244,7 +244,7 @@ class AppTheme {
           elevation: WidgetStateProperty.all(0),
           overlayColor: WidgetStateProperty.resolveWith((states) {
             if (states.contains(WidgetState.pressed)) {
-              return Colors.white.withOpacity(0.1);
+              return Colors.white.withValues(alpha: 0.1);
             }
             return Colors.transparent;
           }),
@@ -272,8 +272,8 @@ class AppTheme {
         shape: const StadiumBorder(),
         labelStyle: txt.labelMedium,
         side: BorderSide.none,
-        backgroundColor: AppColors.darkCard.withOpacity(0.8),
-        selectedColor: AppColors.primary.withOpacity(.15),
+        backgroundColor: AppColors.darkCard.withValues(alpha: 0.8),
+        selectedColor: AppColors.primary.withValues(alpha: .15),
       ),
       navigationBarTheme: _navBarTheme(
         background: AppColors.darkCard,
@@ -282,9 +282,9 @@ class AppTheme {
         txt: txt,
       ),
       dialogTheme: DialogThemeData(
-        backgroundColor: AppColors.darkSurfaceElevated.withOpacity(0.92),
+        backgroundColor: AppColors.darkSurfaceElevated.withValues(alpha: 0.92),
         elevation: 0,
-        shadowColor: Colors.black.withOpacity(0.5),
+        shadowColor: Colors.black.withValues(alpha: 0.5),
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(28),
@@ -295,7 +295,7 @@ class AppTheme {
         ),
       ),
       bottomSheetTheme: BottomSheetThemeData(
-        backgroundColor: AppColors.darkSurfaceElevated.withOpacity(0.92),
+        backgroundColor: AppColors.darkSurfaceElevated.withValues(alpha: 0.92),
         elevation: 0,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
@@ -358,12 +358,12 @@ class AppTheme {
       textTheme: txt,
       cardTheme: CardThemeData(
         color: Colors.transparent,
-        shadowColor: Colors.black.withOpacity(0.08),
+        shadowColor: Colors.black.withValues(alpha: 0.08),
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
           side: BorderSide(
-            color: AppColors.lightBorder.withOpacity(0.4),
+            color: AppColors.lightBorder.withValues(alpha: 0.4),
             width: 0.5,
           ),
         ),
@@ -388,7 +388,7 @@ class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.lightCardElevated.withOpacity(0.8),
+        fillColor: AppColors.lightCardElevated.withValues(alpha: 0.8),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(18),
           borderSide: BorderSide.none,
@@ -396,7 +396,7 @@ class AppTheme {
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(18),
           borderSide: BorderSide(
-            color: AppColors.lightBorder.withOpacity(0.5),
+            color: AppColors.lightBorder.withValues(alpha: 0.5),
             width: 0.5,
           ),
         ),
@@ -444,10 +444,10 @@ class AppTheme {
           elevation: WidgetStateProperty.all(0),
           overlayColor: WidgetStateProperty.resolveWith((states) {
             if (states.contains(WidgetState.pressed)) {
-              return Colors.black.withOpacity(0.08);
+              return Colors.black.withValues(alpha: 0.08);
             }
             if (states.contains(WidgetState.hovered)) {
-              return Colors.black.withOpacity(0.04);
+              return Colors.black.withValues(alpha: 0.04);
             }
             return Colors.transparent;
           }),
@@ -459,7 +459,7 @@ class AppTheme {
             RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(18),
               side: BorderSide(
-                color: AppColors.lightBorder.withOpacity(0.3),
+                color: AppColors.lightBorder.withValues(alpha: 0.3),
                 width: 0.5,
               ),
             ),
@@ -469,7 +469,7 @@ class AppTheme {
           ),
           shadowColor: WidgetStateProperty.resolveWith((states) {
             if (states.contains(WidgetState.hovered) || states.contains(WidgetState.focused)) {
-              return AppColors.electricIndigo.withOpacity(0.3);
+              return AppColors.electricIndigo.withValues(alpha: 0.3);
             }
             return Colors.transparent;
           }),
@@ -497,7 +497,7 @@ class AppTheme {
             RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           ),
           overlayColor:
-              WidgetStateProperty.all(AppColors.primary.withOpacity(.08)),
+              WidgetStateProperty.all(AppColors.primary.withValues(alpha: .08)),
           textStyle: WidgetStateProperty.all(txt.labelLarge),
         ),
       ),
@@ -523,7 +523,7 @@ class AppTheme {
         labelStyle: txt.labelMedium,
         side: BorderSide.none,
         backgroundColor: AppColors.lightCard,
-        selectedColor: AppColors.primary.withOpacity(.15),
+        selectedColor: AppColors.primary.withValues(alpha: .15),
       ),
       navigationBarTheme: _navBarTheme(
         background: AppColors.lightCard,
@@ -532,26 +532,26 @@ class AppTheme {
         txt: txt,
       ),
       dialogTheme: DialogThemeData(
-        backgroundColor: AppColors.lightSurface.withOpacity(0.95),
+        backgroundColor: AppColors.lightSurface.withValues(alpha: 0.95),
         elevation: 0,
-        shadowColor: Colors.black.withOpacity(0.1),
+        shadowColor: Colors.black.withValues(alpha: 0.1),
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(28),
           side: BorderSide(
-            color: AppColors.lightBorder.withOpacity(0.5),
+            color: AppColors.lightBorder.withValues(alpha: 0.5),
             width: 0.5,
           ),
         ),
       ),
       bottomSheetTheme: BottomSheetThemeData(
-        backgroundColor: AppColors.lightSurface.withOpacity(0.95),
+        backgroundColor: AppColors.lightSurface.withValues(alpha: 0.95),
         elevation: 0,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
           side: BorderSide(
-            color: AppColors.lightBorder.withOpacity(0.5),
+            color: AppColors.lightBorder.withValues(alpha: 0.5),
             width: 0.5,
           ),
         ),

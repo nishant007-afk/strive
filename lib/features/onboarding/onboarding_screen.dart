@@ -154,7 +154,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             decoration: BoxDecoration(
-              color: AppColors.danger.withOpacity(0.95),
+              color: AppColors.danger.withValues(alpha: 0.95),
               borderRadius: BorderRadius.circular(14),
             ),
             child: Row(
@@ -956,7 +956,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 activeTrackColor: _kAccent,
                 inactiveTrackColor: _kBorder,
                 thumbColor: _kAccent,
-                overlayColor: _kAccent.withOpacity(0.12),
+                overlayColor: _kAccent.withValues(alpha: 0.12),
                 thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 7),
                 overlayShape: const RoundSliderOverlayShape(overlayRadius: 12),
               ),

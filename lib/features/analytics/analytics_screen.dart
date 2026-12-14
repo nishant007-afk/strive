@@ -252,7 +252,7 @@ class AnalyticsScreen extends StatelessWidget {
             drawVerticalLine: false,
             horizontalInterval: maxY / 4,
             getDrawingHorizontalLine: (value) => FlLine(
-              color: AppThemeColors.border(context).withOpacity(0.3),
+              color: AppThemeColors.border(context).withValues(alpha: 0.3),
               strokeWidth: 1,
             ),
           ),
@@ -273,7 +273,7 @@ class AnalyticsScreen extends StatelessWidget {
                         v,
                         maxY,
                         AppThemeColors.border(context)
-                            .withOpacity(0.35)),
+                            .withValues(alpha: 0.35)),
                   ],
                 ),
               ],
@@ -372,7 +372,7 @@ class AnalyticsScreen extends StatelessWidget {
                       value: ((1 - appState.habitCompletionRate) * 100)
                           .clamp(0, 100)
                           .toDouble(),
-                      color: AppThemeColors.border(context).withOpacity(0.5),
+                      color: AppThemeColors.border(context).withValues(alpha: 0.5),
                       radius: 26,
                       showTitle: false,
                     ),
@@ -397,7 +397,7 @@ class AnalyticsScreen extends StatelessWidget {
           children: [
             _buildLegendItem(context, 'Completed', AppColors.mintEmerald),
             _buildLegendItem(context, 'Remaining',
-                AppThemeColors.border(context).withOpacity(0.5)),
+                AppThemeColors.border(context).withValues(alpha: 0.5)),
           ],
         ),
       ],

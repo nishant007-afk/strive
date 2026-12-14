@@ -212,7 +212,7 @@ class _FocusScreenState extends State<FocusScreen>
                     border: Border(
                       bottom: BorderSide(
                         color:
-                            AppThemeColors.border(context).withOpacity(0.6),
+                            AppThemeColors.border(context).withValues(alpha: 0.6),
                         width: 1,
                       ),
                     ),
@@ -346,7 +346,7 @@ class _FocusScreenState extends State<FocusScreen>
                               shape: BoxShape.circle,
                               color: i < _cycleDotsDone
                                   ? AppColors.primary
-                                  : AppColors.primary.withOpacity(0.15),
+                                  : AppColors.primary.withValues(alpha: 0.15),
                             ),
                           ),
                         ],
@@ -370,7 +370,7 @@ class _FocusScreenState extends State<FocusScreen>
                     backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     disabledBackgroundColor:
-                        AppColors.primary.withOpacity(0.6),
+                        AppColors.primary.withValues(alpha: 0.6),
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(18)),
@@ -446,14 +446,14 @@ class _FocusScreenState extends State<FocusScreen>
                             vertical: 10, horizontal: 8),
                         decoration: BoxDecoration(
                           color: isSelected
-                              ? AppColors.primary.withOpacity(0.14)
+                              ? AppColors.primary.withValues(alpha: 0.14)
                               : Colors.transparent,
                           borderRadius: BorderRadius.circular(14),
                           border: Border.all(
                             color: isSelected
                                 ? AppColors.primary
                                 : AppThemeColors.border(context)
-                                    .withOpacity(0.6),
+                                    .withValues(alpha: 0.6),
                             width: 1,
                           ),
                         ),

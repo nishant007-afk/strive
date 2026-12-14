@@ -163,7 +163,7 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
   Widget _hairline() => Divider(
       height: 1,
       thickness: 0.5,
-      color: AppThemeColors.border(context).withOpacity(0.6));
+      color: AppThemeColors.border(context).withValues(alpha: 0.6));
 
   Color _blockColor(BuildContext context) =>
       AppThemeColors.isDark(context)
@@ -385,7 +385,7 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
                   width: double.infinity,
                   padding: const EdgeInsets.fromLTRB(14, 8, 4, 8),
                   decoration: BoxDecoration(
-                    color: AppColors.warning.withOpacity(0.08),
+                    color: AppColors.warning.withValues(alpha: 0.08),
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: Row(

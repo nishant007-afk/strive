@@ -182,7 +182,7 @@ class _AddHabitSheetState extends State<AddHabitSheet> {
                         child: AnimatedContainer(
                           duration: const Duration(milliseconds: 200),
                           decoration: BoxDecoration(
-                            color: isSelected ? AppColors.primary.withOpacity(0.15) : Colors.transparent,
+                            color: isSelected ? AppColors.primary.withValues(alpha: 0.15) : Colors.transparent,
                             borderRadius: BorderRadius.circular(10),
                             border: Border.all(color: isSelected ? AppColors.primary : Colors.transparent, width: isSelected ? 2 : 0.5),
                           ),
@@ -205,7 +205,7 @@ class _AddHabitSheetState extends State<AddHabitSheet> {
                             margin: const EdgeInsets.symmetric(horizontal: 4),
                             padding: const EdgeInsets.symmetric(vertical: 14),
                             decoration: BoxDecoration(
-                              color: isSelected ? AppColors.primary.withOpacity(0.15) : Colors.transparent,
+                              color: isSelected ? AppColors.primary.withValues(alpha: 0.15) : Colors.transparent,
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(color: isSelected ? AppColors.primary : Colors.transparent, width: isSelected ? 1.5 : 0.5),
                             ),
@@ -230,7 +230,7 @@ class _AddHabitSheetState extends State<AddHabitSheet> {
                             margin: const EdgeInsets.symmetric(horizontal: 4),
                             padding: const EdgeInsets.symmetric(vertical: 14),
                             decoration: BoxDecoration(
-                              color: isSelected ? color.withOpacity(0.15) : Colors.transparent,
+                              color: isSelected ? color.withValues(alpha: 0.15) : Colors.transparent,
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(color: isSelected ? color : Colors.transparent, width: isSelected ? 1.5 : 0.5),
                             ),
@@ -254,7 +254,7 @@ class _AddHabitSheetState extends State<AddHabitSheet> {
                         child: Container(
                           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                             decoration: BoxDecoration(
-                              color: isSelected ? color.withOpacity(0.15) : Colors.transparent,
+                              color: isSelected ? color.withValues(alpha: 0.15) : Colors.transparent,
                               borderRadius: BorderRadius.circular(8),
                               border: Border.all(color: isSelected ? color : Colors.transparent, width: isSelected ? 1.5 : 0.5),
                             ),
@@ -268,7 +268,7 @@ class _AddHabitSheetState extends State<AddHabitSheet> {
                   Center(
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                      decoration: BoxDecoration(color: AppColors.accent.withOpacity(0.1), borderRadius: BorderRadius.circular(10)),
+                      decoration: BoxDecoration(color: AppColors.accent.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(10)),
                       child: Text('+${_getXpForDifficulty()} XP per completion', style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.accent)),
                     ),
                   ),

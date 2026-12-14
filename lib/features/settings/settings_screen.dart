@@ -45,7 +45,7 @@ class _Eyebrow extends StatelessWidget {
 Widget _hairline(BuildContext context) => Divider(
     height: 1,
     thickness: 0.5,
-    color: AppThemeColors.border(context).withOpacity(0.6));
+    color: AppThemeColors.border(context).withValues(alpha: 0.6));
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -326,7 +326,7 @@ class SettingsScreen extends StatelessWidget {
           Switch(
             value: value,
             onChanged: onChanged,
-            activeColor: AppColors.primary,
+            activeThumbColor: AppColors.primary,
           ),
         ],
       ),

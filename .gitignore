@@ -75,3 +75,6 @@ landing_page/download/
 
 # JS dependencies
 node_modules/
+
+# Local client config with real values (see config/dart_defines.example.json)
+config/dart_defines.local.json

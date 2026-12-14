@@ -185,7 +185,7 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
   Widget _hairline() => Divider(
       height: 1,
       thickness: 0.5,
-      color: AppThemeColors.border(context).withOpacity(0.6));
+      color: AppThemeColors.border(context).withValues(alpha: 0.6));
 
   Color _blockColor(BuildContext context) =>
       AppThemeColors.isDark(context)
@@ -710,7 +710,7 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
                 backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
                 elevation: 0,
-                disabledBackgroundColor: AppColors.primary.withOpacity(0.6),
+                disabledBackgroundColor: AppColors.primary.withValues(alpha: 0.6),
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(18)),
               ),
@@ -852,7 +852,7 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
               width: double.infinity,
               height: 5,
               decoration: BoxDecoration(
-                color: AppThemeColors.border(context).withOpacity(0.5),
+                color: AppThemeColors.border(context).withValues(alpha: 0.5),
                 borderRadius: BorderRadius.circular(3),
               ),
             ),
@@ -913,7 +913,7 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
                         : AppThemeColors.borderBright(context),
                     width: 1.5),
                 color: done
-                    ? AppColors.success.withOpacity(0.15)
+                    ? AppColors.success.withValues(alpha: 0.15)
                     : Colors.transparent,
               ),
               child: done
@@ -1117,7 +1117,7 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
                                   borderRadius: BorderRadius.circular(5),
                                   color: e['log'] == null
                                       ? AppThemeColors.border(context)
-                                          .withOpacity(0.25)
+                                          .withValues(alpha: 0.25)
                                       : null,
                                 ),
                                 child: e['log'] == null
@@ -1312,7 +1312,7 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
                     value: pct / 100,
                     minHeight: 5,
                     backgroundColor:
-                        AppThemeColors.border(context).withOpacity(0.5),
+                        AppThemeColors.border(context).withValues(alpha: 0.5),
                     valueColor:
                         const AlwaysStoppedAnimation(AppColors.primary),
                   ),

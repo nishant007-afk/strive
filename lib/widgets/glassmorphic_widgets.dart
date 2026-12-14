@@ -98,8 +98,8 @@ class _GlassCardState extends State<GlassCard>
                 gradient: isDark
                     ? LinearGradient(
                         colors: [
-                          Colors.white.withOpacity(widget.elevated ? 0.1 : 0.07),
-                          Colors.white.withOpacity(widget.elevated ? 0.06 : 0.03),
+                          Colors.white.withValues(alpha: widget.elevated ? 0.1 : 0.07),
+                          Colors.white.withValues(alpha: widget.elevated ? 0.06 : 0.03),
                           Colors.transparent,
                         ],
                         begin: Alignment.topLeft,
@@ -107,30 +107,30 @@ class _GlassCardState extends State<GlassCard>
                       )
                     : LinearGradient(
                         colors: [
-                          Colors.white.withOpacity(0.95),
-                          Colors.white.withOpacity(0.8),
-                          Colors.white.withOpacity(0.6),
+                          Colors.white.withValues(alpha: 0.95),
+                          Colors.white.withValues(alpha: 0.8),
+                          Colors.white.withValues(alpha: 0.6),
                         ],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
                 border: Border.all(
                   color: isDark
-                      ? Colors.white.withOpacity(_glowAnimation.value)
-                      : Colors.black.withOpacity(0.05),
+                      ? Colors.white.withValues(alpha: _glowAnimation.value)
+                      : Colors.black.withValues(alpha: 0.05),
                   width: widget.borderWidth,
                 ),
                 boxShadow: [
                   BoxShadow(
                     color: isDark
-                        ? Colors.black.withOpacity(0.4)
-                        : Colors.black.withOpacity(0.05),
+                        ? Colors.black.withValues(alpha: 0.4)
+                        : Colors.black.withValues(alpha: 0.05),
                     blurRadius: 40,
                     offset: const Offset(0, 8),
                     spreadRadius: -4,
                   ),
                   BoxShadow(
-                    color: glowColor.withOpacity(_glowAnimation.value * 0.5),
+                    color: glowColor.withValues(alpha: _glowAnimation.value * 0.5),
                     blurRadius: 20,
                     offset: const Offset(0, 4),
                   ),
@@ -274,7 +274,7 @@ class _GlassInputFieldState extends State<GlassInputField> {
             boxShadow: _isFocused
                 ? [
                     BoxShadow(
-                      color: AppColors.electricIndigo.withOpacity(0.2),
+                      color: AppColors.electricIndigo.withValues(alpha: 0.2),
                       blurRadius: 20,
                       spreadRadius: -4,
                     ),
@@ -318,8 +318,8 @@ class _GlassInputFieldState extends State<GlassInputField> {
                   : null,
               filled: true,
               fillColor: isDark
-                  ? AppColors.darkCard.withOpacity(0.8)
-                  : AppColors.lightCardElevated.withOpacity(0.8),
+                  ? AppColors.darkCard.withValues(alpha: 0.8)
+                  : AppColors.lightCardElevated.withValues(alpha: 0.8),
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: 20,
                 vertical: 18,
@@ -332,8 +332,8 @@ class _GlassInputFieldState extends State<GlassInputField> {
                 borderRadius: BorderRadius.circular(18),
                 borderSide: BorderSide(
                   color: isDark
-                      ? Colors.white.withOpacity(0.08)
-                      : Colors.black.withOpacity(0.05),
+                      ? Colors.white.withValues(alpha: 0.08)
+                      : Colors.black.withValues(alpha: 0.05),
                   width: 0.5,
                 ),
               ),
@@ -434,18 +434,18 @@ class _GlassChipState extends State<GlassChip>
               curve: Curves.easeOutCubic,
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
               decoration: BoxDecoration(
-                color: widget.selected ? color.withOpacity(0.15) : Colors.transparent,
+                color: widget.selected ? color.withValues(alpha: 0.15) : Colors.transparent,
                 borderRadius: BorderRadius.circular(999),
                 border: Border.all(
                   color: widget.selected
-                      ? color.withOpacity(0.6)
+                      ? color.withValues(alpha: 0.6)
                       : AppThemeColors.border(context),
                   width: widget.selected ? 1.5 : 0.5,
                 ),
                 boxShadow: widget.selected
                     ? [
                         BoxShadow(
-                          color: color.withOpacity(_glowAnimation.value),
+                          color: color.withValues(alpha: _glowAnimation.value),
                           blurRadius: 12,
                           spreadRadius: -2,
                         ),
@@ -525,7 +525,7 @@ class _GlassProgressBarState extends State<GlassProgressBar> {
           height: widget.height,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(widget.borderRadius),
-            color: AppThemeColors.border(context).withOpacity(0.3),
+            color: AppThemeColors.border(context).withValues(alpha: 0.3),
           ),
           child: LayoutBuilder(
             builder: (context, constraints) {
@@ -539,7 +539,7 @@ class _GlassProgressBarState extends State<GlassProgressBar> {
                         borderRadius: BorderRadius.circular(widget.borderRadius),
                         boxShadow: [
                           BoxShadow(
-                            color: (gradient.colors.first).withOpacity(0.4),
+                            color: (gradient.colors.first).withValues(alpha: 0.4),
                             blurRadius: 8,
                             spreadRadius: -2,
                           ),
@@ -598,19 +598,19 @@ class LevelBadge extends StatelessWidget {
         boxShadow: showGlow
             ? [
                 BoxShadow(
-                  color: AppColors.electricIndigo.withOpacity(0.4),
+                  color: AppColors.electricIndigo.withValues(alpha: 0.4),
                   blurRadius: 12,
                   spreadRadius: -2,
                 ),
                 BoxShadow(
-                  color: AppColors.vividViolet.withOpacity(0.3),
+                  color: AppColors.vividViolet.withValues(alpha: 0.3),
                   blurRadius: 8,
                   offset: const Offset(0, 4),
                 ),
               ]
             : [],
         border: Border.all(
-          color: Colors.white.withOpacity(0.2),
+          color: Colors.white.withValues(alpha: 0.2),
           width: 1.5,
         ),
       ),
@@ -627,7 +627,7 @@ class LevelBadge extends StatelessWidget {
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    Colors.white.withOpacity(0.3),
+                    Colors.white.withValues(alpha: 0.3),
                     Colors.transparent,
                   ],
                   begin: Alignment.topCenter,
@@ -701,11 +701,11 @@ class GlassStepIndicator extends StatelessWidget {
             borderRadius: BorderRadius.circular(4),
             color: isCompleted || isActive
                 ? active
-                : inactive.withOpacity(0.3),
+                : inactive.withValues(alpha: 0.3),
             boxShadow: isActive
                 ? [
                     BoxShadow(
-                      color: active.withOpacity(0.4),
+                      color: active.withValues(alpha: 0.4),
                       blurRadius: 8,
                       spreadRadius: -2,
                     ),
@@ -791,12 +791,12 @@ class _ParticleBurstState extends State<ParticleBurst>
                 height: size,
                 decoration: BoxDecoration(
                   color: (widget.color ?? colors[index % colors.length])
-                      .withOpacity(opacity),
+                      .withValues(alpha: opacity),
                   borderRadius: BorderRadius.circular(size / 2),
                   boxShadow: [
                     BoxShadow(
                       color: (widget.color ?? colors[index % colors.length])
-                          .withOpacity(opacity * 0.5),
+                          .withValues(alpha: opacity * 0.5),
                       blurRadius: 4,
                     ),
                   ],
@@ -846,8 +846,8 @@ class _ShimmerLoadingState extends State<ShimmerLoading> {
         .shimmer(
           duration: 1200.ms,
           color: isDark
-              ? Colors.white.withOpacity(0.08)
-              : Colors.white.withOpacity(0.6),
+              ? Colors.white.withValues(alpha: 0.08)
+              : Colors.white.withValues(alpha: 0.6),
         );
   }
 }
@@ -942,20 +942,20 @@ class _GlassButtonState extends State<GlassButton>
                 color: widget.isOutlined
                     ? Colors.transparent
                     : (isDark
-                        ? color.withOpacity(0.95)
+                        ? color.withValues(alpha: 0.95)
                         : color),
                 borderRadius: BorderRadius.circular(widget.borderRadius),
                 border: Border.all(
                   color: widget.isOutlined
-                      ? color.withOpacity(0.5)
-                      : Colors.white.withOpacity(0.15),
+                      ? color.withValues(alpha: 0.5)
+                      : Colors.white.withValues(alpha: 0.15),
                   width: widget.isOutlined ? 1.5 : 0.5,
                 ),
                 boxShadow: _isPressed || widget.isOutlined
                     ? []
                     : [
                         BoxShadow(
-                          color: color.withOpacity(0.3),
+                          color: color.withValues(alpha: 0.3),
                           blurRadius: 16,
                           spreadRadius: -4,
                         ),

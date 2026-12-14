@@ -601,7 +601,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
       bg = _accent;
       fg = Colors.white;
     } else if (done) {
-      bg = AppColors.success.withOpacity(0.12);
+      bg = AppColors.success.withValues(alpha: 0.12);
       fg = AppColors.success;
       child = Icon(Icons.check_rounded, size: 14, color: fg);
     } else {

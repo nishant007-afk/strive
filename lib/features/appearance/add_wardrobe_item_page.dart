@@ -92,7 +92,7 @@ class _AddWardrobeItemPageState extends State<AddWardrobeItemPage> {
                     child: Container(
                       padding: const EdgeInsets.all(5),
                       decoration: BoxDecoration(
-                        color: Colors.black.withOpacity(0.55),
+                        color: Colors.black.withValues(alpha: 0.55),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(Icons.close_rounded,
@@ -138,7 +138,7 @@ class _AddWardrobeItemPageState extends State<AddWardrobeItemPage> {
         padding: const EdgeInsets.symmetric(horizontal: 16),
         decoration: BoxDecoration(
           color: active
-              ? activeColor.withOpacity(0.14)
+              ? activeColor.withValues(alpha: 0.14)
               : AppThemeColors.card(context),
           borderRadius: BorderRadius.circular(999),
           border: Border.all(
@@ -290,7 +290,7 @@ class _AddWardrobeItemPageState extends State<AddWardrobeItemPage> {
                 backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
                 disabledBackgroundColor:
-                    AppThemeColors.border(context).withOpacity(0.4),
+                    AppThemeColors.border(context).withValues(alpha: 0.4),
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12)),
               ),

@@ -191,12 +191,12 @@ class _FloatingDock extends StatelessWidget {
                 color: AppThemeColors.isDark(context) ? const Color(0xF017171F) : Colors.white,
                 borderRadius: BorderRadius.circular(26),
                 border: Border.all(
-                  color: AppThemeColors.isDark(context) ? Colors.white.withOpacity(0.06) : AppThemeColors.border(context),
+                  color: AppThemeColors.isDark(context) ? Colors.white.withValues(alpha: 0.06) : AppThemeColors.border(context),
                   width: 0.5,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: AppThemeColors.isDark(context) ? Colors.black.withOpacity(0.45) : Colors.black.withOpacity(0.08),
+                    color: AppThemeColors.isDark(context) ? Colors.black.withValues(alpha: 0.45) : Colors.black.withValues(alpha: 0.08),
                     blurRadius: 24,
                     offset: const Offset(0, 10),
                     spreadRadius: -2,

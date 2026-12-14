@@ -295,7 +295,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     padding:
                         const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                     decoration: BoxDecoration(
-                      color: _accent.withOpacity(0.10),
+                      color: _accent.withValues(alpha: 0.10),
                       borderRadius: BorderRadius.circular(999),
                     ),
                     child: Text(
@@ -765,7 +765,7 @@ class _CustomProgramSheetState extends State<_CustomProgramSheet> {
                 style: ElevatedButton.styleFrom(
                   elevation: 0,
                   backgroundColor: _accent,
-                  disabledBackgroundColor: _accent.withOpacity(0.6),
+                  disabledBackgroundColor: _accent.withValues(alpha: 0.6),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14)),
                 ),

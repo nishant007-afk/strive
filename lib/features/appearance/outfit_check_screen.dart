@@ -553,7 +553,7 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
           backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
           disabledBackgroundColor:
-              AppThemeColors.border(context).withOpacity(0.4),
+              AppThemeColors.border(context).withValues(alpha: 0.4),
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         ),
@@ -734,7 +734,7 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(999),
         border: Border.all(
-            color: AppThemeColors.textTertiary(context).withOpacity(0.45),
+            color: AppThemeColors.textTertiary(context).withValues(alpha: 0.45),
             width: 0.5),
       ),
       child: Text(label,
@@ -770,7 +770,7 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
             child: LinearProgressIndicator(
               value: v / 100,
               minHeight: 4,
-              backgroundColor: AppThemeColors.border(context).withOpacity(0.5),
+              backgroundColor: AppThemeColors.border(context).withValues(alpha: 0.5),
               valueColor: AlwaysStoppedAnimation(_scoreColor(v)),
             ),
           ),
@@ -845,7 +845,7 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
   Widget _followSendButton() {
     return Material(
       color: _followBusy
-          ? AppColors.primary.withOpacity(0.5)
+          ? AppColors.primary.withValues(alpha: 0.5)
           : AppColors.primary,
       shape: const CircleBorder(),
       clipBehavior: Clip.antiAlias,

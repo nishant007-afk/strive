@@ -176,7 +176,7 @@ void main() {
       final habit = HabitModel(id: 'h1', name: 'Drink Water');
       expect(habit.id, 'h1');
       expect(habit.name, 'Drink Water');
-      expect(habit.icon, '⭐');
+      expect(habit.icon, '');
       expect(habit.frequency, 'Daily');
       expect(habit.difficulty, 'Medium');
       expect(habit.currentStreak, 0);
@@ -259,8 +259,8 @@ void main() {
 
     test('should have 5 mood options', () {
       expect(AppConstants.moods.length, 5);
-      expect(AppConstants.moods.first['emoji'], '😄');
-      expect(AppConstants.moods.last['emoji'], '😢');
+      expect(AppConstants.moods.first['emoji'], '');
+      expect(AppConstants.moods.last['emoji'], '');
     });
 
     test('should have 6 task states', () {

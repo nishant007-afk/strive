@@ -106,7 +106,7 @@ class DailyRing extends StatelessWidget {
             ).animate(onPlay: (c) => c.repeat()).shimmer(
               delay: 0.ms,
               duration: 3000.ms,
-              color: Colors.white.withOpacity(0.05),
+              color: Colors.white.withValues(alpha: 0.05),
             ),
           // Ring container
           SizedBox(
@@ -127,7 +127,7 @@ class DailyRing extends StatelessWidget {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color: AppThemeColors.border(context).withOpacity(0.3),
+                          color: AppThemeColors.border(context).withValues(alpha: 0.3),
                           width: 8,
                         ),
                       ),
@@ -178,10 +178,10 @@ class DailyRing extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
-                    color: AppThemeColors.border(context).withOpacity(0.15),
+                    color: AppThemeColors.border(context).withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
-                      color: AppThemeColors.border(context).withOpacity(0.1),
+                      color: AppThemeColors.border(context).withValues(alpha: 0.1),
                       width: 0.5,
                     ),
                   ),
@@ -245,7 +245,7 @@ class _SweepRingPainter extends CustomPainter {
     // Glow paint (behind the ring)
     if (showGlow) {
       final glowPaint = Paint()
-        ..color = AppColors.electricIndigo.withOpacity(0.2)
+        ..color = AppColors.electricIndigo.withValues(alpha: 0.2)
         ..style = PaintingStyle.stroke
         ..strokeWidth = strokeWidth + 2
         ..strokeCap = StrokeCap.round;

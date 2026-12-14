@@ -1,16 +1,23 @@
-/// Public placeholder secrets.
+/// Client configuration supplied at build/run time via `--dart-define`.
 ///
-/// Real values (AI gateway / DB proxy URLs and the app token) are
-/// intentionally NOT committed to this public repo. Fill them in locally
-/// when running the app, and do not commit that change. Server-side keys
-/// belong in Cloudflare secrets for the proxy workers (see `proxy/` and
-/// `proxy-db/`), never in client code.
+/// Real values (AI gateway / DB proxy URLs and the app token) are never
+/// committed to this public repo. Keep them in a local, gitignored file
+/// (see `config/dart_defines.example.json`) and pass it with:
+///
+///   flutter run --dart-define-from-file=config/dart_defines.local.json
+///   flutter build apk --release --dart-define-from-file=config/dart_defines.local.json
+///
+/// Server-side API keys belong in Cloudflare secrets for the proxy
+/// workers (see `proxy/` and `proxy-db/`), never in client code.
 class AppSecrets {
-  static const String aiModel = 'nvidia/nemotron-nano-12b-v2-vl:free';
+  static const String aiUrl = String.fromEnvironment('AI_URL');
+  static const String dbUrl = String.fromEnvironment('DB_URL');
+  static const String appToken = String.fromEnvironment('APP_TOKEN');
+  static const String aiModel = String.fromEnvironment(
+    'AI_MODEL',
+    defaultValue: 'nvidia/nemotron-nano-12b-v2-vl:free',
+  );
   static const List<String> chatModels = [aiModel];
 
-  static String get aiUrl => '';
-  static String get dbUrl => '';
-  static String get appToken => '';
-  static bool get aiEnabled => false;
+  static bool get aiEnabled => aiUrl.isNotEmpty && appToken.isNotEmpty;
 }

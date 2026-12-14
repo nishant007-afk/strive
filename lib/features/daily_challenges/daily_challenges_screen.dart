@@ -242,7 +242,7 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen> {
                               border: Border.all(
                                 color: mainDone
                                     ? AppColors.success
-                                    : Colors.white.withOpacity(0.22),
+                                    : Colors.white.withValues(alpha: 0.22),
                                 width: 1.5,
                               ),
                             ),

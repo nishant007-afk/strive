@@ -1,0 +1,6 @@
+{
+  "AI_URL": "",
+  "DB_URL": "",
+  "APP_TOKEN": "",
+  "AI_MODEL": "nvidia/nemotron-nano-12b-v2-vl:free"
+}

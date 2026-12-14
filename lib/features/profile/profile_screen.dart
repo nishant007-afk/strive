@@ -276,7 +276,7 @@ class _Hero extends StatelessWidget {
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: _accent.withOpacity(0.14),
+                color: _accent.withValues(alpha: 0.14),
               ),
               child: Text(
                 '$level',
@@ -974,7 +974,7 @@ class _AchievementsPage extends StatelessWidget {
                                 height: 64,
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
-                                  color: achievements[i].color.withOpacity(0.1),
+                                  color: achievements[i].color.withValues(alpha: 0.1),
                                 ),
                                 child: Icon(
                                   achievements[i].icon,

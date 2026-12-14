@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -213,7 +213,7 @@ class _TodayScreenState extends State<TodayScreen> {
                   margin: const EdgeInsets.only(top: 8, bottom: 4),
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: AppColors.warning.withOpacity(0.08),
+                    color: AppColors.warning.withValues(alpha: 0.08),
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: Column(
@@ -908,12 +908,12 @@ class _QuestRowState extends State<_QuestRow> {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: kind == 'habit'
-                          ? AppColors.success.withOpacity(0.15)
+                          ? AppColors.success.withValues(alpha: 0.15)
                           : Colors.transparent,
                       border: Border.all(color: checkColor, width: 1.5),
                     ),
                     child: Icon(Icons.check_rounded,
-                        size: 16, color: checkColor.withOpacity(0.55)),
+                        size: 16, color: checkColor.withValues(alpha: 0.55)),
                   ),
                 ),
               ),
@@ -1104,7 +1104,7 @@ class _NoticeRow extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.fromLTRB(14, 8, 4, 8),
       decoration: BoxDecoration(
-        color: AppColors.warning.withOpacity(0.08),
+        color: AppColors.warning.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(

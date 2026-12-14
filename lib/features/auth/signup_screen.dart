@@ -251,7 +251,7 @@ class _SignupScreenState extends State<SignupScreen> {
                                   elevation: 0,
                                   backgroundColor: AppColors.primary,
                                   disabledBackgroundColor:
-                                      AppColors.primary.withOpacity(0.5),
+                                      AppColors.primary.withValues(alpha: 0.5),
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(18),
                                   ),

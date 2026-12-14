@@ -35,7 +35,7 @@ class AppAnimations {
   static Widget shimmer(Widget child, {Duration? delay}) {
     return child
         .animate(delay: delay ?? 0.ms)
-        .shimmer(duration: 1200.ms, color: AppColors.primary.withOpacity(0.15));
+        .shimmer(duration: 1200.ms, color: AppColors.primary.withValues(alpha: 0.15));
   }
 
   // Pulse animation
@@ -72,7 +72,7 @@ class AppAnimations {
         shape: BoxShape.circle,
         boxShadow: [
           BoxShadow(
-            color: AppColors.success.withOpacity(0.3),
+            color: AppColors.success.withValues(alpha: 0.3),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
@@ -100,7 +100,7 @@ class AppAnimations {
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: AppColors.accent.withOpacity(0.3),
+            color: AppColors.accent.withValues(alpha: 0.3),
             blurRadius: 10,
           ),
         ],
@@ -292,7 +292,7 @@ class AppAnimations {
     return child.animate(onPlay: (controller) => controller.repeat()).shimmer(
       delay: 0.ms,
       duration: pulseDuration,
-      color: glowColor.withOpacity(maxOpacity),
+      color: glowColor.withValues(alpha: maxOpacity),
       angle: -0.05,
       size: glowRadius * 0.2,
     );

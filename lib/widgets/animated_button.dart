@@ -118,7 +118,7 @@ class _AnimatedButtonState extends State<AnimatedButton>
             padding: const EdgeInsets.symmetric(horizontal: 28),
             decoration: BoxDecoration(
               gradient: _isPressed ? null : (gradient ?? LinearGradient(
-                colors: [bgColor, bgColor.withOpacity(0.85)],
+                colors: [bgColor, bgColor.withValues(alpha: 0.85)],
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
               )),
@@ -126,15 +126,15 @@ class _AnimatedButtonState extends State<AnimatedButton>
               borderRadius: BorderRadius.circular(18),
               border: Border.all(
                 color: _isHovered
-                    ? Colors.white.withOpacity(0.15)
-                    : Colors.white.withOpacity(0.08),
+                    ? Colors.white.withValues(alpha: 0.15)
+                    : Colors.white.withValues(alpha: 0.08),
                 width: 0.5,
               ),
               boxShadow: [
                 BoxShadow(
                   color: widget.useGradient
-                      ? AppColors.electricIndigoGlowColor.withOpacity(_glowAnimation.value)
-                      : bgColor.withOpacity(_isPressed ? 0.15 : _glowAnimation.value),
+                      ? AppColors.electricIndigoGlowColor.withValues(alpha: _glowAnimation.value)
+                      : bgColor.withValues(alpha: _isPressed ? 0.15 : _glowAnimation.value),
                   blurRadius: _isPressed ? 8 : (_isHovered ? 24 : 16),
                   offset: Offset(0, _isPressed ? 2 : 6),
                   spreadRadius: _isHovered ? 2 : 0,
@@ -148,7 +148,7 @@ class _AnimatedButtonState extends State<AnimatedButton>
                       height: 22,
                       child: CircularProgressIndicator(
                         strokeWidth: 2.5,
-                        valueColor: AlwaysStoppedAnimation<Color>(txtColor.withOpacity(0.9)),
+                        valueColor: AlwaysStoppedAnimation<Color>(txtColor.withValues(alpha: 0.9)),
                       ),
                     )
                   : Row(

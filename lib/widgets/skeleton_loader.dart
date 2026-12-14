@@ -59,9 +59,9 @@ class _ShimmerSkeletonState extends State<ShimmerSkeleton> with SingleTickerProv
             borderRadius: BorderRadius.circular(widget.borderRadius),
             gradient: LinearGradient(
               colors: [
-                isDark ? Colors.white.withOpacity(0.06) : Colors.grey.withOpacity(0.15),
-                isDark ? Colors.white.withOpacity(0.12) : Colors.grey.withOpacity(0.25),
-                isDark ? Colors.white.withOpacity(0.06) : Colors.grey.withOpacity(0.15),
+                isDark ? Colors.white.withValues(alpha: 0.06) : Colors.grey.withValues(alpha: 0.15),
+                isDark ? Colors.white.withValues(alpha: 0.12) : Colors.grey.withValues(alpha: 0.25),
+                isDark ? Colors.white.withValues(alpha: 0.06) : Colors.grey.withValues(alpha: 0.15),
               ],
               stops: [
                 (_animation.value - 1).clamp(0.0, 1.0),
@@ -246,7 +246,7 @@ class _AiThinkingAnimationState extends State<AiThinkingAnimation> with TickerPr
               key: ValueKey(_stage),
               style: TextStyle(
                 fontSize: 13,
-                color: isDark ? Colors.white.withOpacity(0.5) : Colors.grey[600],
+                color: isDark ? Colors.white.withValues(alpha: 0.5) : Colors.grey[600],
                 fontStyle: FontStyle.italic,
               ),
             ),
@@ -330,7 +330,7 @@ class EmptyStateWidget extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, size: 56, color: const Color(0xFF5B5CFF).withOpacity(0.3)),
+            Icon(icon, size: 56, color: const Color(0xFF5B5CFF).withValues(alpha: 0.3)),
             const SizedBox(height: 20),
             Text(title,
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: isDark ? Colors.white : Colors.grey[800]),

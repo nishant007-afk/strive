@@ -75,8 +75,8 @@ class AppThemeColors {
       gradient: isDark
           ? (elevated ? AppColors.darkGlassGradient : LinearGradient(
               colors: [
-                Colors.white.withOpacity(0.08),
-                Colors.white.withOpacity(0.04),
+                Colors.white.withValues(alpha: 0.08),
+                Colors.white.withValues(alpha: 0.04),
                 Colors.transparent,
               ],
               begin: Alignment.topLeft,
@@ -84,24 +84,24 @@ class AppThemeColors {
             ))
           : (elevated ? AppColors.lightGlassGradient : LinearGradient(
               colors: [
-                Colors.white.withOpacity(0.9),
-                Colors.white.withOpacity(0.6),
-                Colors.white.withOpacity(0.3),
+                Colors.white.withValues(alpha: 0.9),
+                Colors.white.withValues(alpha: 0.6),
+                Colors.white.withValues(alpha: 0.3),
               ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             )),
       border: Border.all(
         color: isDark
-            ? Colors.white.withOpacity(borderOpacity)
-            : Colors.black.withOpacity(borderOpacity * 0.5),
+            ? Colors.white.withValues(alpha: borderOpacity)
+            : Colors.black.withValues(alpha: borderOpacity * 0.5),
         width: 0.5,
       ),
       boxShadow: [
         BoxShadow(
           color: isDark
-              ? Colors.black.withOpacity(0.4)
-              : Colors.black.withOpacity(0.05),
+              ? Colors.black.withValues(alpha: 0.4)
+              : Colors.black.withValues(alpha: 0.05),
           blurRadius: AppColors.glassBlurRadius,
           offset: const Offset(0, 8),
           spreadRadius: -4,
@@ -109,8 +109,8 @@ class AppThemeColors {
         // Inner highlight (top-left)
         BoxShadow(
           color: isDark
-              ? Colors.white.withOpacity(0.03)
-              : Colors.white.withOpacity(0.5),
+              ? Colors.white.withValues(alpha: 0.03)
+              : Colors.white.withValues(alpha: 0.5),
           blurRadius: 1,
           offset: const Offset(0, -1),
         ),

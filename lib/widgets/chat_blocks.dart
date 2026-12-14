@@ -24,7 +24,7 @@ class AssistantBlock extends StatelessWidget {
           if (showAvatar) ...[
             CircleAvatar(
               radius: 14,
-              backgroundColor: AppColors.primary.withOpacity(.15),
+              backgroundColor: AppColors.primary.withValues(alpha: .15),
               child: const Icon(
                 Icons.shield_rounded,
                 size: 15,
@@ -67,7 +67,7 @@ class UserBubble extends StatelessWidget {
           margin: const EdgeInsets.symmetric(vertical: 6),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           decoration: BoxDecoration(
-            color: AppThemeColors.textTertiary(context).withOpacity(.13),
+            color: AppThemeColors.textTertiary(context).withValues(alpha: .13),
             borderRadius: BorderRadius.circular(18),
           ),
           child: SelectableText(

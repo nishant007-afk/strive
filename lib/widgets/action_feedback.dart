@@ -54,12 +54,12 @@ class _LevelUpAnimationState extends State<LevelUpAnimation> with TickerProvider
                 gradient: AppColors.primaryButtonGradient,
                 borderRadius: BorderRadius.circular(24),
                 border: Border.all(
-                  color: Colors.white.withOpacity(0.15),
+                  color: Colors.white.withValues(alpha: 0.15),
                   width: 0.5,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.electricIndigo.withOpacity(0.5),
+                    color: AppColors.electricIndigo.withValues(alpha: 0.5),
                     blurRadius: 40,
                     offset: const Offset(0, 15),
                   ),
@@ -71,7 +71,7 @@ class _LevelUpAnimationState extends State<LevelUpAnimation> with TickerProvider
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.15),
+                      color: Colors.white.withValues(alpha: 0.15),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(Icons.workspace_premium_rounded, color: Colors.white, size: 32),
@@ -96,7 +96,7 @@ class _LevelUpAnimationState extends State<LevelUpAnimation> with TickerProvider
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
-                      color: Colors.white.withOpacity(0.85),
+                      color: Colors.white.withValues(alpha: 0.85),
                     ),
                   ).animate().fadeIn(delay: 500.ms).scale(begin: const Offset(0.8, 0.8)),
                 ],
@@ -159,12 +159,12 @@ class _AchievementUnlockAnimationState extends State<AchievementUnlockAnimation>
                 ),
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
-                  color: Colors.white.withOpacity(0.15),
+                  color: Colors.white.withValues(alpha: 0.15),
                   width: 0.5,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.mintEmerald.withOpacity(0.4),
+                    color: AppColors.mintEmerald.withValues(alpha: 0.4),
                     blurRadius: 30,
                     offset: const Offset(0, 10),
                   ),
@@ -176,7 +176,7 @@ class _AchievementUnlockAnimationState extends State<AchievementUnlockAnimation>
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.2),
+                      color: Colors.white.withValues(alpha: 0.2),
                       shape: BoxShape.circle,
                     ),
                     child: Icon(widget.icon, color: Colors.white, size: 24),
@@ -195,7 +195,7 @@ class _AchievementUnlockAnimationState extends State<AchievementUnlockAnimation>
                         style: GoogleFonts.plusJakartaSans(
                           fontSize: 13,
                           fontWeight: FontWeight.w500,
-                          color: Colors.white.withOpacity(0.8),
+                          color: Colors.white.withValues(alpha: 0.8),
                         ),
                       ).animate().fadeIn(delay: 200.ms),
                       Text(
@@ -266,12 +266,12 @@ class _XpCounterAnimationState extends State<XpCounterAnimation> with SingleTick
                 gradient: AppColors.primaryButtonGradient,
                 borderRadius: BorderRadius.circular(24),
                 border: Border.all(
-                  color: Colors.white.withOpacity(0.15),
+                  color: Colors.white.withValues(alpha: 0.15),
                   width: 0.5,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.electricIndigo.withOpacity(0.35),
+                    color: AppColors.electricIndigo.withValues(alpha: 0.35),
                     blurRadius: 16,
                     offset: const Offset(0, 6),
                   ),
@@ -345,12 +345,12 @@ class _GoalCompletedAnimationState extends State<GoalCompletedAnimation> with Si
                   ),
                   borderRadius: BorderRadius.circular(32),
                   border: Border.all(
-                    color: Colors.white.withOpacity(0.15),
+                    color: Colors.white.withValues(alpha: 0.15),
                     width: 0.5,
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: AppColors.mintEmerald.withOpacity(0.4),
+                      color: AppColors.mintEmerald.withValues(alpha: 0.4),
                       blurRadius: 50,
                       offset: const Offset(0, 20),
                     ),
@@ -362,7 +362,7 @@ class _GoalCompletedAnimationState extends State<GoalCompletedAnimation> with Si
                     Container(
                       padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.15),
+                        color: Colors.white.withValues(alpha: 0.15),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(Icons.celebration_rounded, color: Colors.white, size: 44),
@@ -387,7 +387,7 @@ class _GoalCompletedAnimationState extends State<GoalCompletedAnimation> with Si
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 16,
                         fontWeight: FontWeight.w500,
-                        color: Colors.white.withOpacity(0.85),
+                        color: Colors.white.withValues(alpha: 0.85),
                       ),
                     ).animate().fadeIn(delay: 400.ms).scale(begin: const Offset(0.9, 0.9)),
                   ],

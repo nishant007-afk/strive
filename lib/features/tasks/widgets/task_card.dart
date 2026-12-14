@@ -53,16 +53,16 @@ class _TaskCardState extends State<TaskCard>
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: widget.task.isCompleted
-              ? AppColors.mintEmerald.withOpacity(0.08)
+              ? AppColors.mintEmerald.withValues(alpha: 0.08)
               : isOverdue
-                  ? AppColors.danger.withOpacity(0.08)
+                  ? AppColors.danger.withValues(alpha: 0.08)
                   : AppThemeColors.card(context),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: widget.task.isCompleted
-                ? AppColors.mintEmerald.withOpacity(0.3)
+                ? AppColors.mintEmerald.withValues(alpha: 0.3)
                 : isOverdue
-                    ? AppColors.danger.withOpacity(0.3)
+                    ? AppColors.danger.withValues(alpha: 0.3)
                     : AppThemeColors.border(context),
             width: 1,
           ),
@@ -89,7 +89,7 @@ class _TaskCardState extends State<TaskCard>
                     color: widget.task.isCompleted
                         ? AppColors.mintEmerald
                         : isOverdue
-                            ? AppColors.danger.withOpacity(0.4)
+                            ? AppColors.danger.withValues(alpha: 0.4)
                             : AppThemeColors.border(context),
                     width: 1.5,
                   ),
@@ -175,12 +175,12 @@ class _TaskCardState extends State<TaskCard>
                               horizontal: 8, vertical: 5),
                           decoration: BoxDecoration(
                             color: isOverdue
-                                ? AppColors.danger.withOpacity(0.15)
+                                ? AppColors.danger.withValues(alpha: 0.15)
                                 : AppThemeColors.surface(context),
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(
                               color: isOverdue
-                                  ? AppColors.danger.withOpacity(0.3)
+                                  ? AppColors.danger.withValues(alpha: 0.3)
                                   : AppThemeColors.border(context),
                               width: 1,
                             ),

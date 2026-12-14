@@ -982,7 +982,7 @@ class _AiCoachScreenState extends State<AiCoachScreen>
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: AppColors.primary.withOpacity(0.15),
+                color: AppColors.primary.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: const Icon(Icons.support_agent_rounded, color: AppColors.primary, size: 22),
@@ -1036,7 +1036,7 @@ class _AiCoachScreenState extends State<AiCoachScreen>
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.chat_bubble_outline_rounded, size: 60, color: AppColors.primary.withOpacity(0.3)),
+            Icon(Icons.chat_bubble_outline_rounded, size: 60, color: AppColors.primary.withValues(alpha: 0.3)),
             const SizedBox(height: 16),
             Text('No conversations yet', style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w600, color: AppThemeColors.text(context))),
             const SizedBox(height: 8),
@@ -1077,7 +1077,7 @@ class _AiCoachScreenState extends State<AiCoachScreen>
                   Container(
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
-                      color: AppColors.primary.withOpacity(0.15),
+                      color: AppColors.primary.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Icon(Icons.support_agent_rounded, color: AppColors.primary, size: 20),
@@ -1238,7 +1238,7 @@ class _AiCoachScreenState extends State<AiCoachScreen>
         children: [
           CircleAvatar(
             radius: 14,
-            backgroundColor: AppColors.primary.withOpacity(.15),
+            backgroundColor: AppColors.primary.withValues(alpha: .15),
             child: const Icon(
               Icons.shield_rounded,
               size: 15,
@@ -1266,7 +1266,7 @@ class _AiCoachScreenState extends State<AiCoachScreen>
           boxShadow: [
             BoxShadow(
               color: Colors.black
-                  .withOpacity(AppThemeColors.isDark(context) ? 0.3 : 0.06),
+                  .withValues(alpha: AppThemeColors.isDark(context) ? 0.3 : 0.06),
               blurRadius: 12,
               offset: const Offset(0, 2),
             ),

@@ -132,7 +132,7 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
                             padding: const EdgeInsets.symmetric(vertical: 12),
                             decoration: BoxDecoration(
                               color: isSelected
-                                  ? color.withOpacity(0.15)
+                                  ? color.withValues(alpha: 0.15)
                                   : Colors.transparent,
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(
@@ -178,7 +178,7 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
                               horizontal: 14, vertical: 8),
                             decoration: BoxDecoration(
                               color: isSelected
-                                  ? color.withOpacity(0.15)
+                                  ? color.withValues(alpha: 0.15)
                                   : Colors.transparent,
                               borderRadius: BorderRadius.circular(10),
                               border: Border.all(
@@ -218,7 +218,7 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
                             padding: const EdgeInsets.symmetric(vertical: 12),
                             decoration: BoxDecoration(
                               color: isSelected
-                                  ? AppColors.primary.withOpacity(0.15)
+                                  ? AppColors.primary.withValues(alpha: 0.15)
                                   : Colors.transparent,
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(
@@ -253,7 +253,7 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 12, vertical: 6),
                       decoration: BoxDecoration(
-                        color: AppColors.accent.withOpacity(0.1),
+                        color: AppColors.accent.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
@@ -283,8 +283,7 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
                             data: Theme.of(context).copyWith(
                               colorScheme: Theme.of(context).colorScheme.copyWith(
                                 primary: AppColors.primary,
-                              ),
-                              dialogBackgroundColor: AppThemeColors.card(context),
+                              ), dialogTheme: DialogThemeData(backgroundColor: AppThemeColors.card(context)),
                             ),
                             child: child!,
                           );
