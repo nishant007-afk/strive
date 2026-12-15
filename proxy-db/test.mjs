@@ -108,6 +108,8 @@ try {
   if (token) {
     const del = await req('DELETE', '/auth/account', undefined, token);
     check('cleanup: delete test account', del.status === 200, JSON.stringify(del));
+    const goneLogin = await req('POST', '/auth/login', { email, password: pw2 });
+    check('account gone after deletion (login 401)', goneLogin.status === 401);
   }
 }
 

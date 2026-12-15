@@ -626,8 +626,56 @@ Strive · Automated security notification. Please do not reply to this email.`,
       if (request.method === 'DELETE' && url.pathname === '/auth/account') {
         const user = await authUser(request, env);
         if (!user) return json({ error: 'unauthorized' }, 401);
+        // Account-deleted confirmation (best effort, sent before the rows
+        // go away; the JWT email claim identifies the recipient).
+        const { results: emailRows } = await env.DB.prepare('SELECT email FROM users WHERE id = ?')
+          .bind(user.uid).all();
+        const accountEmail = emailRows.length ? emailRows[0].email : user.email;
+        if (accountEmail) {
+          await sendEmail(
+            env,
+            accountEmail,
+            'Your Strive account was deleted',
+            `Account deleted
+
+Your Strive account and its synced data have been permanently deleted.
+
+If you did this, no action is needed. If you didn't, the account cannot be restored, but you can create a new one in the Strive app with the same email.
+
+Strive · Automated security notification. Please do not reply to this email.`,
+            `<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background:#F8FAFC;font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">Your Strive account and its synced data have been permanently deleted.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F8FAFC;padding:40px 16px;">
+<tr><td align="center">
+<table role="presentation" width="480" cellpadding="0" cellspacing="0" style="width:100%;max-width:480px;">
+<tr><td style="padding:0 4px 16px 4px;">
+<table role="presentation" cellpadding="0" cellspacing="0"><tr>
+<td style="width:28px;height:28px;"><img src="https://nishant007-afk.github.io/strive/logo-128.png" width="28" height="28" alt="Strive" style="display:block;border-radius:8px;border:0;"></td>
+<td style="padding-left:9px;color:#0F172A;font-size:13px;font-weight:700;letter-spacing:0.08em;">STRIVE</td>
+</tr></table>
+</td></tr>
+<tr><td style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;padding:36px 32px;">
+<h1 style="margin:0;font-size:22px;font-weight:700;letter-spacing:-0.02em;color:#0F172A;">Account deleted</h1>
+<p style="margin:14px 0 0 0;font-size:15px;line-height:1.6;color:#475569;">Your Strive account and its synced data have been permanently deleted.</p>
+<div style="border-top:1px solid #F1F5F9;margin-top:24px;padding-top:18px;">
+<p style="margin:0;font-size:13px;line-height:1.55;color:#64748B;">If you didn't do this, the account cannot be restored, but you can create a new one in the Strive app with the same email.</p>
+</div>
+</td></tr>
+<tr><td style="padding:18px 8px 0 8px;text-align:center;">
+<p style="margin:0;font-size:12px;line-height:1.6;color:#94A3B8;">Strive &middot; Automated security notification. Please do not reply to this email.</p>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>`);
+        }
         await env.DB.prepare('DELETE FROM snapshots WHERE user_id = ?').bind(user.uid).run();
         await env.DB.prepare('DELETE FROM reset_tokens WHERE user_id = ?').bind(user.uid).run();
+        await env.DB.prepare('DELETE FROM verification_codes WHERE user_id = ?').bind(user.uid).run();
         await env.DB.prepare('DELETE FROM users WHERE id = ?').bind(user.uid).run();
         return json({ ok: true });
       }
