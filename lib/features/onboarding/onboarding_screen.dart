@@ -12,7 +12,6 @@ import '../../data/providers/app_state.dart';
 import 'walkthrough_screen.dart';
 import '../../core/services/content_guard.dart';
 import '../../widgets/animated_overlay.dart';
-import 'onboarding_widgets.dart';
 import 'steps/basics_step.dart';
 import 'steps/goals_step.dart';
 import 'steps/baselines_step.dart';
