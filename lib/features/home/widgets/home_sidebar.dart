@@ -14,88 +14,163 @@ import '../../settings/settings_screen.dart';
 import '../../focus/focus_screen.dart';
 import '../../calendar/calendar_screen.dart';
 
-/// App drawer menu (progress/tools/system groups) for [HomeScreen].
+/// App drawer menu (progress/tools/system groups) for [HomeScreen],
+/// restyled in the DailyFlutterUI language: unified indigo-tinted icon
+/// circles, rounded ripple rows, and a pinned brand footer.
 class HomeSidebar extends StatelessWidget {
   const HomeSidebar({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final groups = <Map<String, List<Map<String, dynamic>>>>[
-      {
-        'PROGRESS': [
-          {'icon': Icons.auto_graph_rounded, 'label': 'Weekly Review', 'color': AppColors.info, 'page': const WeeklyReviewScreen()},
-          {'icon': Icons.auto_awesome, 'label': 'Future Me', 'color': AppColors.secondary, 'page': const FutureMeScreen()},
-          {'icon': Icons.emoji_events_rounded, 'label': 'Leagues', 'color': AppColors.primary, 'page': const LeagueScreen()},
+    final groups = <(String, List<(IconData, String, Widget)>)>[
+      (
+        'PROGRESS',
+        [
+          (Icons.auto_graph_rounded, 'Weekly Review', const WeeklyReviewScreen()),
+          (Icons.auto_awesome, 'Future Me', const FutureMeScreen()),
+          (Icons.emoji_events_rounded, 'Leagues', const LeagueScreen()),
         ],
-      },
-      {
-        'TOOLS': [
-          {'icon': Icons.bolt_rounded, 'label': 'Challenges', 'color': AppColors.warning, 'page': const DailyChallengesScreen()},
-          {'icon': Icons.timer_outlined, 'label': 'Focus', 'color': AppColors.accent, 'page': const FocusScreen()},
-          {'icon': Icons.calendar_month_outlined, 'label': 'Calendar', 'color': AppColors.warning, 'page': const CalendarScreen()},
+      ),
+      (
+        'TOOLS',
+        [
+          (Icons.bolt_rounded, 'Challenges', const DailyChallengesScreen()),
+          (Icons.timer_outlined, 'Focus', const FocusScreen()),
+          (Icons.calendar_month_outlined, 'Calendar', const CalendarScreen()),
         ],
-      },
-      {
-        'SYSTEM': [
-          {'icon': Icons.settings_outlined, 'label': 'Settings', 'color': AppColors.primary, 'page': const SettingsScreen()},
-          {'icon': Icons.help_outline_rounded, 'label': 'Help', 'color': AppColors.primary, 'page': const HelpTutorialScreen()},
+      ),
+      (
+        'SYSTEM',
+        [
+          (Icons.settings_outlined, 'Settings', const SettingsScreen()),
+          (Icons.help_outline_rounded, 'Help', const HelpTutorialScreen()),
         ],
-      },
+      ),
     ];
 
     final rows = <Widget>[];
-    for (var g = 0; g < groups.length; g++) {
-      if (g > 0) rows.add(const Divider(height: 1));
+    for (final (title, items) in groups) {
       rows.add(Padding(
-        padding: const EdgeInsets.only(top: 14, bottom: 6, left: 16, right: 16),
+        padding: const EdgeInsets.fromLTRB(12, 18, 12, 8),
         child: Text(
-          groups[g].keys.first,
+          title,
           style: GoogleFonts.poppins(
-            fontSize: 13,
-            letterSpacing: 0.8,
-            fontWeight: FontWeight.w600,
+            fontSize: 11,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 1.4,
             color: AppThemeColors.textTertiary(context),
           ),
         ),
       ));
-      for (final item in groups[g].values.first) {
-        rows.add(ListTile(
-          leading: Icon(item['icon'] as IconData, color: item['color'] as Color, size: 22),
-          title: Text(item['label'] as String, style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w500, color: AppThemeColors.text(context))),
-          onTap: () {
-            Navigator.pop(context);
-            Navigator.push(context, SlideUpRoute(page: item['page'] as Widget));
-          },
-        ));
+      for (final (icon, label, page) in items) {
+        rows.add(
+          Material(
+            color: Colors.transparent,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(16),
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.push(context, SlideUpRoute(page: page));
+              },
+              child: Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: AppColors.primary.withValues(alpha: 0.10),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(icon, size: 20, color: AppColors.primary),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Text(label,
+                          softWrap: true,
+                          style: GoogleFonts.poppins(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600,
+                              color: AppThemeColors.text(context))),
+                    ),
+                    Icon(Icons.arrow_forward_rounded,
+                        size: 18, color: AppThemeColors.textTertiary(context)),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
       }
     }
 
     return Drawer(
-      backgroundColor: AppThemeColors.background(context),
+      backgroundColor: AppThemeColors.card(context),
       child: SafeArea(
         child: Column(
           children: [
-            Container(
-              padding: const EdgeInsets.all(20),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
               child: Row(
                 children: [
-                  StriveLogo(size: 32, borderRadius: 8, showGlow: false),
-                  const SizedBox(width: 12),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('Strive', style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w700, color: AppThemeColors.text(context))),
-                      Text('Menu', style: GoogleFonts.poppins(fontSize: 12, color: AppThemeColors.textSecondary(context))),
-                    ],
+                  const StriveLogo(size: 44, borderRadius: 12),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Strive',
+                            softWrap: false,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: GoogleFonts.poppins(
+                                fontSize: 19,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: -0.3,
+                                color: AppThemeColors.text(context))),
+                        const SizedBox(height: 2),
+                        Text('Level up your life',
+                            softWrap: false,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: GoogleFonts.poppins(
+                                fontSize: 12,
+                                color: AppThemeColors.textSecondary(context))),
+                      ],
+                    ),
                   ),
                 ],
               ),
             ),
-            const Divider(height: 1),
+            Divider(
+                height: 1,
+                thickness: 1,
+                color: AppThemeColors.border(context)),
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.symmetric(vertical: 8),
+                padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
                 children: rows,
+              ),
+            ),
+            Divider(
+                height: 1,
+                thickness: 1,
+                color: AppThemeColors.border(context)),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 18),
+              child: Column(
+                children: [
+                  const StriveLogo(
+                      size: 28, borderRadius: 8, showGlow: false),
+                  const SizedBox(height: 8),
+                  Text('Strive v1.0.58',
+                      style: GoogleFonts.poppins(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: AppThemeColors.textSecondary(context))),
+                ],
               ),
             ),
           ],
