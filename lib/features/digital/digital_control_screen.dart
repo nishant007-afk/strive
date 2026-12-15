@@ -16,6 +16,9 @@ import '../../core/theme/app_layout.dart';
 import '../../core/utils/text_clean.dart';
 import '../../data/providers/app_state.dart';
 import '../../widgets/animated_overlay.dart';
+import 'widgets/screen_time_access_section.dart';
+import 'widgets/digital_plan_section.dart';
+import 'widgets/digital_patterns_section.dart';
 
 class DigitalControlScreen extends StatefulWidget {
   const DigitalControlScreen({super.key});
@@ -192,91 +195,6 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
           ? const Color(0xFF14141B)
           : AppThemeColors.card(context);
 
-  Widget _screenTimeSection() {
-    if (_checking) {
-      return Row(
-        children: [
-          const SizedBox(
-            width: 16,
-            height: 16,
-            child: CircularProgressIndicator(strokeWidth: 2),
-          ),
-          const SizedBox(width: 10),
-          Text('Checking access...',
-              style: GoogleFonts.poppins(
-                  fontSize: 13,
-                  color: AppThemeColors.textSecondary(context))),
-        ],
-      );
-    }
-    if (!_hasAccess) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('Share app usage',
-              softWrap: true,
-              style: GoogleFonts.poppins(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: AppThemeColors.text(context))),
-          const SizedBox(height: 4),
-          Text(
-              'Used to track your screen time automatically. Stays on this device.',
-              softWrap: true,
-              style: GoogleFonts.poppins(
-                  fontSize: 12,
-                  height: 1.45,
-                  color: AppThemeColors.textSecondary(context))),
-          const SizedBox(height: 12),
-          SizedBox(
-            width: double.infinity,
-            height: 52,
-            child: ElevatedButton(
-              onPressed: _openUsageSettings,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primary,
-                foregroundColor: Colors.white,
-                elevation: 0,
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(18)),
-              ),
-              child: Text('Allow access',
-                  style: GoogleFonts.poppins(
-                      fontSize: 14, fontWeight: FontWeight.w600)),
-            ),
-          ),
-        ],
-      );
-    }
-    return Row(
-      children: [
-        const Icon(Icons.check_circle_rounded,
-            size: 20, color: AppColors.success),
-        const SizedBox(width: 10),
-        Expanded(
-          child: Text('Screen time connected',
-              softWrap: true,
-              style: GoogleFonts.poppins(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                  color: AppThemeColors.text(context))),
-        ),
-        TextButton(
-          onPressed: _sync,
-          style: TextButton.styleFrom(
-            minimumSize: const Size(0, 48),
-            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
-          ),
-          child: Text('Sync today',
-              style: GoogleFonts.poppins(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.primary)),
-        ),
-      ],
-    );
-  }
-
   void _step(int which, int delta) {
     setState(() {
       switch (which) {
@@ -363,75 +281,6 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
               color: AppColors.primary,
               padding: EdgeInsets.zero,
             ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _patternsSection(List<Map<String, dynamic>> week) {
-    final logged =
-        week.where((e) => e['log'] != null).toList();
-    if (logged.length < 3) {
-      return Text('Log 3 days to unlock patterns.',
-          softWrap: true,
-          style: GoogleFonts.poppins(
-              fontSize: 13,
-              height: 1.45,
-              color: AppThemeColors.textSecondary(context)));
-    }
-    var socialSum = 0;
-    var focusSum = 0;
-    var maxTotal = 0;
-    String maxDayName = '';
-    for (final e in logged) {
-      final log = e['log'] as Map<String, dynamic>;
-      final s = (log['social'] as num?)?.toInt() ?? 0;
-      final g = (log['gaming'] as num?)?.toInt() ?? 0;
-      final y = (log['youtube'] as num?)?.toInt() ?? 0;
-      final f = (log['focus'] as num?)?.toInt() ?? 0;
-      socialSum += s + g + y;
-      focusSum += f;
-      final total = s + g + y + f;
-      if (total > maxTotal) {
-        maxTotal = total;
-        maxDayName = _dayName(e['day'] as DateTime);
-      }
-    }
-    final avgSocial = (socialSum / logged.length).round();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _patternLine(
-            'Social media averages $avgSocial min per logged day across ${logged.length} days.'),
-        _patternLine('Focus time totals $focusSum min this week.'),
-        if (maxTotal > 0)
-          _patternLine('Heaviest day was $maxDayName at $maxTotal min.'),
-      ],
-    );
-  }
-
-  Widget _patternLine(String text) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: AppLayout.sm),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 4,
-            height: 4,
-            margin: const EdgeInsets.only(top: 7),
-            decoration:
-                const BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(text,
-                softWrap: true,
-                style: GoogleFonts.poppins(
-                    fontSize: 13,
-                    height: 1.45,
-                    color: AppThemeColors.textSecondary(context))),
           ),
         ],
       ),
@@ -634,319 +483,6 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
     setState(() {});
   }
 
-  Widget _buildPlanSection(AppState app) {
-    final plan = app.rpg.digitalPlan;
-    if (plan.isEmpty && !_hasAccess) {
-      return Opacity(
-        opacity: 0.45,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: _showAccessToast,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('Build my screen time plan',
-                  softWrap: true,
-                  style: GoogleFonts.poppins(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: AppThemeColors.text(context))),
-              const SizedBox(height: 4),
-              Text('Based on your real usage from this week.',
-                  softWrap: true,
-                  style: GoogleFonts.poppins(
-                      fontSize: 12,
-                      height: 1.45,
-                      color: AppThemeColors.textSecondary(context))),
-              const SizedBox(height: 12),
-              SizedBox(
-                width: double.infinity,
-                height: 52,
-                child: ElevatedButton(
-                  onPressed: null,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primary,
-                    foregroundColor: Colors.white,
-                    disabledBackgroundColor: AppColors.primary,
-                    disabledForegroundColor: Colors.white,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(18)),
-                  ),
-                  child: Text('Create plan',
-                      style: GoogleFonts.poppins(
-                          fontSize: 14, fontWeight: FontWeight.w600)),
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
-    if (plan.isEmpty) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('Build my screen time plan',
-              softWrap: true,
-              style: GoogleFonts.poppins(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: AppThemeColors.text(context))),
-          const SizedBox(height: 4),
-          Text('Based on your real usage from this week.',
-              softWrap: true,
-              style: GoogleFonts.poppins(
-                  fontSize: 12,
-                  height: 1.45,
-                  color: AppThemeColors.textSecondary(context))),
-          const SizedBox(height: 12),
-          SizedBox(
-            width: double.infinity,
-            height: 52,
-            child: ElevatedButton(
-              onPressed: _planBusy ? null : _generatePlan,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primary,
-                foregroundColor: Colors.white,
-                elevation: 0,
-                disabledBackgroundColor: AppColors.primary.withValues(alpha: 0.6),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(18)),
-              ),
-              child: _planBusy
-                  ? const SizedBox(
-                      width: 18,
-                      height: 18,
-                      child: CircularProgressIndicator(
-                          strokeWidth: 2, color: Colors.white))
-                  : Text('Create plan',
-                      style: GoogleFonts.poppins(
-                          fontSize: 14, fontWeight: FontWeight.w600)),
-            ),
-          ),
-        ],
-      );
-    }
-    final avg = _actualAvg();
-    final targets = Map<String, dynamic>.from((plan['targets'] as Map?) ?? {});
-    int tgt(String k) => ((targets[k] as num?) ?? 0).toInt();
-    final steps = ((plan['steps'] as List?) ?? const <dynamic>[])
-        .map((e) => _plain(e.toString()))
-        .where((e) => e.isNotEmpty)
-        .toList();
-    final note = _plain((plan['note'] ?? '').toString());
-    final done = ((plan['doneSteps'] as List?) ?? const <dynamic>[])
-        .map((e) => (e as num).toInt())
-        .toSet();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(note,
-            softWrap: true,
-            style: GoogleFonts.poppins(
-                fontSize: 13,
-                fontWeight: FontWeight.w500,
-                height: 1.45,
-                color: AppThemeColors.text(context))),
-        const SizedBox(height: AppLayout.sm),
-        _planCategoryRow('Social', avg['social']!, tgt('social')),
-        _hairline(),
-        _planCategoryRow('Gaming', avg['gaming']!, tgt('gaming')),
-        _hairline(),
-        _planCategoryRow('YouTube', avg['youtube']!, tgt('youtube')),
-        const SizedBox(height: AppLayout.lg),
-        Padding(
-          padding: const EdgeInsets.only(bottom: AppLayout.md),
-          child: Text('THIS WEEK',
-              softWrap: true,
-              style: GoogleFonts.poppins(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.6,
-                  color: AppThemeColors.textTertiary(context))),
-        ),
-        for (var i = 0; i < steps.length; i++)
-          _planStepRow(i, steps[i], done.contains(i)),
-        Row(
-          children: [
-            TextButton(
-              onPressed: !_hasAccess
-                  ? _showAccessToast
-                  : (_planBusy ? null : _generatePlan),
-              style: TextButton.styleFrom(minimumSize: const Size(0, 48)),
-              child: Text('New plan',
-                  style: GoogleFonts.poppins(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: !_hasAccess
-                          ? AppThemeColors.textTertiary(context)
-                          : AppColors.primary)),
-            ),
-            const Spacer(),
-            TextButton(
-              onPressed: _planBusy ? null : _clearPlan,
-              style: TextButton.styleFrom(minimumSize: const Size(0, 48)),
-              child: Text('Clear',
-                  style: GoogleFonts.poppins(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.danger)),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-
-  Widget _planCategoryRow(String label, int actualAvg, int target) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: AppLayout.sm),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(label,
-                  softWrap: true,
-                  style: GoogleFonts.poppins(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: AppThemeColors.text(context))),
-              Text(_plain('$actualAvg m avg'),
-                  style: GoogleFonts.plusJakartaSans(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: -0.3,
-                      color: AppThemeColors.textSecondary(context))),
-            ],
-          ),
-          const SizedBox(height: 6),
-          _planBar(actualAvg, target),
-          const SizedBox(height: 4),
-          Text(_plain('Target $target m/day'),
-              style: GoogleFonts.poppins(
-                  fontSize: 10,
-                  color: AppThemeColors.textTertiary(context))),
-        ],
-      ),
-    );
-  }
-
-  /// Dual-layer bar: actual fill on a track, with a thin marker line at the
-  /// target position on the same scale (target = full track when under cap).
-  Widget _planBar(int actualAvg, int target) {
-    var scale = actualAvg > target ? actualAvg : target;
-    if (scale < 1) scale = 1;
-    final fillFrac = (actualAvg / scale).clamp(0.0, 1.0);
-    final markFrac = (target / scale).clamp(0.0, 1.0);
-    return LayoutBuilder(builder: (context, c) {
-      final w = c.maxWidth;
-      return SizedBox(
-        height: 12,
-        child: Stack(
-          alignment: Alignment.centerLeft,
-          children: [
-            Container(
-              width: double.infinity,
-              height: 5,
-              decoration: BoxDecoration(
-                color: AppThemeColors.border(context).withValues(alpha: 0.5),
-                borderRadius: BorderRadius.circular(3),
-              ),
-            ),
-            Container(
-              width: w * fillFrac,
-              height: 5,
-              decoration: BoxDecoration(
-                color: AppColors.primary,
-                borderRadius: BorderRadius.circular(3),
-              ),
-            ),
-            Positioned(
-              left: ((w * markFrac) - 1).clamp(0.0, w - 2),
-              child: Container(
-                width: 2,
-                height: 12,
-                decoration: BoxDecoration(
-                  color: AppColors.warning,
-                  borderRadius: BorderRadius.circular(1),
-                ),
-              ),
-            ),
-          ],
-        ),
-      );
-    });
-  }
-
-  Widget _planStepRow(int i, String text, bool done) {
-    return InkWell(
-      onTap: () => _togglePlanStep(i),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: AppLayout.sm),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(
-              width: 28,
-              child: Text((i + 1).toString().padLeft(2, '0'),
-                  style: GoogleFonts.jetBrainsMono(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: 1.5,
-                      color: done
-                          ? AppThemeColors.textTertiary(context)
-                          : AppColors.primary)),
-            ),
-            const SizedBox(width: 8),
-            Container(
-              width: 18,
-              height: 18,
-              margin: const EdgeInsets.only(top: 1),
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(
-                    color: done
-                        ? AppColors.success
-                        : AppThemeColors.borderBright(context),
-                    width: 1.5),
-                color: done
-                    ? AppColors.success.withValues(alpha: 0.15)
-                    : Colors.transparent,
-              ),
-              child: done
-                  ? const Icon(Icons.check_rounded,
-                      size: 12, color: AppColors.success)
-                  : null,
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(text,
-                  softWrap: true,
-                  style: GoogleFonts.poppins(
-                      fontSize: 13.5,
-                      height: 1.4,
-                      decoration: done
-                          ? TextDecoration.lineThrough
-                          : TextDecoration.none,
-                      color: done
-                          ? AppThemeColors.textTertiary(context)
-                          : AppThemeColors.text(context))),
-            ),
-          ],
-        ),
-      ),
-    ).animate(delay: (60.ms * i)).fadeIn(duration: 320.ms).slideY(
-          begin: 0.1,
-          end: 0,
-          duration: 320.ms,
-          curve: Curves.easeOut,
-        );
-  }
-
-  @override
   Widget build(BuildContext context) {
     final app = context.watch<AppState>();
     final rpg = app.rpg;
@@ -1046,7 +582,12 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
                   ),
               const SizedBox(height: AppLayout.lg),
               _head('02', 'Screen Time Access'),
-              _screenTimeSection(),
+              ScreenTimeAccessSection(
+                checking: _checking,
+                hasAccess: _hasAccess,
+                onOpenSettings: _openUsageSettings,
+                onSync: _sync,
+              ),
               if (!_checking && !_hasAccess) ...[
                 const SizedBox(height: AppLayout.xs),
                 Text('Grant access first. Plans use your real usage.',
@@ -1058,7 +599,16 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
               ],
               const SizedBox(height: AppLayout.sectionGap),
               _head('03', 'Your Plan'),
-              _buildPlanSection(app),
+              DigitalPlanSection(
+                plan: app.rpg.digitalPlan,
+                actualAvg: _actualAvg(),
+                hasAccess: _hasAccess,
+                planBusy: _planBusy,
+                onGeneratePlan: _generatePlan,
+                onClearPlan: _clearPlan,
+                onAccessDenied: _showAccessToast,
+                onToggleStep: _togglePlanStep,
+              ),
               const SizedBox(height: AppLayout.sectionGap),
               _head('04', todayAuto ? 'Manual adjust' : 'Log Today'),
               Column(
@@ -1199,7 +749,7 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
                   ),
               const SizedBox(height: AppLayout.sectionGap),
               _head('06', 'Patterns'),
-              _patternsSection(week),
+              DigitalPatternsSection(week: week),
               const SizedBox(height: AppLayout.sectionGap),
               _head('07', 'Program'),
               if (!resetActive)

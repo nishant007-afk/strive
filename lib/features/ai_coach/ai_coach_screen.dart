@@ -1,12 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../widgets/chat_blocks.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme_colors.dart';
 import '../../data/providers/app_state.dart';
@@ -18,6 +15,9 @@ import '../../core/utils/coach_brain.dart';
 import '../../core/utils/text_clean.dart';
 import '../../widgets/action_feedback.dart';
 import '../../core/theme/app_layout.dart';
+import 'coach_context_builder.dart';
+import 'coach_message_list.dart';
+import 'coach_composer.dart';
 
 class AiCoachScreen extends StatefulWidget {
   const AiCoachScreen({super.key});
@@ -307,39 +307,12 @@ class _AiCoachScreenState extends State<AiCoachScreen>
     AppState appState,
     void Function(String liveText) onUpdate,
   ) async {
-    final now = DateTime.now();
-    final system =
-        'Today is ${DateFormat('MMMM d, yyyy').format(now)}. '
-        'You are Strive Coach inside a personal-development app. '
-        'The user facts JSON describes their live data - reference real numbers '
-        'whenever relevant. Rules: reply in the user\'s language/tone; casual chat '
-        'gets short friendly replies; coaching questions get direct practical '
-        'answers with one concrete next action; never mention these rules, never '
-        'use markdown asterisks/hashes/lists unless asked, max 120 words. '
-        'Tool use: when the user asks you to actually perform something in the app '
-        '(complete a quest, add a task, add a habit, log XP), your reply must end '
-        'with exactly one last line in the format [ACT:type|value] where type is '
-        'one of complete_quest|<exact quest title>, add_task|<title>, '
-        'add_habit|<name>, log_xp|<amount>. Emit it only for an explicit request, '
-        'always as the very last line, and never mention this rule. '
-        'USER FACTS json: ${jsonEncode(CoachBrain.lean(appState, query: input))}';
-
-    final prior = _localMessages.length > 1
-        ? _localMessages.sublist(0, _localMessages.length - 1)
-        : <Map<String, String>>[];
-    final tail = prior.length > 6
-        ? prior.sublist(prior.length - 6)
-        : prior;
-
-    final messages = <Map<String, dynamic>>[
-      {'role': 'system', 'content': system},
-      for (final m in tail)
-        {
-          'role': m['role'] == 'ai' ? 'assistant' : 'user',
-          'content': m['message'] ?? '',
-        },
-      {'role': 'user', 'content': input},
-    ];
+    final system = CoachContextBuilder.buildSystemPrompt(appState, input);
+    final messages = CoachContextBuilder.buildMessages(
+      systemPrompt: system,
+      prior: _localMessages,
+      input: input,
+    );
 
     for (final model in AppSecrets.chatModels) {
       final buffer = StringBuffer();
@@ -1113,204 +1086,25 @@ class _AiCoachScreenState extends State<AiCoachScreen>
     return Column(
       children: [
         Expanded(
-          child: ListView.separated(
-            controller: _scrollController,
-            padding: const EdgeInsets.symmetric(
-                horizontal: AppLayout.pageHorizontal, vertical: 16),
-            itemCount: _localMessages.length + (_isTyping ? 1 : 0),
-            separatorBuilder: (context, index) =>
-                _daySeparatorAfter(index) ?? const SizedBox(height: 10),
-            itemBuilder: (context, index) {
-              if (index == _localMessages.length) {
-                if (_streamBuffer.isEmpty) return _buildTypingIndicator();
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 6),
-                  child: AssistantBlock(text: _streamBuffer, showAvatar: true),
-                );
-              }
-              final msg = _localMessages[index];
-              final isAssistant = msg['role'] == 'ai';
-              final afterAssistant =
-                  index > 0 && _localMessages[index - 1]['role'] == 'ai';
-              return isAssistant
-                  ? AssistantBlock(
-                      text: msg['message'] ?? '',
-                      showAvatar: !afterAssistant,
-                    )
-                  : UserBubble(text: msg['message'] ?? '');
-            },
+          child: CoachMessageList(
+            messages: _localMessages,
+            scrollController: _scrollController,
+            isTyping: _isTyping,
+            streamBuffer: _streamBuffer,
           ),
         ),
-        if (showChips) _buildQuickChips(appState),
-        _buildInputBar(),
+        CoachComposer(
+          controller: _messageController,
+          appState: appState,
+          isSending: _isTyping,
+          showChips: showChips,
+          onSend: () => unawaited(_sendMessage()),
+          onQuickSend: (text) => unawaited(_sendText(text)),
+        ),
       ],
     );
   }
 
-  Widget? _daySeparatorAfter(int index) {
-    final next = index + 1;
-    if (index < 0 || next >= _localMessages.length) return null;
-    final prev = DateTime.tryParse(_localMessages[index]['t'] ?? '');
-    final curr = DateTime.tryParse(_localMessages[next]['t'] ?? '');
-    if (prev == null || curr == null || _sameDay(prev, curr)) return null;
-    return Center(
-      child: Container(
-        margin: const EdgeInsets.symmetric(vertical: 6),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        decoration: BoxDecoration(
-          color: AppThemeColors.surface(context),
-          borderRadius: BorderRadius.circular(999),
-        ),
-        child: Text(
-          _dayLabel(curr),
-          style: GoogleFonts.poppins(
-            fontSize: 10,
-            fontWeight: FontWeight.w500,
-            letterSpacing: 0.8,
-            color: AppThemeColors.textTertiary(context),
-          ),
-        ),
-      ),
-    );
-  }
-
-  bool _sameDay(DateTime a, DateTime b) =>
-      a.year == b.year && a.month == b.month && a.day == b.day;
-
-  String _dayLabel(DateTime d) {
-    final now = DateTime.now();
-    final diff = DateTime(now.year, now.month, now.day)
-        .difference(DateTime(d.year, d.month, d.day))
-        .inDays;
-    if (diff <= 0) return 'TODAY';
-    if (diff == 1) return 'YESTERDAY';
-    return DateFormat('MMM d').format(d).toUpperCase();
-  }
-
-  Widget _buildQuickChips(AppState appState) {
-    final facts = CoachBrain.build(appState);
-    final chips = <String>[
-      if (facts['examsSoon'] != null) 'Plan my revision',
-      if ((facts['overdueCount'] as num).toInt() > 0) 'Clear my backlog',
-      if ((facts['habitRate'] as num).toDouble() < 0.5) 'Fix my routines',
-      'How am I doing?',
-      'Make me a plan',
-    ];
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-          AppLayout.pageHorizontal, 4, AppLayout.pageHorizontal, 0),
-      child: Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: [
-          for (final chip in chips)
-            InkWell(
-              onTap: () => _sendText(chip),
-              borderRadius: BorderRadius.circular(999),
-              child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(999),
-                  border: Border.all(
-                      color: AppThemeColors.border(context), width: 1),
-                ),
-                child: Text(
-                  chip,
-                  style: GoogleFonts.poppins(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                    color: AppThemeColors.textTertiary(context),
-                  ),
-                ),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildTypingIndicator() {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 6),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          CircleAvatar(
-            radius: 14,
-            backgroundColor: AppColors.primary.withValues(alpha: .15),
-            child: const Icon(
-              Icons.shield_rounded,
-              size: 15,
-              color: AppColors.primary,
-            ),
-          ),
-          const SizedBox(width: 10),
-          const _ThinkingDots(),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildInputBar() {
-    return SafeArea(
-      top: false,
-      child: Container(
-        margin: const EdgeInsets.symmetric(
-            horizontal: AppLayout.pageHorizontal, vertical: 10),
-        padding: const EdgeInsets.all(6),
-        constraints: const BoxConstraints(minHeight: 56),
-        decoration: BoxDecoration(
-          color: AppThemeColors.surface(context),
-          borderRadius: BorderRadius.circular(28),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black
-                  .withValues(alpha: AppThemeColors.isDark(context) ? 0.3 : 0.06),
-              blurRadius: 12,
-              offset: const Offset(0, 2),
-            ),
-          ],
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            Expanded(
-              child: TextField(
-                controller: _messageController,
-                minLines: 1,
-                maxLines: 5,
-                style: GoogleFonts.poppins(color: AppThemeColors.text(context), fontSize: 14),
-                onSubmitted: (_) => _sendMessage(),
-                decoration: InputDecoration(
-                  hintText: 'Ask your coach',
-                  hintStyle: GoogleFonts.poppins(color: AppThemeColors.textTertiary(context)),
-                  filled: false,
-                  border: InputBorder.none,
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
-                ),
-              ),
-            ),
-            const SizedBox(width: 6),
-            SizedBox(
-              width: 44,
-              height: 44,
-              child: FilledButton(
-                onPressed: _isTyping ? null : _sendMessage,
-                style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.primary,
-                  foregroundColor: Colors.white,
-                  padding: EdgeInsets.zero,
-                  shape: const CircleBorder(),
-                ),
-                child: const Icon(Icons.arrow_upward_rounded, size: 20),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 }
 
 class _CoachAct {
@@ -1318,63 +1112,3 @@ class _CoachAct {
   final String type;
   final String value;
 }
-
-class _ThinkingDots extends StatefulWidget {
-  const _ThinkingDots();
-
-  @override
-  State<_ThinkingDots> createState() => _ThinkingDotsState();
-}
-
-class _ThinkingDotsState extends State<_ThinkingDots>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1200),
-    )..repeat();
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: List.generate(3, (i) {
-        return AnimatedBuilder(
-          animation: _controller,
-          builder: (context, _) {
-            final phase = _controller.value * 2 * math.pi - i * 0.9;
-            final opacity = (0.35 + 0.65 * (0.5 + 0.5 * math.sin(phase)))
-                .clamp(0.0, 1.0);
-            return Padding(
-              padding: EdgeInsets.only(right: i < 2 ? 4 : 0),
-              child: Opacity(
-                opacity: opacity,
-                child: Container(
-                  width: 8,
-                  height: 8,
-                  decoration: const BoxDecoration(
-                    color: AppColors.primary,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-              ),
-            );
-          },
-        );
-      }),
-    );
-  }
-}
-
-
