@@ -20,8 +20,6 @@ import 'league_screen.dart';
 import 'achievements_page.dart';
 
 const Color _accent = Color(0xFF5B5CFF);
-const Color _block = Color(0xFF14141B);
-const Color _hairline = Color(0x14FFFFFF);
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -82,15 +80,8 @@ class ProfileScreen extends StatelessWidget {
                           fontSize: 14,
                           color: AppThemeColors.textTertiary(context)))
                 else
-                  ...attributes.asMap().entries.map((e) {
-                    final rows = <Widget>[];
-                    if (e.key > 0) {
-                      rows.add(const Divider(
-                          height: 1, thickness: 1, color: _hairline));
-                    }
-                    rows.add(_AttributeRow(attribute: e.value));
-                    return Column(children: rows);
-                  }),
+                  ...attributes
+                      .map((a) => _AttributeRow(attribute: a)),
 
                 const SizedBox(height: AppLayout.xxl),
 
@@ -109,53 +100,48 @@ class ProfileScreen extends StatelessWidget {
                           fontSize: 14,
                           color: AppThemeColors.textTertiary(context)))
                 else
-                  ...programs.asMap().entries.map((e) {
-                    final rows = <Widget>[];
-                    if (e.key > 0) {
-                      rows.add(const Divider(
-                          height: 1, thickness: 1, color: _hairline));
-                    }
-                    rows.add(_ProgramLine(rpg: rpg, program: e.value));
-                    return Column(children: rows);
-                  }),
+                  ...programs.map((p) => _ProgramLine(rpg: rpg, program: p)),
 
                 const SizedBox(height: AppLayout.xxl),
 
                 _NumberedHead('03', 'Achievements'),
-                InkWell(
+                AppSurface(
+                  showShadow: true,
+                  borderRadius: 24,
+                  padding: const EdgeInsets.all(20),
                   onTap: () => Navigator.push(context,
                       SlideUpRoute(page: const AchievementsPage())),
-                  onTapDown: (_) => HapticFeedback.lightImpact(),
-                  child: Container(
-                    constraints: const BoxConstraints(minHeight: 56),
-                    alignment: Alignment.centerLeft,
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.baseline,
-                      textBaseline: TextBaseline.alphabetic,
-                      children: [
-                        Text(
-                          '$unlockedCount',
-                          style: GoogleFonts.poppins(
-                              fontSize: 36,
-                              fontWeight: FontWeight.w800,
-                              height: 1,
-                              color: AppThemeColors.text(context)),
-                        ),
-                        const SizedBox(width: 6),
-                        Text(
-                          '/ ${achievements.length}',
-                          style: GoogleFonts.poppins(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
-                              color: AppThemeColors.textTertiary(context)),
-                        ),
-                        const Spacer(),
-                        Icon(Icons.arrow_forward_ios_rounded,
-                            size: 14,
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Text(
+                        '$unlockedCount',
+                        style: GoogleFonts.poppins(
+                            fontSize: 34,
+                            fontWeight: FontWeight.w800,
+                            height: 1,
+                            color: AppThemeColors.text(context)),
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        '/ ${achievements.length} unlocked',
+                        style: GoogleFonts.poppins(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
                             color: AppThemeColors.textTertiary(context)),
-                      ],
-                    ),
+                      ),
+                      const Spacer(),
+                      Container(
+                        width: 36,
+                        height: 36,
+                        decoration: BoxDecoration(
+                          color: _accent.withValues(alpha: 0.10),
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(Icons.arrow_forward_rounded,
+                            size: 18, color: _accent),
+                      ),
+                    ],
                   ),
                 ).animate().fadeIn(duration: 500.ms).slideY(begin: 0.1, end: 0),
 
@@ -163,10 +149,13 @@ class ProfileScreen extends StatelessWidget {
 
                 if (events.isNotEmpty) ...[
                   _NumberedHead('04', 'Recent Activity'),
-                  TimelineEvents(events: events)
-                      .animate()
-                      .fadeIn(duration: 550.ms)
-                      .slideY(begin: 0.1, end: 0),
+                  AppSurface(
+                    showShadow: true,
+                    borderRadius: 24,
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 20, vertical: 8),
+                    child: TimelineEvents(events: events),
+                  ).animate().fadeIn(duration: 550.ms).slideY(begin: 0.1, end: 0),
                   const SizedBox(height: AppLayout.xxl),
                 ],
 
@@ -180,9 +169,11 @@ class ProfileScreen extends StatelessWidget {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 14, vertical: 8),
                               decoration: BoxDecoration(
+                                color: _accent.withValues(alpha: 0.08),
                                 borderRadius: BorderRadius.circular(999),
-                                border:
-                                    Border.all(color: _hairline, width: 1),
+                                border: Border.all(
+                                    color: AppThemeColors.border(context),
+                                    width: 1),
                               ),
                               child: Text(
                                 t,
@@ -200,26 +191,31 @@ class ProfileScreen extends StatelessWidget {
                 ],
 
                 _NumberedHead(titles.isEmpty ? '05' : '06', 'Account'),
-                Column(
-                  children: [
-                    AccountNavTile(
-                      label: 'Analytics',
-                      onTap: () => Navigator.push(context,
-                          SlideUpRoute(page: const AnalyticsScreen())),
-                    ),
-                    const Divider(height: 1, thickness: 1, color: _hairline),
-                    AccountNavTile(
-                      label: 'Settings',
-                      onTap: () => Navigator.push(context,
-                          SlideUpRoute(page: const SettingsScreen())),
-                    ),
-                    const Divider(height: 1, thickness: 1, color: _hairline),
-                    AccountNavTile(
-                      label: 'Leagues',
-                      onTap: () => Navigator.push(
-                          context, SlideUpRoute(page: const LeagueScreen())),
-                    ),
-                  ],
+                AppSurface(
+                  showShadow: true,
+                  borderRadius: 24,
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                  child: Column(
+                    children: [
+                      AccountNavTile(
+                        label: 'Analytics',
+                        onTap: () => Navigator.push(context,
+                            SlideUpRoute(page: const AnalyticsScreen())),
+                      ),
+                      Divider(height: 1, thickness: 1, color: AppThemeColors.border(context)),
+                      AccountNavTile(
+                        label: 'Settings',
+                        onTap: () => Navigator.push(context,
+                            SlideUpRoute(page: const SettingsScreen())),
+                      ),
+                      Divider(height: 1, thickness: 1, color: AppThemeColors.border(context)),
+                      AccountNavTile(
+                        label: 'Leagues',
+                        onTap: () => Navigator.push(
+                            context, SlideUpRoute(page: const LeagueScreen())),
+                      ),
+                    ],
+                  ),
                 ).animate().fadeIn(duration: 600.ms).slideY(begin: 0.1, end: 0),
 
                 const SizedBox(height: AppLayout.xl * 2),
@@ -265,108 +261,105 @@ class _Hero extends StatelessWidget {
     final nextLevel = user?.xpForNextLevel ?? 50;
     final currentXp = user?.currentXp ?? 0;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Container(
-              width: 72,
-              height: 72,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: _accent.withValues(alpha: 0.14),
-              ),
-              child: Text(
-                '$level',
-                style: GoogleFonts.poppins(
-                  fontSize: 26,
-                  fontWeight: FontWeight.w800,
-                  color: _accent,
+    return AppSurface(
+      showShadow: true,
+      borderRadius: 24,
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Container(
+                width: 60,
+                height: 60,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: _accent.withValues(alpha: 0.12),
+                ),
+                child: Text(
+                  '$level',
+                  style: GoogleFonts.poppins(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w800,
+                    color: _accent,
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    user?.name ?? 'User',
-                    maxLines: 2,
-                    softWrap: true,
-                    overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.poppins(
-                      fontSize: 24,
-                      fontWeight: FontWeight.w700,
-                      color: AppThemeColors.text(context),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      user?.name ?? 'User',
+                      maxLines: 2,
+                      softWrap: true,
+                      overflow: TextOverflow.ellipsis,
+                      style: GoogleFonts.poppins(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: -0.5,
+                        color: AppThemeColors.text(context),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 4),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(999),
-                          border: Border.all(color: _hairline, width: 1),
-                        ),
-                        child: Text(
-                          StriveRpg.rankLabel(level),
-                          softWrap: false,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.poppins(
-                            fontSize: 10,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 1,
-                            color: AppThemeColors.textSecondary(context),
-                          ),
+                    const SizedBox(height: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 5),
+                      decoration: BoxDecoration(
+                        color: _accent.withValues(alpha: 0.10),
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: Text(
+                        StriveRpg.rankLabel(level).toUpperCase(),
+                        softWrap: false,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: GoogleFonts.poppins(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 0.6,
+                          color: _accent,
                         ),
                       ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 16),
-        Row(
-          children: [
-            Expanded(
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(2),
-                child: TweenAnimationBuilder<double>(
-                  duration: const Duration(milliseconds: 600),
-                  curve: Curves.easeOutCubic,
-                  tween: Tween<double>(begin: 0, end: xpProgress),
-                  builder: (_, v, __) => LinearProgressIndicator(
-                    value: v,
-                    minHeight: 3,
-                    backgroundColor: _hairline,
-                    valueColor: const AlwaysStoppedAnimation<Color>(_accent),
-                  ),
+                    ),
+                  ],
                 ),
               ),
-            ),
-            const SizedBox(width: 12),
-            Text(
-              '$currentXp / $nextLevel XP',
-              softWrap: false,
-              maxLines: 1,
-              style: GoogleFonts.poppins(
-                fontSize: 11,
-                fontWeight: FontWeight.w600,
-                color: AppThemeColors.textSecondary(context),
+            ],
+          ),
+          const SizedBox(height: 18),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(999),
+            child: TweenAnimationBuilder<double>(
+              duration: const Duration(milliseconds: 600),
+              curve: Curves.easeOutCubic,
+              tween: Tween<double>(begin: 0, end: xpProgress),
+              builder: (_, v, __) => LinearProgressIndicator(
+                value: v,
+                minHeight: 7,
+                backgroundColor: AppThemeColors.border(context),
+                valueColor: const AlwaysStoppedAnimation<Color>(_accent),
               ),
             ),
-          ],
-        ),
-      ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            '$currentXp / $nextLevel XP to level ${level + 1}',
+            softWrap: false,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: GoogleFonts.poppins(
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
+              color: AppThemeColors.textTertiary(context),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -400,10 +393,10 @@ class _StatBento extends StatelessWidget {
                 softWrap: false,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.jetBrainsMono(
-                  fontSize: 10,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 1.5,
+                style: GoogleFonts.poppins(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 1.2,
                   color: AppThemeColors.textTertiary(context),
                 ),
               ),
@@ -416,9 +409,10 @@ class _StatBento extends StatelessWidget {
                   softWrap: false,
                   maxLines: 1,
                   style: GoogleFonts.poppins(
-                    fontSize: 36,
+                    fontSize: 30,
                     fontWeight: FontWeight.w800,
                     height: 1,
+                    letterSpacing: -0.5,
                     color: AppThemeColors.text(context),
                   ),
                 ),
@@ -432,30 +426,39 @@ class _StatBento extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: _block,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: Column(
-        children: [
-          Row(
-            children: [
-              _cell(context, 'Level', '$level'),
-              Container(width: 1, height: 84, color: _hairline),
-              _cell(context, 'Streak', '$streak', right: true),
-            ],
-          ),
-          Container(height: 1, color: _hairline),
-          Row(
-            children: [
-              _cell(context, 'Quests done', '$questsDone'),
-              Container(width: 1, height: 84, color: _hairline),
-              _cell(context, 'XP total', '$xpTotal', right: true),
-            ],
-          ),
-        ],
+    // White soft-shadow card: values use the theme text color on the card
+    // surface, fixing the old black-block/dark-text contrast failure.
+    return AppSurface(
+      showShadow: true,
+      borderRadius: 24,
+      padding: EdgeInsets.zero,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(24),
+        child: Column(
+          children: [
+            Row(
+              children: [
+                _cell(context, 'Level', '$level'),
+                Container(
+                    width: 1,
+                    height: 84,
+                    color: AppThemeColors.border(context)),
+                _cell(context, 'Streak', '$streak', right: true),
+              ],
+            ),
+            Divider(height: 1, thickness: 1, color: AppThemeColors.border(context)),
+            Row(
+              children: [
+                _cell(context, 'Quests done', '$questsDone'),
+                Container(
+                    width: 1,
+                    height: 84,
+                    color: AppThemeColors.border(context)),
+                _cell(context, 'XP total', '$xpTotal', right: true),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -474,27 +477,33 @@ class _NumberedHead extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: AppLayout.md),
       child: Row(
         children: [
-          Text(
-            index,
-            style: GoogleFonts.jetBrainsMono(
-              fontSize: 10,
-              fontWeight: FontWeight.w600,
-              letterSpacing: 2,
-              color: _accent,
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(
+              color: _accent.withValues(alpha: 0.10),
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Text(
+              index,
+              style: GoogleFonts.poppins(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                color: _accent,
+              ),
             ),
           ),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              title.toUpperCase(),
+              title,
               softWrap: false,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: GoogleFonts.poppins(
-                fontSize: 11,
+                fontSize: 19,
                 fontWeight: FontWeight.w700,
-                letterSpacing: 1.6,
-                color: AppThemeColors.textTertiary(context),
+                letterSpacing: -0.4,
+                color: AppThemeColors.text(context),
               ),
             ),
           ),
@@ -549,8 +558,11 @@ class _AttributeRow extends StatelessWidget {
     final delta = (attribute['delta'] as num?)?.toInt() ?? 0;
     final xp = (attribute['xp'] as num?)?.toInt() ?? 0;
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 14),
+    return AppSurface(
+      showShadow: true,
+      borderRadius: 20,
+      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.only(bottom: 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -562,32 +574,40 @@ class _AttributeRow extends StatelessWidget {
                   softWrap: true,
                   style: GoogleFonts.poppins(
                     fontSize: 15,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w700,
                     color: AppThemeColors.text(context),
                   ),
                 ),
               ),
-              Text(
-                'Lv $level',
-                softWrap: false,
-                style: GoogleFonts.poppins(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: _accent,
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                decoration: BoxDecoration(
+                  color: _accent.withValues(alpha: 0.10),
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: Text(
+                  'Lv $level',
+                  softWrap: false,
+                  style: GoogleFonts.poppins(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: _accent,
+                  ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 12),
           Row(
             children: [
               Expanded(
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(2),
+                  borderRadius: BorderRadius.circular(999),
                   child: LinearProgressIndicator(
                     value: progress,
-                    minHeight: 3,
-                    backgroundColor: _hairline,
+                    minHeight: 6,
+                    backgroundColor: AppThemeColors.border(context),
                     valueColor: const AlwaysStoppedAnimation<Color>(_accent),
                   ),
                 ),
@@ -625,43 +645,46 @@ class _ProgramLine extends StatelessWidget {
   Widget build(BuildContext context) {
     final percent = (rpg.programProgress(program) * 100).round();
 
-    return InkWell(
+    return AppSurface(
+      showShadow: true,
+      borderRadius: 20,
+      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.only(bottom: 12),
       onTap: () => Navigator.push(
           context, SlideUpRoute(page: const JourneyScreen())),
-      onTapDown: (_) => HapticFeedback.lightImpact(),
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 52),
-        alignment: Alignment.centerLeft,
-        padding: const EdgeInsets.symmetric(vertical: 14),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.baseline,
-          textBaseline: TextBaseline.alphabetic,
-          children: [
-            Expanded(
-              child: Text(
-                program['title'] as String? ?? '',
-                maxLines: 2,
-                softWrap: true,
-                overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.poppins(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                  color: AppThemeColors.text(context),
-                ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              program['title'] as String? ?? '',
+              maxLines: 2,
+              softWrap: true,
+              overflow: TextOverflow.ellipsis,
+              style: GoogleFonts.poppins(
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+                color: AppThemeColors.text(context),
               ),
             ),
-            const SizedBox(width: 12),
-            Text(
+          ),
+          const SizedBox(width: 12),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            decoration: BoxDecoration(
+              color: _accent.withValues(alpha: 0.10),
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Text(
               '$percent%',
               softWrap: false,
               style: GoogleFonts.poppins(
-                fontSize: 14,
+                fontSize: 13,
                 fontWeight: FontWeight.w800,
                 color: _accent,
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -677,7 +700,8 @@ class TimelineEvents extends StatelessWidget {
     return Column(
       children: [
         for (var i = 0; i < events.length; i++) ...[
-          if (i > 0) const Divider(height: 1, thickness: 1, color: _hairline),
+          if (i > 0)
+            Divider(height: 1, thickness: 1, color: AppThemeColors.border(context)),
           _eventRow(context, events[i]),
         ],
       ],
