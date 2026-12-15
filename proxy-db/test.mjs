@@ -64,7 +64,7 @@ try {
   check('forgot known email 200 ok', forgot.status === 200 && forgot.data?.ok === true);
   const resetToken = forgot.data?.reset_token;
   check('forgot echoes reset_token when RESET_DEV_ECHO=true',
-    typeof resetToken === 'string' && resetToken.length >= 32,
+    typeof resetToken === 'string' && /^\d{8}$/.test(resetToken),
     'deploy with: npx wrangler deploy --var RESET_DEV_ECHO:true');
 
   const badReset = await req('POST', '/auth/reset', { token: 'wrong-token-value', newPassword: pw2 });

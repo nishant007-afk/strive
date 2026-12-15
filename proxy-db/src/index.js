@@ -315,7 +315,11 @@ export default {
           : { results: [] };
         if (rows.length) {
           const userId = rows[0].id;
-          const token = bytesToHex(crypto.getRandomValues(new Uint8Array(32)));
+          // Short numeric code (8 digits) instead of a long token: easy
+          // to read/type from email, still stored only as a SHA-256 hash,
+          // single-use, 30-minute expiry, behind the /auth/* IP limiter.
+          const token = String(10000000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 90000000));
+          const displayToken = `${token.slice(0, 4)} ${token.slice(4)}`;
           const tokenHash = await sha256Hex(token);
           const expiresAt = Date.now() + 30 * 60 * 1000;
           await env.DB.prepare('DELETE FROM reset_tokens WHERE user_id = ?').bind(userId).run();
@@ -338,33 +342,33 @@ export default {
                 body: JSON.stringify({
                   from: env.EMAIL_FROM || 'Strive <onboarding@resend.dev>',
                   to: [normEmail],
-                  subject: 'Your Strive password reset code',
-                  text: `Strive password reset\n\nYour one-time reset code is:\n\n${token}\n\nIt expires in 30 minutes and can be used once. Enter it in the Strive app under Forgot password.\n\nIf you did not request this, ignore this email. Your password will not change.`,
+                  subject: 'Your Strive reset code',
+                  text: `Your Strive reset code is ${displayToken}\n\nEnter it in the app under Forgot password. It expires in 30 minutes and can be used once.\n\nDid not request this? Ignore this email. Your password will not change.`,
                   html: `<!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-<body style="margin:0;padding:0;background:#f2f2f7;font-family:Arial,Helvetica,sans-serif;">
-<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">Your one-time Strive password reset code. It expires in 30 minutes.</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f2f7;padding:36px 16px;">
+<body style="margin:0;padding:0;background:#ececf1;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">Your Strive reset code expires in 30 minutes.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ececf1;padding:40px 16px;">
 <tr><td align="center">
-<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="width:100%;max-width:560px;background:#ffffff;border:1px solid #e4e4ef;border-radius:18px;overflow:hidden;">
-<tr><td style="background:#5B5CFF;padding:30px 36px;">
-<div style="color:#ffffff;font-size:13px;font-weight:700;letter-spacing:4px;">STRIVE</div>
-<div style="color:#cdcfff;font-size:13px;margin-top:6px;">Level up your life</div>
+<table role="presentation" width="520" cellpadding="0" cellspacing="0" style="width:100%;max-width:520px;">
+<tr><td style="padding:0 8px 18px 8px;">
+<table role="presentation" cellpadding="0" cellspacing="0"><tr>
+<td style="width:34px;height:34px;border-radius:9px;background:#5B5CFF;color:#ffffff;font-size:17px;font-weight:800;text-align:center;vertical-align:middle;">S</td>
+<td style="padding-left:10px;color:#17171F;font-size:15px;font-weight:700;letter-spacing:2.5px;">STRIVE</td>
+</tr></table>
 </td></tr>
-<tr><td style="padding:36px 36px 8px 36px;">
-<h1 style="margin:0 0 14px 0;font-size:24px;line-height:1.25;color:#17171F;font-weight:700;">Reset your password</h1>
-<p style="margin:0 0 24px 0;font-size:15px;line-height:1.65;color:#4c4c61;">Use this one-time code to set a new password for your Strive account. Enter it in the app under <strong style="color:#17171F;">Forgot password</strong>.</p>
-<div style="background:#f4f4fb;border:1px dashed #5B5CFF;border-radius:14px;padding:22px 18px;text-align:center;">
-<div style="font-size:11px;font-weight:700;letter-spacing:2.5px;color:#76768c;margin-bottom:10px;">RESET CODE</div>
-<div style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:22px;font-weight:700;color:#17171F;word-break:break-all;line-height:1.45;">${token}</div>
+<tr><td style="background:#ffffff;border-radius:20px;padding:40px 36px 34px 36px;">
+<h1 style="margin:0;font-size:26px;line-height:1.2;color:#17171F;font-weight:800;">Password reset</h1>
+<p style="margin:12px 0 28px 0;font-size:15px;line-height:1.6;color:#55556b;">Enter this code in the Strive app under <strong style="color:#17171F;">Forgot password</strong> to choose a new password.</p>
+<div style="background:#17171F;border-radius:16px;padding:26px 16px;text-align:center;">
+<div style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:34px;font-weight:700;letter-spacing:5px;color:#ffffff;">${displayToken}</div>
 </div>
-<p style="margin:22px 0 0 0;font-size:14px;line-height:1.65;color:#4c4c61;">This code expires in <strong style="color:#17171F;">30 minutes</strong> and can be used once.</p>
-<p style="margin:14px 0 28px 0;font-size:14px;line-height:1.65;color:#4c4c61;">If you did not request this, you can safely ignore this email. Your password will not change.</p>
+<p style="margin:20px 0 0 0;font-size:13px;line-height:1.6;color:#8a8aa0;text-align:center;">Expires in 30 minutes &middot; One-time use</p>
 </td></tr>
-<tr><td style="background:#17171F;padding:22px 36px;">
-<div style="color:#ffffff;font-size:13px;font-weight:700;letter-spacing:2px;">STRIVE</div>
-<div style="color:#9a9ab0;font-size:12px;line-height:1.6;margin-top:6px;">You received this because a password reset was requested for this email address.<br>Strive will never ask for your password by email.</div>
+<tr><td style="padding:20px 12px 0 12px;text-align:center;">
+<p style="margin:0;font-size:12.5px;line-height:1.6;color:#8a8aa0;">Did not request this? Ignore this email &mdash; your password will not change.</p>
+<p style="margin:8px 0 0 0;font-size:12.5px;line-height:1.6;color:#8a8aa0;">Strive will never ask for your password by email.</p>
 </td></tr>
 </table>
 </td></tr>
@@ -388,7 +392,7 @@ export default {
       if (request.method === 'POST' && url.pathname === '/auth/reset') {
         let body = {};
         try { body = await request.json(); } catch (_) {}
-        const token = String(body.token || '');
+        const token = String(body.token || '').replace(/[\s-]/g, '');
         const newPassword = String(body.newPassword || body.password || '');
         if (!token || newPassword.length < 6) return json({ error: 'invalid' }, 400);
         const tokenHash = await sha256Hex(token);
