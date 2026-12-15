@@ -366,19 +366,15 @@ class ConfidenceTipsScreen extends StatelessWidget {
                 color: AppThemeColors.text(context))),
       ),
       body: SafeArea(
-        child: ListView.separated(
+        child: ListView.builder(
           padding: const EdgeInsets.symmetric(
               horizontal: AppLayout.pageHorizontal,
               vertical: AppLayout.pageVertical),
-          itemCount: _tips.length * 2 - 1,
-          separatorBuilder: (ctx, i) => i.isOdd
-              ? const SizedBox(height: 28)
-              : Divider(height: 1, thickness: 1, color: AppThemeColors.border(ctx)),
+          itemCount: _tips.length,
           itemBuilder: (context, i) {
-            if (i.isOdd) return const SizedBox.shrink();
-            final tip = _tips[i ~/ 2];
+            final tip = _tips[i];
             return _TipRow(
-              index: i ~/ 2 + 1,
+              index: i + 1,
               title: tip.$1,
               description: tip.$2,
             );
@@ -402,18 +398,26 @@ class _TipRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 16),
+    return AppSurface(
+      showShadow: true,
+      borderRadius: 20,
+      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.only(bottom: 12),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(
-            width: 40,
-            child: Text('$index'.padLeft(2, '0'),
-                style: GoogleFonts.jetBrainsMono(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 1,
+          Container(
+            width: 34,
+            height: 34,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: _accent.withValues(alpha: 0.10),
+              shape: BoxShape.circle,
+            ),
+            child: Text('$index',
+                style: GoogleFonts.poppins(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
                     color: _accent)),
           ),
           const SizedBox(width: 12),
@@ -517,9 +521,7 @@ class _SocialMissionsScreenState extends State<SocialMissionsScreen> {
                     horizontal: AppLayout.pageHorizontal,
                     vertical: AppLayout.pageVertical),
                 itemCount: _missions.length * 2 - 1,
-                separatorBuilder: (ctx, i) => i.isOdd
-                    ? Divider(height: 1, thickness: 1, color: AppThemeColors.border(ctx))
-                    : const SizedBox.shrink(),
+                separatorBuilder: (_, __) => const SizedBox.shrink(),
                 itemBuilder: (context, i) {
                   if (i.isOdd) return const SizedBox.shrink();
                   final m = _missions[i ~/ 2];
@@ -559,52 +561,78 @@ class _MissionRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      onTapDown: (_) => HapticFeedback.lightImpact(),
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 56),
-        alignment: Alignment.centerLeft,
-        padding: const EdgeInsets.symmetric(vertical: 14),
-        child: Row(
-          children: [
-            Icon(
-              done ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
-              size: 22,
-              color: done ? AppColors.success : AppThemeColors.textTertiary(context),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(title,
-                      softWrap: true,
-                      style: GoogleFonts.poppins(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
-                          decoration: done ? TextDecoration.lineThrough : null,
-                          color: AppThemeColors.text(context))),
-                  const SizedBox(height: 2),
-                  Text(description,
-                      softWrap: true,
-                      style: GoogleFonts.poppins(
-                          fontSize: 12.5,
-                          color: AppThemeColors.textSecondary(context),
-                          height: 1.4)),
-                ],
+    return AppSurface(
+      showShadow: true,
+      borderRadius: 20,
+      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.only(bottom: 12),
+      onTap: () {
+        HapticFeedback.lightImpact();
+        onTap();
+      },
+      child: Row(
+        children: [
+          Container(
+            width: 34,
+            height: 34,
+            decoration: BoxDecoration(
+              color: done
+                  ? AppColors.success
+                  : Colors.transparent,
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: done
+                    ? AppColors.success
+                    : AppThemeColors.textTertiary(context)
+                        .withValues(alpha: 0.55),
+                width: 1.8,
               ),
             ),
-            const SizedBox(width: 12),
-            Text('+$xp XP',
+            child: done
+                ? const Icon(Icons.check_rounded,
+                    size: 18, color: Colors.white)
+                : null,
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title,
+                    softWrap: true,
+                    style: GoogleFonts.poppins(
+                        fontSize: 15.5,
+                        fontWeight: FontWeight.w700,
+                        decoration: done ? TextDecoration.lineThrough : null,
+                        color: done
+                            ? AppThemeColors.textSecondary(context)
+                            : AppThemeColors.text(context))),
+                const SizedBox(height: 2),
+                Text(description,
+                    softWrap: true,
+                    style: GoogleFonts.poppins(
+                        fontSize: 12.5,
+                        color: AppThemeColors.textSecondary(context),
+                        height: 1.4)),
+              ],
+            ),
+          ),
+          const SizedBox(width: 12),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            decoration: BoxDecoration(
+              color: (done ? AppColors.success : _accent)
+                  .withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Text('+$xp XP',
                 softWrap: false,
                 style: GoogleFonts.poppins(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w800,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
                     color: done ? AppColors.success : _accent)),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

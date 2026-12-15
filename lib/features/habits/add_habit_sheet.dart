@@ -147,9 +147,9 @@ class _AddHabitSheetState extends State<AddHabitSheet> {
                       hintText: 'e.g. Drink water, Read 30 mins',
                       filled: true,
                       fillColor: AppThemeColors.card(context),
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: AppThemeColors.border(context))),
-                      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: AppThemeColors.border(context))),
-                      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: AppColors.primary, width: 2)),
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(20), borderSide: BorderSide(color: AppThemeColors.border(context))),
+                      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(20), borderSide: BorderSide(color: AppThemeColors.border(context))),
+                      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(20), borderSide: const BorderSide(color: AppColors.primary, width: 2)),
                       hintStyle: GoogleFonts.poppins(color: AppThemeColors.textTertiary(context)),
                     ),
                   ),
@@ -183,7 +183,7 @@ class _AddHabitSheetState extends State<AddHabitSheet> {
                           duration: const Duration(milliseconds: 200),
                           decoration: BoxDecoration(
                             color: isSelected ? AppColors.primary.withValues(alpha: 0.15) : Colors.transparent,
-                            borderRadius: BorderRadius.circular(10),
+                            borderRadius: BorderRadius.circular(999),
                             border: Border.all(color: isSelected ? AppColors.primary : Colors.transparent, width: isSelected ? 2 : 0.5),
                           ),
                           child: Icon(iconData, size: 20, color: isSelected ? AppColors.primary : AppThemeColors.textSecondary(context)),
@@ -205,9 +205,9 @@ class _AddHabitSheetState extends State<AddHabitSheet> {
                             margin: const EdgeInsets.symmetric(horizontal: 4),
                             padding: const EdgeInsets.symmetric(vertical: 14),
                             decoration: BoxDecoration(
-                              color: isSelected ? AppColors.primary.withValues(alpha: 0.15) : Colors.transparent,
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(color: isSelected ? AppColors.primary : Colors.transparent, width: isSelected ? 1.5 : 0.5),
+                              color: isSelected ? AppColors.primary.withValues(alpha: 0.15) : AppThemeColors.card(context),
+                              borderRadius: BorderRadius.circular(999),
+                              border: Border.all(color: isSelected ? AppColors.primary : AppThemeColors.border(context), width: isSelected ? 1.5 : 1),
                             ),
                             child: Center(child: Text(f, style: GoogleFonts.poppins(fontSize: 14, fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400, color: isSelected ? AppColors.primary : AppThemeColors.textSecondary(context)))),
                           ),
@@ -230,9 +230,9 @@ class _AddHabitSheetState extends State<AddHabitSheet> {
                             margin: const EdgeInsets.symmetric(horizontal: 4),
                             padding: const EdgeInsets.symmetric(vertical: 14),
                             decoration: BoxDecoration(
-                              color: isSelected ? color.withValues(alpha: 0.15) : Colors.transparent,
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(color: isSelected ? color : Colors.transparent, width: isSelected ? 1.5 : 0.5),
+                              color: isSelected ? color.withValues(alpha: 0.15) : AppThemeColors.card(context),
+                              borderRadius: BorderRadius.circular(999),
+                              border: Border.all(color: isSelected ? color : AppThemeColors.border(context), width: isSelected ? 1.5 : 1),
                             ),
                             child: Center(child: Text(d, style: GoogleFonts.poppins(fontSize: 14, fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400, color: isSelected ? color : AppThemeColors.textSecondary(context)))),
                           ),
@@ -254,9 +254,9 @@ class _AddHabitSheetState extends State<AddHabitSheet> {
                         child: Container(
                           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                             decoration: BoxDecoration(
-                              color: isSelected ? color.withValues(alpha: 0.15) : Colors.transparent,
-                              borderRadius: BorderRadius.circular(8),
-                              border: Border.all(color: isSelected ? color : Colors.transparent, width: isSelected ? 1.5 : 0.5),
+                              color: isSelected ? color.withValues(alpha: 0.15) : AppThemeColors.card(context),
+                              borderRadius: BorderRadius.circular(999),
+                              border: Border.all(color: isSelected ? color : AppThemeColors.border(context), width: isSelected ? 1.5 : 1),
                             ),
                           child: Text(c, style: GoogleFonts.poppins(fontSize: 12, color: isSelected ? color : AppThemeColors.textSecondary(context))),
                         ),
@@ -268,7 +268,7 @@ class _AddHabitSheetState extends State<AddHabitSheet> {
                   Center(
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                      decoration: BoxDecoration(color: AppColors.accent.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(10)),
+                      decoration: BoxDecoration(color: AppColors.accent.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(999)),
                       child: Text('+${_getXpForDifficulty()} XP per completion', style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.accent)),
                     ),
                   ),
@@ -301,7 +301,7 @@ class _AddHabitSheetState extends State<AddHabitSheet> {
                   if (widget.editHabit != null) { appState.updateHabit(habit); } else { appState.addHabit(habit); }
                   Navigator.pop(context);
                 },
-                style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
+                style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999))),
                 child: Text(widget.editHabit != null ? 'Update Habit' : '+ Create Habit', style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.white)),
               ),
             ),

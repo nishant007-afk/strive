@@ -133,11 +133,13 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
                             decoration: BoxDecoration(
                               color: isSelected
                                   ? color.withValues(alpha: 0.15)
-                                  : Colors.transparent,
-                              borderRadius: BorderRadius.circular(12),
+                                  : AppThemeColors.card(context),
+                              borderRadius: BorderRadius.circular(999),
                               border: Border.all(
-                                color: isSelected ? color : Colors.transparent,
-                                width: isSelected ? 1.5 : 0.5,
+                                color: isSelected
+                                    ? color
+                                    : AppThemeColors.border(context),
+                                width: isSelected ? 1.5 : 1,
                               ),
                             ),
                             child: Center(
@@ -179,11 +181,13 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
                             decoration: BoxDecoration(
                               color: isSelected
                                   ? color.withValues(alpha: 0.15)
-                                  : Colors.transparent,
-                              borderRadius: BorderRadius.circular(10),
+                                  : AppThemeColors.card(context),
+                              borderRadius: BorderRadius.circular(999),
                               border: Border.all(
-                                color: isSelected ? color : Colors.transparent,
-                                width: isSelected ? 1.5 : 0.5,
+                                color: isSelected
+                                    ? color
+                                    : AppThemeColors.border(context),
+                                width: isSelected ? 1.5 : 1,
                               ),
                             ),
                           child: Text(
@@ -219,13 +223,13 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
                             decoration: BoxDecoration(
                               color: isSelected
                                   ? AppColors.primary.withValues(alpha: 0.15)
-                                  : Colors.transparent,
-                              borderRadius: BorderRadius.circular(12),
+                                  : AppThemeColors.card(context),
+                              borderRadius: BorderRadius.circular(999),
                               border: Border.all(
                                 color: isSelected
                                     ? AppColors.primary
-                                    : Colors.transparent,
-                                width: isSelected ? 1.5 : 0.5,
+                                    : AppThemeColors.border(context),
+                                width: isSelected ? 1.5 : 1,
                               ),
                             ),
                             child: Center(
@@ -254,7 +258,7 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
                           horizontal: 12, vertical: 6),
                       decoration: BoxDecoration(
                         color: AppColors.accent.withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(999),
                       ),
                       child: Text(
                         '+${_getXpForDifficulty()} XP',
@@ -365,7 +369,7 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(999),
                   ),
                 ),
                 child: Text(
@@ -414,15 +418,15 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
             filled: true,
             fillColor: AppThemeColors.card(context),
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(20),
               borderSide: BorderSide(color: AppThemeColors.border(context)),
             ),
             enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(20),
               borderSide: BorderSide(color: AppThemeColors.border(context)),
             ),
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(20),
               borderSide: const BorderSide(color: AppColors.primary, width: 2),
             ),
             hintStyle: GoogleFonts.poppins(color: AppThemeColors.textTertiary(context)),

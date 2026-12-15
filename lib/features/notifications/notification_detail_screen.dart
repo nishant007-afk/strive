@@ -20,17 +20,40 @@ class NotificationDetailScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppThemeColors.background(context),
       appBar: AppBar(
-        backgroundColor: AppThemeColors.background(context),
+        backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(
-          onPressed: () => Navigator.pop(context),
-          icon: Icon(Icons.arrow_back_ios_new_rounded,
-              color: AppThemeColors.text(context)),
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 12),
+          child: Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: AppThemeColors.card(context),
+              shape: BoxShape.circle,
+              border:
+                  Border.all(color: AppThemeColors.border(context), width: 1),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.05),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: IconButton(
+              onPressed: () => Navigator.pop(context),
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+              icon: Icon(Icons.arrow_back_ios_new_rounded,
+                  size: 17, color: AppThemeColors.text(context)),
+            ),
+          ),
         ),
         title: Text('Notification',
             style: GoogleFonts.poppins(
-                fontSize: 20,
-                fontWeight: FontWeight.w700,
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.5,
                 color: AppThemeColors.text(context))),
       ),
       body: Padding(
@@ -41,12 +64,14 @@ class NotificationDetailScreen extends StatelessWidget {
             Row(
               children: [
                 Container(
-                  padding: const EdgeInsets.all(12),
+                  width: 52,
+                  height: 52,
+                  alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: color.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(14),
+                    color: color.withValues(alpha: 0.14),
+                    shape: BoxShape.circle,
                   ),
-                  child: Icon(icon, color: color, size: 26),
+                  child: Icon(icon, color: color, size: 24),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
@@ -55,8 +80,9 @@ class NotificationDetailScreen extends StatelessWidget {
                     children: [
                       Text(title,
                           style: GoogleFonts.poppins(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w700,
+                              fontSize: 20,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: -0.3,
                               color: AppThemeColors.text(context))),
                       Text(time,
                           style: GoogleFonts.poppins(
@@ -67,28 +93,33 @@ class NotificationDetailScreen extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 20),
-            Divider(color: AppThemeColors.border(context)),
-            const SizedBox(height: 16),
+            const SizedBox(height: 24),
             Expanded(
-              child: SingleChildScrollView(
-                child: Text(full,
-                    style: GoogleFonts.poppins(
-                        fontSize: 14,
-                        color: AppThemeColors.textSecondary(context),
-                        height: 1.6)),
+              child: AppSurface(
+                showShadow: true,
+                borderRadius: 24,
+                padding: const EdgeInsets.all(20),
+                child: SingleChildScrollView(
+                  child: Text(full,
+                      softWrap: true,
+                      style: GoogleFonts.poppins(
+                          fontSize: 14.5,
+                          color: AppThemeColors.textSecondary(context),
+                          height: 1.65)),
+                ),
               ),
             ),
             const SizedBox(height: 16),
             SizedBox(
               width: double.infinity,
-              height: 48,
+              height: 54,
               child: ElevatedButton(
                 onPressed: () => Navigator.pop(context),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary,
+                  elevation: 0,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(999),
                   ),
                 ),
                 child: Text('Done',
