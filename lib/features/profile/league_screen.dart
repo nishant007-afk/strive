@@ -15,19 +15,14 @@ class _Eyebrow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(text.toUpperCase(),
+    return Text(text,
         style: GoogleFonts.poppins(
-            fontSize: 11,
+            fontSize: 19,
             fontWeight: FontWeight.w700,
-            letterSpacing: 1.2,
-            color: AppThemeColors.textTertiary(context)));
+            letterSpacing: -0.4,
+            color: AppThemeColors.text(context)));
   }
 }
-
-Widget _hairline(BuildContext context) => Divider(
-    height: 1,
-    thickness: 0.5,
-    color: AppThemeColors.border(context).withValues(alpha: 0.6));
 
 class LeagueScreen extends StatelessWidget {
   const LeagueScreen({super.key});
@@ -52,23 +47,45 @@ class LeagueScreen extends StatelessWidget {
           index: i,
         ).animate().fadeIn(duration: (500 + i * 50).ms).slideY(begin: 0.1, end: 0),
       );
-      if (i < allLeagues.length - 1) rows.add(_hairline(context));
     }
 
     return Scaffold(
       backgroundColor: AppThemeColors.background(context),
       appBar: AppBar(
-        backgroundColor: AppThemeColors.background(context),
+        backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(
-          onPressed: () => Navigator.pop(context),
-          icon: Icon(Icons.arrow_back_ios_new_rounded,
-              color: AppThemeColors.text(context)),
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 12),
+          child: Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: AppThemeColors.card(context),
+              shape: BoxShape.circle,
+              border:
+                  Border.all(color: AppThemeColors.border(context), width: 1),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.05),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: IconButton(
+              onPressed: () => Navigator.pop(context),
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+              icon: Icon(Icons.arrow_back_ios_new_rounded,
+                  size: 17, color: AppThemeColors.text(context)),
+            ),
+          ),
         ),
         title: Text('Leagues',
             style: GoogleFonts.poppins(
-                fontSize: 20,
-                fontWeight: FontWeight.w700,
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.5,
                 color: AppThemeColors.text(context))),
       ),
       body: ListView(
@@ -117,62 +134,60 @@ class _CurrentLeagueSection extends StatelessWidget {
     final levelInLeague = (level - start + 1).clamp(1, (end ?? start) - start + 1);
     final maxLevelsInLeague = (end ?? start) - start + 1;
 
-    return Column(
+    return AppSurface(
+      showShadow: true,
+      borderRadius: 24,
+      padding: const EdgeInsets.all(20),
+      child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(current.name,
-            softWrap: true,
-            style: GoogleFonts.poppins(
-                fontSize: 36,
-                fontWeight: FontWeight.w800,
-                height: 1.05,
-                color: current.color)),
-        const SizedBox(height: 8),
         Row(
           children: [
-            Text('LEVEL $level',
-                style: GoogleFonts.poppins(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 1.2,
-                    color: AppThemeColors.textTertiary(context))),
-            const SizedBox(width: 12),
-            Icon(Icons.shield_rounded, size: 13, color: current.color),
-            const SizedBox(width: 4),
-            Text(StriveRpg.rankLabel(level).toUpperCase(),
-                style: GoogleFonts.poppins(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 1.2,
-                    color: current.color)),
+            Container(
+              width: 54,
+              height: 54,
+              decoration: BoxDecoration(
+                color: current.color.withValues(alpha: 0.14),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(Icons.shield_rounded, size: 27, color: current.color),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(current.name,
+                      softWrap: true,
+                      style: GoogleFonts.poppins(
+                          fontSize: 26,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: -0.5,
+                          height: 1.05,
+                          color: current.color)),
+                  const SizedBox(height: 4),
+                  Text(
+                      '${StriveRpg.rankLabel(level)} · Level $level',
+                      softWrap: true,
+                      style: GoogleFonts.poppins(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: AppThemeColors.textSecondary(context))),
+                ],
+              ),
+            ),
           ],
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 20),
 
         // Progress rail to next league
         ClipRRect(
-          borderRadius: BorderRadius.circular(3),
-          child: Stack(
-            children: [
-              Container(
-                height: 6,
-                decoration: BoxDecoration(
-                  color: AppThemeColors.border(context).withValues(alpha: 0.5),
-                  borderRadius: BorderRadius.circular(3),
-                ),
-              ),
-              Positioned.fill(
-                child: FractionallySizedBox(
-                  widthFactor: progress,
-                  alignment: Alignment.centerLeft,
-                  child: Container(
-                      decoration: BoxDecoration(
-                    color: current.color,
-                    borderRadius: BorderRadius.circular(3),
-                  )),
-                ),
-              ),
-            ],
+          borderRadius: BorderRadius.circular(999),
+          child: LinearProgressIndicator(
+            value: progress,
+            minHeight: 7,
+            backgroundColor: AppThemeColors.border(context),
+            valueColor: AlwaysStoppedAnimation<Color>(current.color),
           ),
         ),
         const SizedBox(height: 10),
@@ -203,6 +218,7 @@ class _CurrentLeagueSection extends StatelessWidget {
           ],
         ),
       ],
+      ),
     );
   }
 }
@@ -231,80 +247,95 @@ class _LeagueRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 56),
-        child: Row(
-          children: [
-            SizedBox(
-              width: 40,
-              child: Text((index + 1).toString().padLeft(2, '0'),
-                  style: GoogleFonts.poppins(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w800,
-                      height: 1,
-                      color: unlocked
-                          ? (isCurrent
-                              ? league.color
-                              : AppThemeColors.text(context))
-                          : AppThemeColors.textTertiary(context))),
+    final tint = league.color;
+    return AppSurface(
+      showShadow: true,
+      borderRadius: 20,
+      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.only(bottom: 12),
+      color: isCurrent ? tint.withValues(alpha: 0.07) : null,
+      child: Row(
+        children: [
+          Container(
+            width: 46,
+            height: 46,
+            decoration: BoxDecoration(
+              color: unlocked
+                  ? tint.withValues(alpha: 0.14)
+                  : AppThemeColors.border(context).withValues(alpha: 0.45),
+              shape: BoxShape.circle,
             ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(league.name,
-                      softWrap: true,
-                      style: GoogleFonts.poppins(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
-                          color: unlocked
-                              ? AppThemeColors.text(context)
-                              : AppThemeColors.textTertiary(context))),
-                  const SizedBox(height: 2),
-                  Text(
-                    unlocked
-                        ? (league.endLevel == null
-                            ? 'Top tier'
-                            : 'Levels ${league.startLevel}–${league.endLevel}')
-                        : 'Unlocks at level ${league.startLevel}',
+            child: Icon(
+              unlocked ? Icons.shield_rounded : Icons.lock_rounded,
+              size: 22,
+              color: unlocked
+                  ? tint
+                  : AppThemeColors.textTertiary(context),
+            ),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(league.name,
                     softWrap: true,
                     style: GoogleFonts.poppins(
-                        fontSize: 12,
-                        color: AppThemeColors.textTertiary(context)),
-                  ),
-                  if (unlocked && !isCurrent) ...[
-                    const SizedBox(height: 8),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(2),
-                      child: LinearProgressIndicator(
-                        value: _leagueFill(league, level),
-                        backgroundColor:
-                            AppThemeColors.border(context).withValues(alpha: 0.5),
-                        valueColor:
-                            AlwaysStoppedAnimation<Color>(league.color),
-                        minHeight: 3,
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-            const SizedBox(width: 12),
-            if (isCurrent)
-              Text('CURRENT',
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        color: unlocked
+                            ? AppThemeColors.text(context)
+                            : AppThemeColors.textTertiary(context))),
+                const SizedBox(height: 2),
+                Text(
+                  unlocked
+                      ? (league.endLevel == null
+                          ? 'Top tier'
+                          : 'Levels ${league.startLevel}–${league.endLevel}')
+                      : 'Unlocks at level ${league.startLevel}',
+                  softWrap: true,
                   style: GoogleFonts.poppins(
-                      fontSize: 11,
+                      fontSize: 12.5,
+                      color: AppThemeColors.textTertiary(context)),
+                ),
+                if (unlocked && !isCurrent) ...[
+                  const SizedBox(height: 10),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(999),
+                    child: LinearProgressIndicator(
+                      value: _leagueFill(league, level),
+                      backgroundColor: AppThemeColors.border(context),
+                      valueColor:
+                          AlwaysStoppedAnimation<Color>(league.color),
+                      minHeight: 5,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(width: 12),
+          if (isCurrent)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              decoration: BoxDecoration(
+                color: AppColors.success.withValues(alpha: 0.14),
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: Text('CURRENT',
+                  style: GoogleFonts.poppins(
+                      fontSize: 10.5,
                       fontWeight: FontWeight.w800,
-                      letterSpacing: 1.2,
-                      color: AppColors.success))
-            else if (!unlocked)
-              Icon(Icons.lock_rounded,
-                  size: 16, color: AppThemeColors.textTertiary(context)),
-          ],
-        ),
+                      letterSpacing: 0.8,
+                      color: AppColors.success)),
+            )
+          else if (unlocked)
+            Text('${index + 1}'.padLeft(2, '0'),
+                style: GoogleFonts.poppins(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: AppThemeColors.textTertiary(context))),
+        ],
       ),
     );
   }
