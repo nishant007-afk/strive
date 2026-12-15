@@ -360,10 +360,38 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 12),
+          child: Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: AppThemeColors.card(context),
+              shape: BoxShape.circle,
+              border:
+                  Border.all(color: AppThemeColors.border(context), width: 1),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.05),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: IconButton(
+              onPressed: () => Navigator.pop(context),
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+              icon: Icon(Icons.arrow_back_ios_new_rounded,
+                  size: 17, color: AppThemeColors.text(context)),
+            ),
+          ),
+        ),
         title: Text('Outfit Check',
             style: GoogleFonts.poppins(
-                fontSize: 20,
-                fontWeight: FontWeight.w700,
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.5,
                 color: AppThemeColors.text(context))),
       ),
       body: SafeArea(
@@ -407,7 +435,16 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: AppThemeColors.card(context),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: AppThemeColors.border(context), width: 1),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(
+                alpha: AppThemeColors.isDark(context) ? 0.22 : 0.045),
+            blurRadius: 18,
+            offset: const Offset(0, 7),
+          ),
+        ],
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -425,7 +462,7 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
                             ? AppThemeColors.text(context)
                             : AppThemeColors.textTertiary(context))),
                 const SizedBox(height: 8),
-                Text('LAST FIT SCORE',
+                Text('Last fit score',
                     style: GoogleFonts.poppins(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
@@ -444,7 +481,7 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
                       height: 1,
                       color: AppThemeColors.text(context))),
               const SizedBox(height: 8),
-              Text('CHECKS',
+              Text('Checks',
                   style: GoogleFonts.poppins(
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
@@ -465,9 +502,9 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
         padding: const EdgeInsets.symmetric(
             horizontal: AppLayout.lg, vertical: AppLayout.xl),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(24),
           border:
-              Border.all(color: AppThemeColors.border(context), width: 0.5),
+              Border.all(color: AppThemeColors.border(context), width: 1),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -556,7 +593,7 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
           disabledBackgroundColor:
               AppThemeColors.border(context).withValues(alpha: 0.4),
           shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
         ),
         child: _analyzing
             ? Row(
@@ -954,12 +991,12 @@ class _Eyebrow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child: Text(title.toUpperCase(),
+      child: Text(title,
           style: GoogleFonts.poppins(
-              fontSize: 11,
+              fontSize: 19,
               fontWeight: FontWeight.w700,
-              letterSpacing: 1.2,
-              color: AppThemeColors.textTertiary(context))),
+              letterSpacing: -0.4,
+              color: AppThemeColors.text(context))),
     );
   }
 }

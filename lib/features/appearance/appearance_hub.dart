@@ -19,10 +19,38 @@ class AppearanceHub extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 12),
+          child: Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: AppThemeColors.card(context),
+              shape: BoxShape.circle,
+              border:
+                  Border.all(color: AppThemeColors.border(context), width: 1),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.05),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: IconButton(
+              onPressed: () => Navigator.pop(context),
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+              icon: Icon(Icons.arrow_back_ios_new_rounded,
+                  size: 17, color: AppThemeColors.text(context)),
+            ),
+          ),
+        ),
         title: Text('Appearance',
             style: GoogleFonts.poppins(
-                fontSize: 20,
-                fontWeight: FontWeight.w700,
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.5,
                 color: AppThemeColors.text(context))),
       ),
       body: SafeArea(
@@ -31,7 +59,7 @@ class AppearanceHub extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const _Eyebrow('Start Here'),
+              const _Eyebrow('Start here'),
               const SizedBox(height: 12),
               Row(
                 children: [
@@ -64,7 +92,7 @@ class AppearanceHub extends StatelessWidget {
                 onTap: () => Navigator.push(
                     context, SlideUpRoute(page: const SkincareScreen())),
               ),
-              const AppDivider(),
+              const SizedBox(height: 12),
               _ToolRow(
                 index: '02',
                 tick: AppColors.warning,
@@ -96,7 +124,12 @@ class _HubTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: AppThemeColors.card(context),
-      borderRadius: BorderRadius.circular(20),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(24),
+        side: BorderSide(color: AppThemeColors.border(context), width: 1),
+      ),
+      elevation: AppThemeColors.isDark(context) ? 0 : 1,
+      shadowColor: Colors.black.withValues(alpha: 0.06),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
@@ -130,8 +163,16 @@ class _HubTile extends StatelessWidget {
                                 AppThemeColors.textTertiary(context))),
                   ),
                   const SizedBox(width: 8),
-                  Icon(Icons.arrow_forward_rounded,
-                      size: 20, color: AppColors.primary),
+                  Container(
+                    width: 36,
+                    height: 36,
+                    decoration: const BoxDecoration(
+                      color: AppColors.primary,
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(Icons.arrow_forward_rounded,
+                        size: 18, color: Colors.white),
+                  ),
                 ],
               ),
             ],
@@ -157,36 +198,39 @@ class _ToolRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 56),
-          child: Row(
-            children: [
-              Container(width: 3, height: 18, color: tick),
-              const SizedBox(width: 14),
-              Text(index,
-                  style: GoogleFonts.poppins(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 1.2,
-                      color: AppThemeColors.textTertiary(context))),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(label,
-                    softWrap: true,
-                    style: GoogleFonts.poppins(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                        color: AppThemeColors.text(context))),
-              ),
-              Icon(Icons.arrow_forward_ios_rounded,
-                  size: 14, color: AppThemeColors.textTertiary(context)),
-            ],
+    return AppSurface(
+      showShadow: true,
+      borderRadius: 20,
+      padding: const EdgeInsets.all(16),
+      onTap: onTap,
+      child: Row(
+        children: [
+          Container(
+            width: 38,
+            height: 38,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: tick.withValues(alpha: 0.14),
+              shape: BoxShape.circle,
+            ),
+            child: Text(index,
+                style: GoogleFonts.poppins(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w800,
+                    color: tick)),
           ),
-        ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Text(label,
+                softWrap: true,
+                style: GoogleFonts.poppins(
+                    fontSize: 15.5,
+                    fontWeight: FontWeight.w700,
+                    color: AppThemeColors.text(context))),
+          ),
+          Icon(Icons.arrow_forward_ios_rounded,
+              size: 15, color: AppThemeColors.textTertiary(context)),
+        ],
       ),
     );
   }
@@ -199,11 +243,11 @@ class _Eyebrow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(title.toUpperCase(),
+    return Text(title,
         style: GoogleFonts.poppins(
-            fontSize: 11,
+            fontSize: 19,
             fontWeight: FontWeight.w700,
-            letterSpacing: 1.2,
-            color: AppThemeColors.textTertiary(context)));
+            letterSpacing: -0.4,
+            color: AppThemeColors.text(context)));
   }
 }

@@ -131,33 +131,50 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
         padding: const EdgeInsets.only(bottom: AppLayout.md),
         child: Row(
           children: [
-            Text(index,
-                style: GoogleFonts.jetBrainsMono(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 2,
-                    color: AppColors.primary)),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(title.toUpperCase(),
-                  softWrap: true,
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: AppColors.primary.withValues(alpha: 0.10),
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: Text(index,
                   style: GoogleFonts.poppins(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
-                      letterSpacing: 1.6,
-                      color: AppThemeColors.textTertiary(context))),
+                      color: AppColors.primary)),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(title,
+                  softWrap: true,
+                  style: GoogleFonts.poppins(
+                      fontSize: 19,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: -0.4,
+                      color: AppThemeColors.text(context))),
             ),
             if (trailing != null) trailing,
           ],
         ),
       );
 
-  Widget _addButton(String tooltip, VoidCallback onTap) => IconButton(
-        tooltip: tooltip,
-        constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-        icon: const Icon(Icons.add_rounded,
-            size: 22, color: AppColors.primary),
-        onPressed: onTap,
+  Widget _addButton(String tooltip, VoidCallback onTap) => Tooltip(
+        message: tooltip,
+        child: GestureDetector(
+          onTap: onTap,
+          child: Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: AppColors.primary.withValues(alpha: 0.10),
+              shape: BoxShape.circle,
+              border: Border.all(
+                  color: AppColors.primary.withValues(alpha: 0.25), width: 1),
+            ),
+            child: const Icon(Icons.add_rounded,
+                size: 21, color: AppColors.primary),
+          ),
+        ),
       );
 
   Widget _hairline() => Divider(
@@ -243,7 +260,7 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
             textBaseline: TextBaseline.alphabetic,
             children: [
               Text('$days',
-                  style: GoogleFonts.plusJakartaSans(
+                  style: GoogleFonts.poppins(
                       fontSize: 44,
                       fontWeight: FontWeight.w800,
                       letterSpacing: -1.5,
@@ -317,10 +334,38 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 12),
+          child: Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: AppThemeColors.card(context),
+              shape: BoxShape.circle,
+              border:
+                  Border.all(color: AppThemeColors.border(context), width: 1),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.05),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: IconButton(
+              onPressed: () => Navigator.pop(context),
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+              icon: Icon(Icons.arrow_back_ios_new_rounded,
+                  size: 17, color: AppThemeColors.text(context)),
+            ),
+          ),
+        ),
         title: Text('Academics',
             style: GoogleFonts.poppins(
-                fontSize: 20,
-                fontWeight: FontWeight.w700,
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.5,
                 color: AppThemeColors.text(context))),
       ),
       body: SafeArea(
@@ -336,7 +381,17 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
                   color: _blockColor(context),
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(24),
+                  border: Border.all(
+                      color: AppThemeColors.border(context), width: 1),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(
+                          alpha: AppThemeColors.isDark(context) ? 0.22 : 0.045),
+                      blurRadius: 18,
+                      offset: const Offset(0, 7),
+                    ),
+                  ],
                 ),
                 child: exams.isEmpty
                     ? Column(
@@ -433,47 +488,48 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
                         color: AppThemeColors.textSecondary(context)))
               else ...[
                 for (var i = 0; i < subjects.length; i++) ...[
-                  if (i > 0) _hairline(),
-                  InkWell(
+                  AppSurface(
+                    showShadow: true,
+                    borderRadius: 20,
+                    padding: const EdgeInsets.all(14),
+                    margin: const EdgeInsets.only(bottom: 12),
                     onTap: () => _cycleGrade(i),
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(minHeight: 56),
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: Row(
-                          children: [
-                            SizedBox(
-                              width: 52,
-                              child: Text(
-                                  (subjects[i]['grade'] ?? 'F') as String,
-                                  style: GoogleFonts.plusJakartaSans(
-                                      fontSize: 24,
-                                      fontWeight: FontWeight.w800,
-                                      letterSpacing: -0.5,
-                                      height: 1.0,
-                                      color: (subjects[i]['grade'] ?? 'F')
-                                                  as String ==
-                                              'F'
-                                          ? AppColors.danger
-                                          : AppThemeColors.text(context))),
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Text(subjects[i]['name'] as String,
-                                  softWrap: true,
-                                  style: GoogleFonts.poppins(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w600,
-                                      color:
-                                          AppThemeColors.text(context))),
-                            ),
-                            Icon(Icons.repeat_rounded,
-                                size: 16,
-                                color:
-                                    AppThemeColors.textTertiary(context)),
-                          ],
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 46,
+                          height: 46,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: ((subjects[i]['grade'] ?? 'F') as String == 'F'
+                                    ? AppColors.danger
+                                    : AppColors.primary)
+                                .withValues(alpha: 0.12),
+                            shape: BoxShape.circle,
+                          ),
+                          child: Text(
+                              (subjects[i]['grade'] ?? 'F') as String,
+                              style: GoogleFonts.poppins(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w800,
+                                  height: 1.0,
+                                  color: (subjects[i]['grade'] ?? 'F') as String == 'F'
+                                      ? AppColors.danger
+                                      : AppColors.primary)),
                         ),
-                      ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Text(subjects[i]['name'] as String,
+                              softWrap: true,
+                              style: GoogleFonts.poppins(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppThemeColors.text(context))),
+                        ),
+                        Icon(Icons.repeat_rounded,
+                            size: 17,
+                            color: AppThemeColors.textTertiary(context)),
+                      ],
                     ),
                   ).animate(delay: (60.ms * i)).fadeIn(duration: 320.ms).slideY(
                         begin: 0.12,
@@ -504,8 +560,16 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
                     alignment: Alignment.centerLeft,
                     child: Row(
                       children: [
-                        const Icon(Icons.add_circle_outline_rounded,
-                            size: 22, color: AppColors.primary),
+                        Container(
+                          width: 34,
+                          height: 34,
+                          decoration: BoxDecoration(
+                            color: AppColors.primary.withValues(alpha: 0.10),
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(Icons.add_rounded,
+                              size: 19, color: AppColors.primary),
+                        ),
                         const SizedBox(width: 12),
                         Text('Add subject',
                             style: GoogleFonts.poppins(
@@ -532,40 +596,52 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
                             AppThemeColors.textSecondary(context)))
               else
                 for (var i = 0; i < studyQuests.length; i++) ...[
-                  if (i > 0) _hairline(),
-                  InkWell(
+                  AppSurface(
+                    showShadow: true,
+                    borderRadius: 20,
+                    padding: const EdgeInsets.all(14),
+                    margin: const EdgeInsets.only(bottom: 12),
                     onTap: () async {
                       await app.completeQuest(studyQuests[i]);
                     },
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(minHeight: 56),
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: Row(
-                          children: [
-                            Icon(Icons.radio_button_unchecked_rounded,
-                                size: 24,
-                                color: AppThemeColors.textTertiary(
-                                    context)),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Text(
-                                  studyQuests[i]['title'] as String,
-                                  softWrap: true,
-                                  style: GoogleFonts.poppins(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w600,
-                                      color: AppThemeColors.text(
-                                          context))),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 34,
+                          height: 34,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: AppThemeColors.textTertiary(context)
+                                  .withValues(alpha: 0.55),
+                              width: 1.8,
                             ),
-                            Text('+${studyQuests[i]['xp']} xp',
-                                style: GoogleFonts.poppins(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w700,
-                                    color: AppColors.accent)),
-                          ],
+                          ),
                         ),
-                      ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(studyQuests[i]['title'] as String,
+                              softWrap: true,
+                              style: GoogleFonts.poppins(
+                                  fontSize: 14.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppThemeColors.text(context))),
+                        ),
+                        const SizedBox(width: 10),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 5),
+                          decoration: BoxDecoration(
+                            color: AppColors.accent.withValues(alpha: 0.12),
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: Text('+${studyQuests[i]['xp']} XP',
+                              style: GoogleFonts.poppins(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.accent)),
+                        ),
+                      ],
                     ),
                   ),
                 ],
@@ -578,8 +654,16 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
                     alignment: Alignment.centerLeft,
                     child: Row(
                       children: [
-                        const Icon(Icons.add_circle_outline_rounded,
-                            size: 22, color: AppColors.primary),
+                        Container(
+                          width: 34,
+                          height: 34,
+                          decoration: BoxDecoration(
+                            color: AppColors.primary.withValues(alpha: 0.10),
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(Icons.add_rounded,
+                              size: 19, color: AppColors.primary),
+                        ),
                         const SizedBox(width: 12),
                         Text('Add study quest',
                             style: GoogleFonts.poppins(
