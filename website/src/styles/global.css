@@ -237,6 +237,17 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; letter-spacing
   text-transform: uppercase;
 }
 
+/* Today section: editorial screenshot card (not a device frame) */
+.today-shot { margin: 0 auto; max-width: 360px; }
+.today-shot img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+}
+
 /* ---------- Spec strip ---------- */
 .spec-strip {
   display: grid;
