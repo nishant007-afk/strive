@@ -76,6 +76,74 @@ async function sendEmail(env, to, subject, text, html) {
   }
 }
 
+// Short numeric codes (8 digits) for email verification and password
+// reset: easy to read/type, stored only as SHA-256 hashes.
+function generateCode() {
+  return String(10000000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 90000000));
+}
+
+async function issueVerificationCode(env, userId) {
+  const code = generateCode();
+  const codeHash = await sha256Hex(code);
+  await env.DB.prepare('DELETE FROM verification_codes WHERE user_id = ?').bind(userId).run();
+  await env.DB.prepare(
+    'INSERT INTO verification_codes (user_id, code_hash, expires_at) VALUES (?, ?, ?)')
+    .bind(userId, codeHash, Date.now() + 5 * 60 * 1000).run();
+  return code;
+}
+
+async function sendVerificationEmail(env, email, code) {
+  const displayToken = `${code.slice(0, 4)} ${code.slice(4)}`;
+  return sendEmail(
+    env,
+    email,
+    'Verify your Strive email',
+    `Welcome to Strive
+
+Enter this verification code in the Strive app to finish creating your account.
+
+Your code is: ${displayToken}
+
+This code expires in 5 minutes and can only be used once.
+
+Didn't create a Strive account? You can safely ignore this email.
+
+Strive · Automated security notification. Please do not reply to this email.`,
+    `<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background:#F8FAFC;font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">Your Strive verification code is ${displayToken}. Valid for 5 minutes.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F8FAFC;padding:40px 16px;">
+<tr><td align="center">
+<table role="presentation" width="480" cellpadding="0" cellspacing="0" style="width:100%;max-width:480px;">
+<tr><td style="padding:0 4px 16px 4px;">
+<table role="presentation" cellpadding="0" cellspacing="0"><tr>
+<td style="width:28px;height:28px;"><img src="https://nishant007-afk.github.io/strive/logo-128.png" width="28" height="28" alt="Strive" style="display:block;border-radius:8px;border:0;"></td>
+<td style="padding-left:9px;color:#0F172A;font-size:13px;font-weight:700;letter-spacing:0.08em;">STRIVE</td>
+</tr></table>
+</td></tr>
+<tr><td style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;padding:36px 32px;">
+<h1 style="margin:0;font-size:22px;font-weight:700;letter-spacing:-0.02em;color:#0F172A;">Verify your email</h1>
+<p style="margin:14px 0 24px 0;font-size:15px;line-height:1.6;color:#475569;">Welcome to Strive. Enter this verification code in the app to finish creating your account.</p>
+<div style="background:#F1F5F9;border:1px solid #CBD5E1;border-radius:12px;padding:20px 24px;text-align:center;">
+<div style="font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;font-size:28px;font-weight:700;letter-spacing:0.18em;color:#0F172A;-webkit-user-select:all;user-select:all;">${displayToken}</div>
+</div>
+<p style="margin:16px 0 0 0;font-size:13px;line-height:1.55;color:#64748B;text-align:center;">This code expires in <strong style="color:#0F172A;">5 minutes</strong> and can only be used once.</p>
+<div style="border-top:1px solid #F1F5F9;margin-top:24px;padding-top:18px;">
+<p style="margin:0;font-size:13px;line-height:1.55;color:#64748B;">Didn't create a Strive account? You can safely ignore this email.</p>
+</div>
+</td></tr>
+<tr><td style="padding:18px 8px 0 8px;text-align:center;">
+<p style="margin:0;font-size:12px;line-height:1.6;color:#94A3B8;">Strive &middot; Automated security notification. Please do not reply to this email.</p>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>`);
+}
+
 async function signJwt(payload, secret) {
   const h = btoa(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).replace(/=+$/, '');
   const p = btoa(JSON.stringify(payload)).replace(/=+$/, '');
@@ -306,34 +374,88 @@ export default {
         const hash = await pbkdf2(String(password), salt);
         const id = crypto.randomUUID();
         try {
-          await env.DB.prepare('INSERT INTO users (id, email, pw_hash) VALUES (?, ?, ?)')
+          await env.DB.prepare('INSERT INTO users (id, email, pw_hash, email_verified) VALUES (?, ?, ?, 0)')
             .bind(id, normEmail, `100000$${salt}$${hash}`).run();
         } catch (e) {
           if (/unique|duplicate/i.test(String(e.message))) return json({ error: 'exists' }, 409);
           throw e;
         }
-        const token = await signJwt(
-          { uid: id, email: normEmail, exp: Math.floor(Date.now() / 1000) + 2592000 }, env.JWT_SECRET);
-        return json({ token, uid: id });
+        // No session until the email code is verified (see /auth/verify).
+        const code = await issueVerificationCode(env, id);
+        await sendVerificationEmail(env, normEmail, code);
+        const payload = { verification_required: true, email: normEmail };
+        if (env.RESET_DEV_ECHO === 'true') payload.dev_code = code;
+        return json(payload);
       }
 
       if (request.method === 'POST' && url.pathname === '/auth/login') {
         const { email, password } = await request.json();
-        const { results: rows } = await env.DB.prepare('SELECT id, pw_hash FROM users WHERE email = ?')
-          .bind(String(email || '').trim().toLowerCase()).all();
+        const normEmail = String(email || '').trim().toLowerCase();
+        const { results: rows } = await env.DB.prepare('SELECT id, pw_hash, email_verified FROM users WHERE email = ?')
+          .bind(normEmail).all();
         if (!rows.length) return json({ error: 'invalid' }, 401);
         const [iters, salt, hash] = rows[0].pw_hash.split('$');
         const check = await pbkdf2(String(password || ''), salt);
         if (check !== hash) return json({ error: 'invalid' }, 401);
+        if (rows[0].email_verified === 0) {
+          return json({ error: 'unverified', verification_required: true, email: normEmail }, 403);
+        }
         const token = await signJwt(
-          { uid: rows[0].id, email: String(email).trim().toLowerCase(), exp: Math.floor(Date.now() / 1000) + 2592000 }, env.JWT_SECRET);
+          { uid: rows[0].id, email: normEmail, exp: Math.floor(Date.now() / 1000) + 2592000 }, env.JWT_SECRET);
         return json({ token, uid: rows[0].id });
+      }
+
+      // Email verification: resend a fresh code for an unverified account.
+      // Generic ok response so it cannot enumerate accounts.
+      if (request.method === 'POST' && url.pathname === '/auth/verify/request') {
+        let body = {};
+        try { body = await request.json(); } catch (_) {}
+        const normEmail = String(body.email || '').trim().toLowerCase();
+        const { results: rows } = normEmail
+          ? await env.DB.prepare('SELECT id, email_verified FROM users WHERE email = ?').bind(normEmail).all()
+          : { results: [] };
+        if (rows.length && rows[0].email_verified === 0) {
+          const code = await issueVerificationCode(env, rows[0].id);
+          await sendVerificationEmail(env, normEmail, code);
+          if (env.RESET_DEV_ECHO === 'true') return json({ ok: true, dev_code: code });
+        }
+        return json({ ok: true });
+      }
+
+      // Email verification: exchange the emailed code for a session.
+      if (request.method === 'POST' && url.pathname === '/auth/verify') {
+        let body = {};
+        try { body = await request.json(); } catch (_) {}
+        const normEmail = String(body.email || '').trim().toLowerCase();
+        const code = String(body.code || '').replace(/[\s-]/g, '');
+        if (!normEmail || !code) return json({ error: 'invalid_code' }, 401);
+        const { results: rows } = await env.DB.prepare('SELECT id, email_verified FROM users WHERE email = ?')
+          .bind(normEmail).all();
+        if (!rows.length) return json({ error: 'invalid_code' }, 401);
+        const userId = rows[0].id;
+        if (rows[0].email_verified === 1) {
+          const token = await signJwt(
+            { uid: userId, email: normEmail, exp: Math.floor(Date.now() / 1000) + 2592000 }, env.JWT_SECRET);
+          return json({ token, uid: userId });
+        }
+        const codeHash = await sha256Hex(code);
+        const { results: codes } = await env.DB.prepare(
+          'SELECT expires_at FROM verification_codes WHERE user_id = ? AND code_hash = ?')
+          .bind(userId, codeHash).all();
+        if (!codes.length || codes[0].expires_at < Date.now()) {
+          return json({ error: 'invalid_code' }, 401);
+        }
+        await env.DB.prepare('UPDATE users SET email_verified = 1 WHERE id = ?').bind(userId).run();
+        await env.DB.prepare('DELETE FROM verification_codes WHERE user_id = ?').bind(userId).run();
+        const token = await signJwt(
+          { uid: userId, email: normEmail, exp: Math.floor(Date.now() / 1000) + 2592000 }, env.JWT_SECRET);
+        return json({ token, uid: userId });
       }
 
       // Password reset, step 1: issue a single-use token for an existing
       // account. Always responds { ok: true } so the endpoint cannot be
       // used to enumerate registered emails. Only the token hash is
-      // stored (30 minute expiry). The plaintext token is echoed in the
+      // stored (5 minute expiry). The plaintext token is echoed in the
       // response ONLY when RESET_DEV_ECHO=true (local/dev affordance for
       // tests while email delivery is wired up); never enable in prod.
       if (request.method === 'POST' && url.pathname === '/auth/forgot') {
@@ -347,11 +469,11 @@ export default {
           const userId = rows[0].id;
           // Short numeric code (8 digits) instead of a long token: easy
           // to read/type from email, still stored only as a SHA-256 hash,
-          // single-use, 30-minute expiry, behind the /auth/* IP limiter.
-          const token = String(10000000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 90000000));
+          // single-use, 5-minute expiry, behind the /auth/* IP limiter.
+          const token = generateCode();
           const displayToken = `${token.slice(0, 4)} ${token.slice(4)}`;
           const tokenHash = await sha256Hex(token);
-          const expiresAt = Date.now() + 30 * 60 * 1000;
+          const expiresAt = Date.now() + 5 * 60 * 1000;
           await env.DB.prepare('DELETE FROM reset_tokens WHERE user_id = ?').bind(userId).run();
           await env.DB.prepare(
             'INSERT INTO reset_tokens (user_id, token_hash, expires_at) VALUES (?, ?, ?)')
@@ -379,7 +501,7 @@ Enter this verification code in the Strive app under Forgot password to choose a
 
 Your code is: ${displayToken}
 
-This code expires in 30 minutes and can only be used once.
+This code expires in 5 minutes and can only be used once.
 
 Didn't request this? You can safely ignore this email—your password won't change.
 
@@ -388,7 +510,7 @@ Strive · Automated security notification. Please do not reply to this email.`,
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body style="margin:0;padding:0;background:#F8FAFC;font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
-<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">Your Strive password reset code is ${displayToken}. Valid for 30 minutes.</div>
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">Your Strive password reset code is ${displayToken}. Valid for 5 minutes.</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F8FAFC;padding:40px 16px;">
 <tr><td align="center">
 <table role="presentation" width="480" cellpadding="0" cellspacing="0" style="width:100%;max-width:480px;">
@@ -404,7 +526,7 @@ Strive · Automated security notification. Please do not reply to this email.`,
 <div style="background:#F1F5F9;border:1px solid #CBD5E1;border-radius:12px;padding:20px 24px;text-align:center;">
 <div style="font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;font-size:28px;font-weight:700;letter-spacing:0.18em;color:#0F172A;-webkit-user-select:all;user-select:all;">${displayToken}</div>
 </div>
-<p style="margin:16px 0 0 0;font-size:13px;line-height:1.55;color:#64748B;text-align:center;">This code expires in <strong style="color:#0F172A;">30 minutes</strong> and can only be used once.</p>
+<p style="margin:16px 0 0 0;font-size:13px;line-height:1.55;color:#64748B;text-align:center;">This code expires in <strong style="color:#0F172A;">5 minutes</strong> and can only be used once.</p>
 <div style="border-top:1px solid #F1F5F9;margin-top:24px;padding-top:18px;">
 <p style="margin:0;font-size:13px;line-height:1.55;color:#64748B;">Didn't request this? You can safely ignore this email&mdash;your password won't change.</p>
 </div>

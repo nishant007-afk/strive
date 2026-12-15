@@ -45,8 +45,26 @@ let token = null;
 
 try {
   const signup = await req('POST', '/auth/signup', { email, password: pw1 });
-  check('signup 200 with token', signup.status === 200 && !!signup.data?.token, JSON.stringify(signup));
-  token = signup.data?.token || null;
+  check('signup 200 verification_required, no token yet',
+    signup.status === 200 && signup.data?.verification_required === true && !signup.data?.token,
+    JSON.stringify(signup));
+  const verifyCode = signup.data?.dev_code;
+  check('signup echoes dev_code when RESET_DEV_ECHO=true',
+    typeof verifyCode === 'string' && /^\d{8}$/.test(verifyCode),
+    'deploy with: npx wrangler deploy --var RESET_DEV_ECHO:true');
+
+  const earlyLogin = await req('POST', '/auth/login', { email, password: pw1 });
+  check('login before verification 403 unverified',
+    earlyLogin.status === 403 && earlyLogin.data?.error === 'unverified');
+
+  const badVerify = await req('POST', '/auth/verify', { email, code: '00000000' });
+  check('verify with wrong code 401 invalid_code',
+    badVerify.status === 401 && badVerify.data?.error === 'invalid_code');
+
+  const verify = await req('POST', '/auth/verify', { email, code: verifyCode });
+  check('verify with correct code 200 with token',
+    verify.status === 200 && !!verify.data?.token, JSON.stringify(verify));
+  token = verify.data?.token || null;
 
   const badLogin = await req('POST', '/auth/login', { email, password: 'wrong-password' });
   check('login with wrong password 401', badLogin.status === 401);

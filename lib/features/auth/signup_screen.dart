@@ -25,6 +25,7 @@ class _SignupScreenState extends State<SignupScreen> {
   bool _showPassword = false;
   bool _resetMode = false;
   bool _resetSent = false;
+  bool _verifyMode = false;
   String? _error;
   String? _info;
   final TextEditingController _emailController = TextEditingController();
@@ -77,6 +78,8 @@ class _SignupScreenState extends State<SignupScreen> {
         'exists' => 'Account already exists',
         'invalid' => 'Incorrect email or password',
         'invalid_token' => 'That code is invalid or has expired. Request a new one.',
+        'invalid_code' => 'Incorrect code. Check your email and try again.',
+        'unverified' => 'Enter the code we emailed you to finish signing in.',
         'network' => 'Cannot reach Strive servers. Check your internet.',
         'slow_down' => 'Too many attempts. Try again in a minute.',
         _ => 'Something went wrong. Please try again.',
@@ -149,7 +152,88 @@ class _SignupScreenState extends State<SignupScreen> {
     });
   }
 
+  Future<void> _submitVerify() async {
+    if (_busy) return;
+    setState(() {
+      _error = null;
+      _info = null;
+    });
+    final email = _emailController.text.trim();
+    final code = _tokenController.text.trim();
+    if (!email.contains('@') || email.length < 3) {
+      setState(() => _error = 'Enter a valid email address');
+      return;
+    }
+    if (code.replaceAll(RegExp(r'[\s-]'), '').length != 8) {
+      setState(() => _error = 'Enter the 8-digit verification code');
+      return;
+    }
+    setState(() => _busy = true);
+    String? error;
+    try {
+      error = await AuthService.verifyEmail(email, code);
+    } catch (_) {
+      error = 'server';
+    }
+    if (!mounted) return;
+    if (error != null) {
+      setState(() {
+        _busy = false;
+        _error = _errorText(error);
+      });
+      return;
+    }
+    try {
+      await AuthService.setCurrent(email);
+    } catch (_) {}
+    if (!mounted) return;
+    await context.read<AppState>().setAuthEmail(email);
+    if (!mounted) return;
+    try {
+      await context.read<AppState>().switchToAuthedUser();
+    } catch (_) {}
+    if (!mounted) return;
+    final profileComplete = context.read<AppState>().isOnboardingComplete;
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(
+        builder: (_) => _isSignUp || !profileComplete
+            ? const OnboardingScreen()
+            : const HomeScreen(),
+      ),
+      (route) => false,
+    );
+  }
+
+  Future<void> _resendVerification() async {
+    if (_busy) return;
+    final email = _emailController.text.trim();
+    if (!email.contains('@') || email.length < 3) {
+      setState(() => _error = 'Enter a valid email address');
+      return;
+    }
+    setState(() {
+      _busy = true;
+      _error = null;
+      _info = null;
+    });
+    final error = await AuthService.requestVerification(email);
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      if (error != null) {
+        _error = _errorText(error);
+      } else {
+        _info = 'New code sent. It expires in 5 minutes.';
+      }
+    });
+  }
+
   Future<void> _submit() async {
+    if (_verifyMode) {
+      await _submitVerify();
+      return;
+    }
     if (_resetMode) {
       await _submitReset();
       return;
@@ -176,6 +260,15 @@ class _SignupScreenState extends State<SignupScreen> {
       error = 'server';
     }
     if (!mounted) return;
+    if (error == 'verification_required') {
+      setState(() {
+        _busy = false;
+        _verifyMode = true;
+        _error = null;
+        _info = 'We emailed you a verification code. Enter it below.';
+      });
+      return;
+    }
     if (error != null) {
       setState(() {
         _busy = false;
@@ -231,11 +324,13 @@ class _SignupScreenState extends State<SignupScreen> {
                             const StriveLogo(size: 56, borderRadius: 16),
                             const SizedBox(height: AppLayout.xxl),
                             Text(
-                              _resetMode
-                                  ? 'RESET\nPASSWORD.'
-                                  : _isSignUp
-                                      ? 'LEVEL UP\nYOUR LIFE.'
-                                      : 'WELCOME\nBACK.',
+                              _verifyMode
+                                  ? 'VERIFY\nEMAIL.'
+                                  : _resetMode
+                                      ? 'RESET\nPASSWORD.'
+                                      : _isSignUp
+                                          ? 'LEVEL UP\nYOUR LIFE.'
+                                          : 'WELCOME\nBACK.',
                               softWrap: true,
                               style: GoogleFonts.poppins(
                                 fontSize: 32,
@@ -252,9 +347,11 @@ class _SignupScreenState extends State<SignupScreen> {
                                 ),
                             const SizedBox(height: 14),
                             Text(
-                              _resetMode
-                                  ? 'We issue a one-time code to reset your password.'
-                                  : 'Your data stays on this device.',
+                              _verifyMode
+                                  ? 'Enter the code we sent to your email.'
+                                  : _resetMode
+                                      ? 'We issue a one-time code to reset your password.'
+                                      : 'Your data stays on this device.',
                               softWrap: true,
                               style: GoogleFonts.poppins(
                                 fontSize: 14,
@@ -282,9 +379,10 @@ class _SignupScreenState extends State<SignupScreen> {
                                     _decoration(context, 'Email'),
                               ),
                             ),
-                            if (_resetMode) ...[
+                            if (_resetMode || _verifyMode) ...[
                               const SizedBox(height: 18),
-                              _microLabel(context, 'RESET CODE'),
+                              _microLabel(context,
+                                  _verifyMode ? 'VERIFICATION CODE' : 'RESET CODE'),
                               const SizedBox(height: 6),
                               SizedBox(
                                 height: 56,
@@ -294,15 +392,20 @@ class _SignupScreenState extends State<SignupScreen> {
                                   textInputAction: TextInputAction.next,
                                   style: GoogleFonts.poppins(
                                       color: AppThemeColors.text(context)),
-                                  decoration:
-                                      _decoration(context, 'Reset code'),
+                                  decoration: _decoration(
+                                      context,
+                                      _verifyMode
+                                          ? 'Verification code'
+                                          : 'Reset code'),
                                 ),
                               ),
                             ],
                             const SizedBox(height: 18),
-                            _microLabel(context,
-                                _resetMode ? 'NEW PASSWORD' : 'PASSWORD'),
+                            if (!_verifyMode)
+                              _microLabel(context,
+                                  _resetMode ? 'NEW PASSWORD' : 'PASSWORD'),
                             const SizedBox(height: 6),
+                            if (!_verifyMode)
                             SizedBox(
                               height: 56,
                               child: TextField(
@@ -376,13 +479,15 @@ class _SignupScreenState extends State<SignupScreen> {
                                             color: Colors.white,
                                             strokeWidth: 2))
                                     : Text(
-                                        _resetMode
-                                            ? (_resetSent
-                                                ? 'Reset password'
-                                                : 'Send reset code')
-                                            : _isSignUp
-                                                ? 'Continue'
-                                                : 'Sign in',
+                                        _verifyMode
+                                            ? 'Verify email'
+                                            : _resetMode
+                                                ? (_resetSent
+                                                    ? 'Reset password'
+                                                    : 'Send reset code')
+                                                : _isSignUp
+                                                    ? 'Continue'
+                                                    : 'Sign in',
                                         style: GoogleFonts.poppins(
                                           fontSize: 15.5,
                                           fontWeight: FontWeight.w700,
@@ -392,7 +497,7 @@ class _SignupScreenState extends State<SignupScreen> {
                                       ),
                               ),
                             ),
-                            if (!_isSignUp && !_resetMode)
+                            if (!_isSignUp && !_resetMode && !_verifyMode)
                               Align(
                                 alignment: Alignment.centerRight,
                                 child: TextButton(
@@ -414,16 +519,33 @@ class _SignupScreenState extends State<SignupScreen> {
                                   ),
                                 ),
                               ),
+                            if (_verifyMode)
+                              Align(
+                                alignment: Alignment.center,
+                                child: TextButton(
+                                  onPressed: _busy ? null : _resendVerification,
+                                  child: Text(
+                                    'Resend code',
+                                    style: GoogleFonts.poppins(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.primary,
+                                    ),
+                                  ),
+                                ),
+                              ),
                             const SizedBox(height: AppLayout.md),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Text(
-                                  _resetMode
-                                      ? 'Remembered it?'
-                                      : _isSignUp
-                                          ? 'Already have an account?'
-                                          : 'New to Strive?',
+                                  _verifyMode
+                                      ? 'Wrong email?'
+                                      : _resetMode
+                                          ? 'Remembered it?'
+                                          : _isSignUp
+                                              ? 'Already have an account?'
+                                              : 'New to Strive?',
                                   softWrap: true,
                                   style: GoogleFonts.poppins(
                                     fontSize: 14,
@@ -436,7 +558,10 @@ class _SignupScreenState extends State<SignupScreen> {
                                       ? null
                                       : () {
                                           setState(() {
-                                            if (_resetMode) {
+                                            if (_verifyMode) {
+                                              _verifyMode = false;
+                                              _info = null;
+                                            } else if (_resetMode) {
                                               _resetMode = false;
                                               _resetSent = false;
                                               _info = null;
@@ -447,11 +572,13 @@ class _SignupScreenState extends State<SignupScreen> {
                                           });
                                         },
                                   child: Text(
-                                    _resetMode
-                                        ? 'Back to sign in'
-                                        : _isSignUp
-                                            ? 'Sign in'
-                                            : 'Sign up',
+                                    _verifyMode
+                                        ? 'Back'
+                                        : _resetMode
+                                            ? 'Back to sign in'
+                                            : _isSignUp
+                                                ? 'Sign in'
+                                                : 'Sign up',
                                     style: GoogleFonts.poppins(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w600,

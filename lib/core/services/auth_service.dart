@@ -115,23 +115,50 @@ class AuthService {
     if (box.containsKey(_authUidKey)) await box.delete(_authUidKey);
   }
 
-  /// error codes: 'exists', 'network', 'server'
+  /// error codes: 'exists', 'verification_required', 'network', 'server'.
+  /// New accounts are not signed in until the emailed code is verified.
   static Future<String?> signUp(String email, String password) async {
     final (status, res) =
         await _postDetailed('/auth/signup', {'email': email.trim(), 'password': password});
     if (status == -1) return 'network';
     if (status != 200) return status == 409 ? 'exists' : 'server';
+    if (res?['verification_required'] == true) return 'verification_required';
     if (res != null) await _persistSession(res, email);
     return null;
   }
 
-  /// error codes: 'invalid', 'network', 'server'
+  /// error codes: 'invalid', 'verification_required', 'network', 'server'
   static Future<String?> signIn(String email, String password) async {
     final (status, res) =
         await _postDetailed('/auth/login', {'email': email.trim(), 'password': password});
     if (status == -1) return 'network';
+    if (status == 403) return 'verification_required';
     if (status != 200) return status == 401 ? 'invalid' : 'server';
     if (res != null) await _persistSession(res, email);
+    return null;
+  }
+
+  /// Exchanges the emailed verification code for a session.
+  /// error codes: 'invalid_code', 'network', 'server'
+  static Future<String?> verifyEmail(String email, String code) async {
+    final (status, res) = await _postDetailed('/auth/verify', {
+      'email': email.trim().toLowerCase(),
+      'code': code.replaceAll(RegExp(r'[\s-]'), ''),
+    });
+    if (status == -1) return 'network';
+    if (status == 401) return 'invalid_code';
+    if (status != 200) return 'server';
+    if (res != null) await _persistSession(res, email);
+    return null;
+  }
+
+  /// Asks the server to email a fresh verification code (generic response).
+  /// error codes: 'network', 'server'
+  static Future<String?> requestVerification(String email) async {
+    final (status, _) = await _postDetailed(
+        '/auth/verify/request', {'email': email.trim().toLowerCase()});
+    if (status == -1) return 'network';
+    if (status != 200) return 'server';
     return null;
   }
 
