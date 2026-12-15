@@ -33,45 +33,90 @@ class _SignupScreenState extends State<SignupScreen> {
   final TextEditingController _tokenController = TextEditingController();
 
   @override
+  void initState() {
+    super.initState();
+    _emailController.addListener(_onFormChanged);
+    _passwordController.addListener(_onFormChanged);
+    _tokenController.addListener(_onFormChanged);
+  }
+
+  void _onFormChanged() {
+    if (mounted) setState(() {});
+  }
+
+  @override
   void dispose() {
+    _emailController.removeListener(_onFormChanged);
+    _passwordController.removeListener(_onFormChanged);
+    _tokenController.removeListener(_onFormChanged);
     _emailController.dispose();
     _passwordController.dispose();
     _tokenController.dispose();
     super.dispose();
   }
 
-  InputDecoration _decoration(BuildContext context, String hint) {
+  bool get _formValid {
+    final email = _emailController.text.trim();
+    final emailOk = email.contains('@') && email.length >= 3;
+    if (_verifyMode) {
+      return emailOk &&
+          _tokenController.text.replaceAll(RegExp(r'[\s-]'), '').length == 8;
+    }
+    if (_resetMode) {
+      if (!_resetSent) return emailOk;
+      return emailOk &&
+          _tokenController.text.trim().isNotEmpty &&
+          _passwordController.text.length >= 6;
+    }
+    return emailOk && _passwordController.text.length >= 6;
+  }
+
+  // Pill input shell (DailyFlutterUI-style): white/card surface, large
+  // radius, soft shadow, icon-in-field. The decoration itself is borderless.
+  InputDecoration _decoration(BuildContext context, String hint,
+      {IconData? prefixIcon, Widget? suffixIcon}) {
+    Widget? prefix;
+    if (prefixIcon != null) {
+      prefix = Padding(
+        padding: const EdgeInsets.only(left: 18, right: 4),
+        child: Icon(prefixIcon,
+            size: 20, color: AppThemeColors.textTertiary(context)),
+      );
+    }
     return InputDecoration(
       hintText: hint,
-      filled: true,
-      fillColor: AppThemeColors.card(context),
+      filled: false,
+      prefixIcon: prefix,
+      prefixIconConstraints:
+          const BoxConstraints(minWidth: 44, minHeight: 44),
+      suffixIcon: suffixIcon,
       contentPadding:
-          const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
-        borderSide: BorderSide(color: AppThemeColors.border(context)),
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
-        borderSide: BorderSide(color: AppThemeColors.border(context)),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(color: AppColors.primary, width: 2),
-      ),
-      hintStyle:
-          GoogleFonts.poppins(color: AppThemeColors.textTertiary(context)),
+          const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+      border: InputBorder.none,
+      enabledBorder: InputBorder.none,
+      focusedBorder: InputBorder.none,
+      hintStyle: GoogleFonts.poppins(
+          fontSize: 15, color: AppThemeColors.textTertiary(context)),
     );
   }
 
-  Widget _microLabel(BuildContext context, String text) {
-    return Text(text,
-        softWrap: true,
-        style: GoogleFonts.poppins(
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 0.8,
-            color: AppThemeColors.textTertiary(context)));
+  Widget _pill(BuildContext context, Widget child) {
+    return Container(
+      decoration: BoxDecoration(
+        color: AppThemeColors.card(context),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: AppThemeColors.border(context), width: 1),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(
+                alpha: AppThemeColors.isDark(context) ? 0.18 : 0.05),
+            blurRadius: 18,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: child,
+    );
   }
 
   String _errorText(String? error) => switch (error) {
@@ -316,27 +361,36 @@ class _SignupScreenState extends State<SignupScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        // ── Top half: brand statement ──
+                        // ── Top half: centered brand statement ──
                         Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             const SizedBox(height: AppLayout.xl),
-                            const StriveLogo(size: 56, borderRadius: 16),
-                            const SizedBox(height: AppLayout.xxl),
+                            const StriveLogo(size: 64, borderRadius: 18)
+                                .animate()
+                                .fadeIn(duration: 450.ms)
+                                .slideY(
+                                  begin: 0.15,
+                                  end: 0,
+                                  duration: 450.ms,
+                                  curve: Curves.easeOutCubic,
+                                ),
+                            const SizedBox(height: 24),
                             Text(
                               _verifyMode
-                                  ? 'VERIFY\nEMAIL.'
+                                  ? 'Verify your email'
                                   : _resetMode
-                                      ? 'RESET\nPASSWORD.'
+                                      ? 'Reset password'
                                       : _isSignUp
-                                          ? 'LEVEL UP\nYOUR LIFE.'
-                                          : 'WELCOME\nBACK.',
+                                          ? 'Create your account'
+                                          : 'Welcome back',
+                              textAlign: TextAlign.center,
                               softWrap: true,
                               style: GoogleFonts.poppins(
-                                fontSize: 32,
+                                fontSize: 30,
                                 fontWeight: FontWeight.w800,
-                                letterSpacing: -1.2,
-                                height: 1.08,
+                                letterSpacing: -1.1,
+                                height: 1.12,
                                 color: AppThemeColors.text(context),
                               ),
                             ).animate().fadeIn(duration: 450.ms).slideY(
@@ -345,13 +399,16 @@ class _SignupScreenState extends State<SignupScreen> {
                                   duration: 450.ms,
                                   curve: Curves.easeOutCubic,
                                 ),
-                            const SizedBox(height: 14),
+                            const SizedBox(height: 10),
                             Text(
                               _verifyMode
                                   ? 'Enter the code we sent to your email.'
                                   : _resetMode
-                                      ? 'We issue a one-time code to reset your password.'
-                                      : 'Your data stays on this device.',
+                                      ? "We'll email you a one-time code."
+                                      : _isSignUp
+                                          ? 'Start your journey in under a minute.'
+                                          : 'Sign in to continue your journey.',
+                              textAlign: TextAlign.center,
                               softWrap: true,
                               style: GoogleFonts.poppins(
                                 fontSize: 14,
@@ -364,78 +421,83 @@ class _SignupScreenState extends State<SignupScreen> {
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            _microLabel(context, 'EMAIL'),
-                            const SizedBox(height: 6),
-                            SizedBox(
-                              height: 56,
-                              child: TextField(
+                            _pill(
+                              context,
+                              TextField(
                                 controller: _emailController,
                                 keyboardType: TextInputType.emailAddress,
                                 autocorrect: false,
                                 textInputAction: TextInputAction.next,
                                 style: GoogleFonts.poppins(
+                                    fontSize: 15,
                                     color: AppThemeColors.text(context)),
-                                decoration:
-                                    _decoration(context, 'Email'),
+                                decoration: _decoration(
+                                  context,
+                                  'Email address',
+                                  prefixIcon: Icons.alternate_email_rounded,
+                                ),
                               ),
                             ),
-                            if (_resetMode || _verifyMode) ...[
-                              const SizedBox(height: 18),
-                              _microLabel(context,
-                                  _verifyMode ? 'VERIFICATION CODE' : 'RESET CODE'),
-                              const SizedBox(height: 6),
-                              SizedBox(
-                                height: 56,
-                                child: TextField(
+                            if (_verifyMode || (_resetMode && _resetSent)) ...[
+                              const SizedBox(height: 14),
+                              _pill(
+                                context,
+                                TextField(
                                   controller: _tokenController,
                                   autocorrect: false,
+                                  enableSuggestions: false,
+                                  keyboardType: TextInputType.number,
                                   textInputAction: TextInputAction.next,
                                   style: GoogleFonts.poppins(
+                                      fontSize: 15,
+                                      letterSpacing: 2,
                                       color: AppThemeColors.text(context)),
                                   decoration: _decoration(
-                                      context,
-                                      _verifyMode
-                                          ? 'Verification code'
-                                          : 'Reset code'),
+                                    context,
+                                    _verifyMode
+                                        ? 'Verification code'
+                                        : 'Reset code',
+                                    prefixIcon: Icons.pin_outlined,
+                                  ),
                                 ),
                               ),
                             ],
-                            const SizedBox(height: 18),
-                            if (!_verifyMode)
-                              _microLabel(context,
-                                  _resetMode ? 'NEW PASSWORD' : 'PASSWORD'),
-                            const SizedBox(height: 6),
-                            if (!_verifyMode)
-                            SizedBox(
-                              height: 56,
-                              child: TextField(
-                                controller: _passwordController,
-                                obscureText: !_showPassword,
-                                textInputAction: TextInputAction.done,
-                                onSubmitted: (_) => _submit(),
-                                style: GoogleFonts.poppins(
-                                    color: AppThemeColors.text(context)),
-                                decoration:
-                                    _decoration(context, 'Password').copyWith(
-                                  suffixIcon: IconButton(
-                                    onPressed: () => setState(() =>
-                                        _showPassword = !_showPassword),
-                                    icon: Icon(
-                                      _showPassword
-                                          ? Icons.visibility_off_outlined
-                                          : Icons.visibility_outlined,
-                                      size: 20,
-                                      color: AppThemeColors.textTertiary(
-                                          context),
+                            const SizedBox(height: 14),
+                            if (!_verifyMode && (!_resetMode || _resetSent))
+                              _pill(
+                                context,
+                                TextField(
+                                  controller: _passwordController,
+                                  obscureText: !_showPassword,
+                                  textInputAction: TextInputAction.done,
+                                  onSubmitted: (_) => _submit(),
+                                  style: GoogleFonts.poppins(
+                                      fontSize: 15,
+                                      color: AppThemeColors.text(context)),
+                                  decoration: _decoration(
+                                    context,
+                                    _resetMode ? 'New password' : 'Password',
+                                    prefixIcon: Icons.lock_outline_rounded,
+                                    suffixIcon: IconButton(
+                                      onPressed: () => setState(() =>
+                                          _showPassword = !_showPassword),
+                                      icon: Icon(
+                                        _showPassword
+                                            ? Icons.visibility_off_outlined
+                                            : Icons.visibility_outlined,
+                                        size: 20,
+                                        color: AppThemeColors.textTertiary(
+                                            context),
+                                      ),
                                     ),
                                   ),
                                 ),
                               ),
-                            ),
                             if (_error != null) ...[
-                              const SizedBox(height: 12),
+                              const SizedBox(height: 14),
                               Text(
                                 _error!,
+                                textAlign: TextAlign.center,
                                 softWrap: true,
                                 style: GoogleFonts.poppins(
                                   fontSize: 13,
@@ -445,9 +507,10 @@ class _SignupScreenState extends State<SignupScreen> {
                               ),
                             ],
                             if (_info != null) ...[
-                              const SizedBox(height: 12),
+                              const SizedBox(height: 14),
                               Text(
                                 _info!,
+                                textAlign: TextAlign.center,
                                 softWrap: true,
                                 style: GoogleFonts.poppins(
                                   fontSize: 13,
@@ -456,19 +519,54 @@ class _SignupScreenState extends State<SignupScreen> {
                                 ),
                               ),
                             ],
-                            const SizedBox(height: 22),
+                            if (!_isSignUp && !_resetMode && !_verifyMode)
+                              Align(
+                                alignment: Alignment.centerRight,
+                                child: TextButton(
+                                  style: TextButton.styleFrom(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 4, vertical: 2),
+                                    minimumSize: const Size(0, 32),
+                                    tapTargetSize:
+                                        MaterialTapTargetSize.shrinkWrap,
+                                  ),
+                                  onPressed: _busy
+                                      ? null
+                                      : () => setState(() {
+                                            _resetMode = true;
+                                            _resetSent = false;
+                                            _error = null;
+                                            _info = null;
+                                          }),
+                                  child: Text(
+                                    'Forgot password?',
+                                    style: GoogleFonts.poppins(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.primary,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            const SizedBox(height: 18),
                             SizedBox(
-                              height: 56,
+                              height: 58,
                               width: double.infinity,
                               child: ElevatedButton(
-                                onPressed: _busy ? null : _submit,
+                                onPressed:
+                                    (_busy || !_formValid) ? null : _submit,
                                 style: ElevatedButton.styleFrom(
                                   elevation: 0,
                                   backgroundColor: AppColors.primary,
+                                  foregroundColor: Colors.white,
                                   disabledBackgroundColor:
-                                      AppColors.primary.withValues(alpha: 0.5),
+                                      AppThemeColors.isDark(context)
+                                          ? const Color(0xFF23232E)
+                                          : const Color(0xFFE8E8EE),
+                                  disabledForegroundColor:
+                                      AppThemeColors.textTertiary(context),
                                   shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(18),
+                                    borderRadius: BorderRadius.circular(999),
                                   ),
                                 ),
                                 child: _busy
@@ -492,33 +590,10 @@ class _SignupScreenState extends State<SignupScreen> {
                                           fontSize: 15.5,
                                           fontWeight: FontWeight.w700,
                                           letterSpacing: 0.2,
-                                          color: Colors.white,
                                         ),
                                       ),
                               ),
                             ),
-                            if (!_isSignUp && !_resetMode && !_verifyMode)
-                              Align(
-                                alignment: Alignment.centerRight,
-                                child: TextButton(
-                                  onPressed: _busy
-                                      ? null
-                                      : () => setState(() {
-                                            _resetMode = true;
-                                            _resetSent = false;
-                                            _error = null;
-                                            _info = null;
-                                          }),
-                                  child: Text(
-                                    'Forgot password?',
-                                    style: GoogleFonts.poppins(
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.w600,
-                                      color: AppColors.primary,
-                                    ),
-                                  ),
-                                ),
-                              ),
                             if (_verifyMode)
                               Align(
                                 alignment: Alignment.center,
