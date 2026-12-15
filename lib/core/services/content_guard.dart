@@ -29,13 +29,46 @@ class ContentGuard {
     'stolen card': 'Illegal activity is not supported.',
     'counterfeit': 'Illegal activity is not supported.',
     'launder': 'Illegal activity is not supported.',
+    // Profanity / explicit language (merged from onboarding's local guard).
+    'fuck': 'That word is not allowed.',
+    'shit': 'That word is not allowed.',
+    'bitch': 'That word is not allowed.',
+    'bastard': 'That word is not allowed.',
+    'slut': 'That word is not allowed.',
+    'whore': 'That word is not allowed.',
+    'rape': 'That word is not allowed.',
+    'sex': 'Adult content is not supported.',
+    'dick': 'That word is not allowed.',
+    'pussy': 'That word is not allowed.',
+    'nigg': 'That word is not allowed.',
+    'kill myself':
+        'If you are struggling, please reach out to someone you trust. This app cannot help with that.',
   };
+
+  /// Convenience for callers that only need the rejection reason
+  /// (or null when the input is allowed).
+  static String? reasonFor(String input) {
+    final result = check(input);
+    return result.blocked ? result.reason : null;
+  }
 
   static GuardResult check(String input) {
     final t = input.toLowerCase().trim();
+    if (t.isEmpty) {
+      return const GuardResult(
+          blocked: true, reason: 'Type something first');
+    }
     if (t.length < 3) {
       return const GuardResult(
           blocked: true, reason: 'Add a few more details about the skill.');
+    }
+    if (t.length > 40) {
+      return const GuardResult(
+          blocked: true, reason: 'Keep it under 40 characters');
+    }
+    if (RegExp(r'https?://|www\.').hasMatch(t)) {
+      return const GuardResult(
+          blocked: true, reason: 'Links are not allowed here');
     }
     for (final e in _rules.entries) {
       if (t.contains(e.key)) {

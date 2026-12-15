@@ -10,47 +10,20 @@ import '../../core/data/strive_rpg.dart';
 import '../../core/theme/app_colors.dart';
 import '../../data/providers/app_state.dart';
 import 'walkthrough_screen.dart';
+import '../../core/services/content_guard.dart';
 import '../../widgets/animated_overlay.dart';
-import '../../widgets/strive_logo.dart';
+import 'onboarding_widgets.dart';
+import 'steps/basics_step.dart';
+import 'steps/goals_step.dart';
+import 'steps/baselines_step.dart';
+import 'steps/preview_step.dart';
 
 const Color _kBg = Color(0xFF0B0B0F);
 const Color _kCard = Color(0xFF14141B);
 const Color _kBorder = Color(0xFF1E1E2E);
-const Color _kBorderBright = Color(0xFF2A2A3E);
 const Color _kText = Color(0xFFF8FAFC);
 const Color _kSub = Color(0xFF94A3B8);
 const Color _kAccent = Color(0xFF5B5CFF);
-
-final List<Map<String, String>> kSuggestedInterests = [
-  {'title': 'Poetry', 'area': 'Personal Growth'},
-  {'title': 'Guitar', 'area': 'Personal Growth'},
-  {'title': 'Public Speaking', 'area': 'Confidence'},
-  {'title': 'Coding', 'area': 'Academics'},
-  {'title': 'Graphic Design', 'area': 'Knowledge'},
-  {'title': 'Cooking', 'area': 'Personal Growth'},
-  {'title': 'Photography', 'area': 'Knowledge'},
-  {'title': 'Journaling', 'area': 'Personal Growth'},
-  {'title': 'Meditation', 'area': 'Sleep'},
-  {'title': 'Running', 'area': 'Fitness'},
-  {'title': 'Calisthenics', 'area': 'Fitness'},
-  {'title': 'Chess', 'area': 'Knowledge'},
-  {'title': 'Debate', 'area': 'Social Skills'},
-  {'title': 'Video Editing', 'area': 'Knowledge'},
-  {'title': 'Music Production', 'area': 'Personal Growth'},
-  {'title': 'Drawing', 'area': 'Personal Growth'},
-  {'title': 'Spanish', 'area': 'Knowledge'},
-  {'title': 'Japanese', 'area': 'Knowledge'},
-  {'title': 'Startup Ideas', 'area': 'Money'},
-  {'title': 'Budgeting', 'area': 'Money'},
-  {'title': 'Skincare routine', 'area': 'Skincare'},
-  {'title': 'Style basics', 'area': 'Style'},
-  {'title': 'Cricket', 'area': 'Fitness'},
-  {'title': 'Football', 'area': 'Fitness'},
-  {'title': 'Swimming', 'area': 'Fitness'},
-  {'title': 'Yoga', 'area': 'Fitness'},
-  {'title': 'Discipline streaks', 'area': 'Discipline'},
-  {'title': 'Deep work', 'area': 'Productivity'},
-];
 
 enum _AssessPhase { flow, analyzing, results }
 
@@ -62,28 +35,7 @@ class OnboardingScreen extends StatefulWidget {
 }
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
-  static const int _totalPages = 7;
-  static const List<String> _studentOptions = [
-    'School', 'College', 'University', 'Not a student',
-  ];
-  static const List<String> _screenTimeOptions = ['<1h', '1-2h', '2-4h', '4-6h', '6h+'];
-  static const List<String> _sleepOptions = ['Under 5h', '5-6h', '6-7h', '7-8h', '8h+'];
-  static const Map<String, String> _sliderLabels = {
-    'Academics': 'Academic performance',
-    'Confidence': 'Confidence',
-    'Fitness': 'Fitness',
-    'Style': 'Style satisfaction',
-    'Discipline': 'Discipline',
-    'Digital Control': 'Control over phone usage',
-    'Sleep': 'Sleep quality',
-    'Social Skills': 'Social life',
-    'Grooming': 'Grooming',
-    'Skincare': 'Skin',
-    'Money': 'Money habits',
-    'Knowledge': 'Learning',
-    'Productivity': 'Productivity',
-    'Personal Growth': 'Overall growth',
-  };
+  static const int _totalPages = 4;
 
   final PageController _pageController = PageController();
   int _currentPage = 0;
@@ -176,10 +128,69 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     Future.delayed(const Duration(seconds: 3), _removeErrorOverlay);
   }
 
+  bool _hasInterest(String title) => _interests
+      .any((e) => (e['title'] ?? '').toLowerCase() == title.toLowerCase());
+
+  void _toggleInterest(Map<String, String> item) {
+    final title = item['title'] ?? '';
+    if (_hasInterest(title)) {
+      setState(() {
+        _interests.removeWhere(
+            (e) => (e['title'] ?? '').toLowerCase() == title.toLowerCase());
+      });
+      return;
+    }
+    if (_interests.length >= 8) {
+      AnimatedOverlay.showError(context, 'You can pick up to 8 interests');
+      return;
+    }
+    setState(() {
+      _interests.add({
+        'title': title,
+        'area': item['area'] ?? 'Personal Growth',
+      });
+    });
+  }
+
+  void _addCustomInterest() {
+    final raw = _customInterestController.text.trim();
+    if (raw.isEmpty) return;
+    if (_hasInterest(raw)) {
+      AnimatedOverlay.showError(context, '"$raw" is already added');
+      _customInterestController.clear();
+      return;
+    }
+    if (_interests.length >= 8) {
+      AnimatedOverlay.showError(context, 'You can pick up to 8 interests');
+      return;
+    }
+    final reason = ContentGuard.reasonFor(raw);
+    if (reason != null) {
+      AnimatedOverlay.showError(context, reason);
+      return;
+    }
+    setState(() {
+      _customInterests.add({'title': raw, 'area': 'Personal Growth'});
+      _interests.add({'title': raw, 'area': 'Personal Growth'});
+      _customInterestController.clear();
+    });
+  }
+
+  void _toggleFocusArea(String area) {
+    setState(() {
+      if (_selectedFocusAreas.contains(area)) {
+        _selectedFocusAreas.remove(area);
+        _struggles.remove(area);
+      } else {
+        _selectedFocusAreas.add(area);
+      }
+    });
+  }
+
   void _goNext() {
     FocusScope.of(context).unfocus();
     _removeErrorOverlay();
-    if (_currentPage == 1) {
+    if (_currentPage == 0) {
       if (_nameController.text.trim().isEmpty) {
         _showOverlayError('Please enter your name');
         return;
@@ -194,15 +205,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         return;
       }
     }
-    if (_currentPage == 2 && _selectedFocusAreas.isEmpty) {
+    if (_currentPage == 1 && _selectedFocusAreas.isEmpty) {
       _showOverlayError('Please select at least one focus area');
       return;
     }
-    if (_currentPage == 6 && _selectedGoals.isEmpty) {
+    if (_currentPage == 2 && _selectedGoals.isEmpty) {
       _showOverlayError('Pick at least one goal');
       return;
     }
-    if (_currentPage < 6) {
+    if (_currentPage < 3) {
       _pageController.nextPage(
         duration: const Duration(milliseconds: 250),
         curve: Curves.easeOut,
@@ -227,6 +238,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   List<String> get _flatStruggles => <String>[
         for (final area in _selectedFocusAreas) ...(_struggles[area] ?? const <String>[]),
       ];
+
+  List<String> get _goalUnion {
+    final out = <String>[];
+    for (final area in kFocusAreas) {
+      if (!_selectedFocusAreas.contains(area)) continue;
+      for (final goal in kGoalsByArea[area] ?? const <String>[]) {
+        if (!out.contains(goal)) out.add(goal);
+      }
+    }
+    return out;
+  }
 
   Map<String, dynamic> get _currentBaselines {
     final baselines = <String, dynamic>{
@@ -293,7 +315,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           final accepted = <Map<String, dynamic>>[];
           for (final p in res.programs) {
             final title = (p['title'] ?? '').toString();
-            if (_ContentGuard.check(title) != null) {
+            if (ContentGuard.reasonFor(title) != null) {
               skipped.add(title);
               continue;
             }
@@ -425,43 +447,82 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     controller: _pageController,
                     index: 0,
                     currentPage: _currentPage,
-                    child: _buildWelcomePage(),
+                    child: BasicsStep(
+                      nameController: _nameController,
+                      ageController: _ageController,
+                      occupationController: _occupationController,
+                      studentStatus: _studentStatus,
+                      onStatusChanged: (v) =>
+                          setState(() => _studentStatus = v),
+                    ),
                   ),
                   _ParallaxPage(
                     controller: _pageController,
                     index: 1,
                     currentPage: _currentPage,
-                    child: _buildNamePage(),
+                    child: GoalsStep(
+                      selectedFocusAreas: _selectedFocusAreas,
+                      struggles: _struggles,
+                      interests: _interests,
+                      customInterests: _customInterests,
+                      customController: _customInterestController,
+                      hasInterest: _hasInterest,
+                      onToggleFocus: _toggleFocusArea,
+                      onToggleStruggle: (area, option) {
+                        setState(() {
+                          final picks =
+                              _struggles.putIfAbsent(area, () => <String>{});
+                          if (picks.contains(option)) {
+                            picks.remove(option);
+                          } else {
+                            picks.add(option);
+                          }
+                        });
+                      },
+                      onToggleInterest: _toggleInterest,
+                      onAddCustom: _addCustomInterest,
+                    ),
                   ),
                   _ParallaxPage(
                     controller: _pageController,
                     index: 2,
                     currentPage: _currentPage,
-                    child: _buildImprovePage(),
+                    child: BaselinesStep(
+                      selectedAreas: kFocusAreas
+                          .where(_selectedFocusAreas.contains)
+                          .toList(),
+                      baselineDraft: _baselineDraft,
+                      screenTime: _screenTime,
+                      sleepHours: _sleepHours,
+                      goals: _goalUnion,
+                      selectedGoals: _selectedGoals,
+                      onBaselineChanged: (k, v) =>
+                          setState(() => _baselineDraft[k] = v),
+                      onScreenTimeChanged: (v) =>
+                          setState(() => _screenTime = v),
+                      onSleepChanged: (v) => setState(() => _sleepHours = v),
+                      onToggleGoal: (g) => setState(() {
+                        if (_selectedGoals.contains(g)) {
+                          _selectedGoals.remove(g);
+                        } else {
+                          _selectedGoals.add(g);
+                        }
+                      }),
+                    ),
                   ),
                   _ParallaxPage(
                     controller: _pageController,
                     index: 3,
                     currentPage: _currentPage,
-                    child: _buildStrugglesPage(),
-                  ),
-                  _ParallaxPage(
-                    controller: _pageController,
-                    index: 4,
-                    currentPage: _currentPage,
-                    child: _buildInterestsPage(),
-                  ),
-                  _ParallaxPage(
-                    controller: _pageController,
-                    index: 5,
-                    currentPage: _currentPage,
-                    child: _buildBaselinePage(),
-                  ),
-                  _ParallaxPage(
-                    controller: _pageController,
-                    index: 6,
-                    currentPage: _currentPage,
-                    child: _buildGoalsPage(),
+                    child: PreviewStep(
+                      name: _nameController.text.trim(),
+                      studentStatus: _studentStatus,
+                      focusAreas: _selectedFocusAreas,
+                      strugglesCount: _flatStruggles.length,
+                      interests: _interests,
+                      baselines: _currentBaselines,
+                      goals: _selectedGoals,
+                    ),
                   ),
                 ],
               ),
@@ -470,12 +531,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               top: false,
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-                child: _currentPage == 0
-                    ? _ghostButton('Begin', _goNext)
-                    : _solidButton(
-                        _currentPage == 6 ? 'Build my path' : 'Continue',
-                        _goNext,
-                      ),
+                child: _solidButton(
+                  _currentPage == 3 ? 'Build my path' : 'Continue',
+                  _goNext,
+                ),
               ),
             ),
           ],
@@ -510,610 +569,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     ).animate().fadeIn(delay: 200.ms);
   }
 
-  Widget _ghostButton(String label, VoidCallback onPressed) {
-    return SizedBox(
-      width: double.infinity,
-      height: 56,
-      child: OutlinedButton(
-        onPressed: onPressed,
-        style: OutlinedButton.styleFrom(
-          foregroundColor: _kText,
-          side: const BorderSide(color: _kBorderBright, width: 1),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(18),
-          ),
-        ),
-        child: Text(
-          label,
-          style: GoogleFonts.poppins(
-            fontSize: 16,
-            fontWeight: FontWeight.w700,
-            color: _kText,
-          ),
-        ),
-      ),
-    ).animate().fadeIn(delay: 200.ms);
-  }
 
-  Widget _headline(String text, {double size = 32}) {
-    return Text(
-      text,
-      maxLines: 2,
-      softWrap: true,
-      style: GoogleFonts.poppins(
-        fontSize: size,
-        height: 1.1,
-        fontWeight: FontWeight.w800,
-        letterSpacing: -1.2,
-        color: _kText,
-      ),
-    );
-  }
-
-  Widget _sectionLabel(String text) {
-    return Text(
-      text.toUpperCase(),
-      style: GoogleFonts.poppins(
-        fontSize: 11,
-        fontWeight: FontWeight.w700,
-        letterSpacing: 1.2,
-        color: _kSub,
-      ),
-    );
-  }
-
-  Widget _helper(String text) {
-    return Text(
-      text,
-      maxLines: 2,
-      softWrap: true,
-      style: GoogleFonts.poppins(
-        fontSize: 14,
-        height: 1.45,
-        color: _kSub,
-      ),
-    );
-  }
-
-  Widget _scrollable(List<Widget> children) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
-      physics: const BouncingScrollPhysics(),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: children,
-      ),
-    );
-  }
-
-  Widget _field({
-    required TextEditingController controller,
-    required String hint,
-    TextInputType? keyboardType,
-    TextInputAction action = TextInputAction.next,
-  }) {
-    return SizedBox(
-      height: 56,
-      child: TextField(
-        controller: controller,
-        keyboardType: keyboardType,
-        textAlign: TextAlign.center,
-        textInputAction: action,
-        style: GoogleFonts.poppins(
-          fontSize: 15,
-          fontWeight: FontWeight.w600,
-          color: _kText,
-        ),
-        decoration: InputDecoration(
-          hintText: hint,
-          hintStyle: GoogleFonts.poppins(fontSize: 15, color: _kSub),
-          filled: true,
-          fillColor: _kCard,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(18),
-            borderSide: const BorderSide(color: _kBorder),
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(18),
-            borderSide: const BorderSide(color: _kBorder),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(18),
-            borderSide: const BorderSide(color: _kAccent, width: 1.4),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _chipGrid({
-    required List<Widget> children,
-  }) {
-    return Wrap(spacing: 10, runSpacing: 10, children: children);
-  }
-
-  // Page 1: welcome
-  Widget _buildWelcomePage() {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 40, 20, 24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const StriveLogo(size: 64, borderRadius: 16, showGlow: false)
-              .animate()
-              .fadeIn(duration: 400.ms),
-          const SizedBox(height: 24),
-          Text(
-            'STRIVE',
-            style: GoogleFonts.poppins(
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 4,
-              color: _kSub,
-            ),
-          ).animate().fadeIn(delay: 120.ms),
-          const SizedBox(height: 16),
-          _headline('Level up\nwho you are.', size: 36)
-              .animate()
-              .fadeIn(delay: 220.ms)
-              .slideY(begin: 0.12),
-        ],
-      ),
-    );
-  }
-
-  // Page 2: identity (name required; age/status feed Coach validation)
-  Widget _buildNamePage() {
-    return _scrollable([
-      _headline('What should Coach call you?'),
-      const SizedBox(height: 40),
-      _field(controller: _nameController, hint: 'Your name'),
-      const SizedBox(height: 16),
-      _field(
-        controller: _ageController,
-        hint: 'Age',
-        keyboardType: TextInputType.number,
-      ),
-      const SizedBox(height: 16),
-      _field(
-        controller: _occupationController,
-        hint: 'What you do',
-        action: TextInputAction.done,
-      ),
-      const SizedBox(height: 24),
-      _sectionLabel('Status'),
-      const SizedBox(height: 16),
-      _chipGrid(
-        children: _studentOptions.map((option) {
-          return _FlowChip(
-            label: option,
-            selected: _studentStatus == option,
-            onTap: () => setState(() => _studentStatus = option),
-          );
-        }).toList(),
-      ),
-    ]);
-  }
-
-  // Page 3: focus areas multi-select
-  Widget _buildImprovePage() {
-    return _scrollable([
-      _headline('What do you want to improve?'),
-      const SizedBox(height: 40),
-      _chipGrid(
-        children: kFocusAreas.map((area) {
-          final isSelected = _selectedFocusAreas.contains(area);
-          return _FlowChip(
-            label: area,
-            selected: isSelected,
-            onTap: () {
-              setState(() {
-                if (isSelected) {
-                  _selectedFocusAreas.remove(area);
-                  _struggles.remove(area);
-                } else {
-                  _selectedFocusAreas.add(area);
-                }
-              });
-            },
-          );
-        }).toList(),
-      ).animate().fadeIn(delay: 150.ms),
-    ]);
-  }
-
-  // Page 4: struggles per selected area (all optional)
-  Widget _buildStrugglesPage() {
-    final selected = kFocusAreas.where(_selectedFocusAreas.contains).toList();
-    return _scrollable([
-      _headline('Any struggles?'),
-      const SizedBox(height: 40),
-      for (final area in selected) ...[
-        _sectionLabel(area),
-        const SizedBox(height: 16),
-        _chipGrid(children: _struggleChips(area)),
-        const SizedBox(height: 24),
-      ],
-    ]);
-  }
-
-  List<Widget> _struggleChips(String area) {
-    final picks = _struggles.putIfAbsent(area, () => <String>{});
-    final options = kStrugglesByArea[area] ?? const <String>[];
-    return [
-      for (final option in options)
-        _FlowChip(
-          label: option,
-          selected: picks.contains(option),
-          onTap: () {
-            setState(() {
-              if (picks.contains(option)) {
-                picks.remove(option);
-              } else {
-                picks.add(option);
-              }
-            });
-          },
-        ),
-    ];
-  }
-
-  // Page 5: interests (optional, max 8) -> custom AI programs later
-  bool _hasInterest(String title) => _interests
-      .any((e) => (e['title'] ?? '').toLowerCase() == title.toLowerCase());
-
-  void _toggleInterest(Map<String, String> item) {
-    final title = item['title'] ?? '';
-    if (_hasInterest(title)) {
-      setState(() {
-        _interests.removeWhere(
-            (e) => (e['title'] ?? '').toLowerCase() == title.toLowerCase());
-      });
-      return;
-    }
-    if (_interests.length >= 8) {
-      AnimatedOverlay.showError(context, 'You can pick up to 8 interests');
-      return;
-    }
-    setState(() {
-      _interests.add({
-        'title': title,
-        'area': item['area'] ?? 'Personal Growth',
-      });
-    });
-  }
-
-  void _addCustomInterest() {
-    final raw = _customInterestController.text.trim();
-    if (raw.isEmpty) return;
-    if (_hasInterest(raw)) {
-      AnimatedOverlay.showError(context, '"$raw" is already added');
-      _customInterestController.clear();
-      return;
-    }
-    if (_interests.length >= 8) {
-      AnimatedOverlay.showError(context, 'You can pick up to 8 interests');
-      return;
-    }
-    final reason = _ContentGuard.check(raw);
-    if (reason != null) {
-      AnimatedOverlay.showError(context, reason);
-      return;
-    }
-    setState(() {
-      _customInterests.add({'title': raw, 'area': 'Personal Growth'});
-      _interests.add({'title': raw, 'area': 'Personal Growth'});
-      _customInterestController.clear();
-    });
-  }
-
-  Widget _buildInterestsPage() {
-    return _scrollable([
-      _headline('Anything specific?'),
-      const SizedBox(height: 16),
-      _helper('Pick up to 8. Coach builds programs around them.'),
-      const SizedBox(height: 24),
-      _chipGrid(
-        children: [
-          for (final item in [...kSuggestedInterests, ..._customInterests])
-            _FlowChip(
-              label: item['title'] ?? '',
-              selected: _hasInterest(item['title'] ?? ''),
-              onTap: () => _toggleInterest(item),
-            ),
-        ],
-      ).animate().fadeIn(delay: 150.ms),
-      const SizedBox(height: 24),
-      Row(
-        children: [
-          Expanded(
-            child: SizedBox(
-              height: 48,
-              child: TextField(
-                controller: _customInterestController,
-                textInputAction: TextInputAction.done,
-                onSubmitted: (_) => _addCustomInterest(),
-                style: GoogleFonts.poppins(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                  color: _kText,
-                ),
-                decoration: InputDecoration(
-                  hintText: 'Add your own',
-                  hintStyle: GoogleFonts.poppins(fontSize: 14, color: _kSub),
-                  filled: true,
-                  fillColor: _kCard,
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14),
-                    borderSide: const BorderSide(color: _kBorder),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14),
-                    borderSide: const BorderSide(color: _kBorder),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14),
-                    borderSide: const BorderSide(color: _kAccent, width: 1.4),
-                  ),
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(width: 12),
-          GestureDetector(
-            onTap: _addCustomInterest,
-            behavior: HitTestBehavior.opaque,
-            child: Container(
-              height: 48,
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: _kAccent,
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: Text(
-                'Add',
-                style: GoogleFonts.poppins(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: _kBg,
-                ),
-              ),
-            ),
-          ),
-        ],
-      ).animate().fadeIn(delay: 220.ms),
-    ]);
-  }
-
-  // Page 6: baselines
-  Widget _buildBaselinePage() {
-    final selected = kFocusAreas.where(_selectedFocusAreas.contains).toList();
-    return _scrollable([
-      _headline('Your starting point'),
-      const SizedBox(height: 40),
-      for (final area in selected) ...[
-        _baselineRow(area, _sliderLabels[area] ?? area),
-        if (area == 'Digital Control') ...[
-          const SizedBox(height: 16),
-          _sectionLabel('Daily screen time'),
-          const SizedBox(height: 16),
-          _chipGrid(
-            children: _screenTimeOptions.map((option) {
-              return _FlowChip(
-                label: option,
-                selected: _screenTime == option,
-                onTap: () => setState(() => _screenTime = option),
-              );
-            }).toList(),
-          ),
-        ],
-        if (area == 'Sleep') ...[
-          const SizedBox(height: 16),
-          _sectionLabel('Sleep duration'),
-          const SizedBox(height: 16),
-          _chipGrid(
-            children: _sleepOptions.map((option) {
-              return _FlowChip(
-                label: option,
-                selected: _sleepHours == option,
-                onTap: () => setState(() => _sleepHours = option),
-              );
-            }).toList(),
-          ),
-        ],
-        const SizedBox(height: 16),
-      ],
-    ]);
-  }
-
-  Widget _baselineRow(String key, String label) {
-    final value = _baselineDraft[key] ?? 5;
-    return SizedBox(
-      height: 48,
-      child: Row(
-        children: [
-          SizedBox(
-            width: 118,
-            child: Text(
-              label,
-              maxLines: 1,
-              softWrap: false,
-              overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.poppins(
-                fontSize: 12.5,
-                fontWeight: FontWeight.w500,
-                color: _kSub,
-              ),
-            ),
-          ),
-          Expanded(
-            child: SliderTheme(
-              data: SliderTheme.of(context).copyWith(
-                trackHeight: 3,
-                activeTrackColor: _kAccent,
-                inactiveTrackColor: _kBorder,
-                thumbColor: _kAccent,
-                overlayColor: _kAccent.withValues(alpha: 0.12),
-                thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 7),
-                overlayShape: const RoundSliderOverlayShape(overlayRadius: 12),
-              ),
-              child: Slider(
-                value: value,
-                min: 1,
-                max: 10,
-                divisions: 9,
-                onChanged: (v) => setState(() => _baselineDraft[key] = v),
-              ),
-            ),
-          ),
-          SizedBox(
-            width: 40,
-            child: Text(
-              '${value.round()}',
-              textAlign: TextAlign.right,
-              softWrap: false,
-              style: GoogleFonts.poppins(
-                fontSize: 18,
-                fontWeight: FontWeight.w800,
-                color: _kText,
-              ),
-            ),
-          ),
-        ],
-      ),
-    ).animate().fadeIn(delay: 100.ms);
-  }
-
-  // Page 7: goals union over selected areas (at least one required)
-  List<String> get _goalUnion {
-    final out = <String>[];
-    for (final area in kFocusAreas) {
-      if (!_selectedFocusAreas.contains(area)) continue;
-      for (final goal in kGoalsByArea[area] ?? const <String>[]) {
-        if (!out.contains(goal)) out.add(goal);
-      }
-    }
-    return out;
-  }
-
-  Widget _buildGoalsPage() {
-    final goals = _goalUnion;
-    return _scrollable([
-      _headline('What do you want to accomplish?'),
-      const SizedBox(height: 40),
-      _chipGrid(
-        children: [
-          for (final goal in goals)
-            _FlowChip(
-              label: goal,
-              selected: _selectedGoals.contains(goal),
-              onTap: () {
-                setState(() {
-                  if (_selectedGoals.contains(goal)) {
-                    _selectedGoals.remove(goal);
-                  } else {
-                    _selectedGoals.add(goal);
-                  }
-                });
-              },
-            ),
-        ],
-      ).animate().fadeIn(delay: 150.ms),
-    ]);
-  }
-}
-
-/// Chip matching the single-accent system: solid #5B5CFF fill with dark text
-/// when selected, flat #14141B otherwise, >=48dp touch target.
-class _FlowChip extends StatefulWidget {
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  const _FlowChip({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  @override
-  State<_FlowChip> createState() => _FlowChipState();
-}
-
-class _FlowChipState extends State<_FlowChip>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _pop = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 320),
-  );
-
-  late final Animation<double> _scale = TweenSequence<double>([
-    TweenSequenceItem(
-      tween: Tween<double>(begin: 1.0, end: 1.06)
-          .chain(CurveTween(curve: Curves.easeOut)),
-      weight: 40,
-    ),
-    TweenSequenceItem(
-      tween: ConstantTween<double>(1.06),
-      weight: 15,
-    ),
-    TweenSequenceItem(
-      tween: Tween<double>(begin: 1.06, end: 1.0)
-          .chain(CurveTween(curve: Curves.easeOut)),
-      weight: 45,
-    ),
-  ]).animate(_pop);
-
-  @override
-  void didUpdateWidget(covariant _FlowChip oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (!oldWidget.selected && widget.selected) {
-      _pop.forward(from: 0);
-    }
-  }
-
-  @override
-  void dispose() {
-    _pop.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final selected = widget.selected;
-    return ScaleTransition(
-      scale: _scale,
-      child: GestureDetector(
-        onTap: widget.onTap,
-        behavior: HitTestBehavior.opaque,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          curve: Curves.easeOut,
-          constraints: const BoxConstraints(minHeight: 48),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          decoration: BoxDecoration(
-            color: selected ? _kAccent : _kCard,
-            borderRadius: BorderRadius.circular(14),
-          ),
-          child: Text(
-            widget.label,
-            maxLines: 1,
-            softWrap: false,
-            overflow: TextOverflow.ellipsis,
-            style: GoogleFonts.poppins(
-              fontSize: 13.5,
-              height: 1,
-              color: selected ? _kBg : _kText,
-              fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
 }
 
 /// Wraps a PageView page with a subtle parallax translate + fade driven by
@@ -1528,7 +984,7 @@ class AiProgramService {
         final key = title.toLowerCase();
         if (seen.contains(key)) continue;
         seen.add(key);
-        if (_ContentGuard.check(title) != null) {
+        if (ContentGuard.reasonFor(title) != null) {
           rejected.add(title);
           continue;
         }
@@ -1587,25 +1043,3 @@ class AiGenerateResult {
   });
 }
 
-/// Local defensive content check for user-typed and AI-generated strings.
-class _ContentGuard {
-  _ContentGuard._();
-
-  static const List<String> _blockedWords = [
-    'fuck', 'shit', 'bitch', 'bastard', 'slut', 'whore', 'rape',
-    'porn', 'nude', 'sex', 'dick', 'pussy', 'nigg', 'kill myself',
-  ];
-
-  static String? check(String value) {
-    final v = value.toLowerCase().trim();
-    if (v.isEmpty) return 'Type something first';
-    if (v.length > 40) return 'Keep it under 40 characters';
-    if (RegExp(r'https?://|www\.').hasMatch(v)) {
-      return 'Links are not allowed here';
-    }
-    for (final w in _blockedWords) {
-      if (v.contains(w)) return 'That word is not allowed';
-    }
-    return null;
-  }
-}
