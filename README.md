@@ -1,12 +1,10 @@
-# Strive 🚀
+# Strive
 
-**Your AI-powered self-improvement companion**
+Strive is an Android app I built to keep my habits, tasks and journal in one place. There are streaks, XP, levels, charts and a focus timer, plus an AI coach if you want one.
 
-A premium Android application focused on self-development, habit building, discipline, productivity, mental growth, and life improvement.
+## Features
 
-## ✨ Features
-
-### 🏠 Dashboard
+### Dashboard
 - Daily progress tracking
 - Streak counter
 - XP bar and level system
@@ -14,7 +12,7 @@ A premium Android application focused on self-development, habit building, disci
 - AI insights
 - Daily quotes
 
-### ✅ Task System
+### Task System
 - Create, edit, delete tasks
 - Priority levels (Low, Medium, High)
 - Categories (Health, Fitness, Study, Career, etc.)
@@ -22,66 +20,66 @@ A premium Android application focused on self-development, habit building, disci
 - Deadline tracking
 - Swipe gestures for actions
 
-### 🔥 Habit Tracker
+### Habit Tracker
 - Daily, weekly, monthly habits
 - Streak tracking
 - Completion toggle
 - XP rewards per habit
 - Consistency rate
 
-### 📝 Daily Journal
+### Daily Journal
 - Morning/night reflections
 - Mood tracking (1-5)
 - Energy and stress levels
 - Gratitude lists
 - Wins and lessons learned
 
-### 🧠 AI Coach
+### AI Coach
 - Personalized insights
 - Productivity analysis
 - Habit patterns
 - Motivational advice
 - Chat interface
 
-### 🎮 Gamification
+### Gamification
 - XP system (10-60 XP per action)
 - Levels 1-100+
 - Coins and diamonds
 - Badges and achievements
 - Streak bonuses
 
-### 📊 Analytics
+### Analytics
 - Weekly productivity charts
 - Habit consistency pie chart
 - Life areas score
 - Key metrics dashboard
 
-### 📅 Calendar
+### Calendar
 - Monthly view
 - Task and habit events
 - Daily planner
 
-### ⏱️ Focus Mode
+### Focus Mode
 - Pomodoro timer (15-90 min)
 - Deep work timer
 - Break tracking
 - Session statistics
 
-### 👤 Profile
+### Profile
 - User stats
 - Level progress
 - Achievements
 - Customization
 
-### ⚙️ Settings
+### Settings
 - Theme (Dark/Light/AMOLED)
 - Notification settings
 - AI preferences
 - Data management
 
-## 🎨 Design
+## Design
 
-- **Material Design 3** with premium custom styling
+- **Material Design 3** with custom styling
 - **Dark Mode** (default) with AMOLED option
 - **Glassmorphism** effects
 - **Smooth animations** with flutter_animate
@@ -91,7 +89,7 @@ A premium Android application focused on self-development, habit building, disci
   - Secondary: `#8B5CF6`
   - Accent: `#00E5A8`
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **Framework:** Flutter
 - **State Management:** Provider
@@ -101,7 +99,7 @@ A premium Android application focused on self-development, habit building, disci
 - **Animations:** flutter_animate
 - **Icons:** iconsax
 
-## 🌐 Website
+## Website
 
 The marketing site lives in [`website/`](website/) (Astro, static output) and
 deploys to GitHub Pages via `.github/workflows/deploy-site.yml` on pushes
@@ -113,7 +111,7 @@ npm install
 npm run dev
 ```
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 - Flutter SDK 3.0+
@@ -159,7 +157,7 @@ Server-side keys live as Cloudflare Worker secrets (`APP_TOKEN`,
 apply its schema with `npx wrangler d1 execute strive-db --remote --file=./schema.sql`
 from the `proxy-db/` folder.
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 lib/
@@ -193,10 +191,7 @@ lib/
 └── widgets/
 ```
 
-## 📝 License
+## License
 
 MIT License
 
----
-
-Built with ❤️ for self-improvement enthusiasts
