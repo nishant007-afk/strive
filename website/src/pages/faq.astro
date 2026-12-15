@@ -1,0 +1,75 @@
+---
+import Base from "../layouts/Base.astro";
+
+const downloadUrl =
+  "https://github.com/nishant007-afk/strive/releases/download/v1.0.57/Strive-v57.apk";
+---
+
+<Base
+  title="FAQ — Strive"
+  description="Answers about installing Strive, accounts and sync, privacy, the AI coach, and deleting your data."
+  path="/faq/"
+>
+  <section class="section">
+    <div class="container" style="max-width:46rem">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Frequently asked questions</h2>
+        <p class="sub">Everything you need to get started with Strive.</p>
+      </div>
+
+      <details class="faq" open>
+        <summary>How do I install Strive?</summary>
+        <div class="faq-body">
+          <p><a href={downloadUrl} style="color:#a5b4fc">Download the APK</a>, allow your browser or Files app to install apps when Android asks, then open Strive and create your account.</p>
+        </div>
+      </details>
+      <details class="faq">
+        <summary>Is Strive free?</summary>
+        <div class="faq-body"><p>Yes. The APK is free to download from this site and from Strive's GitHub releases.</p></div>
+      </details>
+      <details class="faq">
+        <summary>Do I need an account?</summary>
+        <div class="faq-body">
+          <p>Yes — Strive asks for an email and password at first launch. Your data is stored on your device first, and the account lets you sign in again and sync your state through Strive's server.</p>
+        </div>
+      </details>
+      <details class="faq">
+        <summary>What happens to accounts created before December 2026?</summary>
+        <div class="faq-body">
+          <p>Strive's backend database was migrated to new infrastructure in December 2026 after the old database service expired. Accounts created before that migration may need to sign up again with the same email. Data stored locally on your phone is not affected.</p>
+        </div>
+      </details>
+      <details class="faq">
+        <summary>Is my data private?</summary>
+        <div class="faq-body">
+          <p>Your habits, tasks and journal live on your device first. There are no ads and no third-party analytics SDKs in the app. AI features send the content you submit (such as messages, goals or a photo you choose) through Strive's proxies to an AI provider. Full details are in the <a href="/strive/privacy/" style="color:#a5b4fc">Privacy Policy</a>.</p>
+        </div>
+      </details>
+      <details class="faq">
+        <summary>What does the AI coach actually do?</summary>
+        <div class="faq-body">
+          <p>Coach answers questions about your progress and can build personalized programs and outfit/appearance feedback from the stats and content you share with it. It works best when your quests, habits and starting-point baselines are up to date.</p>
+        </div>
+      </details>
+      <details class="faq">
+        <summary>How do I delete my account and data?</summary>
+        <div class="faq-body">
+          <p>In the app, open Settings and use “Delete account” to permanently remove your cloud account and its synced copy. Use “Clear All Data” (also in Settings) or uninstall the app to remove local data from your device.</p>
+        </div>
+      </details>
+      <details class="faq">
+        <summary>Something isn't working — where do I report it?</summary>
+        <div class="faq-body">
+          <p>Please open an issue on the <a href="https://github.com/nishant007-afk/strive/issues" rel="noopener" style="color:#a5b4fc">Strive GitHub repository</a> with what you tapped, what you expected, and what happened.</p>
+        </div>
+      </details>
+      <details class="faq">
+        <summary>Which Android versions are supported?</summary>
+        <div class="faq-body">
+          <p>Strive is built with Flutter for modern Android phones. If you are on a very old device and installation fails, mention your Android version in a GitHub issue.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+</Base>

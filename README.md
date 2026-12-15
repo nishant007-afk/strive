@@ -101,6 +101,18 @@ A premium Android application focused on self-development, habit building, disci
 - **Animations:** flutter_animate
 - **Icons:** iconsax
 
+## 🌐 Website
+
+The marketing site lives in [`website/`](website/) (Astro, static output) and
+deploys to GitHub Pages via `.github/workflows/deploy-site.yml` on pushes
+to `main` that touch `website/`. Local preview:
+
+```bash
+cd website
+npm install
+npm run dev
+```
+
 ## 🚀 Getting Started
 
 ### Prerequisites

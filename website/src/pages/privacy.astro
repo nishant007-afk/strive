@@ -1,0 +1,96 @@
+---
+import Base from "../layouts/Base.astro";
+
+const updated = "15 December 2026";
+---
+
+<Base
+  title="Privacy Policy — Strive"
+  description="How Strive handles your data: local-first storage, optional account sync, hashed passwords, AI features, and your rights to export or delete your data."
+  path="/privacy/"
+>
+  <section class="section">
+    <div class="container prose">
+      <h1>Privacy Policy</h1>
+      <p class="updated">Last updated: {updated}</p>
+
+      <p>
+        Strive is a personal self-improvement app. This policy explains what
+        data the app stores, what leaves your device, and the choices you
+        have. The short version: your data lives on your device first, there
+        are <strong>no ads and no third-party analytics SDKs</strong> in the
+        app, and you can permanently delete your cloud account from Settings.
+      </p>
+
+      <h2>Data stored on your device</h2>
+      <p>
+        The app stores your profile, habits, tasks, journal entries, quests,
+        progress (XP, streaks, levels) and preferences locally on your device
+        using on-device storage. This data works offline and remains on your
+        device until you clear app data or uninstall Strive.
+      </p>
+
+      <h2>Account data</h2>
+      <p>
+        To use Strive you create an account with an email address and
+        password. Your email and a securely hashed version of your password
+        (PBKDF2 — your plain password is never stored) are kept by Strive's
+        server on Cloudflare infrastructure so you can sign in again.
+      </p>
+
+      <h2>Sync</h2>
+      <p>
+        When you are signed in, the app syncs a snapshot of your app state
+        to Strive's server so the same account can be used across installs.
+        Sync uses your account token over HTTPS to a Cloudflare Worker backed
+        by a Cloudflare D1 database.
+      </p>
+
+      <h2>AI features</h2>
+      <p>
+        When you use the AI coach, AI-built programs, or outfit/appearance
+        checks, the relevant content you submit — such as your messages,
+        goals, quest and habit stats, or a photo you choose — is sent over
+        HTTPS through Strive's proxy workers to an AI model provider
+        (OpenRouter) to generate the response, and the response is returned
+        to your device. Do not submit information you would not want shared
+        with an AI provider in those features.
+      </p>
+
+      <h2>Screen time and on-device signals</h2>
+      <p>
+        Digital-control features use Android's app-usage access, which you
+        grant explicitly in system settings. Screen-time data is processed
+        on your device to show usage insights; it is only included in synced
+        or AI-requested data as described above.
+      </p>
+
+      <h2>Crash reports</h2>
+      <p>
+        If the app crashes, it may send a short crash report (error text) to
+        Strive's server so problems can be fixed. Crash reports do not
+        include your password.
+      </p>
+
+      <h2>What we do not do</h2>
+      <ul>
+        <li>We do not sell your personal data.</li>
+        <li>We do not show ads in the app.</li>
+        <li>We do not include third-party advertising or analytics SDKs.</li>
+      </ul>
+
+      <h2>Your rights</h2>
+      <ul>
+        <li><strong>Export / clear local data:</strong> use the data controls in Settings.</li>
+        <li><strong>Delete your cloud account:</strong> Settings → “Delete account” permanently removes your account and its synced copy from the server. Local data remains until you use “Clear All Data” or uninstall.</li>
+        <li><strong>Questions:</strong> contact us via the project's GitHub repository issues.</li>
+      </ul>
+
+      <h2>Changes</h2>
+      <p>
+        If this policy changes materially, the updated version will be posted
+        on this page with a new “Last updated” date.
+      </p>
+    </div>
+  </section>
+</Base>

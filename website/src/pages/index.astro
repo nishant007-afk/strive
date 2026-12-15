@@ -1,0 +1,270 @@
+---
+import Base from "../layouts/Base.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const downloadUrl =
+  "https://github.com/nishant007-afk/strive/releases/download/v1.0.57/Strive-v57.apk";
+const releasesUrl = "https://github.com/nishant007-afk/strive/releases";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Strive",
+  applicationCategory: "LifestyleApplication",
+  operatingSystem: "Android",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  description:
+    "An RPG-style self-improvement app for students: personalized journeys, daily quests, XP and ranks, and an AI coach.",
+};
+---
+
+<Base
+  title="Strive — Level up your life"
+  description="Strive turns student life into an epic journey: personalized programs, daily quests worth XP, ranks from Bronze to Diamond, and a real AI coach for grades, confidence, fitness, sleep and style."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </Fragment>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div data-reveal>
+        <span class="eyebrow">Free for Android · v1.0.57</span>
+        <h1>Level up your life.</h1>
+        <p class="lede">
+          Transform your student life into an epic journey. Strive turns
+          your goals into personalized journeys, daily quests and real
+          progress — with an AI coach that works from your actual stats.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href={downloadUrl}>Download APK</a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+        <ul class="hero-points">
+          <li><span class="check" aria-hidden="true">✓</span> Programs that adapt to your goals</li>
+          <li><span class="check" aria-hidden="true">✓</span> Daily quests worth real XP and rewards</li>
+          <li><span class="check" aria-hidden="true">✓</span> An AI coach that knows your live stats</li>
+          <li><span class="check" aria-hidden="true">✓</span> Progress tracked across every life area</li>
+        </ul>
+      </div>
+      <div data-reveal>
+        <figure class="shot-card" style="margin:0">
+          <img
+            src={`${base}/screenshots/home.jpg`}
+            alt="Strive home screen showing Bronze III rank, XP progress to level 2, current streak and quests left today"
+            width="900"
+            height="404"
+            fetchpriority="high"
+          />
+          <figcaption class="shot-caption">
+            Your day at a glance: rank, XP to next level, streak and quests left.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id="features" style="padding-top:24px">
+    <div class="container">
+      <div class="section-head center" data-reveal>
+        <span class="eyebrow">Features</span>
+        <h2>Everything you need to level up</h2>
+        <p class="sub">
+          Strive combines gamification with real coaching to help you build
+          better habits and achieve your goals.
+        </p>
+      </div>
+      <div class="cards">
+        <article class="card" data-reveal>
+          <span class="icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>
+          </span>
+          <h3>Personalized Journeys</h3>
+          <p>Choose your focus areas once and get a tailored journey broken into foundations — from academic comebacks to fitness goals.</p>
+        </article>
+        <article class="card" data-reveal>
+          <span class="icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
+          </span>
+          <h3>Daily Quest System</h3>
+          <p>Complete daily missions worth XP. Each quest moves you closer to your goals while keeping momentum — streaks included.</p>
+        </article>
+        <article class="card" data-reveal>
+          <span class="icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="3"/><path d="M8 20v-4"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="10" r="1" fill="currentColor"/><circle cx="15.5" cy="10" r="1" fill="currentColor"/></svg>
+          </span>
+          <h3>AI Coach</h3>
+          <p>Ask anything about your progress, habits or goals. The coach works from your live stats — quests, streaks, sleep and study.</p>
+        </article>
+        <article class="card" data-reveal>
+          <span class="icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20h16"/><path d="M7 20v-5"/><path d="M12 20V6"/><path d="M17 20v-8"/></svg>
+          </span>
+          <h3>XP &amp; Progression</h3>
+          <p>Earn XP, level up, and climb ranks from Bronze to Diamond. Watch your attributes grow as you complete quests and journeys.</p>
+        </article>
+        <article class="card" data-reveal>
+          <span class="icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </span>
+          <h3>Screen Time &amp; Focus</h3>
+          <p>See where your screen time goes, run focus sessions, and keep digital habits in check alongside your real-world quests.</p>
+        </article>
+        <article class="card" data-reveal>
+          <span class="icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l1.7 5.1L19 9.8l-5.3 1.7L12 16.6l-1.7-5.1L5 9.8l5.3-1.7L12 3z"/><path d="M19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8L19 14z"/></svg>
+          </span>
+          <h3>Every Life Area</h3>
+          <p>Academics, fitness, sleep, confidence, social skills, style and more — track what matters and unlock titles like Committed and Champion.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section" id="how" style="background:var(--bg-soft)">
+    <div class="container">
+      <div class="section-head center" data-reveal>
+        <span class="eyebrow">How it works</span>
+        <h2>Set up in minutes, coached every day</h2>
+        <p class="sub">A short onboarding builds your starting point — then Strive turns it into daily quests you can actually finish.</p>
+      </div>
+      <div class="steps">
+        <article class="step" data-reveal>
+          <figure class="shot-card" style="margin-top:0">
+            <img src={`${base}/screenshots/onboarding-welcome.jpg`} alt="Strive onboarding welcome screen: Level up who you are" width="900" height="404" loading="lazy" />
+          </figure>
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3>Meet your coach</h3>
+          <p>Start with the big picture: Strive is built around the person you want to become, not generic streak guilt.</p>
+        </article>
+        <article class="step" data-reveal>
+          <figure class="shot-card" style="margin-top:0">
+            <img src={`${base}/screenshots/onboarding-basics.jpg`} alt="Onboarding screen asking what Coach should call you, with age, occupation and student status" width="900" height="404" loading="lazy" />
+          </figure>
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3>Tell Coach the basics</h3>
+          <p>Your name, age and status — then pick the areas you want to improve and where you're struggling.</p>
+        </article>
+        <article class="step" data-reveal>
+          <figure class="shot-card" style="margin-top:0">
+            <img src={`${base}/screenshots/starting-point.jpg`} alt="Starting point screen with sliders for academic performance, fitness and sleep quality, plus sleep duration" width="900" height="404" loading="lazy" />
+          </figure>
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3>Mark your starting point</h3>
+          <p>Honest sliders for where you are today become the baselines your journey and coach build from.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Today / quests -->
+  <section class="section">
+    <div class="container split">
+      <div data-reveal>
+        <figure class="shot-card" style="margin:0">
+          <img src={`${base}/screenshots/home-quests.jpg`} alt="Strive home screen listing today's quests with XP rewards and an active journey progress bar" width="900" height="404" loading="lazy" />
+          <figcaption class="shot-caption">Daily quests with XP rewards, and your active journey progress.</figcaption>
+        </figure>
+      </div>
+      <div data-reveal>
+        <span class="eyebrow">Every day</span>
+        <h2 style="font-size:clamp(28px,4vw,40px); margin:16px 0 12px">Quests, streaks and a path that adapts</h2>
+        <p style="color:var(--muted); margin:0 0 18px">
+          Each morning Strive prioritizes your day: quests worth XP, your
+          streak on the line, and a journey foundation to work through.
+          Finish strong, level up, and climb from Bronze III toward Diamond —
+          or open Explore in the app to pick a new focus area and let Coach
+          rebuild your path around it.
+        </p>
+        <ul class="hero-points" style="margin-top:0">
+          <li><span class="check" aria-hidden="true">✓</span> Daily quests sized to your level and goals</li>
+          <li><span class="check" aria-hidden="true">✓</span> Streaks and XP that make progress visible</li>
+          <li><span class="check" aria-hidden="true">✓</span> Weekly reviews, journals and analytics built in</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <section class="section" id="privacy" style="background:var(--bg-soft); padding-top:56px; padding-bottom:56px">
+    <div class="container" data-reveal>
+      <span class="eyebrow">Privacy</span>
+      <h2 style="font-size:clamp(28px,4vw,38px); margin:16px 0 12px">Private by design</h2>
+      <p style="color:var(--muted); max-width:44rem; margin:0 0 18px">
+        Your habits, tasks and journal live on your device first. Cloud sync
+        only happens after you sign in, passwords are hashed on the server,
+        there are no ads and no third-party analytics SDKs, and you can
+        permanently delete your cloud account from Settings whenever you want.
+      </p>
+      <a class="btn btn-ghost" href={`${base}/privacy/`}>Read the privacy policy</a>
+    </div>
+  </section>
+
+  <!-- Install -->
+  <section class="section" id="download">
+    <div class="container split">
+      <div data-reveal>
+        <span class="eyebrow">Get started</span>
+        <h2 style="font-size:clamp(28px,4vw,40px); margin:16px 0 12px">Install in under a minute</h2>
+        <p style="color:var(--muted); margin:0">
+          Strive ships as a direct Android APK — no store account needed.
+          Download it, allow the install, create your account and complete
+          the short onboarding to build your first journey.
+        </p>
+        <ol class="install-steps">
+          <li>
+            <p><strong>Download the APK</strong> using the button on this page.</p>
+          </li>
+          <li>
+            <p><strong>Allow the install.</strong> Android will ask to permit installs from your browser or Files app — allow it for this install.</p>
+          </li>
+          <li>
+            <p><strong>Open Strive and sign up</strong> with an email and password, then complete the short onboarding.</p>
+          </li>
+        </ol>
+      </div>
+      <div class="cta-band" data-reveal>
+        <h2>Ready to level up?</h2>
+        <p>Download Strive now and start your journey. Better grades, confidence, fitness, sleep and style — one quest at a time.</p>
+        <a class="btn btn-primary" href={downloadUrl}>Download APK (v1.0.57)</a>
+        <p style="margin:16px 0 0; font-size:13px; color:var(--faint)">
+          Android APK · Free · <a href={releasesUrl} rel="noopener" style="color:var(--muted)">All releases on GitHub</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ teaser -->
+  <section class="section" style="padding-top:0">
+    <div class="container" style="max-width:46rem">
+      <div class="section-head center" data-reveal>
+        <span class="eyebrow">FAQ</span>
+        <h2>Quick answers</h2>
+      </div>
+      <div data-reveal>
+        <details class="faq">
+          <summary>Is Strive free?</summary>
+          <div class="faq-body"><p>Yes — download the APK from this page and use the app for free.</p></div>
+        </details>
+        <details class="faq">
+          <summary>Does my data sync across devices?</summary>
+          <div class="faq-body">
+            <p>Your data is stored on your device first. After you sign in, Strive can sync your app state through its server so the same account works across installs.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>How do I delete my account?</summary>
+          <div class="faq-body">
+            <p>Open Settings in the app and use “Delete account”. That permanently removes your cloud account and its synced copy. Local data remains until you use “Clear All Data” or uninstall.</p>
+          </div>
+        </details>
+      </div>
+      <p style="text-align:center; margin-top:20px" data-reveal>
+        <a href={`${base}/faq/`} style="color:#a5b4fc">Read the full FAQ →</a>
+      </p>
+    </div>
+  </section>
+</Base>
