@@ -75,18 +75,18 @@ class AppThemeColors {
       gradient: isDark
           ? (elevated ? AppColors.darkGlassGradient : LinearGradient(
               colors: [
-                Colors.white.withValues(alpha: 0.08),
-                Colors.white.withValues(alpha: 0.04),
-                Colors.transparent,
+                Colors.white.withValues(alpha: 0.06),
+                Colors.white.withValues(alpha: 0.06),
+                Colors.white.withValues(alpha: 0.06),
               ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ))
           : (elevated ? AppColors.lightGlassGradient : LinearGradient(
               colors: [
-                Colors.white.withValues(alpha: 0.9),
-                Colors.white.withValues(alpha: 0.6),
-                Colors.white.withValues(alpha: 0.3),
+                Colors.white.withValues(alpha: 0.85),
+                Colors.white.withValues(alpha: 0.85),
+                Colors.white.withValues(alpha: 0.85),
               ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,

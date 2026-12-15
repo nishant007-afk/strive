@@ -152,11 +152,7 @@ class _AchievementUnlockAnimationState extends State<AchievementUnlockAnimation>
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [AppColors.mintEmerald, AppColors.mintEmeraldDark],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
+                color: AppColors.mintEmerald,
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
                   color: Colors.white.withValues(alpha: 0.15),
@@ -164,9 +160,9 @@ class _AchievementUnlockAnimationState extends State<AchievementUnlockAnimation>
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.mintEmerald.withValues(alpha: 0.4),
-                    blurRadius: 30,
-                    offset: const Offset(0, 10),
+                    color: Colors.black.withValues(alpha: 0.15),
+                    blurRadius: 16,
+                    offset: const Offset(0, 6),
                   ),
                 ],
               ),
@@ -338,11 +334,7 @@ class _GoalCompletedAnimationState extends State<GoalCompletedAnimation> with Si
               child: Container(
                 padding: const EdgeInsets.all(36),
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [AppColors.mintEmerald, AppColors.mintEmeraldDark],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
+                  color: AppColors.mintEmerald,
                   borderRadius: BorderRadius.circular(32),
                   border: Border.all(
                     color: Colors.white.withValues(alpha: 0.15),
@@ -350,9 +342,9 @@ class _GoalCompletedAnimationState extends State<GoalCompletedAnimation> with Si
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: AppColors.mintEmerald.withValues(alpha: 0.4),
-                      blurRadius: 50,
-                      offset: const Offset(0, 20),
+                      color: Colors.black.withValues(alpha: 0.18),
+                      blurRadius: 24,
+                      offset: const Offset(0, 10),
                     ),
                   ],
                 ),

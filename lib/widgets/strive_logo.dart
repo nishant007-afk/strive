@@ -1,9 +1,6 @@
-import 'dart:ui' as ui;
-
 import 'package:flutter/material.dart';
-import '../core/theme/app_colors.dart';
 
-/// The Strive logo: a flat-cut segmented S ribbon in the brand gradient
+/// The Strive logo: a flat-cut segmented S ribbon in solid white
 /// on a near-black tile.
 ///
 /// This is the same vector mark used for the launcher/adaptive icons,
@@ -36,16 +33,9 @@ class StriveLogo extends StatelessWidget {
         boxShadow: showGlow
             ? [
                 BoxShadow(
-                  color: AppColors.electricIndigoGlowColor.withValues(alpha: 0.35),
-                  blurRadius: 42,
-                  spreadRadius: 0,
-                  offset: const Offset(0, 14),
-                ),
-                BoxShadow(
-                  color: AppColors.vividVioletGlowColor.withValues(alpha: 0.25),
-                  blurRadius: 26,
-                  spreadRadius: 0,
-                  offset: const Offset(0, 7),
+                  color: Colors.black.withValues(alpha: 0.22),
+                  blurRadius: 20,
+                  offset: const Offset(0, 8),
                 ),
               ]
             : null,
@@ -59,8 +49,7 @@ class StriveLogo extends StatelessWidget {
 }
 
 /// Paints the shared Strive S ribbon (designed in a 512x512 space):
-/// two flat-ended segments with a centre slash gap, filled with the
-/// indigo -> violet -> mint brand gradient.
+/// two flat-ended segments with a centre slash gap, stroked in solid white.
 class _StriveSPainter extends CustomPainter {
   final double rotation;
 
@@ -85,13 +74,7 @@ class _StriveSPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..shader = ui.Gradient.linear(
-        Offset.zero,
-        Offset(size.width, size.height),
-        const [Color(0xFF5B5CFF), Color(0xFF8B5CF6), Color(0xFF10B981)],
-        const [0.0, 0.55, 1.0],
-      )
+    final paint = Paint()..color = Colors.white
       ..style = PaintingStyle.stroke
       ..strokeWidth = size.width * (66 / 512)
       ..strokeCap = StrokeCap.butt

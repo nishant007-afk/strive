@@ -95,25 +95,10 @@ class _GlassCardState extends State<GlassCard>
               padding: widget.padding ?? const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(widget.borderRadius),
-                gradient: isDark
-                    ? LinearGradient(
-                        colors: [
-                          Colors.white.withValues(alpha: widget.elevated ? 0.1 : 0.07),
-                          Colors.white.withValues(alpha: widget.elevated ? 0.06 : 0.03),
-                          Colors.transparent,
-                        ],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      )
-                    : LinearGradient(
-                        colors: [
-                          Colors.white.withValues(alpha: 0.95),
-                          Colors.white.withValues(alpha: 0.8),
-                          Colors.white.withValues(alpha: 0.6),
-                        ],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
+                color: isDark
+                    ? Colors.white.withValues(
+                        alpha: widget.elevated ? 0.08 : 0.05)
+                    : Colors.white,
                 border: Border.all(
                   color: isDark
                       ? Colors.white.withValues(alpha: _glowAnimation.value)
@@ -122,17 +107,11 @@ class _GlassCardState extends State<GlassCard>
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: isDark
-                        ? Colors.black.withValues(alpha: 0.4)
-                        : Colors.black.withValues(alpha: 0.05),
-                    blurRadius: 40,
-                    offset: const Offset(0, 8),
-                    spreadRadius: -4,
-                  ),
-                  BoxShadow(
-                    color: glowColor.withValues(alpha: _glowAnimation.value * 0.5),
+                    color: Colors.black.withValues(
+                        alpha: isDark ? 0.25 : 0.06),
                     blurRadius: 20,
-                    offset: const Offset(0, 4),
+                    offset: const Offset(0, 6),
+                    spreadRadius: -4,
                   ),
                 ],
               ),
@@ -587,24 +566,12 @@ class LevelBadge extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        gradient: const LinearGradient(
-          colors: [
-            AppColors.electricIndigo,
-            AppColors.vividViolet,
-          ],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        color: AppColors.electricIndigo,
         boxShadow: showGlow
             ? [
                 BoxShadow(
-                  color: AppColors.electricIndigo.withValues(alpha: 0.4),
+                  color: Colors.black.withValues(alpha: 0.18),
                   blurRadius: 12,
-                  spreadRadius: -2,
-                ),
-                BoxShadow(
-                  color: AppColors.vividViolet.withValues(alpha: 0.3),
-                  blurRadius: 8,
                   offset: const Offset(0, 4),
                 ),
               ]
@@ -617,26 +584,6 @@ class LevelBadge extends StatelessWidget {
       child: Stack(
         alignment: Alignment.center,
         children: [
-          // 3D shine effect
-          Positioned(
-            top: 4,
-            left: 4,
-            right: 4,
-            child: Container(
-              height: size * 0.3,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    Colors.white.withValues(alpha: 0.3),
-                    Colors.transparent,
-                  ],
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                ),
-                borderRadius: BorderRadius.circular(size),
-              ),
-            ),
-          ),
           // Level text
           Center(
             child: Text(

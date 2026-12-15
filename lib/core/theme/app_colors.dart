@@ -105,7 +105,7 @@ class AppColors {
   // ────────────────────────────────────────────────────────────────
   // Main brand sweep: Electric Indigo → Vivid Violet → Mint Emerald
   static const LinearGradient xpGradient = LinearGradient(
-    colors: [electricIndigo, vividViolet, mintEmerald],
+    colors: [electricIndigo, electricIndigo, electricIndigo],
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,
   );
@@ -114,8 +114,8 @@ class AppColors {
   static const SweepGradient ringSweepGradient = SweepGradient(
     colors: [
       electricIndigo,
-      vividViolet,
-      mintEmerald,
+      electricIndigo,
+      electricIndigo,
       electricIndigo,
     ],
     startAngle: -1.5708, // -90° (top)
@@ -126,9 +126,9 @@ class AppColors {
   // Subtle glass surface gradient
   static const LinearGradient glassSurfaceGradient = LinearGradient(
     colors: [
-      Color(0x1AFFFFFF), // 10% white
-      Color(0x0FFFFFFF), // 6% white
-      Color(0x00FFFFFF), // 0% white
+      Color(0x14FFFFFF),
+      Color(0x14FFFFFF),
+      Color(0x14FFFFFF),
     ],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
@@ -137,9 +137,9 @@ class AppColors {
   // Dark glass card gradient
   static const LinearGradient darkGlassGradient = LinearGradient(
     colors: [
-      Color(0x1AFFFFFF),
-      Color(0x0DFFFFFF),
-      Color(0x00000000),
+      Color(0x14FFFFFF),
+      Color(0x14FFFFFF),
+      Color(0x14FFFFFF),
     ],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
@@ -149,8 +149,8 @@ class AppColors {
   static const LinearGradient lightGlassGradient = LinearGradient(
     colors: [
       Color(0xFFFFFFFF),
-      Color(0xCCFFFFFF),
-      Color(0x80FFFFFF),
+      Color(0xFFFFFFFF),
+      Color(0xFFFFFFFF),
     ],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
@@ -158,21 +158,21 @@ class AppColors {
 
   // Premium button gradient (primary action)
   static const LinearGradient primaryButtonGradient = LinearGradient(
-    colors: [electricIndigo, vividViolet],
+    colors: [electricIndigo, electricIndigo],
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,
   );
 
   // Premium button gradient (secondary)
   static const LinearGradient secondaryButtonGradient = LinearGradient(
-    colors: [vividViolet, mintEmerald],
+    colors: [vividViolet, vividViolet],
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,
   );
 
   // Danger gradient
   static const LinearGradient dangerGradient = LinearGradient(
-    colors: [Color(0xFFEF4444), Color(0xFFF97316)],
+    colors: [Color(0xFFEF4444), Color(0xFFEF4444)],
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,
   );
@@ -227,18 +227,18 @@ class AppColors {
       gradient: isDark
           ? (elevated ? darkGlassGradient : LinearGradient(
               colors: [
-                Colors.white.withValues(alpha: 0.08),
-                Colors.white.withValues(alpha: 0.04),
-                Colors.transparent,
+                Colors.white.withValues(alpha: 0.06),
+                Colors.white.withValues(alpha: 0.06),
+                Colors.white.withValues(alpha: 0.06),
               ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ))
           : (elevated ? lightGlassGradient : LinearGradient(
               colors: [
-                Colors.white.withValues(alpha: 0.9),
-                Colors.white.withValues(alpha: 0.6),
-                Colors.white.withValues(alpha: 0.3),
+                Colors.white.withValues(alpha: 0.85),
+                Colors.white.withValues(alpha: 0.85),
+                Colors.white.withValues(alpha: 0.85),
               ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,

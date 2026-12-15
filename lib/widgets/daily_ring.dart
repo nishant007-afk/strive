@@ -74,41 +74,7 @@ class DailyRing extends StatelessWidget {
       child: Stack(
         alignment: Alignment.center,
         children: [
-          // Outer glow ring (glass effect)
-          if (showGlow)
-            Container(
-              width: size,
-              height: size,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: const RadialGradient(
-                  colors: [
-                    Color(0x4D4F46E5), // Electric Indigo
-                    Color(0x338B5CF6), // Vivid Violet
-                    Color(0x3310B981), // Mint Emerald
-                  ],
-                  center: Alignment.center,
-                  radius: 0.5,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.electricIndigoGlowColor,
-                    blurRadius: 30,
-                    spreadRadius: 1,
-                  ),
-                  BoxShadow(
-                    color: AppColors.vividVioletGlowColor,
-                    blurRadius: 20,
-                    spreadRadius: 0,
-                  ),
-                ],
-              ),
-            ).animate(onPlay: (c) => c.repeat()).shimmer(
-              delay: 0.ms,
-              duration: 3000.ms,
-              color: Colors.white.withValues(alpha: 0.05),
-            ),
-          // Ring container
+          // Ring container (flat premium ring, no glow)
           SizedBox(
             width: size,
             height: size,
@@ -165,12 +131,6 @@ class DailyRing extends StatelessWidget {
                   fontWeight: FontWeight.w800,
                   letterSpacing: -0.5,
                   color: AppThemeColors.text(context),
-                  foreground: showGlow
-                      ? (Paint()
-                        ..shader = AppColors.xpGradient.createShader(
-                          Rect.fromLTWH(0, 0, size * 0.6, size * 0.6),
-                        ))
-                      : null,
                 ),
               ).animate().fadeIn(duration: 400.ms),
               if (level != null) ...[
@@ -242,40 +202,12 @@ class _SweepRingPainter extends CustomPainter {
     // Calculate sweep angle
     final sweepAngle = progress * 360;
 
-    // Glow paint (behind the ring)
-    if (showGlow) {
-      final glowPaint = Paint()
-        ..color = AppColors.electricIndigo.withValues(alpha: 0.2)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = strokeWidth + 2
-        ..strokeCap = StrokeCap.round;
-
-      final path = Path()
-        ..addArc(
-          Rect.fromCircle(center: center, radius: radius),
-          -1.5708, // -90° (top)
-          6.2832, // Full circle
-        );
-
-      canvas.drawPath(path, glowPaint);
-    }
-
-    // Main sweeping gradient ring
+    // Main ring (flat solid accent, no glow/shader)
     final sweepPaint = Paint()
+      ..color = color1
       ..style = PaintingStyle.stroke
       ..strokeWidth = strokeWidth
       ..strokeCap = StrokeCap.round;
-
-    // Create gradient shader
-    final gradient = SweepGradient(
-      colors: [color1, color2, color3, color1],
-      startAngle: -1.5708,
-      endAngle: -1.5708 + (6.2832 * progress),
-    ).createShader(
-      Rect.fromCircle(center: center, radius: radius),
-    );
-
-    sweepPaint.shader = gradient;
 
     // Draw the ring
     canvas.drawArc(

@@ -5,9 +5,9 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:fillColor="#8B5CF6"
+        android:fillColor="#FFFFFF"
         android:pathData="M69.0,37.0 C62.3,29.0 48.8,27.7 42.0,34.1 C35.8,40.5 38.6,48.6 50.0,52.0 C52.3,52.6 54.3,53.2 56.0,53.7 M59.4,55.3 C66.2,57.0 71.5,60.1 71.5,67.3 C71.5,77.0 56.0,81.3 46.6,76.3 C43.5,74.6 40.8,71.9 39.1,68.5"
-        android:strokeColor="#8B5CF6"
+        android:strokeColor="#FFFFFF"
         android:strokeWidth="11.1"
         android:strokeLineCap="butt"
         android:strokeLineJoin="round"/>

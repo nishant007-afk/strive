@@ -117,12 +117,10 @@ class _AnimatedButtonState extends State<AnimatedButton>
             height: widget.height,
             padding: const EdgeInsets.symmetric(horizontal: 28),
             decoration: BoxDecoration(
-              gradient: _isPressed ? null : (gradient ?? LinearGradient(
-                colors: [bgColor, bgColor.withValues(alpha: 0.85)],
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-              )),
-              color: _isPressed ? AppColors.primaryDark : null,
+              gradient: _isPressed ? null : gradient,
+              color: _isPressed
+                  ? AppColors.primaryDark
+                  : (gradient == null ? bgColor : null),
               borderRadius: BorderRadius.circular(18),
               border: Border.all(
                 color: _isHovered
@@ -132,12 +130,10 @@ class _AnimatedButtonState extends State<AnimatedButton>
               ),
               boxShadow: [
                 BoxShadow(
-                  color: widget.useGradient
-                      ? AppColors.electricIndigoGlowColor.withValues(alpha: _glowAnimation.value)
-                      : bgColor.withValues(alpha: _isPressed ? 0.15 : _glowAnimation.value),
-                  blurRadius: _isPressed ? 8 : (_isHovered ? 24 : 16),
-                  offset: Offset(0, _isPressed ? 2 : 6),
-                  spreadRadius: _isHovered ? 2 : 0,
+                  color: Colors.black.withValues(
+                      alpha: _isPressed ? 0.08 : 0.14),
+                  blurRadius: _isPressed ? 8 : 14,
+                  offset: Offset(0, _isPressed ? 2 : 5),
                 ),
               ],
             ),
