@@ -19,5 +19,8 @@ class AppSecrets {
   );
   static const List<String> chatModels = [aiModel];
 
-  static bool get aiEnabled => aiUrl.isNotEmpty && appToken.isNotEmpty;
+  /// AI gateway calls carry the signed-in user's JWT (Bearer), so only the
+  /// gateway URL gates availability; the legacy app token is no longer used
+  /// for AI routes.
+  static bool get aiEnabled => aiUrl.isNotEmpty;
 }

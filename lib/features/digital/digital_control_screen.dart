@@ -364,7 +364,8 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
     if (_planBusy) return;
     setState(() => _planBusy = true);
     try {
-      final rpg = context.read<AppState>().rpg;
+      final appState = context.read<AppState>();
+      final rpg = appState.rpg;
       final week = _last7Logs();
       final avg = _actualAvg();
       final areas = rpg.focusAreas.join(', ');
@@ -390,6 +391,7 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
             Uri.parse(AppSecrets.aiUrl),
             headers: {
               'x-app-token': AppSecrets.appToken,
+              'Authorization': 'Bearer ${appState.authToken ?? ''}',
               'Content-Type': 'application/json',
             },
             body: jsonEncode({

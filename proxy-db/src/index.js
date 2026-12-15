@@ -39,6 +39,13 @@ async function pbkdf2(password, salt) {
   return bytesToHex(new Uint8Array(bits));
 }
 
+// SHA-256 hex digest; used to store password-reset tokens at rest so a
+// database leak does not reveal usable tokens.
+async function sha256Hex(text) {
+  const digest = await crypto.subtle.digest('SHA-256', enc.encode(text));
+  return bytesToHex(new Uint8Array(digest));
+}
+
 async function signJwt(payload, secret) {
   const h = btoa(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).replace(/=+$/, '');
   const p = btoa(JSON.stringify(payload)).replace(/=+$/, '');
@@ -285,10 +292,66 @@ export default {
         return json({ token, uid: rows[0].id });
       }
 
+      // Password reset, step 1: issue a single-use token for an existing
+      // account. Always responds { ok: true } so the endpoint cannot be
+      // used to enumerate registered emails. Only the token hash is
+      // stored (30 minute expiry). The plaintext token is echoed in the
+      // response ONLY when RESET_DEV_ECHO=true (local/dev affordance for
+      // tests while email delivery is wired up); never enable in prod.
+      if (request.method === 'POST' && url.pathname === '/auth/forgot') {
+        let body = {};
+        try { body = await request.json(); } catch (_) {}
+        const normEmail = String(body.email || '').trim().toLowerCase();
+        const { results: rows } = normEmail
+          ? await env.DB.prepare('SELECT id FROM users WHERE email = ?').bind(normEmail).all()
+          : { results: [] };
+        if (rows.length) {
+          const userId = rows[0].id;
+          const token = bytesToHex(crypto.getRandomValues(new Uint8Array(32)));
+          const tokenHash = await sha256Hex(token);
+          const expiresAt = Date.now() + 30 * 60 * 1000;
+          await env.DB.prepare('DELETE FROM reset_tokens WHERE user_id = ?').bind(userId).run();
+          await env.DB.prepare(
+            'INSERT INTO reset_tokens (user_id, token_hash, expires_at) VALUES (?, ?, ?)')
+            .bind(userId, tokenHash, expiresAt).run();
+          if (env.RESET_DEV_ECHO === 'true') return json({ ok: true, reset_token: token });
+        }
+        return json({ ok: true });
+      }
+
+      // Password reset, step 2: exchange a valid unused token for a new
+      // password. Existing sessions/JWTs are left untouched; they expire
+      // on their own schedule.
+      if (request.method === 'POST' && url.pathname === '/auth/reset') {
+        let body = {};
+        try { body = await request.json(); } catch (_) {}
+        const token = String(body.token || '');
+        const newPassword = String(body.newPassword || body.password || '');
+        if (!token || newPassword.length < 6) return json({ error: 'invalid' }, 400);
+        const tokenHash = await sha256Hex(token);
+        const { results: rows } = await env.DB.prepare(
+          'SELECT user_id, expires_at, used_at FROM reset_tokens WHERE token_hash = ?')
+          .bind(tokenHash).all();
+        if (!rows.length || rows[0].used_at != null || rows[0].expires_at < Date.now()) {
+          return json({ error: 'invalid_token' }, 401);
+        }
+        const userId = rows[0].user_id;
+        const salt = bytesToHex(crypto.getRandomValues(new Uint8Array(16)));
+        const hash = await pbkdf2(newPassword, salt);
+        await env.DB.prepare('UPDATE users SET pw_hash = ? WHERE id = ?')
+          .bind(`100000$${salt}$${hash}`, userId).run();
+        await env.DB.prepare('UPDATE reset_tokens SET used_at = ? WHERE token_hash = ?')
+          .bind(Date.now(), tokenHash).run();
+        await env.DB.prepare('DELETE FROM reset_tokens WHERE user_id = ? AND token_hash != ?')
+          .bind(userId, tokenHash).run();
+        return json({ ok: true });
+      }
+
       if (request.method === 'DELETE' && url.pathname === '/auth/account') {
         const user = await authUser(request, env);
         if (!user) return json({ error: 'unauthorized' }, 401);
         await env.DB.prepare('DELETE FROM snapshots WHERE user_id = ?').bind(user.uid).run();
+        await env.DB.prepare('DELETE FROM reset_tokens WHERE user_id = ?').bind(user.uid).run();
         await env.DB.prepare('DELETE FROM users WHERE id = ?').bind(user.uid).run();
         return json({ ok: true });
       }

@@ -135,6 +135,34 @@ class AuthService {
     return null;
   }
 
+  /// Requests a password-reset code for [email]. Returns (errorCode,
+  /// resetToken); the token is non-null only when the worker echoes it
+  /// (dev affordance) - in production it is delivered out-of-band and
+  /// entered by the user. The endpoint never reveals whether an account
+  /// exists for the email.
+  static Future<(String?, String?)> requestPasswordReset(String email) async {
+    final (status, res) = await _postDetailed(
+        '/auth/forgot', {'email': email.trim().toLowerCase()});
+    if (status == -1) return ('network', null);
+    if (status != 200) return ('server', null);
+    final token = res?['reset_token'];
+    return (null, token is String && token.isNotEmpty ? token : null);
+  }
+
+  /// Exchanges a reset [token] for [newPassword].
+  /// error codes: 'invalid_token', 'invalid', 'network', 'server'
+  static Future<String?> resetPassword(String token, String newPassword) async {
+    final (status, _) = await _postDetailed('/auth/reset', {
+      'token': token.trim(),
+      'newPassword': newPassword,
+    });
+    if (status == -1) return 'network';
+    if (status == 200) return null;
+    if (status == 401) return 'invalid_token';
+    if (status == 400) return 'invalid';
+    return 'server';
+  }
+
   static String? currentEmail() {
     if (!Hive.isBoxOpen(_settingsBoxName)) return null;
     final value = Hive.box(_settingsBoxName).get(_authEmailKey);

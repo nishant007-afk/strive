@@ -346,6 +346,8 @@ class _AiCoachScreenState extends State<AiCoachScreen>
     final client = http.Client();
     final request = http.Request('POST', Uri.parse(AppSecrets.aiUrl))
       ..headers['x-app-token'] = AppSecrets.appToken
+      ..headers['Authorization'] =
+          'Bearer ${context.read<AppState>().authToken ?? ''}'
       ..headers['Content-Type'] = 'application/json'
       ..body = body;
 

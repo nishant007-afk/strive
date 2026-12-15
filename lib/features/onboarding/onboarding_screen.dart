@@ -910,7 +910,7 @@ class _ResultScreenState extends State<_ResultScreen> {
 }
 
 /// AI program generation for onboarding interests. Mirrors the app-wide
-/// AI gateway convention (AppSecrets.aiUrl + x-app-token). Any network /
+/// AI gateway convention (AppSecrets.aiUrl + user Bearer JWT). Any network /
 /// timeout / payload failure resolves as [AiGenerateResult.networkError]
 /// so onboarding is never blocked.
 class AiProgramService {

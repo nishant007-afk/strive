@@ -153,6 +153,7 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
             Uri.parse(AppSecrets.aiUrl),
             headers: {
               'x-app-token': AppSecrets.appToken,
+              'Authorization': 'Bearer ${appState.authToken ?? ''}',
               'Content-Type': 'application/json',
             },
             body: jsonEncode({
@@ -888,6 +889,8 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
             Uri.parse(AppSecrets.aiUrl),
             headers: {
               'x-app-token': AppSecrets.appToken,
+              'Authorization':
+                  'Bearer ${context.read<AppState>().authToken ?? ''}',
               'Content-Type': 'application/json',
             },
             body: jsonEncode({
