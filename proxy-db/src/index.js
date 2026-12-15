@@ -342,33 +342,45 @@ export default {
                 body: JSON.stringify({
                   from: env.EMAIL_FROM || 'Strive <onboarding@resend.dev>',
                   to: [normEmail],
-                  subject: 'Your Strive reset code',
-                  text: `Your Strive reset code is ${displayToken}\n\nEnter it in the app under Forgot password. It expires in 30 minutes and can be used once.\n\nDid not request this? Ignore this email. Your password will not change.`,
+                  subject: 'Your Strive password reset code',
+                  text: `Reset your password
+
+Enter this verification code in the Strive app under Forgot password to choose a new password.
+
+Your code is: ${displayToken}
+
+This code expires in 30 minutes and can only be used once.
+
+Didn't request this? You can safely ignore this email—your password won't change.
+
+Strive · Automated security notification. Please do not reply to this email.`,
                   html: `<!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-<body style="margin:0;padding:0;background:#ececf1;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;">
-<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">Your Strive reset code expires in 30 minutes.</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ececf1;padding:40px 16px;">
+<body style="margin:0;padding:0;background:#F8FAFC;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">Your Strive password reset code is ${displayToken}. Valid for 30 minutes.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F8FAFC;padding:40px 16px;">
 <tr><td align="center">
-<table role="presentation" width="520" cellpadding="0" cellspacing="0" style="width:100%;max-width:520px;">
-<tr><td style="padding:0 8px 18px 8px;">
+<table role="presentation" width="480" cellpadding="0" cellspacing="0" style="width:100%;max-width:480px;">
+<tr><td style="padding:0 4px 16px 4px;">
 <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-<td style="width:34px;height:34px;border-radius:9px;background:#5B5CFF;color:#ffffff;font-size:17px;font-weight:800;text-align:center;vertical-align:middle;">S</td>
-<td style="padding-left:10px;color:#17171F;font-size:15px;font-weight:700;letter-spacing:2.5px;">STRIVE</td>
+<td style="width:28px;height:28px;border-radius:8px;background:#4F46E5;color:#ffffff;font-size:14px;font-weight:700;text-align:center;vertical-align:middle;">S</td>
+<td style="padding-left:9px;color:#0F172A;font-size:13px;font-weight:700;letter-spacing:0.08em;">STRIVE</td>
 </tr></table>
 </td></tr>
-<tr><td style="background:#ffffff;border-radius:20px;padding:40px 36px 34px 36px;">
-<h1 style="margin:0;font-size:26px;line-height:1.2;color:#17171F;font-weight:800;">Password reset</h1>
-<p style="margin:12px 0 28px 0;font-size:15px;line-height:1.6;color:#55556b;">Enter this code in the Strive app under <strong style="color:#17171F;">Forgot password</strong> to choose a new password.</p>
-<div style="background:#17171F;border-radius:16px;padding:26px 16px;text-align:center;">
-<div style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:34px;font-weight:700;letter-spacing:5px;color:#ffffff;">${displayToken}</div>
+<tr><td style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;padding:36px 32px;">
+<h1 style="margin:0;font-size:22px;font-weight:700;letter-spacing:-0.02em;color:#0F172A;">Reset your password</h1>
+<p style="margin:14px 0 24px 0;font-size:15px;line-height:1.6;color:#475569;">Enter this verification code in the Strive app under <strong style="color:#0F172A;">Forgot password</strong> to choose a new password.</p>
+<div style="background:#F1F5F9;border:1px solid #CBD5E1;border-radius:12px;padding:20px 24px;text-align:center;">
+<div style="font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;font-size:28px;font-weight:700;letter-spacing:0.18em;color:#0F172A;-webkit-user-select:all;user-select:all;">${displayToken}</div>
 </div>
-<p style="margin:20px 0 0 0;font-size:13px;line-height:1.6;color:#8a8aa0;text-align:center;">Expires in 30 minutes &middot; One-time use</p>
+<p style="margin:16px 0 0 0;font-size:13px;line-height:1.55;color:#64748B;text-align:center;">This code expires in <strong style="color:#0F172A;">30 minutes</strong> and can only be used once.</p>
+<div style="border-top:1px solid #F1F5F9;margin-top:24px;padding-top:18px;">
+<p style="margin:0;font-size:13px;line-height:1.55;color:#64748B;">Didn't request this? You can safely ignore this email&mdash;your password won't change.</p>
+</div>
 </td></tr>
-<tr><td style="padding:20px 12px 0 12px;text-align:center;">
-<p style="margin:0;font-size:12.5px;line-height:1.6;color:#8a8aa0;">Did not request this? Ignore this email &mdash; your password will not change.</p>
-<p style="margin:8px 0 0 0;font-size:12.5px;line-height:1.6;color:#8a8aa0;">Strive will never ask for your password by email.</p>
+<tr><td style="padding:18px 8px 0 8px;text-align:center;">
+<p style="margin:0;font-size:12px;line-height:1.6;color:#94A3B8;">Strive &middot; Automated security notification. Please do not reply to this email.</p>
 </td></tr>
 </table>
 </td></tr>
