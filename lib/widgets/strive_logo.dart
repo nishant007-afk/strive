@@ -1,7 +1,10 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 import '../core/theme/app_colors.dart';
 
-/// The Strive logo: a bold geometric S on the brand gradient tile.
+/// The Strive logo: a flat-cut segmented S ribbon in the brand gradient
+/// on a near-black tile.
 ///
 /// This is the same vector mark used for the launcher/adaptive icons,
 /// splash screens, favicon and website OG image (see assets/icon/), so
@@ -29,7 +32,7 @@ class StriveLogo extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(borderRadius),
-        gradient: AppColors.primaryButtonGradient,
+        color: const Color(0xFF0C0C12),
         boxShadow: showGlow
             ? [
                 BoxShadow(
@@ -55,7 +58,9 @@ class StriveLogo extends StatelessWidget {
   }
 }
 
-/// Paints the shared Strive S mark (designed in a 512x512 space).
+/// Paints the shared Strive S ribbon (designed in a 512x512 space):
+/// two flat-ended segments with a centre slash gap, filled with the
+/// indigo -> violet -> mint brand gradient.
 class _StriveSPainter extends CustomPainter {
   final double rotation;
 
@@ -65,22 +70,31 @@ class _StriveSPainter extends CustomPainter {
     double x(double v) => v * size.width;
     double y(double v) => v * size.height;
     final path = Path();
-    path.moveTo(x(0.645), y(0.313));
-    path.cubicTo(x(0.586), y(0.230), x(0.445), y(0.211), x(0.371), y(0.277));
-    path.cubicTo(x(0.297), y(0.344), x(0.328), y(0.434), x(0.453), y(0.473));
-    path.cubicTo(x(0.582), y(0.514), x(0.688), y(0.539), x(0.688), y(0.645));
-    path.cubicTo(x(0.688), y(0.758), x(0.516), y(0.801), x(0.410), y(0.746));
-    path.cubicTo(x(0.375), y(0.729), x(0.348), y(0.699), x(0.332), y(0.664));
+    // Top segment
+    path.moveTo(x(0.674), y(0.303));
+    path.cubicTo(x(0.596), y(0.211), x(0.439), y(0.195), x(0.361), y(0.270));
+    path.cubicTo(x(0.289), y(0.344), x(0.322), y(0.438), x(0.453), y(0.477));
+    path.cubicTo(x(0.480), y(0.484), x(0.504), y(0.490), x(0.523), y(0.496));
+    // Bottom segment (after the slash gap)
+    path.moveTo(x(0.563), y(0.516));
+    path.cubicTo(x(0.641), y(0.535), x(0.703), y(0.570), x(0.703), y(0.654));
+    path.cubicTo(x(0.703), y(0.766), x(0.523), y(0.816), x(0.414), y(0.758));
+    path.cubicTo(x(0.379), y(0.738), x(0.348), y(0.707), x(0.328), y(0.668));
     return path;
   }
 
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.white
+      ..shader = ui.Gradient.linear(
+        Offset.zero,
+        Offset(size.width, size.height),
+        const [Color(0xFF5B5CFF), Color(0xFF8B5CF6), Color(0xFF10B981)],
+        const [0.0, 0.55, 1.0],
+      )
       ..style = PaintingStyle.stroke
-      ..strokeWidth = size.width * (76 / 512)
-      ..strokeCap = StrokeCap.round
+      ..strokeWidth = size.width * (66 / 512)
+      ..strokeCap = StrokeCap.butt
       ..strokeJoin = StrokeJoin.round;
 
     canvas.save();
