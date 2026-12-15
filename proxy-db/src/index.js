@@ -156,42 +156,50 @@ async function generatePrograms(request, env) {
     baselines: p.baselines && typeof p.baselines === 'object' ? p.baselines : {},
   };
 
-  let content = '';
-  try {
-    const ac = new AbortController();
-    const timer = setTimeout(() => ac.abort(), 60000);
-    const resp = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${env.OPENROUTER_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: env.AI_MODEL || 'nvidia/nemotron-nano-12b-v2-vl:free',
-        max_tokens: 2000,
-        messages: [
-          { role: 'system', content: AI_PROGRAMS_SYSTEM },
-          { role: 'user', content: JSON.stringify({ requests, profile }) },
-        ],
-      }),
-      signal: ac.signal,
-    });
-    clearTimeout(timer);
-    if (!resp.ok) return json({ error: 'upstream' }, 502);
-    const data = await resp.json();
-    content = String(data.choices?.[0]?.message?.content || '');
-  } catch (_) {
-    return json({ error: 'upstream' }, 502);
-  }
-
-  content = content.replace(/```(?:json)?/gi, '');
-  const s = content.indexOf('{');
-  const e = content.lastIndexOf('}');
+  // The default free model is a reasoning model: it can spend several
+  // thousand tokens thinking before writing the JSON, so the budget must
+  // be comfortably above the visible output size. Retry once when the
+  // returned text is empty or malformed, which varies by attempt.
   let parsed = null;
-  if (s !== -1 && e > s) {
-    try { parsed = JSON.parse(content.slice(s, e + 1)); } catch (_) {}
+  for (let attempt = 0; attempt < 2 && !parsed; attempt++) {
+    let content = '';
+    try {
+      const ac = new AbortController();
+      const timer = setTimeout(() => ac.abort(), 90000);
+      const resp = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${env.OPENROUTER_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model: env.AI_MODEL || 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free',
+          max_tokens: 16000,
+          messages: [
+            { role: 'system', content: AI_PROGRAMS_SYSTEM },
+            { role: 'user', content: JSON.stringify({ requests, profile }) },
+          ],
+        }),
+        signal: ac.signal,
+      });
+      clearTimeout(timer);
+      if (!resp.ok) return json({ error: 'upstream' }, 502);
+      const data = await resp.json();
+      content = String(data.choices?.[0]?.message?.content || '');
+    } catch (_) {
+      return json({ error: 'upstream' }, 502);
+    }
+    const cleaned = content.replace(/```(?:json)?/gi, '');
+    const s = cleaned.indexOf('{');
+    const e = cleaned.lastIndexOf('}');
+    if (s !== -1 && e > s) {
+      try {
+        const candidate = JSON.parse(cleaned.slice(s, e + 1));
+        if (candidate && Array.isArray(candidate.programs)) parsed = candidate;
+      } catch (_) {}
+    }
   }
-  if (!parsed || !Array.isArray(parsed.programs)) return json({ error: 'upstream' }, 502);
+  if (!parsed) return json({ error: 'upstream' }, 502);
 
   const rejected = [];
   for (const r of (Array.isArray(parsed.rejected) ? parsed.rejected : []).slice(0, 16)) {

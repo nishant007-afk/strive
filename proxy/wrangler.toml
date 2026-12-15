@@ -3,4 +3,4 @@ main = "src/worker.js"
 compatibility_date = "2026-08-01"
 
 [vars]
-AI_MODEL = "nvidia/nemotron-nano-12b-v2-vl:free"
+AI_MODEL = "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"

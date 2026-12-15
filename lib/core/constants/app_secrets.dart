@@ -15,7 +15,7 @@ class AppSecrets {
   static const String appToken = String.fromEnvironment('APP_TOKEN');
   static const String aiModel = String.fromEnvironment(
     'AI_MODEL',
-    defaultValue: 'nvidia/nemotron-nano-12b-v2-vl:free',
+    defaultValue: 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free',
   );
   static const List<String> chatModels = [aiModel];
 
