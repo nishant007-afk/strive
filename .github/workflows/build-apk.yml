@@ -33,6 +33,6 @@ jobs:
             --dart-define=APP_TOKEN="$APP_TOKEN"
       - uses: actions/upload-artifact@v4
         with:
-          name: Strive-v58-apk
+          name: Strive-v59-apk
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
