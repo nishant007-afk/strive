@@ -89,8 +89,11 @@ class _HabitsScreenState extends State<HabitsScreen> with SingleTickerProviderSt
                   children: [
                     Text('Habits',
                         softWrap: true,
-                        style: GoogleFonts.plusJakartaSans(
-                            fontSize: 30, fontWeight: FontWeight.w700, color: AppThemeColors.text(context))),
+                        style: GoogleFonts.poppins(
+                            fontSize: 28,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: -0.8,
+                            color: AppThemeColors.text(context))),
                     Row(
                       children: [
                         if (_isSelectionMode) ...[
@@ -100,10 +103,11 @@ class _HabitsScreenState extends State<HabitsScreen> with SingleTickerProviderSt
                               _deleteSelected(appState);
                             },
                             child: Container(
-                              padding: const EdgeInsets.all(10),
-                              decoration: BoxDecoration(
+                              width: 44,
+                              height: 44,
+                              decoration: const BoxDecoration(
                                 color: AppColors.danger,
-                                borderRadius: BorderRadius.circular(12),
+                                shape: BoxShape.circle,
                               ),
                               child: const Icon(Icons.delete_outline_rounded, color: Colors.white, size: 20),
                             ),
@@ -120,10 +124,19 @@ class _HabitsScreenState extends State<HabitsScreen> with SingleTickerProviderSt
                             }
                           },
                           child: Container(
-                            padding: const EdgeInsets.all(10),
+                            width: 44,
+                            height: 44,
                             decoration: BoxDecoration(
                               color: AppColors.primary,
-                              borderRadius: BorderRadius.circular(12),
+                              shape: BoxShape.circle,
+                              boxShadow: [
+                                BoxShadow(
+                                  color:
+                                      AppColors.primary.withValues(alpha: 0.35),
+                                  blurRadius: 12,
+                                  offset: const Offset(0, 5),
+                                ),
+                              ],
                             ),
                             child: Icon(
                               _isSelectionMode ? Icons.close_rounded : Icons.add_rounded,
@@ -166,23 +179,30 @@ class _HabitsScreenState extends State<HabitsScreen> with SingleTickerProviderSt
                 child: Container(
                   padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(999),
                     color: AppThemeColors.card(context),
                     border: Border.all(
                       color: AppThemeColors.border(context),
                       width: 1,
                     ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.04),
+                        blurRadius: 14,
+                        offset: const Offset(0, 5),
+                      ),
+                    ],
                   ),
                   child: TabBar(
                     controller: _tabController,
                     indicator: BoxDecoration(
                       color: AppColors.primary,
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(999),
                     ),
                     indicatorSize: TabBarIndicatorSize.tab,
                     labelColor: Colors.white,
                     unselectedLabelColor: AppThemeColors.textTertiary(context),
-                    labelStyle: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700),
+                    labelStyle: GoogleFonts.poppins(fontSize: 13, fontWeight: FontWeight.w700),
                     dividerColor: Colors.transparent,
                     tabs: [
                       Tab(text: 'Daily (${dailyHabits.length})'),
@@ -216,16 +236,10 @@ class _HabitsScreenState extends State<HabitsScreen> with SingleTickerProviderSt
       BuildContext context, IconData icon, String value, String label, Color color) {
 
     return Expanded(
-      child: Container(
+      child: AppSurface(
+        showShadow: true,
+        borderRadius: 20,
         padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
-          color: AppThemeColors.card(context),
-          border: Border.all(
-            color: AppThemeColors.border(context),
-            width: 1,
-          ),
-        ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -233,23 +247,25 @@ class _HabitsScreenState extends State<HabitsScreen> with SingleTickerProviderSt
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: color,
-                borderRadius: BorderRadius.circular(10),
+                color: color.withValues(alpha: 0.12),
+                shape: BoxShape.circle,
               ),
-              child: Icon(icon, size: 20, color: Colors.white),
+              child: Icon(icon, size: 20, color: color),
             ),
             const SizedBox(height: 8),
             Text(value,
                 softWrap: true,
-                style: GoogleFonts.plusJakartaSans(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                    color: color)),
+                style: GoogleFonts.poppins(
+                    fontSize: 19,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.3,
+                    color: AppThemeColors.text(context))),
             Text(label,
                 softWrap: true,
-                style: GoogleFonts.inter(
-                    fontSize: 12,
-                    color: AppThemeColors.textSecondary(context))),
+                style: GoogleFonts.poppins(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w600,
+                    color: AppThemeColors.textTertiary(context))),
           ],
         ),
       ),
@@ -266,33 +282,34 @@ class _HabitsScreenState extends State<HabitsScreen> with SingleTickerProviderSt
               width: 80,
               height: 80,
               decoration: BoxDecoration(
-                color: AppThemeColors.card(context),
-                borderRadius: BorderRadius.circular(24),
+                color: AppColors.primary.withValues(alpha: 0.10),
+                shape: BoxShape.circle,
               ),
               child: Icon(Icons.check_circle_outline_rounded,
-                  size: 32, color: AppThemeColors.textSecondary(context)),
+                  size: 34, color: AppColors.primary),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
             Text('Your routine starts with one habit',
                 softWrap: true,
                 textAlign: TextAlign.center,
-                style: GoogleFonts.plusJakartaSans(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w700,
+                style: GoogleFonts.poppins(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.3,
                     color: AppThemeColors.text(context))),
             const SizedBox(height: 6),
             Text('Create your first habit to begin',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
-                style: GoogleFonts.inter(
+                style: GoogleFonts.poppins(
                     fontSize: 14, color: AppThemeColors.textSecondary(context))),
-            const SizedBox(height: 20),
+            const SizedBox(height: 22),
             ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 220),
               child: SizedBox(
                 width: double.infinity,
-                height: 52,
+                height: 54,
                 child: GestureDetector(
                   onTap: () {
                     HapticFeedback.mediumImpact();
@@ -301,11 +318,18 @@ class _HabitsScreenState extends State<HabitsScreen> with SingleTickerProviderSt
                   child: Container(
                     decoration: BoxDecoration(
                       color: AppColors.primary,
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(999),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.primary.withValues(alpha: 0.30),
+                          blurRadius: 16,
+                          offset: const Offset(0, 7),
+                        ),
+                      ],
                     ),
                     child: Center(
                       child: Text('+ Add Habit',
-                          style: GoogleFonts.plusJakartaSans(
+                          style: GoogleFonts.poppins(
                               fontSize: 15, fontWeight: FontWeight.w700, color: Colors.white)),
                     ),
                   ),

@@ -30,24 +30,7 @@ class HabitCard extends StatefulWidget {
   State<HabitCard> createState() => _HabitCardState();
 }
 
-class _HabitCardState extends State<HabitCard>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _pulseController;
-
-  @override
-  void initState() {
-    super.initState();
-    _pulseController = AnimationController(
-      duration: const Duration(milliseconds: 2000),
-      vsync: this,
-    )..repeat(reverse: false);
-  }
-
-  @override
-  void dispose() {
-    _pulseController.dispose();
-    super.dispose();
-  }
+class _HabitCardState extends State<HabitCard> {
 
   @override
   Widget build(BuildContext context) {
@@ -60,20 +43,24 @@ class _HabitCardState extends State<HabitCard>
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: isCompleted
-              ? AppColors.mintEmerald.withValues(alpha: 0.08)
-              : widget.isSelected
-                  ? AppColors.primary.withValues(alpha: 0.08)
-                  : AppThemeColors.card(context),
-          borderRadius: BorderRadius.circular(16),
+          color: widget.isSelected
+              ? AppColors.primary.withValues(alpha: 0.08)
+              : AppThemeColors.card(context),
+          borderRadius: BorderRadius.circular(22),
           border: Border.all(
-            color: isCompleted
-                ? AppColors.mintEmerald.withValues(alpha: 0.3)
-                : widget.isSelected
-                    ? AppColors.primary.withValues(alpha: 0.4)
-                    : AppThemeColors.border(context),
+            color: widget.isSelected
+                ? AppColors.primary.withValues(alpha: 0.4)
+                : AppThemeColors.border(context),
             width: 1,
           ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(
+                  alpha: AppThemeColors.isDark(context) ? 0.22 : 0.045),
+              blurRadius: 18,
+              offset: const Offset(0, 7),
+            ),
+          ],
         ),
         child: Row(
           children: [
@@ -81,13 +68,13 @@ class _HabitCardState extends State<HabitCard>
             if (widget.isSelectionMode)
               AnimatedContainer(
                 duration: const Duration(milliseconds: 300),
-                width: 44,
-                height: 44,
+                width: 36,
+                height: 36,
                 decoration: BoxDecoration(
                   color: widget.isSelected
                       ? AppColors.primary
                       : AppThemeColors.surface(context),
-                  borderRadius: BorderRadius.circular(12),
+                  shape: BoxShape.circle,
                   border: Border.all(
                     color: widget.isSelected
                         ? AppColors.primary
@@ -102,13 +89,13 @@ class _HabitCardState extends State<HabitCard>
               ).animate(onPlay: (controller) {}).scale(duration: 200.ms)
             else
               Container(
-                width: 48,
-                height: 48,
+                width: 52,
+                height: 52,
                 decoration: BoxDecoration(
                   color: isCompleted
                       ? AppColors.mintEmerald
                       : AppThemeColors.surface(context),
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(18),
                   border: Border.all(
                     color: isCompleted
                         ? AppColors.mintEmerald.withValues(alpha: 0.4)
@@ -135,8 +122,10 @@ class _HabitCardState extends State<HabitCard>
                 children: [
                   Text(
                     widget.habit.name,
-                    style: GoogleFonts.plusJakartaSans(
-                      fontSize: 15,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.poppins(
+                      fontSize: 16,
                       fontWeight: FontWeight.w700,
                       color: isCompleted
                           ? AppThemeColors.textSecondary(context)
@@ -151,23 +140,23 @@ class _HabitCardState extends State<HabitCard>
                       if (widget.habit.currentStreak > 0) ...[
                         Container(
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 3),
+                              horizontal: 9, vertical: 4),
                           decoration: BoxDecoration(
-                            color: AppColors.warning,
-                            borderRadius: BorderRadius.circular(6),
+                            color: AppColors.warning.withValues(alpha: 0.14),
+                            borderRadius: BorderRadius.circular(999),
                           ),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               const Icon(Icons.local_fire_department_rounded,
-                                  size: 12, color: Colors.white),
-                              const SizedBox(width: 3),
+                                  size: 13, color: AppColors.warning),
+                              const SizedBox(width: 4),
                               Text(
                                 '${widget.habit.currentStreak}d',
-                                style: GoogleFonts.inter(
-                                  fontSize: 12,
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w600,
+                                style: GoogleFonts.poppins(
+                                  fontSize: 11.5,
+                                  color: AppColors.warning,
+                                  fontWeight: FontWeight.w700,
                                 ),
                               ),
                             ],
@@ -177,8 +166,9 @@ class _HabitCardState extends State<HabitCard>
                       ],
                       Text(
                         widget.habit.frequency,
-                        style: GoogleFonts.inter(
+                        style: GoogleFonts.poppins(
                           fontSize: 12,
+                          fontWeight: FontWeight.w500,
                           color: AppThemeColors.textTertiary(context),
                         ),
                       ),
@@ -191,17 +181,17 @@ class _HabitCardState extends State<HabitCard>
             // XP Badge
             Container(
               padding:
-                  const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               decoration: BoxDecoration(
-                color: AppColors.primary,
-                borderRadius: BorderRadius.circular(8),
+                color: AppColors.primary.withValues(alpha: 0.10),
+                borderRadius: BorderRadius.circular(999),
               ),
               child: Text(
-                '+${widget.habit.xpReward}',
-                style: GoogleFonts.plusJakartaSans(
+                '+${widget.habit.xpReward} XP',
+                style: GoogleFonts.poppins(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
-                  color: Colors.white,
+                  color: AppColors.primary,
                 ),
               ),
             ),
@@ -216,7 +206,7 @@ class _HabitCardState extends State<HabitCard>
                   height: 40,
                   decoration: BoxDecoration(
                     color: AppThemeColors.surface(context),
-                    borderRadius: BorderRadius.circular(10),
+                    shape: BoxShape.circle,
                     border: Border.all(
                       color: AppThemeColors.border(context),
                       width: 1,
@@ -242,21 +232,20 @@ class _HabitCardState extends State<HabitCard>
                 decoration: BoxDecoration(
                   color: isCompleted
                       ? AppColors.mintEmerald
-                      : AppThemeColors.surface(context),
-                  borderRadius: BorderRadius.circular(12),
+                      : Colors.transparent,
+                  shape: BoxShape.circle,
                   border: Border.all(
                     color: isCompleted
                         ? AppColors.mintEmerald
-                        : AppThemeColors.border(context),
-                    width: 1.5,
+                        : AppThemeColors.textTertiary(context)
+                            .withValues(alpha: 0.55),
+                    width: 1.8,
                   ),
                 ),
                 child: isCompleted
                     ? const Icon(Icons.check_rounded,
-                        color: Colors.white, size: 24)
-                    : Icon(Icons.check_rounded,
-                        color: AppThemeColors.textTertiary(context),
-                        size: 22),
+                        color: Colors.white, size: 22)
+                    : null,
               ),
             ).animate().scale(duration: 200.ms),
           ],
