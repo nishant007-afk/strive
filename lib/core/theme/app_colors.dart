@@ -66,11 +66,11 @@ class AppColors {
   // ────────────────────────────────────────────────────────────────
   // DEEP SLATE / OBSIDIAN DARK THEME (glassmorphism base)
   // ────────────────────────────────────────────────────────────────
-  static const Color darkBackground = Color(0xFF0B0B0F);      // near-black obsidian
-  static const Color darkSurface = Color(0xFF0B0B0F);         // base glass layer
-  static const Color darkSurfaceElevated = Color(0xFF121218); // lifted glass
-  static const Color darkCard = Color(0xFF14141B);            // card glass (bento block)
-  static const Color darkCardElevated = Color(0xFF17171F);    // pressed/hover card (dock)
+  static const Color darkBackground = Color(0xFF0B0B0F);      // obsidian background
+  static const Color darkSurface = Color(0xFF121218);         // flat surface
+  static const Color darkSurfaceElevated = Color(0xFF17171F); // lifted surface
+  static const Color darkCard = Color(0xFF17171F);            // flat card
+  static const Color darkCardElevated = Color(0xFF1C1C28);    // pressed/hover card
   static const Color darkBorder = Color(0xFF1E1E2E);          // hairline glass border
   static const Color darkBorderBright = Color(0xFF2A2A3E);    // subtle highlight border
   static const Color darkText = Color(0xFFF8FAFC);            // pure white text

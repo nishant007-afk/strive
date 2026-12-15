@@ -70,6 +70,53 @@ class SectionTitle extends StatelessWidget {
   }
 }
 
+/// Flat premium surface: solid card color, 1px hairline border, no blur,
+/// no glow, no shadow. Use for every card-like container in features.
+class AppSurface extends StatelessWidget {
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+  final EdgeInsetsGeometry? margin;
+  final double borderRadius;
+  final Color? color;
+  final VoidCallback? onTap;
+
+  const AppSurface({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(16),
+    this.margin,
+    this.borderRadius = 20,
+    this.color,
+    this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final surface = Container(
+      padding: padding,
+      decoration: BoxDecoration(
+        color: color ?? AppThemeColors.card(context),
+        borderRadius: BorderRadius.circular(borderRadius),
+        border: Border.all(color: AppThemeColors.border(context), width: 1),
+      ),
+      child: child,
+    );
+    if (onTap == null) {
+      return margin == null ? surface : Container(margin: margin, child: surface);
+    }
+    return Container(
+      margin: margin,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(borderRadius),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(borderRadius),
+        child: GestureDetector(onTap: onTap, child: surface),
+      ),
+    );
+  }
+}
+
 /// Thin separator used between list rows / content blocks.
 /// Inset by the page margin so it aligns with content (not the screen edge).
 class AppDivider extends StatelessWidget {

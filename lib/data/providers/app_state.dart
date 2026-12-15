@@ -13,13 +13,25 @@ import '../../core/data/strive_rpg.dart';
 import '../../core/services/sync_service.dart';
 import '../../core/services/notification_service.dart';
 import '../../core/services/auth_service.dart';
+import '../../core/services/xp_engine.dart';
+import '../../core/services/sync_coordinator.dart';
+import '../repositories/hive_store.dart';
 
 class AppState extends ChangeNotifier {
   final StriveRpg rpg = StriveRpg();
-  late Box<UserModel> _userBox;
-  late Box<TaskModel> _taskBox;
-  late Box<HabitModel> _habitBox;
-  late Box _settingsBox;
+  final HiveStore _store = HiveStore();
+  Box<UserModel> get _userBox => _store.userBox;
+  Box<TaskModel> get _taskBox => _store.taskBox;
+  Box<HabitModel> get _habitBox => _store.habitBox;
+  Box get _settingsBox => _store.settingsBox;
+
+  late final SyncCoordinator _sync = SyncCoordinator(
+    tokenProvider: () async => authToken,
+    snapshotBuilder: () => jsonEncode(SyncService.buildSnapshot(this)),
+    currentRev: () => cloudRev,
+    onRevChanged: (v) => cloudRev = v,
+    shouldPush: () => _authed && !_isLoading && !_restoring,
+  );
 
   // Per-account isolation: per-user Hive boxes and settings keys carry a
   // "_<uid>" suffix. ThemeMode and auth* keys stay device-global.
@@ -47,9 +59,7 @@ class AppState extends ChangeNotifier {
   List<Map<String, String>> _aiCurrentMessages = [];
   String _aiCurrentTitle = 'New Conversation';
 
-  // Cloud sync state
-  Timer? _pushTimer;
-  bool _pushing = false;
+  // Cloud sync state (debounce/push owned by SyncCoordinator)
   bool _restoring = false;
   bool _authed = false;
 
@@ -243,7 +253,7 @@ class AppState extends ChangeNotifier {
     final mission = res['mission'] as Map<String, dynamic>;
     final prog = res['program'] as Map<String, dynamic>;
     final xp = (mission['xp'] as num).toInt();
-    _currentUser?.addXp(xp);
+    if (_currentUser != null) XpEngine.applyToUser(_currentUser!, xp);
     _currentUser?.coins += AppConstants.coinsPerTask;
     await _userBox.put('current', _currentUser!);
     await rpg.addXpEvent(xp, prog['title'] as String, prog['attr'] as String);
@@ -257,7 +267,7 @@ class AppState extends ChangeNotifier {
   }
 
   Future<void> addChallengeReward(int xp, String attr) async {
-    _currentUser?.addXp(xp);
+    if (_currentUser != null) XpEngine.applyToUser(_currentUser!, xp);
     _currentUser?.coins += 3;
     await _userBox.put('current', _currentUser!);
     await rpg.addXpEvent(xp, 'Challenge', attr);
@@ -271,7 +281,7 @@ class AppState extends ChangeNotifier {
 
   // Initialize
   Future<void> initialize() async {
-    _settingsBox = await Hive.openBox('settings');
+    await _store.openSettings();
 
     // Device session decides which per-account stores to open.
     final token = await AuthService.readToken();
@@ -337,21 +347,9 @@ class AppState extends ChangeNotifier {
     }
   }
 
-  Future<void> _openAccountBoxes() async {
-    _userBox = await Hive.openBox<UserModel>(s('user'));
-    _taskBox = await Hive.openBox<TaskModel>(s('tasks'));
-    _habitBox = await Hive.openBox<HabitModel>(s('habits'));
-    await rpg.init(_activeUid);
-  }
+  Future<void> _openAccountBoxes() => _store.openAccount(_activeUid, rpg);
 
-  Future<void> _closeAccountBoxes() async {
-    for (final box in [_userBox, _taskBox, _habitBox]) {
-      try {
-        await box.close();
-      } catch (_) {}
-    }
-    await rpg.close();
-  }
+  Future<void> _closeAccountBoxes() => _store.closeAccount(rpg);
 
   // Per-account switch -------------------------------------------------------
 
@@ -398,7 +396,7 @@ class AppState extends ChangeNotifier {
   Future<void> handleSignedOut() => _signedOutCleanup();
 
   Future<void> _signedOutCleanup() async {
-    _pushTimer?.cancel();
+    _sync.cancelPending();
     SyncService.conflict.value = null;
     try {
       await NotificationService.instance.cancelAllApp();
@@ -747,7 +745,9 @@ class AppState extends ChangeNotifier {
       _tasks[index] = updated;
       await _taskBox.putAt(index, updated);
 
-      _currentUser?.addXp(updated.xpForTask);
+      if (_currentUser != null) {
+        XpEngine.applyToUser(_currentUser!, updated.xpForTask);
+      }
       _currentUser!.totalTasksCompleted++;
       _currentUser!.coins += AppConstants.coinsPerTask;
       await _userBox.put('current', _currentUser!);
@@ -829,7 +829,9 @@ class AppState extends ChangeNotifier {
           habit.longestStreak = habit.currentStreak;
         }
 
-        _currentUser?.addXp(habit.xpReward);
+        if (_currentUser != null) {
+          XpEngine.applyToUser(_currentUser!, habit.xpReward);
+        }
         _currentUser?.totalHabitsCompleted++;
         _currentUser?.coins += AppConstants.coinsPerHabit;
         await _userBox.put('current', _currentUser!);
@@ -1016,54 +1018,18 @@ class AppState extends ChangeNotifier {
     if (_authed && !_isLoading && !_restoring) _schedulePush();
   }
 
-  void _schedulePush() {
-    if (!_authed || _restoring || _isLoading) return;
-    _pushTimer?.cancel();
-    _pushTimer = Timer(const Duration(seconds: 8), _doPush);
-  }
+  void _schedulePush() => _sync.schedulePush();
 
-  Future<void> _doPush() async {
-    final token = authToken;
-    if (token == null || _pushing || _restoring) return;
-    _pushing = true;
-    try {
-      final payload = jsonEncode(SyncService.buildSnapshot(this));
-      final newRev = await SyncService.push(token, payload, cloudRev + 1);
-      if (newRev > 0) cloudRev = newRev;
-    } catch (_) {
-      // Network failures are non-fatal; next change re-schedules a push.
-    } finally {
-      _pushing = false;
-    }
-  }
-
-  Future<void> _initialCloudPull(String token) async {
-    try {
-      final remote = await SyncService.pull(token);
-      if (remote != null && remote['empty'] != true) {
-        final serverRev =
-            remote['rev'] is num ? (remote['rev'] as num).toInt() : 0;
-        var payload = remote['data'];
-        if (payload is String && payload.isNotEmpty) {
-          try {
-            final decoded = jsonDecode(payload);
-            if (decoded is Map) payload = decoded;
-          } catch (_) {}
-        }
-        // Conflict policy: server wins only when local data is fresh/absent
-        // (no demo data yet, or we never pushed from this device).
-        final localIsBlank = !hasDemoData || cloudRev == 0;
-        if (payload is Map && payload.isNotEmpty && !localIsBlank) {
-          SyncService.conflict.value = {'data': remote, 'rev': serverRev};
-          return; // user decides via banner; no restore, no auto push
-        }
-        if (payload is Map && payload.isNotEmpty && localIsBlank) {
-          cloudRev = serverRev;
-          await restoreFromSnapshot(Map<String, dynamic>.from(payload));
-        }
-      }
-    } catch (_) {}
-    _schedulePush();
+  Future<void> _initialCloudPull(String token) {
+    return _sync.initialPull(
+      token,
+      localIsBlank: !hasDemoData || cloudRev == 0,
+      restore: restoreFromSnapshot,
+      onConflict: (remote, serverRev) {
+        SyncService.conflict.value = {'data': remote, 'rev': serverRev};
+      },
+      onDone: _schedulePush,
+    );
   }
 
   Future<void> restoreFromSnapshot(Map<dynamic, dynamic> snap) async {
@@ -1150,7 +1116,7 @@ class AppState extends ChangeNotifier {
 
   @override
   void dispose() {
-    _pushTimer?.cancel();
+    _sync.cancelPending();
     super.dispose();
   }
 }

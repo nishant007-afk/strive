@@ -181,25 +181,20 @@ class _FloatingDock extends StatelessWidget {
       top: false,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(26),
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
-            child: Container(
+        child: Container(
               height: 64,
               decoration: BoxDecoration(
-                color: AppThemeColors.isDark(context) ? const Color(0xF017171F) : Colors.white,
+                color: AppThemeColors.card(context),
                 borderRadius: BorderRadius.circular(26),
                 border: Border.all(
-                  color: AppThemeColors.isDark(context) ? Colors.white.withValues(alpha: 0.06) : AppThemeColors.border(context),
-                  width: 0.5,
+                  color: AppThemeColors.border(context),
+                  width: 1,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: AppThemeColors.isDark(context) ? Colors.black.withValues(alpha: 0.45) : Colors.black.withValues(alpha: 0.08),
-                    blurRadius: 24,
-                    offset: const Offset(0, 10),
-                    spreadRadius: -2,
+                    color: Colors.black.withValues(alpha: 0.08),
+                    blurRadius: 12,
+                    offset: const Offset(0, 4),
                   ),
                 ],
               ),
@@ -241,8 +236,6 @@ class _FloatingDock extends StatelessWidget {
               ),
             ),
           ),
-        ),
-      ),
     );
   }
 }
