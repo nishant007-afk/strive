@@ -225,7 +225,7 @@ class DigitalPlanSection extends StatelessWidget {
                     disabledForegroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(18)),
+                        borderRadius: BorderRadius.circular(999)),
                   ),
                   child: Text('Create plan',
                       style: GoogleFonts.poppins(
@@ -266,7 +266,7 @@ class DigitalPlanSection extends StatelessWidget {
                 elevation: 0,
                 disabledBackgroundColor: AppColors.primary.withValues(alpha: 0.6),
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(18)),
+                    borderRadius: BorderRadius.circular(999)),
               ),
               child: planBusy
                   ? const SizedBox(

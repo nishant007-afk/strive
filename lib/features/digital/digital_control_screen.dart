@@ -165,21 +165,27 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
         padding: const EdgeInsets.only(bottom: AppLayout.md),
         child: Row(
           children: [
-            Text(index,
-                style: GoogleFonts.jetBrainsMono(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 2,
-                    color: AppColors.primary)),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(title.toUpperCase(),
-                  softWrap: true,
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: AppColors.primary.withValues(alpha: 0.10),
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: Text(index,
                   style: GoogleFonts.poppins(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
-                      letterSpacing: 1.6,
-                      color: AppThemeColors.textTertiary(context))),
+                      color: AppColors.primary)),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(title,
+                  softWrap: true,
+                  style: GoogleFonts.poppins(
+                      fontSize: 19,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: -0.4,
+                      color: AppThemeColors.text(context))),
             ),
           ],
         ),
@@ -189,11 +195,6 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
       height: 1,
       thickness: 0.5,
       color: AppThemeColors.border(context).withValues(alpha: 0.6));
-
-  Color _blockColor(BuildContext context) =>
-      AppThemeColors.isDark(context)
-          ? const Color(0xFF14141B)
-          : AppThemeColors.card(context);
 
   void _step(int which, int delta) {
     setState(() {
@@ -249,37 +250,49 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
                     color: AppThemeColors.text(context))),
           ),
           SizedBox(
-            width: 72,
+            width: 66,
             child: Text('$value min',
                 textAlign: TextAlign.end,
-                style: GoogleFonts.plusJakartaSans(
+                style: GoogleFonts.poppins(
                     fontSize: 15,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     letterSpacing: -0.3,
                     color: AppThemeColors.text(context))),
           ),
-          const SizedBox(width: 8),
-          SizedBox(
-            width: 48,
-            height: 48,
-            child: IconButton(
-              tooltip: 'Subtract $step min',
-              onPressed: () => _step(which, -step),
-              icon: const Icon(Icons.remove_rounded, size: 20),
-              color: AppThemeColors.textSecondary(context),
-              padding: EdgeInsets.zero,
+          const SizedBox(width: 10),
+          Tooltip(
+            message: 'Subtract $step min',
+            child: GestureDetector(
+              onTap: () => _step(which, -step),
+              child: Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: AppThemeColors.card(context),
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                      color: AppThemeColors.border(context), width: 1),
+                ),
+                child: Icon(Icons.remove_rounded,
+                    size: 18, color: AppThemeColors.textSecondary(context)),
+              ),
             ),
           ),
-          const SizedBox(width: 4),
-          SizedBox(
-            width: 48,
-            height: 48,
-            child: IconButton(
-              tooltip: 'Add $step min',
-              onPressed: () => _step(which, step),
-              icon: const Icon(Icons.add_rounded, size: 20),
-              color: AppColors.primary,
-              padding: EdgeInsets.zero,
+          const SizedBox(width: 8),
+          Tooltip(
+            message: 'Add $step min',
+            child: GestureDetector(
+              onTap: () => _step(which, step),
+              child: Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: AppColors.primary.withValues(alpha: 0.12),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(Icons.add_rounded,
+                    size: 18, color: AppColors.primary),
+              ),
             ),
           ),
         ],
@@ -515,8 +528,9 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
         elevation: 0,
         title: Text('Digital Control',
             style: GoogleFonts.poppins(
-                fontSize: 20,
-                fontWeight: FontWeight.w700,
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.5,
                 color: AppThemeColors.text(context))),
       ),
       body: SafeArea(
@@ -526,13 +540,10 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _head('01', 'Today'),
-              Container(
-                width: double.infinity,
+              AppSurface(
+                showShadow: true,
+                borderRadius: 24,
                 padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: _blockColor(context),
-                  borderRadius: BorderRadius.circular(20),
-                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -542,7 +553,7 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
                       children: [
                         Text(heroValue,
                             softWrap: true,
-                            style: GoogleFonts.plusJakartaSans(
+                            style: GoogleFonts.poppins(
                                 fontSize: 40,
                                 fontWeight: FontWeight.w800,
                                 letterSpacing: -1.5,
@@ -584,50 +595,70 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
                   ),
               const SizedBox(height: AppLayout.lg),
               _head('02', 'Screen Time Access'),
-              ScreenTimeAccessSection(
-                checking: _checking,
-                hasAccess: _hasAccess,
-                onOpenSettings: _openUsageSettings,
-                onSync: _sync,
+              AppSurface(
+                showShadow: true,
+                borderRadius: 24,
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ScreenTimeAccessSection(
+                      checking: _checking,
+                      hasAccess: _hasAccess,
+                      onOpenSettings: _openUsageSettings,
+                      onSync: _sync,
+                    ),
+                    if (!_checking && !_hasAccess) ...[
+                      const SizedBox(height: AppLayout.xs),
+                      Text('Grant access first. Plans use your real usage.',
+                          softWrap: true,
+                          style: GoogleFonts.poppins(
+                              fontSize: 12,
+                              height: 1.45,
+                              color: AppThemeColors.textTertiary(context))),
+                    ],
+                  ],
+                ),
               ),
-              if (!_checking && !_hasAccess) ...[
-                const SizedBox(height: AppLayout.xs),
-                Text('Grant access first. Plans use your real usage.',
-                    softWrap: true,
-                    style: GoogleFonts.poppins(
-                        fontSize: 12,
-                        height: 1.45,
-                        color: AppThemeColors.textTertiary(context))),
-              ],
               const SizedBox(height: AppLayout.sectionGap),
               _head('03', 'Your Plan'),
-              DigitalPlanSection(
-                plan: app.rpg.digitalPlan,
-                actualAvg: _actualAvg(),
-                hasAccess: _hasAccess,
-                planBusy: _planBusy,
-                onGeneratePlan: _generatePlan,
-                onClearPlan: _clearPlan,
-                onAccessDenied: _showAccessToast,
-                onToggleStep: _togglePlanStep,
+              AppSurface(
+                showShadow: true,
+                borderRadius: 24,
+                padding: const EdgeInsets.all(20),
+                child: DigitalPlanSection(
+                  plan: app.rpg.digitalPlan,
+                  actualAvg: _actualAvg(),
+                  hasAccess: _hasAccess,
+                  planBusy: _planBusy,
+                  onGeneratePlan: _generatePlan,
+                  onClearPlan: _clearPlan,
+                  onAccessDenied: _showAccessToast,
+                  onToggleStep: _togglePlanStep,
+                ),
               ),
               const SizedBox(height: AppLayout.sectionGap),
               _head('04', todayAuto ? 'Manual adjust' : 'Log Today'),
-              Column(
-                children: [
-                  _logRow('Social media', _social, 15, 0),
-                  _hairline(),
-                  _logRow('Gaming', _gaming, 15, 1),
-                  _hairline(),
-                  _logRow('YouTube', _youtube, 15, 2),
-                  _hairline(),
-                  _logRow('Focus time', _focus, 30, 3),
-                ],
+              AppSurface(
+                showShadow: true,
+                borderRadius: 24,
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                child: Column(
+                  children: [
+                    _logRow('Social media', _social, 15, 0),
+                    _hairline(),
+                    _logRow('Gaming', _gaming, 15, 1),
+                    _hairline(),
+                    _logRow('YouTube', _youtube, 15, 2),
+                    _hairline(),
+                    _logRow('Focus time', _focus, 30, 3),
+                  ],
+                ),
               ),
               const SizedBox(height: AppLayout.md),
               SizedBox(
                 width: double.infinity,
-                height: 52,
+                height: 56,
                 child: ElevatedButton(
                   onPressed: _save,
                   style: ElevatedButton.styleFrom(
@@ -635,7 +666,7 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(18)),
+                        borderRadius: BorderRadius.circular(999)),
                   ),
                   child: Text('Save today',
                       style: GoogleFonts.poppins(
@@ -644,13 +675,10 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
               ),
               const SizedBox(height: AppLayout.sectionGap),
               _head('05', 'This Week'),
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(18),
-                decoration: BoxDecoration(
-                  color: _blockColor(context),
-                  borderRadius: BorderRadius.circular(20),
-                ),
+              AppSurface(
+                showShadow: true,
+                borderRadius: 24,
+                padding: const EdgeInsets.all(20),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -685,22 +713,32 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
                                           child: Builder(builder: (_) {
                                             final log = e['log']
                                                 as Map<String, dynamic>;
-                                            final segments = [
-                                              (log['focus'] as num?)
-                                                      ?.toInt() ??
-                                                  0,
-                                              (log['youtube'] as num?)
-                                                      ?.toInt() ??
-                                                  0,
-                                              (log['gaming'] as num?)
-                                                      ?.toInt() ??
-                                                  0,
-                                              (log['social'] as num?)
-                                                      ?.toInt() ??
-                                                  0,
-                                            ]
-                                                .where((m) => m > 0)
-                                                .toList();
+                                            final segments = <(int, Color)>[
+                                              (
+                                                (log['focus'] as num?)
+                                                        ?.toInt() ??
+                                                    0,
+                                                AppColors.success
+                                              ),
+                                              (
+                                                (log['youtube'] as num?)
+                                                        ?.toInt() ??
+                                                    0,
+                                                AppColors.danger
+                                              ),
+                                              (
+                                                (log['gaming'] as num?)
+                                                        ?.toInt() ??
+                                                    0,
+                                                AppColors.accent
+                                              ),
+                                              (
+                                                (log['social'] as num?)
+                                                        ?.toInt() ??
+                                                    0,
+                                                AppColors.primary
+                                              ),
+                                            ].where((s) => s.$1 > 0).toList();
                                             if (segments.isEmpty) {
                                               return const SizedBox.shrink();
                                             }
@@ -709,12 +747,10 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
                                               verticalDirection:
                                                   VerticalDirection.up,
                                               children: [
-                                                for (final m in segments)
+                                                for (final s in segments)
                                                   Expanded(
-                                                    flex: m,
-                                                    child: Container(
-                                                        color: AppColors
-                                                            .primary),
+                                                    flex: s.$1,
+                                                    child: Container(color: s.$2),
                                                   ),
                                               ],
                                             );
@@ -729,6 +765,38 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
                                       fontWeight: FontWeight.w600,
                                       color: AppThemeColors.textTertiary(
                                           context))),
+                            ],
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: AppLayout.md),
+                    Wrap(
+                      spacing: 14,
+                      runSpacing: 6,
+                      children: [
+                        for (final legend in [
+                          ('Focus', AppColors.success),
+                          ('YouTube', AppColors.danger),
+                          ('Gaming', AppColors.accent),
+                          ('Social', AppColors.primary),
+                        ])
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                width: 8,
+                                height: 8,
+                                decoration: BoxDecoration(
+                                  color: legend.$2,
+                                  shape: BoxShape.circle,
+                                ),
+                              ),
+                              const SizedBox(width: 6),
+                              Text(legend.$1,
+                                  style: GoogleFonts.poppins(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppThemeColors.textSecondary(context))),
                             ],
                           ),
                       ],
@@ -751,10 +819,22 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
                   ),
               const SizedBox(height: AppLayout.sectionGap),
               _head('06', 'Patterns'),
-              DigitalPatternsSection(week: week),
+              AppSurface(
+                showShadow: true,
+                borderRadius: 24,
+                padding: const EdgeInsets.all(20),
+                child: DigitalPatternsSection(week: week),
+              ),
               const SizedBox(height: AppLayout.sectionGap),
               _head('07', 'Program'),
-              if (!resetActive)
+              AppSurface(
+                showShadow: true,
+                borderRadius: 24,
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (!resetActive)
                 Row(
                   children: [
                     Expanded(
@@ -792,8 +872,11 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
                               color: AppColors.primary)),
                     ),
                   ],
-                )
-              else ..._resetProgress(rpg),
+                    )
+                  else ..._resetProgress(rpg),
+                  ],
+                ),
+              ),
               const SizedBox(height: AppLayout.xl),
               Text('Usage statistics are processed on this device only.',
                   softWrap: true,

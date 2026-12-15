@@ -67,7 +67,7 @@ class ScreenTimeAccessSection extends StatelessWidget {
                 foregroundColor: Colors.white,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(18)),
+                    borderRadius: BorderRadius.circular(999)),
               ),
               child: Text('Allow access',
                   style: GoogleFonts.poppins(
