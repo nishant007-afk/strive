@@ -16,7 +16,6 @@ import '../profile/attributes_page.dart';
 import '../../widgets/action_feedback.dart';
 
 const Color _accent = Color(0xFF5B5CFF);
-const Color _hairline = Color(0x14FFFFFF);
 const List<String> _phases = ['Foundation', 'Build', 'Strengthen', 'Master'];
 
 class JourneyScreen extends StatefulWidget {
@@ -134,39 +133,45 @@ class _JourneyScreenState extends State<JourneyScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Journey',
-              style: GoogleFonts.jetBrainsMono(
-                fontSize: 10,
-                fontWeight: FontWeight.w600,
-                letterSpacing: 2,
-                color: _accent,
-              ),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              phase.toUpperCase(),
+              'Your journey',
               softWrap: false,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: GoogleFonts.poppins(
-                fontSize: 42,
+                fontSize: 30,
                 fontWeight: FontWeight.w800,
-                height: 1.05,
-                letterSpacing: -0.5,
+                letterSpacing: -0.8,
                 color: AppThemeColors.text(context),
               ),
             ).animate().fadeIn(duration: 400.ms).slideY(begin: -0.1, end: 0),
+            const SizedBox(height: 12),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(
+                color: _accent.withValues(alpha: 0.10),
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: Text(
+                '$phase phase'.toUpperCase(),
+                style: GoogleFonts.poppins(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 1.0,
+                  color: _accent,
+                ),
+              ),
+            ),
             const SizedBox(height: 16),
             TweenAnimationBuilder<double>(
               duration: const Duration(milliseconds: 600),
               curve: Curves.easeOutCubic,
               tween: Tween<double>(begin: 0, end: railFill.clamp(0.0, 1.0)),
               builder: (_, v, __) => ClipRRect(
-                borderRadius: BorderRadius.circular(2),
+                borderRadius: BorderRadius.circular(999),
                 child: LinearProgressIndicator(
                   value: v,
-                  minHeight: 3,
-                  backgroundColor: _hairline,
+                  minHeight: 7,
+                  backgroundColor: AppThemeColors.border(context),
                   valueColor: const AlwaysStoppedAnimation<Color>(_accent),
                 ),
               ),
@@ -232,63 +237,63 @@ class _JourneyScreenState extends State<JourneyScreen> {
             const SizedBox(height: AppLayout.xxl),
 
             _NumberedHead(completedPrograms.isEmpty ? '02' : '03', 'Routines'),
-            InkWell(
+            AppSurface(
+              showShadow: true,
+              borderRadius: 24,
+              padding: const EdgeInsets.all(18),
               onTap: () => Navigator.push(
                   context, SlideUpRoute(page: const HabitsScreen())),
-              onTapDown: (_) => HapticFeedback.lightImpact(),
-              child: SizedBox(
-                width: double.infinity,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      SizedBox(
-                        width: 84,
-                        child: Text(
-                          '$activeHabits',
+              child: Row(
+                children: [
+                  Text(
+                    '$activeHabits',
+                    style: GoogleFonts.poppins(
+                      fontSize: 30,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: -0.5,
+                      color: AppThemeColors.text(context),
+                    ),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Routines',
+                          softWrap: true,
                           style: GoogleFonts.poppins(
-                            fontSize: 28,
-                            fontWeight: FontWeight.w800,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
                             color: AppThemeColors.text(context),
                           ),
                         ),
-                      ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Routines',
-                              softWrap: true,
-                              style: GoogleFonts.poppins(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w600,
-                                color: AppThemeColors.text(context),
-                              ),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              '$doneToday/$activeHabits done today',
-                              softWrap: true,
-                              style: GoogleFonts.poppins(
-                                fontSize: 12,
-                                color: AppThemeColors.textTertiary(context),
-                              ),
-                            ),
-                          ],
+                        const SizedBox(height: 2),
+                        Text(
+                          '$doneToday/$activeHabits done today',
+                          softWrap: true,
+                          style: GoogleFonts.poppins(
+                            fontSize: 12.5,
+                            color: AppThemeColors.textTertiary(context),
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: 8),
-                      Icon(Icons.arrow_forward_ios_rounded,
-                          size: 14, color: AppThemeColors.textTertiary(context)),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
+                  const SizedBox(width: 10),
+                  Container(
+                    width: 34,
+                    height: 34,
+                    decoration: BoxDecoration(
+                      color: _accent.withValues(alpha: 0.10),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(Icons.arrow_forward_rounded,
+                        size: 17, color: _accent),
+                  ),
+                ],
               ),
             ),
-            const Divider(height: 1, thickness: 1, color: _hairline),
 
             const SizedBox(height: AppLayout.xl),
 
@@ -330,58 +335,73 @@ class _JourneyScreenState extends State<JourneyScreen> {
   }
 
   Widget _questRow(BuildContext context, dynamic task) {
-    return InkWell(
+    final stateColor = _questStateColor(task.state);
+    return AppSurface(
+      showShadow: true,
+      borderRadius: 20,
+      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.only(bottom: 10),
       onTap: () => Navigator.push(
           context, SlideUpRoute(page: const TasksScreen())),
-      onTapDown: (_) => HapticFeedback.lightImpact(),
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 52),
-        alignment: Alignment.centerLeft,
-        padding: const EdgeInsets.symmetric(vertical: 14),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(
-                task.title,
-                maxLines: 2,
-                softWrap: true,
-                overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.poppins(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                  color: AppThemeColors.text(context),
-                ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              task.title,
+              maxLines: 2,
+              softWrap: true,
+              overflow: TextOverflow.ellipsis,
+              style: GoogleFonts.poppins(
+                fontSize: 14.5,
+                fontWeight: FontWeight.w600,
+                color: AppThemeColors.text(context),
               ),
             ),
-            const SizedBox(width: 12),
-            Text(
+          ),
+          const SizedBox(width: 12),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+            decoration: BoxDecoration(
+              color: stateColor.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Text(
               task.state.toUpperCase(),
               softWrap: false,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: GoogleFonts.poppins(
                 fontSize: 10,
-                fontWeight: FontWeight.w600,
-                letterSpacing: 1,
-                color: _questStateColor(task.state),
+                fontWeight: FontWeight.w700,
+                letterSpacing: 0.8,
+                color: stateColor,
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 
   Widget _completedRow(Map<String, dynamic> program) {
     final date = _formatDate(program['completedAt'] as String?);
-    return Container(
-      constraints: const BoxConstraints(minHeight: 52),
-      alignment: Alignment.centerLeft,
-      padding: const EdgeInsets.symmetric(vertical: 14),
+    return AppSurface(
+      showShadow: true,
+      borderRadius: 20,
+      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.only(bottom: 10),
       child: Row(
         children: [
-          Icon(Icons.check_rounded, size: 18, color: AppColors.success),
-          const SizedBox(width: 14),
+          Container(
+            width: 34,
+            height: 34,
+            decoration: BoxDecoration(
+              color: AppColors.success.withValues(alpha: 0.12),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(Icons.check_rounded, size: 18, color: AppColors.success),
+          ),
+          const SizedBox(width: 12),
           Expanded(
             child: Text(
               program['title'] as String? ?? '',
@@ -389,8 +409,8 @@ class _JourneyScreenState extends State<JourneyScreen> {
               softWrap: true,
               overflow: TextOverflow.ellipsis,
               style: GoogleFonts.poppins(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
                 color: AppThemeColors.text(context),
               ),
             ),
@@ -401,6 +421,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
             softWrap: false,
             style: GoogleFonts.poppins(
               fontSize: 12,
+              fontWeight: FontWeight.w600,
               color: AppThemeColors.textTertiary(context),
             ),
           ),
@@ -419,30 +440,37 @@ class _JourneyScreenState extends State<JourneyScreen> {
     final progress = ((summary['progress'] as num?)?.toDouble() ?? 0.0).clamp(0.0, 1.0);
     final delta = (summary['delta'] as num?)?.toInt() ?? 0;
 
-    return InkWell(
+    return AppSurface(
+      showShadow: true,
+      borderRadius: 20,
+      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.only(bottom: 12),
       onTap: () => Navigator.push(
           context, SlideUpRoute(page: const AttributesPage())),
-      onTapDown: (_) => HapticFeedback.lightImpact(),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    meta.label,
-                    softWrap: true,
-                    style: GoogleFonts.poppins(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: AppThemeColors.text(context),
-                    ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  meta.label,
+                  softWrap: true,
+                  style: GoogleFonts.poppins(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: AppThemeColors.text(context),
                   ),
                 ),
-                const SizedBox(width: 8),
-                Text(
+              ),
+              const SizedBox(width: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                decoration: BoxDecoration(
+                  color: _accent.withValues(alpha: 0.10),
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: Text(
                   'Lv $level',
                   softWrap: false,
                   style: GoogleFonts.poppins(
@@ -451,18 +479,19 @@ class _JourneyScreenState extends State<JourneyScreen> {
                     color: _accent,
                   ),
                 ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(2),
-              child: LinearProgressIndicator(
-                value: progress,
-                minHeight: 3,
-                backgroundColor: _hairline,
-                valueColor: const AlwaysStoppedAnimation<Color>(_accent),
               ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(999),
+            child: LinearProgressIndicator(
+              value: progress,
+              minHeight: 6,
+              backgroundColor: AppThemeColors.border(context),
+              valueColor: const AlwaysStoppedAnimation<Color>(_accent),
             ),
+          ),
             if (delta != 0) ...[
               const SizedBox(height: 6),
               Text(
@@ -479,7 +508,6 @@ class _JourneyScreenState extends State<JourneyScreen> {
             ],
           ],
         ),
-      ),
     );
   }
 
@@ -562,21 +590,22 @@ class _JourneyScreenState extends State<JourneyScreen> {
             if (isCurrent) ...[
               const SizedBox(width: 8),
               SizedBox(
-                height: 48,
-                child: OutlinedButton(
+                height: 40,
+                child: ElevatedButton(
                   onPressed: () => _completeMission(appState, id),
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size(56, 48),
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: const Size(64, 40),
                     padding: const EdgeInsets.symmetric(horizontal: 18),
                     elevation: 0,
-                    side: const BorderSide(color: _accent),
+                    backgroundColor: _accent,
+                    foregroundColor: Colors.white,
                     shape: const StadiumBorder(),
                   ),
                   child: Text('Done',
                       style: GoogleFonts.poppins(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: _accent)),
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white)),
                 ),
               ),
             ],
@@ -642,27 +671,33 @@ class _NumberedHead extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: AppLayout.md),
       child: Row(
         children: [
-          Text(
-            index,
-            style: GoogleFonts.jetBrainsMono(
-              fontSize: 10,
-              fontWeight: FontWeight.w600,
-              letterSpacing: 2,
-              color: _accent,
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(
+              color: _accent.withValues(alpha: 0.10),
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Text(
+              index,
+              style: GoogleFonts.poppins(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                color: _accent,
+              ),
             ),
           ),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              title.toUpperCase(),
+              title,
               softWrap: false,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: GoogleFonts.poppins(
-                fontSize: 11,
+                fontSize: 19,
                 fontWeight: FontWeight.w700,
-                letterSpacing: 1.6,
-                color: AppThemeColors.textTertiary(context),
+                letterSpacing: -0.4,
+                color: AppThemeColors.text(context),
               ),
             ),
           ),
@@ -710,170 +745,170 @@ class _ProgramRow extends StatelessWidget {
         ? 'Day $day of $days'
         : 'Day $day of $days · Paused';
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        InkWell(
-          onTap: onExpand,
-          onTapDown: (_) => HapticFeedback.lightImpact(),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 14),
-            child: SizedBox(
-              width: double.infinity,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  SizedBox(
-                    width: 84,
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.baseline,
-                      textBaseline: TextBaseline.alphabetic,
-                      children: [
-                        Text(
-                          '$pct',
-                          style: GoogleFonts.poppins(
-                            fontSize: 28,
-                            fontWeight: FontWeight.w800,
-                            height: 1,
-                            color: AppThemeColors.text(context),
-                          ),
-                        ),
-                        const SizedBox(width: 2),
-                        Text(
-                          '%',
-                          style: GoogleFonts.poppins(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            color: AppThemeColors.textTertiary(context),
-                          ),
-                        ),
-                      ],
-                    ),
+    return AppSurface(
+      showShadow: true,
+      borderRadius: 24,
+      padding: const EdgeInsets.all(18),
+      margin: const EdgeInsets.only(bottom: 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          GestureDetector(
+            onTap: onExpand,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Text(
+                  '$pct%',
+                  style: GoogleFonts.poppins(
+                    fontSize: 24,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.5,
+                    height: 1,
+                    color: _accent,
                   ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          program['title'] as String? ?? '',
-                          maxLines: 2,
-                          softWrap: true,
-                          overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.poppins(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w600,
-                            color: AppThemeColors.text(context),
-                          ),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        program['title'] as String? ?? '',
+                        maxLines: 2,
+                        softWrap: true,
+                        overflow: TextOverflow.ellipsis,
+                        style: GoogleFonts.poppins(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                          color: AppThemeColors.text(context),
                         ),
-                        const SizedBox(height: 2),
-                        Text(
-                          statusLine,
-                          softWrap: true,
-                          style: GoogleFonts.poppins(
-                            fontSize: 12,
-                            color: AppThemeColors.textTertiary(context),
-                          ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        statusLine,
+                        softWrap: true,
+                        style: GoogleFonts.poppins(
+                          fontSize: 12.5,
+                          color: AppThemeColors.textTertiary(context),
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(width: 8),
-                  AnimatedRotation(
-                    turns: isExpanded ? 0.25 : 0.0,
+                ),
+                const SizedBox(width: 8),
+                Container(
+                  width: 36,
+                  height: 36,
+                  decoration: BoxDecoration(
+                    color: _accent.withValues(alpha: 0.10),
+                    shape: BoxShape.circle,
+                  ),
+                  child: AnimatedRotation(
+                    turns: isExpanded ? 0.5 : 0.0,
                     duration: const Duration(milliseconds: 200),
                     child: Icon(
                       Icons.expand_more_rounded,
                       size: 20,
-                      color: AppThemeColors.textTertiary(context),
+                      color: _accent,
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
-        ),
-        AnimatedSize(
-          duration: const Duration(milliseconds: 250),
-          curve: Curves.easeOut,
-          alignment: Alignment.topCenter,
-          child: isExpanded
-              ? Padding(
-                  padding: const EdgeInsets.only(bottom: 16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if ((program['why'] as String? ?? '').isNotEmpty) ...[
-                        Text(
-                          program['why'] as String,
-                          softWrap: true,
-                          style: GoogleFonts.poppins(
-                            fontSize: 13,
-                            height: 1.4,
-                            color: AppThemeColors.textSecondary(context),
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                      ],
-                      ...missionRows,
-                      const SizedBox(height: 8),
-                      Row(
-                        children: [
-                          SizedBox(
-                            width: 48,
-                            height: 48,
-                            child: InkWell(
-                              onTap: status == 'active'
-                                  ? onPause
-                                  : status == 'paused'
-                                      ? onResume
-                                      : null,
-                              onTapDown: (_) => HapticFeedback.lightImpact(),
-                              borderRadius: BorderRadius.circular(12),
-                              child: Tooltip(
-                                message: status == 'paused' ? 'Resume' : 'Pause',
-                                child: Icon(
-                                  status == 'paused'
-                                      ? Icons.play_arrow_rounded
-                                      : Icons.pause_rounded,
-                                  size: 20,
-                                  color: status == 'active' || status == 'paused'
-                                      ? AppThemeColors.text(context)
-                                      : AppThemeColors.textTertiary(context),
-                                ),
-                              ),
+          const SizedBox(height: 14),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(999),
+            child: LinearProgressIndicator(
+              value: progress,
+              minHeight: 7,
+              backgroundColor: AppThemeColors.border(context),
+              valueColor: const AlwaysStoppedAnimation<Color>(_accent),
+            ),
+          ),
+          AnimatedSize(
+            duration: const Duration(milliseconds: 250),
+            curve: Curves.easeOut,
+            alignment: Alignment.topCenter,
+            child: isExpanded
+                ? Padding(
+                    padding: const EdgeInsets.only(top: 14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if ((program['why'] as String? ?? '').isNotEmpty) ...[
+                          Text(
+                            program['why'] as String,
+                            softWrap: true,
+                            style: GoogleFonts.poppins(
+                              fontSize: 13,
+                              height: 1.4,
+                              color: AppThemeColors.textSecondary(context),
                             ),
                           ),
-                          const SizedBox(width: 8),
-                          SizedBox(
-                            width: 48,
-                            height: 48,
-                            child: InkWell(
-                              onTap: onRemove,
-                              onTapDown: (_) => HapticFeedback.lightImpact(),
-                              borderRadius: BorderRadius.circular(12),
-                              child: Tooltip(
-                                message: 'Remove program',
-                                child: Icon(
-                                  Icons.delete_outline_rounded,
-                                  size: 20,
-                                  color: AppColors.danger,
-                                ),
-                              ),
-                            ),
-                          ),
+                          const SizedBox(height: 12),
                         ],
-                      ),
-                    ],
-                  ),
-                )
-              : const SizedBox(width: double.infinity, height: 0),
-        ),
-        Divider(
-            height: 1,
-            thickness: 1,
-            color: isExpanded ? Colors.transparent : _hairline),
-      ],
+                        ...missionRows,
+                        const SizedBox(height: 8),
+                        Row(
+                          children: [
+                            Tooltip(
+                              message: status == 'paused' ? 'Resume' : 'Pause',
+                              child: GestureDetector(
+                                onTap: status == 'active'
+                                    ? onPause
+                                    : status == 'paused'
+                                        ? onResume
+                                        : null,
+                                child: Container(
+                                  width: 44,
+                                  height: 44,
+                                  decoration: BoxDecoration(
+                                    color: AppThemeColors.border(context)
+                                        .withValues(alpha: 0.45),
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Icon(
+                                    status == 'paused'
+                                        ? Icons.play_arrow_rounded
+                                        : Icons.pause_rounded,
+                                    size: 20,
+                                    color: AppThemeColors.text(context),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                            Tooltip(
+                              message: 'Remove program',
+                              child: GestureDetector(
+                                onTap: onRemove,
+                                child: Container(
+                                  width: 44,
+                                  height: 44,
+                                  decoration: BoxDecoration(
+                                    color: AppColors.danger
+                                        .withValues(alpha: 0.12),
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Icon(
+                                    Icons.delete_outline_rounded,
+                                    size: 20,
+                                    color: AppColors.danger,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  )
+                : const SizedBox(width: double.infinity, height: 0),
+          ),
+        ],
+      ),
     );
   }
 }

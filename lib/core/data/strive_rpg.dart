@@ -979,6 +979,7 @@ class StriveRpg {
   }
 
   double attrProgressInLevel(int xp) {
+    if (xp <= 0) return 0;
     final lvl = attrLevelFromXp(xp);
     final floorXp = _xpFloorForLevel(lvl);
     final ceilXp = _xpFloorForLevel(lvl + 1);

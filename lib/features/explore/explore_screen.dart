@@ -15,8 +15,6 @@ import '../../widgets/animated_overlay.dart';
 import 'new_focus_area_page.dart';
 
 const Color _accent = Color(0xFF5B5CFF);
-const Color _block = Color(0xFF14141B);
-const Color _hairline = Color(0x14FFFFFF);
 
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});
@@ -85,6 +83,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
           curve: Curves.easeOut,
           height: 44,
           alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: active ? _accent : Colors.transparent,
+            borderRadius: BorderRadius.circular(999),
+          ),
           child: Text(
             label,
             maxLines: 1,
@@ -92,8 +94,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
             overflow: TextOverflow.ellipsis,
             style: GoogleFonts.poppins(
               fontSize: 13,
-              fontWeight: FontWeight.w600,
-              color: active ? AppThemeColors.text(context) : AppThemeColors.textTertiary(context),
+              fontWeight: FontWeight.w700,
+              color: active ? Colors.white : AppThemeColors.textSecondary(context),
             ),
           ),
         ),
@@ -161,48 +163,60 @@ class _ExploreScreenState extends State<ExploreScreen> {
               'Explore',
               softWrap: true,
               style: GoogleFonts.poppins(
-                fontSize: 24,
-                fontWeight: FontWeight.w700,
+                fontSize: 28,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.8,
                 color: AppThemeColors.text(context),
               ),
             ).animate().fadeIn(duration: 400.ms).slideY(begin: -0.1, end: 0),
             const SizedBox(height: AppLayout.md),
 
-            SizedBox(
-              height: 52,
+            Container(
+              decoration: BoxDecoration(
+                color: AppThemeColors.card(context),
+                borderRadius: BorderRadius.circular(999),
+                border:
+                    Border.all(color: AppThemeColors.border(context), width: 1),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.045),
+                    blurRadius: 16,
+                    offset: const Offset(0, 6),
+                  ),
+                ],
+              ),
               child: TextField(
                 controller: _searchCtrl,
                 onChanged: (v) => setState(() => _query = v.trim()),
                 style: GoogleFonts.poppins(
-                    fontSize: 14, color: AppThemeColors.text(context)),
+                    fontSize: 14.5, color: AppThemeColors.text(context)),
                 decoration: InputDecoration(
                   hintText: 'Search programs',
                   hintStyle: GoogleFonts.poppins(
-                      fontSize: 14, color: AppThemeColors.textTertiary(context)),
-                  prefixIcon: Icon(Icons.search_rounded,
-                      size: 20, color: AppThemeColors.textTertiary(context)),
-                  filled: true,
-                  fillColor: _block,
+                      fontSize: 14.5, color: AppThemeColors.textTertiary(context)),
+                  prefixIcon: Padding(
+                    padding: const EdgeInsets.only(left: 16, right: 4),
+                    child: Icon(Icons.search_rounded,
+                        size: 20, color: AppThemeColors.textTertiary(context)),
+                  ),
+                  prefixIconConstraints:
+                      const BoxConstraints(minWidth: 44, minHeight: 44),
+                  filled: false,
+                  border: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  focusedBorder: InputBorder.none,
                   contentPadding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(18),
-                    borderSide: BorderSide.none,
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(18),
-                    borderSide: const BorderSide(color: _accent),
-                  ),
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
                 ),
               ),
             ),
             const SizedBox(height: AppLayout.md),
 
             Container(
+              padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
-                border: Border(
-                  bottom: BorderSide(color: _hairline, width: 1),
-                ),
+                color: AppThemeColors.border(context).withValues(alpha: 0.45),
+                borderRadius: BorderRadius.circular(999),
               ),
               child: Row(
                 children: [
@@ -215,48 +229,66 @@ class _ExploreScreenState extends State<ExploreScreen> {
             const SizedBox(height: AppLayout.xxl),
 
             _NumberedHead('01', 'Start Here'),
-            InkWell(
+            AppSurface(
+              showShadow: true,
+              borderRadius: 24,
+              padding: const EdgeInsets.all(20),
+              color: _accent,
               onTap: () => _openCustomBuilder(appState),
-              child: SizedBox(
-                width: double.infinity,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Build a custom program',
-                              softWrap: true,
-                              style: GoogleFonts.poppins(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                                color: AppThemeColors.text(context),
-                              ),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              'Type any skill. The Coach builds the roadmap.',
-                              softWrap: true,
-                              style: GoogleFonts.poppins(
-                                fontSize: 13,
-                                color: AppThemeColors.textTertiary(context),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Icon(Icons.arrow_forward_ios_rounded,
-                          size: 14, color: AppThemeColors.textTertiary(context)),
-                    ],
+              child: Row(
+                children: [
+                  Container(
+                    width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.18),
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(Icons.auto_awesome_rounded,
+                        color: Colors.white, size: 24),
                   ),
-                ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Build a custom program',
+                          softWrap: true,
+                          style: GoogleFonts.poppins(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: -0.3,
+                            color: Colors.white,
+                          ),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          'Type any skill. The Coach builds the roadmap.',
+                          softWrap: true,
+                          style: GoogleFonts.poppins(
+                            fontSize: 13,
+                            height: 1.4,
+                            color: Colors.white.withValues(alpha: 0.82),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Container(
+                    width: 36,
+                    height: 36,
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(Icons.arrow_forward_rounded,
+                        size: 18, color: _accent),
+                  ),
+                ],
               ),
             ),
-            const Divider(height: 1, thickness: 1, color: _hairline),
 
             const SizedBox(height: AppLayout.xl),
 
@@ -274,13 +306,12 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 ),
               )
             else
-              ListView.separated(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: shownAreas.length,
-                separatorBuilder: (_, __) => const AppDivider(),
-                itemBuilder: (context, index) => _areaSection(
-                    context, appState, shownAreas[index], shownTemplates[shownAreas[index]]!),
+              Column(
+                children: [
+                  for (final area in shownAreas)
+                    _areaSection(
+                        context, appState, area, shownTemplates[area]!),
+                ],
               ),
 
             const SizedBox(height: AppLayout.xxl),
@@ -327,7 +358,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                           horizontal: 14, vertical: 8),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(999),
-                        border: Border.all(color: _hairline, width: 1),
+                        border: Border.all(
+                            color: AppThemeColors.border(context), width: 1),
                       ),
                       child: Text(
                         '+ New area',
@@ -367,48 +399,64 @@ class _ExploreScreenState extends State<ExploreScreen> {
     final rpg = appState.rpg;
     final expanded = _expandedAreas.contains(area);
 
-    return Column(
+    return AppSurface(
+      showShadow: true,
+      borderRadius: 22,
+      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.only(bottom: 12),
+      child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        InkWell(
+        GestureDetector(
           onTap: () => _toggleArea(area),
-          borderRadius: BorderRadius.circular(12),
-          child: Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 14),
-            constraints: const BoxConstraints(minHeight: 48),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    area.toUpperCase(),
-                    softWrap: true,
-                    style: GoogleFonts.poppins(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 1.2,
-                      color: AppThemeColors.textTertiary(context),
-                    ),
+          child: Row(
+            children: [
+              _areaTick(area),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  area,
+                  softWrap: true,
+                  style: GoogleFonts.poppins(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.3,
+                    color: AppThemeColors.text(context),
                   ),
                 ),
-                Text(
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                decoration: BoxDecoration(
+                  color: _accent.withValues(alpha: 0.10),
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: Text(
                   '${templates.length}',
                   style: GoogleFonts.poppins(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w500,
-                    color: AppThemeColors.textTertiary(context),
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: _accent,
                   ),
                 ),
-                const SizedBox(width: 6),
-                AnimatedRotation(
-                  turns: expanded ? 0.25 : 0.0,
+              ),
+              const SizedBox(width: 8),
+              Container(
+                width: 32,
+                height: 32,
+                decoration: BoxDecoration(
+                  color: _accent.withValues(alpha: 0.10),
+                  shape: BoxShape.circle,
+                ),
+                child: AnimatedRotation(
+                  turns: expanded ? 0.5 : 0.0,
                   duration: const Duration(milliseconds: 250),
                   curve: Curves.easeOut,
                   child: Icon(Icons.expand_more_rounded,
-                      size: 18, color: AppThemeColors.textTertiary(context)),
+                      size: 18, color: _accent),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
         AnimatedCrossFade(
@@ -419,6 +467,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
           firstChild: const SizedBox(width: double.infinity, height: 0),
           secondChild: Column(
             children: [
+              const SizedBox(height: 10),
               for (final c in templates)
                 _PressScale(
                   child: InkWell(
@@ -459,15 +508,24 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                   ),
                                   if (_isForYou(appState, c)) ...[
                                     const SizedBox(width: 8),
-                                    Text(
-                                      'FOR YOU',
-                                      softWrap: false,
-                                      maxLines: 1,
-                                      style: GoogleFonts.jetBrainsMono(
-                                        fontSize: 9,
-                                        fontWeight: FontWeight.w600,
-                                        letterSpacing: 1.5,
-                                        color: _accent,
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 8, vertical: 3),
+                                      decoration: BoxDecoration(
+                                        color: _accent.withValues(alpha: 0.10),
+                                        borderRadius:
+                                            BorderRadius.circular(999),
+                                      ),
+                                      child: Text(
+                                        'FOR YOU',
+                                        softWrap: false,
+                                        maxLines: 1,
+                                        style: GoogleFonts.poppins(
+                                          fontSize: 9.5,
+                                          fontWeight: FontWeight.w700,
+                                          letterSpacing: 0.8,
+                                          color: _accent,
+                                        ),
                                       ),
                                     ),
                                   ],
@@ -521,6 +579,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
           ),
         ),
       ],
+      ),
     );
   }
 
@@ -538,27 +597,33 @@ class _NumberedHead extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: AppLayout.md),
       child: Row(
         children: [
-          Text(
-            index,
-            style: GoogleFonts.jetBrainsMono(
-              fontSize: 10,
-              fontWeight: FontWeight.w600,
-              letterSpacing: 2,
-              color: _accent,
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(
+              color: _accent.withValues(alpha: 0.10),
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Text(
+              index,
+              style: GoogleFonts.poppins(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                color: _accent,
+              ),
             ),
           ),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              title.toUpperCase(),
+              title,
               softWrap: false,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: GoogleFonts.poppins(
-                fontSize: 11,
+                fontSize: 19,
                 fontWeight: FontWeight.w700,
-                letterSpacing: 1.6,
-                color: AppThemeColors.textTertiary(context),
+                letterSpacing: -0.4,
+                color: AppThemeColors.text(context),
               ),
             ),
           ),
@@ -678,7 +743,7 @@ class _CustomProgramSheetState extends State<_CustomProgramSheet> {
       hintStyle: GoogleFonts.poppins(
           fontSize: 13, color: AppThemeColors.textTertiary(context)),
       filled: true,
-      fillColor: _block,
+      fillColor: AppThemeColors.card(context),
       contentPadding:
           const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
       enabledBorder: OutlineInputBorder(
