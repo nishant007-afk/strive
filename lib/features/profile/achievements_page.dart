@@ -8,7 +8,6 @@ import '../../core/theme/app_theme_colors.dart';
 import '../../data/providers/app_state.dart';
 
 const Color _accent = Color(0xFF5B5CFF);
-const Color _hairline = Color(0x14FFFFFF);
 class AchievementTile extends StatelessWidget {
   final AchievementData achievement;
   final VoidCallback? onTap;
@@ -23,52 +22,72 @@ class AchievementTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
+    final tint = achievement.unlocked
+        ? achievement.color
+        : AppThemeColors.textTertiary(context);
+    return AppSurface(
+      showShadow: true,
+      borderRadius: 20,
+      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.only(bottom: 12),
       onTap: onTap,
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 56),
-        alignment: Alignment.centerLeft,
-        padding: const EdgeInsets.symmetric(vertical: 14),
-        child: Row(
-          children: [
-            Icon(
+      child: Row(
+        children: [
+          Container(
+            width: 46,
+            height: 46,
+            decoration: BoxDecoration(
+              color: tint.withValues(alpha: achievement.unlocked ? 0.14 : 0.10),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
               achievement.unlocked ? achievement.icon : Icons.lock_rounded,
               size: 22,
-              color: achievement.unlocked
-                  ? achievement.color
-                  : AppThemeColors.textTertiary(context),
+              color: tint,
             ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    achievement.title,
-                    softWrap: true,
-                    style: GoogleFonts.poppins(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                      color: AppThemeColors.text(context),
-                    ),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  achievement.title,
+                  softWrap: true,
+                  style: GoogleFonts.poppins(
+                    fontSize: 15.5,
+                    fontWeight: FontWeight.w700,
+                    color: AppThemeColors.text(context),
                   ),
-                  const SizedBox(height: 2),
-                  Text(
-                    achievement.description,
-                    softWrap: true,
-                    style: GoogleFonts.poppins(
-                      fontSize: 12,
-                      color: AppThemeColors.textSecondary(context),
-                    ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  achievement.description,
+                  softWrap: true,
+                  style: GoogleFonts.poppins(
+                    fontSize: 12.5,
+                    color: AppThemeColors.textSecondary(context),
                   ),
-                ],
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 10),
+          if (achievement.unlocked)
+            Container(
+              width: 30,
+              height: 30,
+              decoration: BoxDecoration(
+                color: AppColors.success.withValues(alpha: 0.14),
+                shape: BoxShape.circle,
               ),
-            ),
-            if (showDetail)
-              Icon(Icons.arrow_forward_ios_rounded,
-                  size: 14, color: AppThemeColors.textTertiary(context)),
-          ],
-        ),
+              child: const Icon(Icons.check_rounded,
+                  size: 16, color: AppColors.success),
+            )
+          else if (showDetail)
+            Icon(Icons.arrow_forward_rounded,
+                size: 18, color: AppThemeColors.textTertiary(context)),
+        ],
       ),
     );
   }
@@ -89,26 +108,54 @@ class AchievementsPage extends StatelessWidget {
           appBar: AppBar(
             backgroundColor: Colors.transparent,
             elevation: 0,
-            leading: IconButton(
-              onPressed: () => Navigator.pop(context),
-              icon: Icon(Icons.arrow_back_ios_new_rounded,
-                  color: AppThemeColors.text(context)),
+            leading: Padding(
+              padding: const EdgeInsets.only(left: 12),
+              child: Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: AppThemeColors.card(context),
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                      color: AppThemeColors.border(context), width: 1),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.05),
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
+                ),
+                child: IconButton(
+                  onPressed: () => Navigator.pop(context),
+                  padding: EdgeInsets.zero,
+                  constraints:
+                      const BoxConstraints(minWidth: 40, minHeight: 40),
+                  icon: Icon(Icons.arrow_back_ios_new_rounded,
+                      size: 17, color: AppThemeColors.text(context)),
+                ),
+              ),
             ),
             title: Text('Achievements',
                 style: GoogleFonts.poppins(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700,
+                    fontSize: 24,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.5,
                     color: AppThemeColors.text(context))),
           ),
           body: ListView(
             padding: const EdgeInsets.symmetric(horizontal: AppLayout.pageHorizontal, vertical: AppLayout.pageVertical),
             children: [
-              Row(
+              AppSurface(
+                showShadow: true,
+                borderRadius: 24,
+                padding: const EdgeInsets.all(20),
+                child: Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   SizedBox(
-                    width: 72,
-                    height: 72,
+                    width: 76,
+                    height: 76,
                     child: Stack(
                       fit: StackFit.expand,
                       children: [
@@ -116,8 +163,8 @@ class AchievementsPage extends StatelessWidget {
                           value: achievements.isEmpty
                               ? 0
                               : unlocked / achievements.length,
-                          strokeWidth: 4,
-                          backgroundColor: _hairline,
+                          strokeWidth: 5,
+                          backgroundColor: AppThemeColors.border(context),
                           valueColor:
                               const AlwaysStoppedAnimation<Color>(_accent),
                         ),
@@ -136,8 +183,8 @@ class AchievementsPage extends StatelessWidget {
                                 '/ ${achievements.length}',
                                 softWrap: false,
                                 maxLines: 1,
-                                style: GoogleFonts.jetBrainsMono(
-                                    fontSize: 10,
+                                style: GoogleFonts.poppins(
+                                    fontSize: 11,
                                     fontWeight: FontWeight.w600,
                                     color:
                                         AppThemeColors.textTertiary(context)),
@@ -170,11 +217,11 @@ class AchievementsPage extends StatelessWidget {
                   ),
                 ],
               ),
+              ),
               const SizedBox(height: 28),
               Column(
                 children: [
                   for (var i = 0; i < achievements.length; i++) ...[
-                    if (i > 0) const Divider(height: 1, thickness: 1, color: _hairline),
                     AchievementTile(
                       achievement: achievements[i],
                       onTap: () => showDialog<void>(
@@ -185,7 +232,7 @@ class AchievementsPage extends StatelessWidget {
                           padding: const EdgeInsets.all(24),
                           decoration: BoxDecoration(
                             color: AppThemeColors.card(dialogContext),
-                            borderRadius: BorderRadius.circular(20),
+                            borderRadius: BorderRadius.circular(24),
                           ),
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
@@ -261,7 +308,7 @@ class AchievementsPage extends StatelessWidget {
                                     backgroundColor: _accent,
                                     foregroundColor: Colors.white,
                                     shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(16),
+                                      borderRadius: BorderRadius.circular(999),
                                     ),
                                   ),
                                   child: Text(

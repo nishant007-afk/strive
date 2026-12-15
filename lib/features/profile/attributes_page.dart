@@ -7,11 +7,6 @@ import 'package:strive/core/theme/app_layout.dart';
 import '../../core/data/strive_rpg.dart';
 import '../../data/providers/app_state.dart';
 
-Widget _hairline(BuildContext context) => Divider(
-    height: 1,
-    thickness: 0.5,
-    color: AppThemeColors.border(context).withValues(alpha: 0.6));
-
 class AttributesPage extends StatelessWidget {
   const AttributesPage({super.key});
 
@@ -20,17 +15,40 @@ class AttributesPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppThemeColors.background(context),
       appBar: AppBar(
-        backgroundColor: AppThemeColors.background(context),
+        backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(
-          onPressed: () => Navigator.pop(context),
-          icon: Icon(Icons.arrow_back_ios_new_rounded,
-              color: AppThemeColors.text(context)),
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 12),
+          child: Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: AppThemeColors.card(context),
+              shape: BoxShape.circle,
+              border:
+                  Border.all(color: AppThemeColors.border(context), width: 1),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.05),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: IconButton(
+              onPressed: () => Navigator.pop(context),
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+              icon: Icon(Icons.arrow_back_ios_new_rounded,
+                  size: 17, color: AppThemeColors.text(context)),
+            ),
+          ),
         ),
         title: Text('Attributes',
             style: GoogleFonts.poppins(
-                fontSize: 20,
-                fontWeight: FontWeight.w600,
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.5,
                 color: AppThemeColors.text(context))),
       ),
       body: Consumer<AppState>(
@@ -48,10 +66,30 @@ class AttributesPage extends StatelessWidget {
             return ListView(
               padding: AppLayout.pagePadding,
               children: [
-                Text('No attribute data yet.',
-                    style: GoogleFonts.poppins(
-                        fontSize: 13,
-                        color: AppThemeColors.textTertiary(context))),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 40),
+                  child: Column(
+                    children: [
+                      Container(
+                        width: 72,
+                        height: 72,
+                        decoration: BoxDecoration(
+                          color: AppColors.primary.withValues(alpha: 0.10),
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(Icons.insights_rounded,
+                            size: 32, color: AppColors.primary),
+                      ),
+                      const SizedBox(height: 16),
+                      Text('No attribute data yet.',
+                          textAlign: TextAlign.center,
+                          style: GoogleFonts.poppins(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600,
+                              color: AppThemeColors.text(context))),
+                    ],
+                  ),
+                ),
               ],
             );
           }
@@ -71,21 +109,60 @@ class AttributesPage extends StatelessWidget {
               orElse: () => AttrMeta(strongest['key'] as String,
                   strongest['key'] as String));
 
-          return ListView.separated(
+          return ListView(
             padding: AppLayout.pagePadding,
-            itemCount: shown.length + 1,
-            separatorBuilder: (_, __) => _hairline(context),
-            itemBuilder: (context, index) => index == 0
-                ? Padding(
-                    padding: const EdgeInsets.only(bottom: 8, top: 4),
-                    child: Text('Strongest: ${strongestMeta.label}. Keep feeding it.',
-                        softWrap: true,
-                        style: GoogleFonts.poppins(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                            color: AppThemeColors.text(context))),
-                  )
-                : _attributeRow(context, shown[index - 1]),
+            children: [
+              AppSurface(
+                showShadow: true,
+                borderRadius: 24,
+                padding: const EdgeInsets.all(20),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 48,
+                      height: 48,
+                      decoration: BoxDecoration(
+                        color: AppColors.primary.withValues(alpha: 0.12),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(Icons.emoji_events_rounded,
+                          size: 24, color: AppColors.primary),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('STRONGEST ATTRIBUTE',
+                              style: GoogleFonts.poppins(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: 1.2,
+                                  color: AppThemeColors.textTertiary(context))),
+                          const SizedBox(height: 3),
+                          Text(strongestMeta.label,
+                              softWrap: true,
+                              style: GoogleFonts.poppins(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w800,
+                                  letterSpacing: -0.3,
+                                  color: AppThemeColors.text(context))),
+                          const SizedBox(height: 2),
+                          Text('Keep feeding it.',
+                              softWrap: true,
+                              style: GoogleFonts.poppins(
+                                  fontSize: 13,
+                                  color: AppThemeColors.textSecondary(context))),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 16),
+              ...shown.map((s) => _attributeRow(context, s)),
+              const SizedBox(height: AppLayout.xl),
+            ],
           );
         },
       ),
@@ -111,21 +188,29 @@ class AttributesPage extends StatelessWidget {
       hint = 'Strong month.';
     }
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 16),
+    return AppSurface(
+      showShadow: true,
+      borderRadius: 22,
+      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.only(bottom: 12),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(
-            width: 44,
+          Container(
+            width: 48,
+            height: 48,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: AppColors.primary.withValues(alpha: 0.12),
+              shape: BoxShape.circle,
+            ),
             child: Text('$level',
                 style: GoogleFonts.poppins(
-                    fontSize: 22,
+                    fontSize: 18,
                     fontWeight: FontWeight.w800,
-                    height: 1.1,
-                    color: AppThemeColors.text(context))),
+                    color: AppColors.primary)),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -133,15 +218,14 @@ class AttributesPage extends StatelessWidget {
                 Text(meta.label,
                     softWrap: true,
                     style: GoogleFonts.poppins(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
                         color: AppThemeColors.text(context))),
                 const SizedBox(height: 2),
                 Text('$xp XP',
                     style: GoogleFonts.poppins(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 0.5,
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w600,
                         color: AppThemeColors.textTertiary(context))),
                 if (hint != null) ...[
                   const SizedBox(height: 4),
@@ -156,12 +240,19 @@ class AttributesPage extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 12),
-          Text('${delta >= 0 ? '+' : ''}$delta%',
-              style: GoogleFonts.poppins(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.3,
-                  color: deltaColor)),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+            decoration: BoxDecoration(
+              color: deltaColor.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Text('${delta >= 0 ? '+' : ''}$delta%',
+                softWrap: false,
+                style: GoogleFonts.poppins(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: deltaColor)),
+          ),
         ],
       ),
     );
