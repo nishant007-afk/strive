@@ -6,6 +6,6 @@
       <stop offset="1" stop-color="#10B981"/>
     </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="112" fill="#0C0C12"/>
+  <rect width="512" height="512" rx="112" fill="#5B5CFF"/>
   <path d="M345 155 C305 108, 225 100, 185 138 C148 176, 165 224, 232 244 C246 248, 258 251, 268 254 M288 264 C328 274, 360 292, 360 335 C360 392, 268 418, 212 388 C194 378, 178 362, 168 342" fill="none" stroke="#FFFFFF" stroke-width="66" stroke-linecap="butt" stroke-linejoin="round"/>
 </svg>

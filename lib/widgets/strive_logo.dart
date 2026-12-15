@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 /// The Strive logo: a flat-cut segmented S ribbon in solid white
-/// on a near-black tile.
+/// on the electric-indigo primary tile.
 ///
 /// This is the same vector mark used for the launcher/adaptive icons,
 /// splash screens, favicon and website OG image (see assets/icon/), so
@@ -29,7 +29,7 @@ class StriveLogo extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(borderRadius),
-        color: const Color(0xFF0C0C12),
+        color: const Color(0xFF5B5CFF),
         boxShadow: showGlow
             ? [
                 BoxShadow(
