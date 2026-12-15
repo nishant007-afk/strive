@@ -211,7 +211,7 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; letter-spacing
 /* Phone frame for real mobile screenshots */
 .phone {
   margin-inline: auto;
-  width: min(300px, 88vw);
+  width: min(320px, 88vw);
   background: #101014;
   border-radius: 44px;
   padding: 10px;
@@ -221,6 +221,9 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; letter-spacing
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 390 / 844;
+  object-fit: cover;
+  object-position: top center;
   border-radius: 34px;
   background: #fff;
 }
@@ -308,9 +311,23 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; letter-spacing
 }
 @media (max-width: 900px) { .steps { grid-template-columns: 1fr; max-width: 380px; margin-inline: auto; } }
 
-.step .phone { width: 100%; max-width: 252px; box-shadow: 12px 12px 0 var(--line); }
+/* Steps use plain editorial screenshot cards, not device frames:
+   cropped detail shots would look squat inside a phone bezel. */
+.step .phone {
+  width: 100%;
+  max-width: none;
+  background: var(--white);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: none;
+  overflow: hidden;
+}
+.step .phone img { border-radius: 0; aspect-ratio: auto; }
+.step { display: flex; flex-direction: column; }
+.step-meta { margin-top: auto; padding-top: 20px; }
 .step .phone img { border-radius: 30px; }
-.step-meta { margin-top: 20px; }
+.step-meta { margin-top: auto; }
 .step-meta .num {
   font-family: var(--font-mono);
   font-size: 13px;
