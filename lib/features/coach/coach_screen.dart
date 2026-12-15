@@ -17,12 +17,17 @@ import '../digital/digital_control_screen.dart';
 import '../explore/explore_screen.dart';
 
 const Color _accent = Color(0xFF5B5CFF);
-const Color _hairline = Color(0x14FFFFFF);
 
 class CoachScreen extends StatelessWidget {
   const CoachScreen({super.key});
 
   static const _tools = [
+    (
+      icon: Icons.phone_iphone_rounded,
+      title: 'Digital Control',
+      description: 'Take the hours back from the feed.',
+      page: DigitalControlScreen()
+    ),
     (
       icon: Icons.self_improvement_rounded,
       title: 'Confidence',
@@ -46,12 +51,6 @@ class CoachScreen extends StatelessWidget {
       title: 'Academic',
       description: 'Focus systems for the work that grades you.',
       page: AcademicsScreen()
-    ),
-    (
-      icon: Icons.phone_iphone_rounded,
-      title: 'Digital Control',
-      description: 'Take the hours back from the feed.',
-      page: DigitalControlScreen()
     ),
   ];
 
@@ -77,8 +76,9 @@ class CoachScreen extends StatelessWidget {
         elevation: 0,
         title: Text('Coach',
             style: GoogleFonts.poppins(
-                fontSize: 20,
-                fontWeight: FontWeight.w700,
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.5,
                 color: AppThemeColors.text(context))),
       ),
       body: SafeArea(
@@ -90,11 +90,60 @@ class CoachScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const _NumberedHead('01', 'Start Here'),
-              _StatementRow(
-                title: 'Talk to your Coach',
-                description: 'Guidance tuned to your goals and struggles.',
+              AppSurface(
+                showShadow: true,
+                borderRadius: 24,
+                padding: const EdgeInsets.all(20),
+                color: _accent,
                 onTap: () => Navigator.push(
                     context, SlideUpRoute(page: const AiCoachScreen())),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 48,
+                      height: 48,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.18),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(Icons.support_agent_rounded,
+                          color: Colors.white, size: 24),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('Talk to your Coach',
+                              softWrap: true,
+                              style: GoogleFonts.poppins(
+                                  fontSize: 19,
+                                  fontWeight: FontWeight.w800,
+                                  letterSpacing: -0.3,
+                                  color: Colors.white)),
+                          const SizedBox(height: 3),
+                          Text('Guidance tuned to your goals and struggles.',
+                              softWrap: true,
+                              style: GoogleFonts.poppins(
+                                  fontSize: 13,
+                                  height: 1.4,
+                                  color: Colors.white.withValues(alpha: 0.82))),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Container(
+                      width: 36,
+                      height: 36,
+                      decoration: const BoxDecoration(
+                        color: Colors.white,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(Icons.arrow_forward_rounded,
+                          size: 18, color: _accent),
+                    ),
+                  ],
+                ),
               ).animate().fadeIn(duration: 400.ms).slideY(begin: 0.1, end: 0),
 
               const SizedBox(height: AppLayout.xxl),
@@ -103,37 +152,109 @@ class CoachScreen extends StatelessWidget {
                 const _NumberedHead('02', 'Recommended Programs'),
                 Column(
                   children: [
-                    for (var i = 0; i < recommended.length; i++) ...[
-                      if (i > 0)
-                        const Divider(height: 1, thickness: 1, color: _hairline),
-                      _StatementRow(
-                        title: recommended[i].title,
-                        description:
-                            '${recommended[i].area} · ${recommended[i].days} days',
-                        showChevron: false,
+                    for (final rec in recommended)
+                      AppSurface(
+                        showShadow: true,
+                        borderRadius: 20,
+                        padding: const EdgeInsets.all(16),
+                        margin: const EdgeInsets.only(bottom: 12),
                         onTap: () => Navigator.push(context,
                             SlideUpRoute(page: const ExploreScreen())),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(rec.title,
+                                      softWrap: true,
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: GoogleFonts.poppins(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w700,
+                                          color: AppThemeColors.text(context))),
+                                  const SizedBox(height: 3),
+                                  Text('${rec.area} · ${rec.days} days',
+                                      softWrap: true,
+                                      style: GoogleFonts.poppins(
+                                          fontSize: 13,
+                                          color: AppThemeColors.textTertiary(context))),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                            Container(
+                              width: 34,
+                              height: 34,
+                              decoration: BoxDecoration(
+                                color: _accent.withValues(alpha: 0.10),
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(Icons.arrow_forward_rounded,
+                                  size: 17, color: _accent),
+                            ),
+                          ],
+                        ),
                       ),
-                    ],
                   ],
                 ).animate().fadeIn(duration: 450.ms).slideY(begin: 0.1, end: 0),
                 const SizedBox(height: AppLayout.xxl),
               ],
 
               _NumberedHead(recommended.isNotEmpty ? '03' : '02', 'Training Ground'),
-              Column(
-                children: [
-                  for (var i = 0; i < _tools.length; i++) ...[
-                    if (i > 0)
-                      const Divider(height: 1, thickness: 1, color: _hairline),
-                    _StatementRow(
-                      title: _tools[i].title,
-                      description: _tools[i].description,
-                      onTap: () => Navigator.push(
-                          context, SlideUpRoute(page: _tools[i].page)),
-                    ).animate().fadeIn(duration: (500 + i * 60).ms).slideY(begin: 0.1, end: 0),
-                  ],
-                ],
+              GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 12,
+                  mainAxisSpacing: 12,
+                  mainAxisExtent: 152,
+                ),
+                itemCount: _tools.length,
+                itemBuilder: (context, i) {
+                  final tool = _tools[i];
+                  return AppSurface(
+                    showShadow: true,
+                    borderRadius: 22,
+                    padding: const EdgeInsets.all(16),
+                    onTap: () => Navigator.push(
+                        context, SlideUpRoute(page: tool.page)),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          width: 40,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            color: _accent.withValues(alpha: 0.10),
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(tool.icon, size: 20, color: _accent),
+                        ),
+                        const SizedBox(height: 12),
+                        Text(tool.title,
+                            softWrap: true,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: GoogleFonts.poppins(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w700,
+                                color: AppThemeColors.text(context))),
+                        const SizedBox(height: 4),
+                        Text(tool.description,
+                            softWrap: true,
+                            maxLines: 3,
+                            overflow: TextOverflow.ellipsis,
+                            style: GoogleFonts.poppins(
+                                fontSize: 12,
+                                height: 1.4,
+                                color: AppThemeColors.textTertiary(context))),
+                      ],
+                    ),
+                  ).animate(delay: (i * 60).ms).fadeIn(duration: 420.ms).slideY(begin: 0.08, end: 0);
+                },
               ),
 
               const SizedBox(height: AppLayout.xl * 2),
@@ -157,98 +278,37 @@ class _NumberedHead extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: AppLayout.md),
       child: Row(
         children: [
-          Text(
-            index,
-            style: GoogleFonts.jetBrainsMono(
-              fontSize: 10,
-              fontWeight: FontWeight.w600,
-              letterSpacing: 2,
-              color: _accent,
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(
+              color: _accent.withValues(alpha: 0.10),
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Text(
+              index,
+              style: GoogleFonts.poppins(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                color: _accent,
+              ),
             ),
           ),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              title.toUpperCase(),
+              title,
               softWrap: false,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: GoogleFonts.poppins(
-                fontSize: 11,
+                fontSize: 19,
                 fontWeight: FontWeight.w700,
-                letterSpacing: 1.6,
-                color: AppThemeColors.textTertiary(context),
+                letterSpacing: -0.4,
+                color: AppThemeColors.text(context),
               ),
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _StatementRow extends StatelessWidget {
-  final String title;
-  final String description;
-  final VoidCallback onTap;
-  final bool showChevron;
-
-  const _StatementRow({
-    required this.title,
-    required this.description,
-    required this.onTap,
-    this.showChevron = true,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: () {
-        HapticFeedback.lightImpact();
-        onTap();
-      },
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 76),
-        alignment: Alignment.centerLeft,
-        padding: const EdgeInsets.symmetric(vertical: 18),
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    title,
-                    softWrap: true,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.poppins(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w600,
-                      height: 1.2,
-                      color: AppThemeColors.text(context),
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    description,
-                    softWrap: true,
-                    style: GoogleFonts.poppins(
-                      fontSize: 13,
-                      color: AppThemeColors.textTertiary(context),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            if (showChevron) ...[
-              const SizedBox(width: 12),
-              Icon(Icons.arrow_forward_ios_rounded,
-                  size: 14, color: AppThemeColors.textTertiary(context)),
-            ],
-          ],
-        ),
       ),
     );
   }
@@ -311,8 +371,9 @@ class ConfidenceTipsScreen extends StatelessWidget {
               horizontal: AppLayout.pageHorizontal,
               vertical: AppLayout.pageVertical),
           itemCount: _tips.length * 2 - 1,
-          separatorBuilder: (_, i) =>
-              i.isOdd ? const SizedBox(height: 28) : const Divider(height: 1, thickness: 1, color: _hairline),
+          separatorBuilder: (ctx, i) => i.isOdd
+              ? const SizedBox(height: 28)
+              : Divider(height: 1, thickness: 1, color: AppThemeColors.border(ctx)),
           itemBuilder: (context, i) {
             if (i.isOdd) return const SizedBox.shrink();
             final tip = _tips[i ~/ 2];
@@ -431,11 +492,11 @@ class _SocialMissionsScreenState extends State<SocialMissionsScreen> {
                 children: [
                   Expanded(
                     child: ClipRRect(
-                      borderRadius: BorderRadius.circular(2),
+                      borderRadius: BorderRadius.circular(999),
                       child: LinearProgressIndicator(
                         value: _progress,
-                        minHeight: 3,
-                        backgroundColor: _hairline,
+                        minHeight: 7,
+                        backgroundColor: AppThemeColors.border(context),
                         valueColor: const AlwaysStoppedAnimation<Color>(_accent),
                       ),
                     ),
@@ -456,8 +517,8 @@ class _SocialMissionsScreenState extends State<SocialMissionsScreen> {
                     horizontal: AppLayout.pageHorizontal,
                     vertical: AppLayout.pageVertical),
                 itemCount: _missions.length * 2 - 1,
-                separatorBuilder: (_, i) => i.isOdd
-                    ? const Divider(height: 1, thickness: 1, color: _hairline)
+                separatorBuilder: (ctx, i) => i.isOdd
+                    ? Divider(height: 1, thickness: 1, color: AppThemeColors.border(ctx))
                     : const SizedBox.shrink(),
                 itemBuilder: (context, i) {
                   if (i.isOdd) return const SizedBox.shrink();

@@ -941,16 +941,39 @@ class _AiCoachScreenState extends State<AiCoachScreen>
       appBar: AppBar(
         backgroundColor: AppThemeColors.background(context),
         elevation: 0,
-        leading: IconButton(
-          onPressed: () {
-            if (_showHistory) {
-              setState(() => _showHistory = false);
-              return;
-            }
-            _maybeSave();
-            Navigator.pop(context);
-          },
-          icon: Icon(Icons.arrow_back_ios_new_rounded, color: AppThemeColors.text(context)),
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 12),
+          child: Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: AppThemeColors.card(context),
+              shape: BoxShape.circle,
+              border:
+                  Border.all(color: AppThemeColors.border(context), width: 1),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.05),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: IconButton(
+              onPressed: () {
+                if (_showHistory) {
+                  setState(() => _showHistory = false);
+                  return;
+                }
+                _maybeSave();
+                Navigator.pop(context);
+              },
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+              icon: Icon(Icons.arrow_back_ios_new_rounded,
+                  size: 17, color: AppThemeColors.text(context)),
+            ),
+          ),
         ),
         title: Row(
           children: [
@@ -969,10 +992,10 @@ class _AiCoachScreenState extends State<AiCoachScreen>
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(_showHistory ? 'History' : 'Coach',
-                      style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w600, color: AppThemeColors.text(context))),
+                      style: GoogleFonts.poppins(fontSize: 20, fontWeight: FontWeight.w800, letterSpacing: -0.4, color: AppThemeColors.text(context))),
                   if (!_showHistory)
                     Text(_localTitle, maxLines: 1, overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.poppins(fontSize: 13, color: AppThemeColors.textTertiary(context))),
+                        style: GoogleFonts.poppins(fontSize: 12.5, color: AppThemeColors.textTertiary(context))),
                 ],
               ),
             ),
@@ -980,20 +1003,88 @@ class _AiCoachScreenState extends State<AiCoachScreen>
         ),
         actions: [
           if (!_showHistory) ...[
-            IconButton(
-              tooltip: 'New chat',
-              onPressed: _startNewConversation,
-              icon: Icon(Icons.add_comment_rounded, color: AppThemeColors.textSecondary(context)),
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: AppThemeColors.card(context),
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                      color: AppThemeColors.border(context), width: 1),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.05),
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
+                ),
+                child: IconButton(
+                  tooltip: 'New chat',
+                  onPressed: _startNewConversation,
+                  padding: EdgeInsets.zero,
+                  constraints:
+                      const BoxConstraints(minWidth: 40, minHeight: 40),
+                  icon: Icon(Icons.add_rounded,
+                      size: 19,
+                      color: AppThemeColors.textSecondary(context)),
+                ),
+              ),
             ),
-            IconButton(
-              onPressed: () => setState(() => _showHistory = true),
-              icon: Icon(Icons.history_rounded, color: AppThemeColors.textSecondary(context)),
+            Padding(
+              padding: const EdgeInsets.only(right: 12),
+              child: Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: AppThemeColors.card(context),
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                      color: AppThemeColors.border(context), width: 1),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.05),
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
+                ),
+                child: IconButton(
+                  onPressed: () => setState(() => _showHistory = true),
+                  padding: EdgeInsets.zero,
+                  constraints:
+                      const BoxConstraints(minWidth: 40, minHeight: 40),
+                  icon: Icon(Icons.history_rounded,
+                      size: 19,
+                      color: AppThemeColors.textSecondary(context)),
+                ),
+              ),
             ),
           ],
           if (_showHistory)
-            IconButton(
-              onPressed: _startNewConversation,
-              icon: Icon(Icons.add_comment_rounded, color: AppThemeColors.textSecondary(context)),
+            Padding(
+              padding: const EdgeInsets.only(right: 12),
+              child: Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: AppThemeColors.card(context),
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                      color: AppThemeColors.border(context), width: 1),
+                ),
+                child: IconButton(
+                  onPressed: _startNewConversation,
+                  padding: EdgeInsets.zero,
+                  constraints:
+                      const BoxConstraints(minWidth: 40, minHeight: 40),
+                  icon: Icon(Icons.add_rounded,
+                      size: 19,
+                      color: AppThemeColors.textSecondary(context)),
+                ),
+              ),
             ),
         ],
       ),

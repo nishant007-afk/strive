@@ -77,7 +77,7 @@ class CoachComposer extends StatelessWidget {
         margin: const EdgeInsets.symmetric(
             horizontal: AppLayout.pageHorizontal, vertical: 10),
         padding: const EdgeInsets.all(6),
-        constraints: const BoxConstraints(minHeight: 56),
+        constraints: const BoxConstraints(minHeight: 60),
         decoration: BoxDecoration(
           color: AppThemeColors.surface(context),
           borderRadius: BorderRadius.circular(28),
@@ -101,7 +101,7 @@ class CoachComposer extends StatelessWidget {
                   filled: false,
                   border: InputBorder.none,
                   contentPadding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
                 ),
               ),
             ),
