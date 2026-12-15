@@ -66,8 +66,24 @@ class _QuestRowState extends State<QuestRow> {
         checkColor = AppThemeColors.textTertiary(context);
     }
 
-    return ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 56),
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      decoration: BoxDecoration(
+        color: AppThemeColors.card(context),
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: AppThemeColors.border(context), width: 1),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(
+                alpha: AppThemeColors.isDark(context) ? 0.22 : 0.045),
+            blurRadius: 18,
+            offset: const Offset(0, 7),
+          ),
+        ],
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+      child: ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 52),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () => _openSheet(context),
@@ -83,17 +99,24 @@ class _QuestRowState extends State<QuestRow> {
                   duration: Duration(milliseconds: _celebrating ? 120 : 130),
                   curve: Curves.easeOut,
                   child: Container(
-                    width: 26,
-                    height: 26,
+                    width: 30,
+                    height: 30,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: kind == 'habit'
-                          ? AppColors.success.withValues(alpha: 0.15)
-                          : Colors.transparent,
-                      border: Border.all(color: checkColor, width: 1.5),
+                      color: _celebrating
+                          ? checkColor
+                          : kind == 'habit'
+                              ? AppColors.success.withValues(alpha: 0.12)
+                              : Colors.transparent,
+                      border: Border.all(
+                          color: checkColor.withValues(
+                              alpha: _celebrating ? 1.0 : 0.75),
+                          width: 1.8),
                     ),
-                    child: Icon(Icons.check_rounded,
-                        size: 16, color: checkColor.withValues(alpha: 0.55)),
+                    child: _celebrating
+                        ? const Icon(Icons.check_rounded,
+                            size: 17, color: Colors.white)
+                        : null,
                   ),
                 ),
               ),
@@ -108,12 +131,13 @@ class _QuestRowState extends State<QuestRow> {
                   children: [
                     Text(
                       quest['title'] as String? ?? '',
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.w500,
-                            color: AppThemeColors.text(context),
-                          ),
+                      style: GoogleFonts.poppins(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        color: AppThemeColors.text(context),
+                      ),
                     ),
                     if (subtitle != null && subtitle.isNotEmpty) ...[
                       const SizedBox(height: 2),
@@ -131,16 +155,27 @@ class _QuestRowState extends State<QuestRow> {
                 ),
               ),
             ),
-            const SizedBox(width: 8),
-            Text(
-              '+$xp',
-              style: Theme.of(context)
-                  .textTheme
-                  .labelLarge
-                  ?.copyWith(color: AppColors.accent),
+            const SizedBox(width: 10),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              decoration: BoxDecoration(
+                color: checkColor.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: Text(
+                '+$xp XP',
+                style: GoogleFonts.poppins(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: checkColor == AppThemeColors.textTertiary(context)
+                      ? AppThemeColors.textSecondary(context)
+                      : checkColor,
+                ),
+              ),
             ),
           ],
         ),
+      ),
       ),
     );
   }

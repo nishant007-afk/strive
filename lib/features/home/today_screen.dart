@@ -135,6 +135,37 @@ class _TodayScreenState extends State<TodayScreen> {
     );
   }
 
+  /// White circular icon button with a soft shadow (DailyFlutterUI style).
+  Widget _circleButton(
+    BuildContext context, {
+    required IconData icon,
+    required VoidCallback onTap,
+  }) {
+    return Container(
+      width: 44,
+      height: 44,
+      decoration: BoxDecoration(
+        color: AppThemeColors.card(context),
+        shape: BoxShape.circle,
+        border: Border.all(color: AppThemeColors.border(context), width: 1),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(
+                alpha: AppThemeColors.isDark(context) ? 0.2 : 0.05),
+            blurRadius: 14,
+            offset: const Offset(0, 5),
+          ),
+        ],
+      ),
+      child: IconButton(
+        onPressed: onTap,
+        icon: Icon(icon,
+            color: AppThemeColors.textSecondary(context), size: 21),
+        padding: EdgeInsets.zero,
+        constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -164,16 +195,15 @@ class _TodayScreenState extends State<TodayScreen> {
           children: [
             Row(
               children: [
-                IconButton(
-                  onPressed: () => Scaffold.of(context).openDrawer(),
-                  icon: Icon(Icons.menu_rounded,
-                      color: AppThemeColors.text(context), size: 24),
-                  padding: const EdgeInsets.all(12),
-                  constraints:
-                      const BoxConstraints(minWidth: 48, minHeight: 48),
+                _circleButton(
+                  context,
+                  icon: Icons.menu_rounded,
+                  onTap: () => Scaffold.of(context).openDrawer(),
                 ),
                 const Spacer(),
-                GestureDetector(
+                _circleButton(
+                  context,
+                  icon: Icons.notifications_outlined,
                   onTap: () {
                     appState.markNotificationsRead();
                     Navigator.push(
@@ -181,12 +211,6 @@ class _TodayScreenState extends State<TodayScreen> {
                       SlideUpRoute(page: const NotificationsScreen()),
                     );
                   },
-                  behavior: HitTestBehavior.opaque,
-                  child: Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Icon(Icons.notifications_outlined,
-                        color: AppThemeColors.textSecondary(context), size: 24),
-                  ),
                 ),
               ],
             ),
@@ -197,10 +221,13 @@ class _TodayScreenState extends State<TodayScreen> {
                 if (conflict == null) return const SizedBox.shrink();
                 return Container(
                   margin: const EdgeInsets.only(top: 8, bottom: 4),
-                  padding: const EdgeInsets.all(14),
+                  padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: AppColors.warning.withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(16),
+                    color: AppColors.warning.withValues(alpha: 0.07),
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(
+                        color: AppColors.warning.withValues(alpha: 0.35),
+                        width: 1),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -268,15 +295,30 @@ class _TodayScreenState extends State<TodayScreen> {
             ),
 
             const SizedBox(height: AppLayout.sectionGap),
-            Text(
-              'YOUR QUESTS',
-              softWrap: true,
-              style: GoogleFonts.poppins(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 1.2,
-                color: AppThemeColors.textTertiary(context),
-              ),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Your quests',
+                    softWrap: true,
+                    style: GoogleFonts.poppins(
+                      fontSize: 19,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: -0.4,
+                      color: AppThemeColors.text(context),
+                    ),
+                  ),
+                ),
+                TextButton(
+                  onPressed: () => Navigator.push(
+                      context, SlideUpRoute(page: const TasksScreen())),
+                  child: Text('See all',
+                      style: GoogleFonts.poppins(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.primary)),
+                ),
+              ],
             ).animate(delay: 160.ms).fadeIn(duration: 400.ms).slideY(
                   begin: 0.25,
                   end: 0,
@@ -324,7 +366,7 @@ class _TodayScreenState extends State<TodayScreen> {
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 itemCount: quests.length,
-                separatorBuilder: (_, __) => const AppDivider(),
+                separatorBuilder: (_, __) => const SizedBox.shrink(),
                 itemBuilder: (context, index) => QuestRow(
                   key: ValueKey('${quests[index]['kind']}:${quests[index]['id']}'),
                   quest: quests[index],
@@ -346,21 +388,39 @@ class _TodayScreenState extends State<TodayScreen> {
                 child: TextButton(
                   onPressed: () => Navigator.push(
                       context, SlideUpRoute(page: const TasksScreen())),
-                  child: Text('All quests',
-                      style: GoogleFonts.poppins(fontSize: 13)),
+                  child: Text('See all quests',
+                      style: GoogleFonts.poppins(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.primary)),
                 ),
               ),
 
             const SizedBox(height: AppLayout.sectionGap),
-            Text(
-              'ACTIVE JOURNEY',
-              softWrap: true,
-              style: GoogleFonts.poppins(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 1.2,
-                color: AppThemeColors.textTertiary(context),
-              ),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Active journey',
+                    softWrap: true,
+                    style: GoogleFonts.poppins(
+                      fontSize: 19,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: -0.4,
+                      color: AppThemeColors.text(context),
+                    ),
+                  ),
+                ),
+                TextButton(
+                  onPressed: () => Navigator.push(context,
+                      SlideUpRoute(page: const JourneyScreen())),
+                  child: Text('See all',
+                      style: GoogleFonts.poppins(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.primary)),
+                ),
+              ],
             ).animate(delay: 240.ms).fadeIn(duration: 400.ms).slideY(
                   begin: 0.25,
                   end: 0,

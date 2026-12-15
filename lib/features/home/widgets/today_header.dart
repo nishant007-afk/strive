@@ -36,10 +36,9 @@ String _firstName(AppState appState) {
   return 'Champion';
 }
 
-/// Compact daily progress header: daily ring, streak, and XP progress
-/// in one flat surface, so today's quests start immediately below it.
-/// [doneCount] is how many of today's quests are already complete
-/// (used only to size the ring percentage).
+/// Daily progress header in the DailyFlutterUI style: one white,
+/// soft-shadow rounded card holding the daily ring, league chip,
+/// XP progress, and streak pill.
 class TodayHeader extends StatelessWidget {
   final AppState appState;
   final League league;
@@ -66,7 +65,9 @@ class TodayHeader extends StatelessWidget {
         (1 - questsLeft / (total > 0 ? total : 1)).clamp(0.0, 1.0);
 
     return AppSurface(
-      padding: const EdgeInsets.all(16),
+      showShadow: true,
+      borderRadius: 24,
+      padding: const EdgeInsets.all(20),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
@@ -76,7 +77,7 @@ class TodayHeader extends StatelessWidget {
             size: 92,
             showGlow: false,
           ),
-          const SizedBox(width: 16),
+          const SizedBox(width: 18),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -85,34 +86,40 @@ class TodayHeader extends StatelessWidget {
                   '${_greeting()}, ${_firstName(appState)}',
                   softWrap: true,
                   style: GoogleFonts.poppins(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: AppThemeColors.textSecondary(context),
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: -0.3,
+                    color: AppThemeColors.text(context),
                   ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: 3),
                 Text(
                   _dateLine(),
                   softWrap: true,
                   style: GoogleFonts.poppins(
                     fontSize: 10.5,
                     fontWeight: FontWeight.w600,
-                    letterSpacing: 1.4,
+                    letterSpacing: 1.6,
                     color: AppThemeColors.textTertiary(context),
                   ),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
                 GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => Navigator.push(context,
                       SlideUpRoute(page: const LeagueScreen())),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 2),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 10, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: league.color.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(999),
+                    ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(Icons.shield_outlined,
-                            size: 15, color: league.color),
+                            size: 14, color: league.color),
                         const SizedBox(width: 6),
                         Flexible(
                           child: Text(
@@ -121,8 +128,8 @@ class TodayHeader extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: GoogleFonts.poppins(
                               fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              letterSpacing: 0.8,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 0.4,
                               color: league.color,
                             ),
                           ),
@@ -131,9 +138,9 @@ class TodayHeader extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 12),
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(3),
+                  borderRadius: BorderRadius.circular(999),
                   child: LinearProgressIndicator(
                     value: XpEngine.progress(
                         level, user?.currentXp ?? 0),
@@ -143,32 +150,41 @@ class TodayHeader extends StatelessWidget {
                     minHeight: 6,
                   ),
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: 7),
                 Text(
                   '${user?.currentXp ?? 0} / ${XpEngine.xpForLevel(level)} XP TO LEVEL ${level + 1}',
                   softWrap: true,
                   style: GoogleFonts.poppins(
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 0.6,
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w500,
                     color: AppThemeColors.textTertiary(context),
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 10),
                 Row(
                   children: [
-                    Icon(Icons.local_fire_department_rounded,
-                        size: 16, color: AppColors.accent),
-                    const SizedBox(width: 6),
-                    Text(
-                      streak > 0
-                          ? '$streak day streak'
-                          : 'Start a streak today',
-                      softWrap: true,
-                      style: GoogleFonts.poppins(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: AppThemeColors.textSecondary(context),
+                    Container(
+                      width: 26,
+                      height: 26,
+                      decoration: BoxDecoration(
+                        color: AppColors.accent.withValues(alpha: 0.14),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(Icons.local_fire_department_rounded,
+                          size: 15, color: AppColors.accent),
+                    ),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(
+                        streak > 0
+                            ? '$streak day streak'
+                            : 'Start a streak today',
+                        softWrap: true,
+                        style: GoogleFonts.poppins(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: AppThemeColors.textSecondary(context),
+                        ),
                       ),
                     ),
                   ],

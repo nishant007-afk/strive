@@ -79,6 +79,7 @@ class AppSurface extends StatelessWidget {
   final double borderRadius;
   final Color? color;
   final VoidCallback? onTap;
+  final bool showShadow;
 
   const AppSurface({
     super.key,
@@ -88,6 +89,7 @@ class AppSurface extends StatelessWidget {
     this.borderRadius = 20,
     this.color,
     this.onTap,
+    this.showShadow = false,
   });
 
   @override
@@ -98,6 +100,16 @@ class AppSurface extends StatelessWidget {
         color: color ?? AppThemeColors.card(context),
         borderRadius: BorderRadius.circular(borderRadius),
         border: Border.all(color: AppThemeColors.border(context), width: 1),
+        boxShadow: showShadow
+            ? [
+                BoxShadow(
+                  color: Colors.black.withValues(
+                      alpha: AppThemeColors.isDark(context) ? 0.25 : 0.05),
+                  blurRadius: 20,
+                  offset: const Offset(0, 8),
+                ),
+              ]
+            : null,
       ),
       child: child,
     );

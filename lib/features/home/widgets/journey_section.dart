@@ -7,9 +7,8 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_layout.dart';
 import '../../../core/theme/app_theme_colors.dart';
 
-/// Active-journey card for the Today screen: a filled journey with
-/// progress, or an empty state prompting to pick a program in Explore.
-/// Tap handling is supplied by the parent ([onTap]).
+/// Active-journey card for the Today screen in the DailyFlutterUI style:
+/// white soft-shadow card, bold title, large percent, pill progress bar.
 class JourneySection extends StatelessWidget {
   final Map<String, dynamic>? program;
   final StriveRpg rpg;
@@ -27,7 +26,9 @@ class JourneySection extends StatelessWidget {
     final current = program;
     if (current == null) {
       return AppSurface(
-        padding: const EdgeInsets.all(18),
+        showShadow: true,
+        borderRadius: 24,
+        padding: const EdgeInsets.all(20),
         onTap: onTap,
         child: Row(
           children: [
@@ -36,31 +37,37 @@ class JourneySection extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'NO ACTIVE JOURNEY',
+                    'No active journey',
                     softWrap: true,
                     style: GoogleFonts.poppins(
-                      fontSize: 10.5,
+                      fontSize: 16,
                       fontWeight: FontWeight.w700,
-                      letterSpacing: 1.2,
-                      color: AppThemeColors.textTertiary(context),
+                      color: AppThemeColors.text(context),
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 4),
                   Text(
-                    'Pick up where you left off. Start a program in Explore.',
+                    'Start a program in Explore.',
                     softWrap: true,
                     style: GoogleFonts.poppins(
                       fontSize: 13,
-                      height: 1.4,
                       color: AppThemeColors.textSecondary(context),
                     ),
                   ),
                 ],
               ),
             ),
-            const SizedBox(width: 8),
-            Icon(Icons.arrow_forward_ios_rounded,
-                size: 14, color: AppThemeColors.textTertiary(context)),
+            const SizedBox(width: 12),
+            Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(
+                color: AppColors.primary.withValues(alpha: 0.10),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(Icons.arrow_forward_rounded,
+                  size: 18, color: AppColors.primary),
+            ),
           ],
         ),
       ).animate(delay: 260.ms).fadeIn(duration: 420.ms).slideY(
@@ -79,12 +86,15 @@ class JourneySection extends StatelessWidget {
     final doneMissions = (current['doneMissionIdx'] as List).length;
 
     return AppSurface(
+      showShadow: true,
+      borderRadius: 24,
       padding: const EdgeInsets.all(20),
       onTap: onTap,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
                 child: Text(
@@ -93,8 +103,9 @@ class JourneySection extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   softWrap: true,
                   style: GoogleFonts.poppins(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
+                    fontSize: 17,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.3,
                     color: AppThemeColors.text(context),
                   ),
                 ),
@@ -103,18 +114,19 @@ class JourneySection extends StatelessWidget {
               Text(
                 '$percent%',
                 softWrap: true,
-                style: GoogleFonts.plusJakartaSans(
-                  fontSize: 22,
+                style: GoogleFonts.poppins(
+                  fontSize: 26,
                   fontWeight: FontWeight.w800,
-                  letterSpacing: -0.5,
+                  letterSpacing: -0.8,
+                  height: 1.0,
                   color: AppColors.primary,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 16),
           ClipRRect(
-            borderRadius: BorderRadius.circular(4),
+            borderRadius: BorderRadius.circular(999),
             child: LinearProgressIndicator(
               value: progress,
               minHeight: 8,
@@ -123,16 +135,16 @@ class JourneySection extends StatelessWidget {
                   const AlwaysStoppedAnimation<Color>(AppColors.primary),
             ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           Row(
             children: [
               Text(
                 phase.toUpperCase(),
                 softWrap: true,
                 style: GoogleFonts.poppins(
-                  fontSize: 10.5,
+                  fontSize: 11,
                   fontWeight: FontWeight.w700,
-                  letterSpacing: 1.2,
+                  letterSpacing: 1.0,
                   color: AppThemeColors.textTertiary(context),
                 ),
               ),
@@ -141,9 +153,9 @@ class JourneySection extends StatelessWidget {
                 '$doneMissions/$totalMissions DONE',
                 softWrap: true,
                 style: GoogleFonts.poppins(
-                  fontSize: 10.5,
+                  fontSize: 11,
                   fontWeight: FontWeight.w700,
-                  letterSpacing: 1.2,
+                  letterSpacing: 1.0,
                   color: AppThemeColors.textTertiary(context),
                 ),
               ),
