@@ -29,7 +29,7 @@ const issuesUrl = `${repoUrl}/issues`;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#08080c" />
+    <meta name="theme-color" content="#fafaf7" />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
 
     <meta property="og:type" content="website" />
@@ -48,17 +48,10 @@ const issuesUrl = `${repoUrl}/issues`;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
 
-    {/* Enable scroll-reveal only when JS + motion are available, so
-        content is never hidden for no-JS / reduced-motion readers. */}
-    <script is:inline>
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        document.documentElement.classList.add("reveal");
-      }
-    </script>
     <slot name="head" />
   </head>
   <body>
@@ -127,24 +120,5 @@ const issuesUrl = `${repoUrl}/issues`;
       </div>
     </footer>
 
-    <script>
-      const revealRoots = document.querySelectorAll("[data-reveal]");
-      if ("IntersectionObserver" in window && revealRoots.length) {
-        const io = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("is-visible");
-                io.unobserve(entry.target);
-              }
-            }
-          },
-          { threshold: 0.12 },
-        );
-        revealRoots.forEach((el) => io.observe(el));
-      } else {
-        revealRoots.forEach((el) => el.classList.add("is-visible"));
-      }
-    </script>
   </body>
 </html>
