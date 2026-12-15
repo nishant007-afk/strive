@@ -46,6 +46,36 @@ async function sha256Hex(text) {
   return bytesToHex(new Uint8Array(digest));
 }
 
+// Best-effort transactional email via Resend. Returns false (never throws)
+// when mail is not configured or delivery fails, so callers can keep
+// their public responses generic.
+async function sendEmail(env, to, subject, text, html) {
+  if (!env.EMAIL_API_KEY || !to) return false;
+  try {
+    const ac = new AbortController();
+    const timer = setTimeout(() => ac.abort(), 10000);
+    const resp = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${env.EMAIL_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: env.EMAIL_FROM || 'Strive <onboarding@resend.dev>',
+        to: [to],
+        subject,
+        text,
+        html,
+      }),
+      signal: ac.signal,
+    });
+    clearTimeout(timer);
+    return resp.ok;
+  } catch (_) {
+    return false;
+  }
+}
+
 async function signJwt(payload, secret) {
   const h = btoa(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).replace(/=+$/, '');
   const p = btoa(JSON.stringify(payload)).replace(/=+$/, '');
@@ -423,6 +453,51 @@ Strive · Automated security notification. Please do not reply to this email.`,
           .bind(Date.now(), tokenHash).run();
         await env.DB.prepare('DELETE FROM reset_tokens WHERE user_id = ? AND token_hash != ?')
           .bind(userId, tokenHash).run();
+        // Password-changed confirmation (best effort, never blocks reset).
+        const { results: userRows } = await env.DB.prepare('SELECT email FROM users WHERE id = ?')
+          .bind(userId).all();
+        if (userRows.length) {
+          await sendEmail(
+            env,
+            userRows[0].email,
+            'Your Strive password was changed',
+            `Password changed
+
+Your Strive password was changed successfully.
+
+If you did this, no action is needed. If you didn't, reset your password immediately in the Strive app under Forgot password.
+
+Strive · Automated security notification. Please do not reply to this email.`,
+            `<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background:#F8FAFC;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">Your Strive password was changed successfully.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F8FAFC;padding:40px 16px;">
+<tr><td align="center">
+<table role="presentation" width="480" cellpadding="0" cellspacing="0" style="width:100%;max-width:480px;">
+<tr><td style="padding:0 4px 16px 4px;">
+<table role="presentation" cellpadding="0" cellspacing="0"><tr>
+<td style="width:28px;height:28px;border-radius:8px;background:#4F46E5;color:#ffffff;font-size:14px;font-weight:700;text-align:center;vertical-align:middle;">S</td>
+<td style="padding-left:9px;color:#0F172A;font-size:13px;font-weight:700;letter-spacing:0.08em;">STRIVE</td>
+</tr></table>
+</td></tr>
+<tr><td style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;padding:36px 32px;">
+<h1 style="margin:0;font-size:22px;font-weight:700;letter-spacing:-0.02em;color:#0F172A;">Password changed</h1>
+<p style="margin:14px 0 0 0;font-size:15px;line-height:1.6;color:#475569;">Your Strive password was changed successfully.</p>
+<div style="border-top:1px solid #F1F5F9;margin-top:24px;padding-top:18px;">
+<p style="margin:0;font-size:13px;line-height:1.55;color:#64748B;">If you didn't do this, reset your password immediately in the Strive app under <strong style="color:#0F172A;">Forgot password</strong>.</p>
+</div>
+</td></tr>
+<tr><td style="padding:18px 8px 0 8px;text-align:center;">
+<p style="margin:0;font-size:12px;line-height:1.6;color:#94A3B8;">Strive &middot; Automated security notification. Please do not reply to this email.</p>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>`);
+        }
         return json({ ok: true });
       }
 
