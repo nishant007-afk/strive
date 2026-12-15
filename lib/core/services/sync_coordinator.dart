@@ -72,14 +72,21 @@ class SyncCoordinator {
   }
 
   /// Conflict policy for the initial pull (pure, unit-testable):
-  /// server wins only when local data is fresh/absent; otherwise the
-  /// user decides via the conflict banner.
+  /// server wins only when local data is fresh/absent. When both sides
+  /// have data, revisions decide: equal revs are in sync, a higher local
+  /// rev is ahead (push will follow), and only a higher server rev with
+  /// divergent local data surfaces the conflict banner. Previously any
+  /// launch with both sides populated showed the banner, even in sync.
   static PullDecision decidePull({
     required bool hasRemotePayload,
     required bool localIsBlank,
+    int serverRev = 0,
+    int localRev = 0,
   }) {
     if (!hasRemotePayload) return PullDecision.nothing;
-    return localIsBlank ? PullDecision.restoreRemote : PullDecision.conflict;
+    if (localIsBlank) return PullDecision.restoreRemote;
+    if (serverRev <= localRev) return PullDecision.nothing;
+    return PullDecision.conflict;
   }
 
   /// Pulls the remote snapshot once at session start.
@@ -112,8 +119,18 @@ class SyncCoordinator {
         switch (decidePull(
           hasRemotePayload: hasPayload,
           localIsBlank: localIsBlank,
+          serverRev: serverRev,
+          localRev: _currentRev(),
         )) {
           case PullDecision.conflict:
+            // Same content with rev drift (duplicate pushes) is not a
+            // real conflict: silently adopt the server revision.
+            final remoteStr =
+                payload is String ? payload : jsonEncode(payload);
+            if (remoteStr == _snapshotBuilder()) {
+              _onRevChanged(serverRev);
+              break;
+            }
             onConflict(remote, serverRev);
             return;
           case PullDecision.restoreRemote:

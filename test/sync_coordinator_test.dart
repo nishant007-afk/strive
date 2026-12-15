@@ -23,8 +23,34 @@ void main() {
 
     test('existing local data defers to the user (conflict)', () {
       expect(
-        SyncCoordinator.decidePull(hasRemotePayload: true, localIsBlank: false),
+        SyncCoordinator.decidePull(
+            hasRemotePayload: true,
+            localIsBlank: false,
+            serverRev: 5,
+            localRev: 3),
         PullDecision.conflict,
+      );
+    });
+
+    test('equal revisions are in sync (no banner)', () {
+      expect(
+        SyncCoordinator.decidePull(
+            hasRemotePayload: true,
+            localIsBlank: false,
+            serverRev: 4,
+            localRev: 4),
+        PullDecision.nothing,
+      );
+    });
+
+    test('local revision ahead keeps local state (no banner)', () {
+      expect(
+        SyncCoordinator.decidePull(
+            hasRemotePayload: true,
+            localIsBlank: false,
+            serverRev: 2,
+            localRev: 7),
+        PullDecision.nothing,
       );
     });
   });
