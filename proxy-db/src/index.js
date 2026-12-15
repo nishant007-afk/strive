@@ -322,6 +322,30 @@ export default {
           await env.DB.prepare(
             'INSERT INTO reset_tokens (user_id, token_hash, expires_at) VALUES (?, ?, ?)')
             .bind(userId, tokenHash, expiresAt).run();
+          // Deliver the plaintext token by email (Resend). Best effort:
+          // failures are swallowed so the generic ok response never
+          // leaks whether the account exists or mail succeeded.
+          if (env.EMAIL_API_KEY) {
+            try {
+              const ac = new AbortController();
+              const timer = setTimeout(() => ac.abort(), 10000);
+              await fetch('https://api.resend.com/emails', {
+                method: 'POST',
+                headers: {
+                  'Authorization': `Bearer ${env.EMAIL_API_KEY}`,
+                  'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                  from: env.EMAIL_FROM || 'Strive <onboarding@resend.dev>',
+                  to: [normEmail],
+                  subject: 'Your Strive password reset code',
+                  text: `Your Strive password reset code is:\n\n${token}\n\nIt expires in 30 minutes and can be used once. If you did not request this, ignore this email.`,
+                }),
+                signal: ac.signal,
+              });
+              clearTimeout(timer);
+            } catch (_) {}
+          }
           if (env.RESET_DEV_ECHO === 'true') return json({ ok: true, reset_token: token });
         }
         return json({ ok: true });
