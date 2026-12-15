@@ -40,11 +40,30 @@ class _TaskCardState extends State<TaskCard>
     super.dispose();
   }
 
+  Widget _chip(BuildContext context, String label, Color color) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Text(
+        label,
+        style: GoogleFonts.poppins(
+          fontSize: 11,
+          fontWeight: FontWeight.w700,
+          color: color,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final categoryColor = AppColors.getCategoryColor(widget.task.category);
     final priorityColor = AppColors.getPriorityColor(widget.task.priority);
     final isOverdue = widget.task.isOverdue;
+    final completed = widget.task.isCompleted;
 
     return GestureDetector(
       onTap: widget.onTap,
@@ -52,25 +71,23 @@ class _TaskCardState extends State<TaskCard>
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: widget.task.isCompleted
-              ? AppColors.mintEmerald.withValues(alpha: 0.08)
-              : isOverdue
-                  ? AppColors.danger.withValues(alpha: 0.08)
-                  : AppThemeColors.card(context),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: widget.task.isCompleted
-                ? AppColors.mintEmerald.withValues(alpha: 0.3)
-                : isOverdue
-                    ? AppColors.danger.withValues(alpha: 0.3)
-                    : AppThemeColors.border(context),
-            width: 1,
-          ),
+          color: AppThemeColors.card(context),
+          borderRadius: BorderRadius.circular(22),
+          border: Border.all(color: AppThemeColors.border(context), width: 1),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(
+                  alpha: AppThemeColors.isDark(context) ? 0.22 : 0.045),
+              blurRadius: 18,
+              offset: const Offset(0, 7),
+            ),
+          ],
         ),
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             GestureDetector(
-              onTap: widget.task.isCompleted
+              onTap: completed
                   ? null
                   : () {
                       HapticFeedback.mediumImpact();
@@ -78,25 +95,27 @@ class _TaskCardState extends State<TaskCard>
                     },
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 300),
-                width: 32,
-                height: 32,
+                margin: const EdgeInsets.only(top: 1),
+                width: 30,
+                height: 30,
                 decoration: BoxDecoration(
-                  color: widget.task.isCompleted
-                      ? AppColors.mintEmerald
-                      : AppThemeColors.surface(context),
-                  borderRadius: BorderRadius.circular(10),
+                  color: completed
+                      ? AppColors.success
+                      : Colors.transparent,
+                  shape: BoxShape.circle,
                   border: Border.all(
-                    color: widget.task.isCompleted
-                        ? AppColors.mintEmerald
+                    color: completed
+                        ? AppColors.success
                         : isOverdue
-                            ? AppColors.danger.withValues(alpha: 0.4)
-                            : AppThemeColors.border(context),
-                    width: 1.5,
+                            ? AppColors.danger.withValues(alpha: 0.65)
+                            : AppThemeColors.textTertiary(context)
+                                .withValues(alpha: 0.55),
+                    width: 1.8,
                   ),
                 ),
-                child: widget.task.isCompleted
+                child: completed
                     ? const Icon(Icons.check_rounded,
-                        color: Colors.white, size: 20)
+                        color: Colors.white, size: 17)
                     : null,
               ),
             ),
@@ -105,85 +124,74 @@ class _TaskCardState extends State<TaskCard>
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    widget.task.title,
-                    style: GoogleFonts.plusJakartaSans(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                      color: widget.task.isCompleted
-                          ? AppThemeColors.textSecondary(context)
-                          : AppThemeColors.text(context),
-                      decoration: widget.task.isCompleted
-                          ? TextDecoration.lineThrough
-                          : null,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          widget.task.title,
+                          style: GoogleFonts.poppins(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w700,
+                            color: completed
+                                ? AppThemeColors.textSecondary(context)
+                                : AppThemeColors.text(context),
+                            decoration: completed
+                                ? TextDecoration.lineThrough
+                                : null,
+                          ),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 5),
+                        decoration: BoxDecoration(
+                          color: AppColors.primary.withValues(alpha: 0.10),
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                        child: Text(
+                          '+${widget.task.xpForTask} XP',
+                          style: GoogleFonts.poppins(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.primary,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                   if (widget.task.description.isNotEmpty) ...[
                     const SizedBox(height: 4),
                     Text(
                       widget.task.description,
-                      style: GoogleFonts.inter(
-                        fontSize: 12,
+                      style: GoogleFonts.poppins(
+                        fontSize: 12.5,
                         color: AppThemeColors.textTertiary(context),
                       ),
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
                   ],
                   const SizedBox(height: 10),
-                  Row(
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
                     children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 5),
-                        decoration: BoxDecoration(
-                          color: priorityColor,
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Text(
-                          widget.task.priority,
-                          style: GoogleFonts.inter(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 5),
-                        decoration: BoxDecoration(
-                          color: categoryColor,
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Text(
-                          widget.task.category,
-                          style: GoogleFonts.inter(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ),
-                      if (widget.task.deadline != null) ...[
-                        const SizedBox(width: 10),
+                      _chip(context, widget.task.priority, priorityColor),
+                      _chip(context, widget.task.category, categoryColor),
+                      if (widget.task.deadline != null)
                         Container(
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 5),
+                              horizontal: 9, vertical: 4),
                           decoration: BoxDecoration(
                             color: isOverdue
-                                ? AppColors.danger.withValues(alpha: 0.15)
-                                : AppThemeColors.surface(context),
-                            borderRadius: BorderRadius.circular(8),
-                            border: Border.all(
-                              color: isOverdue
-                                  ? AppColors.danger.withValues(alpha: 0.3)
-                                  : AppThemeColors.border(context),
-                              width: 1,
-                            ),
+                                ? AppColors.danger.withValues(alpha: 0.12)
+                                : AppThemeColors.border(context)
+                                    .withValues(alpha: 0.45),
+                            borderRadius: BorderRadius.circular(999),
                           ),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
@@ -198,36 +206,17 @@ class _TaskCardState extends State<TaskCard>
                               const SizedBox(width: 4),
                               Text(
                                 _formatDeadline(widget.task.deadline!),
-                                style: GoogleFonts.inter(
+                                style: GoogleFonts.poppins(
                                   fontSize: 11,
-                                  fontWeight: FontWeight.w500,
+                                  fontWeight: FontWeight.w600,
                                   color: isOverdue
                                       ? AppColors.danger
-                                      : AppThemeColors.textSecondary(
-                                          context),
+                                      : AppThemeColors.textSecondary(context),
                                 ),
                               ),
                             ],
                           ),
                         ),
-                      ],
-                      const Spacer(),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 5),
-                        decoration: BoxDecoration(
-                          color: AppColors.primary,
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Text(
-                          '+${widget.task.xpForTask} XP',
-                          style: GoogleFonts.inter(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ),
                     ],
                   ),
                 ],

@@ -64,9 +64,10 @@ class _TasksScreenState extends State<TasksScreen>
                     Text(
                       'Quests',
                       softWrap: true,
-                      style: GoogleFonts.plusJakartaSans(
-                        fontSize: 30,
-                        fontWeight: FontWeight.w700,
+                      style: GoogleFonts.poppins(
+                        fontSize: 28,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: -0.8,
                         color: AppThemeColors.text(context),
                       ),
                     ),
@@ -76,26 +77,35 @@ class _TasksScreenState extends State<TasksScreen>
                           padding: const EdgeInsets.symmetric(
                               horizontal: 14, vertical: 8),
                           decoration: BoxDecoration(
-                            color: AppColors.primary,
-                            borderRadius: BorderRadius.circular(20),
+                            color: AppColors.primary.withValues(alpha: 0.10),
+                            borderRadius: BorderRadius.circular(999),
                           ),
                           child: Text(
                             '${pendingTasks.length} pending',
-                            style: GoogleFonts.inter(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.white,
+                            style: GoogleFonts.poppins(
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.primary,
                             ),
                           ),
                         ),
-                        const SizedBox(width: 12),
+                        const SizedBox(width: 10),
                         GestureDetector(
                           onTap: () => _showAddTask(appState),
                           child: Container(
-                            padding: const EdgeInsets.all(10),
+                            width: 44,
+                            height: 44,
                             decoration: BoxDecoration(
                               color: AppColors.primary,
-                              borderRadius: BorderRadius.circular(12),
+                              shape: BoxShape.circle,
+                              boxShadow: [
+                                BoxShadow(
+                                  color: AppColors.primary
+                                      .withValues(alpha: 0.35),
+                                  blurRadius: 12,
+                                  offset: const Offset(0, 5),
+                                ),
+                              ],
                             ),
                             child: const Icon(Icons.add_rounded,
                                 color: Colors.white, size: 22),
@@ -114,22 +124,31 @@ class _TasksScreenState extends State<TasksScreen>
                 child: Container(
                   padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(999),
                     color: AppThemeColors.card(context),
                     border: Border.all(
                       color: AppThemeColors.border(context),
                       width: 1,
-                    ),),child: TabBar(
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.04),
+                        blurRadius: 14,
+                        offset: const Offset(0, 5),
+                      ),
+                    ],
+                  ),
+                  child: TabBar(
                     controller: _tabController,
                     indicator: BoxDecoration(
                       color: AppColors.primary,
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(999),
                     ),
                     indicatorSize: TabBarIndicatorSize.tab,
                     labelColor: Colors.white,
                     unselectedLabelColor: AppThemeColors.textTertiary(context),
-                    labelStyle: GoogleFonts.plusJakartaSans(
-                      fontSize: 14,
+                    labelStyle: GoogleFonts.poppins(
+                      fontSize: 13,
                       fontWeight: FontWeight.w700,
                     ),
                     dividerColor: Colors.transparent,
@@ -161,10 +180,10 @@ class _TasksScreenState extends State<TasksScreen>
                         child: AnimatedContainer(
                           duration: const Duration(milliseconds: 300),
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 16, vertical: 10),
+                              horizontal: 16, vertical: 9),
                           decoration: BoxDecoration(
                             color: isSelected ? AppColors.primary : AppThemeColors.card(context),
-                            borderRadius: BorderRadius.circular(10),
+                            borderRadius: BorderRadius.circular(999),
                             border: Border.all(
                               color: isSelected ? AppColors.primary : AppThemeColors.border(context),
                               width: 1,
@@ -172,14 +191,14 @@ class _TasksScreenState extends State<TasksScreen>
                           ),
                           child: Text(
                             cat,
-                            style: GoogleFonts.inter(
+                            style: GoogleFonts.poppins(
                               fontSize: 13,
                               color: isSelected
                                   ? Colors.white
                                   : AppThemeColors.textSecondary(context),
                               fontWeight: isSelected
-                                  ? FontWeight.w600
-                                  : FontWeight.w400,
+                                  ? FontWeight.w700
+                                  : FontWeight.w500,
                             ),
                           ),
                         ),
@@ -226,17 +245,20 @@ class _TasksScreenState extends State<TasksScreen>
               width: 80,
               height: 80,
               decoration: BoxDecoration(
-                color: AppThemeColors.card(context),
-                borderRadius: BorderRadius.circular(24),),child: Icon(Icons.task_alt_rounded,
-                  size: 32, color: AppThemeColors.textSecondary(context)),
+                color: AppColors.primary.withValues(alpha: 0.10),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(Icons.task_alt_rounded,
+                  size: 32, color: AppColors.primary),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
             Text(
               'No quests yet',
               softWrap: true,
-              style: GoogleFonts.plusJakartaSans(
-                fontSize: 17,
-                fontWeight: FontWeight.w700,
+              style: GoogleFonts.poppins(
+                fontSize: 18,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.3,
                 color: AppThemeColors.text(context),
               ),
             ),
@@ -246,17 +268,17 @@ class _TasksScreenState extends State<TasksScreen>
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
-              style: GoogleFonts.inter(
+              style: GoogleFonts.poppins(
                 fontSize: 14,
                 color: AppThemeColors.textTertiary(context),
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 22),
             ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 220),
               child: SizedBox(
                 width: double.infinity,
-                height: 52,
+                height: 54,
                 child: GestureDetector(
                   onTap: () {
                     HapticFeedback.mediumImpact();
@@ -265,11 +287,18 @@ class _TasksScreenState extends State<TasksScreen>
                   child: Container(
                     decoration: BoxDecoration(
                       color: AppColors.primary,
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(999),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.primary.withValues(alpha: 0.30),
+                          blurRadius: 16,
+                          offset: const Offset(0, 7),
+                        ),
+                      ],
                     ),
                     child: Center(
                       child: Text('+ New Quest',
-                          style: GoogleFonts.plusJakartaSans(
+                          style: GoogleFonts.poppins(
                               fontSize: 15, fontWeight: FontWeight.w700, color: Colors.white)),
                     ),
                   ),
