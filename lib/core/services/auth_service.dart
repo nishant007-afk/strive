@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:hive/hive.dart';
 import 'package:http/http.dart' as http;
 
@@ -7,31 +8,72 @@ class AuthService {
   static const String base = 'https://strive-db.nishantdahal18.workers.dev';
   static const String _settingsBoxName = 'settings';
   static const String _authEmailKey = 'authEmail';
+  // Legacy Hive keys (pre-secure-storage). Migrated on first read, then deleted.
   static const String _authTokenKey = 'authToken';
   static const String _authUidKey = 'authUid';
+
+  static const FlutterSecureStorage _secure = FlutterSecureStorage();
+  static bool _migrated = false;
 
   static Future<Box> _settings() async {
     if (Hive.isBoxOpen(_settingsBoxName)) return Hive.box(_settingsBoxName);
     return Hive.openBox(_settingsBoxName);
   }
 
-  static Future<Map<String, dynamic>?> _post(
-      String path, Map<String, dynamic> body) async {
+  /// One-time migration of any legacy Hive-stored token/uid into secure
+  /// storage. Deletes the Hive copies afterwards. Safe to call repeatedly.
+  static Future<void> _migrateLegacy(Box box) async {
+    if (_migrated) return;
+    _migrated = true;
     try {
-      final res = await http
-          .post(
-            Uri.parse('$base$path'),
-            headers: {'Content-Type': 'application/json'},
-            body: jsonEncode(body),
-          )
-          .timeout(const Duration(seconds: 20));
-      if (res.statusCode != 200) return null;
-      final decoded = jsonDecode(res.body);
-      if (decoded is Map) return Map<String, dynamic>.from(decoded);
-      return null;
+      final legacyToken = box.get(_authTokenKey) as String?;
+      final legacyUid = box.get(_authUidKey)?.toString();
+      if (legacyToken != null &&
+          legacyToken.isNotEmpty &&
+          await _secure.read(key: _authTokenKey) == null) {
+        await _secure.write(key: _authTokenKey, value: legacyToken);
+      }
+      if (legacyUid != null &&
+          legacyUid.isNotEmpty &&
+          await _secure.read(key: _authUidKey) == null) {
+        await _secure.write(key: _authUidKey, value: legacyUid);
+      }
+      if (box.containsKey(_authTokenKey)) {
+        await box.delete(_authTokenKey);
+      }
+      if (box.containsKey(_authUidKey)) {
+        await box.delete(_authUidKey);
+      }
+    } catch (_) {}
+  }
+
+  /// Reads the session token from secure storage (migrating legacy Hive
+  /// storage on first read). Returns null when signed out / unavailable.
+  static Future<String?> readToken() async {
+    try {
+      await _migrateLegacy(await _settings());
+      return await _secure.read(key: _authTokenKey);
     } catch (_) {
       return null;
     }
+  }
+
+  /// Reads the session uid from secure storage (see [readToken]).
+  static Future<String?> readUid() async {
+    try {
+      await _migrateLegacy(await _settings());
+      return await _secure.read(key: _authUidKey);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Deletes token/uid from secure storage (used by sign-out and data wipe).
+  static Future<void> clearSecureSession() async {
+    try {
+      await _secure.delete(key: _authTokenKey);
+      await _secure.delete(key: _authUidKey);
+    } catch (_) {}
   }
 
   /// Returns (statusCode, parsedBody). statusCode -1 means network failure.
@@ -62,12 +104,15 @@ class AuthService {
     final token = res['token'];
     final uid = res['uid'];
     if (token is String && token.isNotEmpty) {
-      await box.put(_authTokenKey, token);
+      await _secure.write(key: _authTokenKey, value: token);
     }
     if (uid != null) {
-      await box.put(_authUidKey, uid.toString());
+      await _secure.write(key: _authUidKey, value: uid.toString());
     }
     await box.put(_authEmailKey, email.toLowerCase().trim());
+    // Never leave a legacy plaintext copy behind in Hive.
+    if (box.containsKey(_authTokenKey)) await box.delete(_authTokenKey);
+    if (box.containsKey(_authUidKey)) await box.delete(_authUidKey);
   }
 
   /// error codes: 'exists', 'network', 'server'
@@ -102,9 +147,10 @@ class AuthService {
   }
 
   static Future<void> signOut() async {
+    await clearSecureSession();
     final box = await _settings();
+    await box.delete(_authEmailKey);
     await box.delete(_authTokenKey);
     await box.delete(_authUidKey);
-    await box.delete(_authEmailKey);
   }
 }

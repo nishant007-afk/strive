@@ -12,6 +12,7 @@ import '../demo_data.dart';
 import '../../core/data/strive_rpg.dart';
 import '../../core/services/sync_service.dart';
 import '../../core/services/notification_service.dart';
+import '../../core/services/auth_service.dart';
 
 class AppState extends ChangeNotifier {
   final StriveRpg rpg = StriveRpg();
@@ -71,8 +72,10 @@ class AppState extends ChangeNotifier {
   int get unreadNotificationCount => _unreadNotificationCount;
 
   // Auth/session
-  String? get authToken =>
-      _isLoading ? null : (_settingsBox.get('authToken') as String?);
+  String? _authTokenCache;
+  String? _authUidCache;
+  String? get authToken => _isLoading ? null : _authTokenCache;
+  String? get authUid => _isLoading ? null : _authUidCache;
   bool get isAuthed => _authed;
   String get cloudRevKey => s('cloudRev');
   int get cloudRev => _settingsBox.get(cloudRevKey, defaultValue: 0) as int;
@@ -271,8 +274,10 @@ class AppState extends ChangeNotifier {
     _settingsBox = await Hive.openBox('settings');
 
     // Device session decides which per-account stores to open.
-    final token = _settingsBox.get('authToken') as String?;
-    final uid = _settingsBox.get('authUid')?.toString();
+    final token = await AuthService.readToken();
+    final uid = await AuthService.readUid();
+    _authTokenCache = token;
+    _authUidCache = uid;
     _activeUid =
         (token != null && token.isNotEmpty && uid != null && uid.isNotEmpty)
             ? uid
@@ -354,8 +359,10 @@ class AppState extends ChangeNotifier {
   /// signed-out cleanup when no valid session exists. Migrates single-user-era
   /// legacy data into this account's stores on first entry.
   Future<void> switchToAuthedUser() async {
-    final token = _settingsBox.get('authToken') as String?;
-    final uid = _settingsBox.get('authUid')?.toString();
+    final token = await AuthService.readToken();
+    final uid = await AuthService.readUid();
+    _authTokenCache = token;
+    _authUidCache = uid;
     if (token == null || token.isEmpty || uid == null || uid.isEmpty) {
       await _signedOutCleanup();
       return;
@@ -401,6 +408,8 @@ class AppState extends ChangeNotifier {
     _currentUser = null;
     _tasks = [];
     _habits = [];
+    _authTokenCache = null;
+    _authUidCache = null;
     _authed = false;
     _aiConversations = [];
     _savedConversations = [];
@@ -558,6 +567,8 @@ class AppState extends ChangeNotifier {
     } else {
       await _settingsBox.put('authEmail', email);
     }
+    _authTokenCache = await AuthService.readToken();
+    _authUidCache = await AuthService.readUid();
     notifyListeners();
   }
 
@@ -570,6 +581,9 @@ class AppState extends ChangeNotifier {
 
   // Clear all local data and restore first-run state
   Future<void> clearAllData() async {
+    await AuthService.clearSecureSession();
+    _authTokenCache = null;
+    _authUidCache = null;
     await NotificationService.instance.cancelAllApp();
     await _userBox.clear();
     await _taskBox.clear();

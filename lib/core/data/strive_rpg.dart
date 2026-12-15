@@ -810,11 +810,9 @@ class StriveRpg {
   Future<Map<String, dynamic>?> completeMission(String programId) async {
     final list = programs;
     Map<String, dynamic>? prog;
-    var idx = -1;
     for (var i = 0; i < list.length; i++) {
       if (list[i]['id'] == programId && list[i]['status'] == 'active') {
         prog = list[i];
-        idx = i;
         break;
       }
     }
@@ -1155,14 +1153,6 @@ class StriveRpg {
 
   static String _dayKey(DateTime d) =>
       '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
-
-  static bool _isSameDay(dynamic a, dynamic b) {
-    if (a == null || b == null) return false;
-    final da = DateTime.tryParse(a.toString());
-    final db = DateTime.tryParse(b.toString());
-    if (da == null || db == null) return false;
-    return da.year == db.year && da.month == db.month && da.day == db.day;
-  }
 
   static List<Map<String, dynamic>> buildTodayQuests({
     required List<Map<String, dynamic>> pendingTasks,

@@ -68,7 +68,6 @@ class _HabitsScreenState extends State<HabitsScreen> with SingleTickerProviderSt
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     if (_isLoading) return const ListSkeleton();
     return Consumer<AppState>(
       builder: (context, appState, _) {
@@ -215,7 +214,6 @@ class _HabitsScreenState extends State<HabitsScreen> with SingleTickerProviderSt
 
   Widget _buildHabitStat(
       BuildContext context, IconData icon, String value, String label, Color color) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Expanded(
       child: Container(
@@ -259,7 +257,6 @@ class _HabitsScreenState extends State<HabitsScreen> with SingleTickerProviderSt
   }
 
   Widget _buildHabitList(List<HabitModel> habits, AppState appState) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     if (habits.isEmpty) {
       return Center(
         child: Column(
@@ -327,7 +324,6 @@ class _HabitsScreenState extends State<HabitsScreen> with SingleTickerProviderSt
         final habit = habits[index];
         final isSelected = _selectedHabitIds.contains(habit.id);
         final wasCompleted = habit.isCompletedToday;
-        final isLast = index == habits.length - 1;
         return Column(
           children: [
             HabitCard(
@@ -365,25 +361,6 @@ class _HabitsScreenState extends State<HabitsScreen> with SingleTickerProviderSt
           ],
         );
       },
-    );
-  }
-
-  void _showCoinPopup(BuildContext context, int xp) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Row(
-          children: [
-            const Icon(Icons.monetization_on_rounded, color: AppColors.accent, size: 20),
-            const SizedBox(width: 8),
-            Expanded(child: Text('+$xp XP earned!', softWrap: true, style: GoogleFonts.poppins(fontWeight: FontWeight.w600))),
-          ],
-        ),
-        backgroundColor: AppThemeColors.card(context),
-        duration: const Duration(seconds: 1),
-        behavior: SnackBarBehavior.floating,
-        margin: const EdgeInsets.all(16),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      ),
     );
   }
 

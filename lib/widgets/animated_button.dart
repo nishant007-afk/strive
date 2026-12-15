@@ -37,7 +37,6 @@ class _AnimatedButtonState extends State<AnimatedButton>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _scaleAnimation;
-  late Animation<double> _glowAnimation;
   bool _isPressed = false;
   bool _isHovered = false;
 
@@ -60,10 +59,6 @@ class _AnimatedButtonState extends State<AnimatedButton>
         weight: 40,
       ),
     ]).animate(_controller);
-
-    _glowAnimation = Tween<double>(begin: 0.3, end: 0.15).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-    );
   }
 
   @override

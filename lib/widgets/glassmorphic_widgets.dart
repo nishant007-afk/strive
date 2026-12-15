@@ -80,7 +80,6 @@ class _GlassCardState extends State<GlassCard>
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final glowColor = widget.glowColor ?? AppColors.electricIndigo;
 
     Widget card = AnimatedBuilder(
       animation: _glowAnimation,

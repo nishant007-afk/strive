@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'app_colors.dart';
 
 class AppTheme {
   // Surfaces: background vs slightly-lifted card only. Borders are reserved
   // exclusively for input outlines and hairline dividers.
-  static const Color _darkCardToken = Color(0xFF17171F);
-
   static WidgetStateProperty<IconThemeData> _navIcons(Color selected, Color unselected) {
     return WidgetStateProperty.resolveWith((states) {
       final color =
@@ -591,7 +588,7 @@ class AppTheme {
       colorScheme: dark.colorScheme.copyWith(
         surface: AppColors.amoledSurface,
       ),
-      cardTheme: dark.cardTheme?.copyWith(
+      cardTheme: dark.cardTheme.copyWith(
         color: AppColors.amoledCard,
       ),
       appBarTheme: dark.appBarTheme.copyWith(

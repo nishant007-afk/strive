@@ -1,4 +1,5 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_10y.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
@@ -33,9 +34,14 @@ class NotificationService {
     } catch (_) {}
     tzdata.initializeTimeZones();
     try {
-      tz.setLocalLocation(tz.getLocation('Asia/Kathmandu'));
+      final local = await FlutterTimezone.getLocalTimezone();
+      tz.setLocalLocation(tz.getLocation(local.identifier));
     } catch (_) {
-      tz.setLocalLocation(tz.UTC);
+      try {
+        tz.setLocalLocation(tz.getLocation('Asia/Kathmandu'));
+      } catch (_) {
+        tz.setLocalLocation(tz.UTC);
+      }
     }
     _initialized = true;
   }

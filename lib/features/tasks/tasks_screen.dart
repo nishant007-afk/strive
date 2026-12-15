@@ -4,7 +4,6 @@ import 'package:provider/provider.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
-import 'package:intl/intl.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme_colors.dart';
 import 'package:strive/core/theme/app_layout.dart';
@@ -29,7 +28,6 @@ class TasksScreen extends StatefulWidget {
 class _TasksScreenState extends State<TasksScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
-  String _selectedFilter = 'All';
   String _selectedCategory = 'All';
   bool _isLoading = false;
 
@@ -47,7 +45,6 @@ class _TasksScreenState extends State<TasksScreen>
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     if (_isLoading) return const ListSkeleton();
     return Consumer<AppState>(
       builder: (context, appState, _) {
@@ -220,7 +217,6 @@ class _TasksScreenState extends State<TasksScreen>
   }
 
   Widget _buildTaskList(List<TaskModel> tasks, AppState appState) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     if (tasks.isEmpty) {
       return Center(
         child: Column(
@@ -290,7 +286,6 @@ class _TasksScreenState extends State<TasksScreen>
       itemCount: tasks.length,
       itemBuilder: (context, index) {
         final task = tasks[index];
-        final isLast = index == tasks.length - 1;
         return Column(
           children: [
             Slidable(
@@ -327,7 +322,7 @@ class _TasksScreenState extends State<TasksScreen>
               child: TaskCard(
                 task: task,
                 onComplete: () async {
-                  final result = await showModalBottomSheet(
+                  await showModalBottomSheet(
                     context: context,
                     isScrollControlled: true,
                     backgroundColor: Colors.transparent,

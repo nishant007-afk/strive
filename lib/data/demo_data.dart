@@ -1,7 +1,6 @@
 import 'package:uuid/uuid.dart';
 import 'models/task_model.dart';
 import 'models/habit_model.dart';
-import '../core/constants/app_constants.dart';
 
 class DemoData {
   static const _uuid = Uuid();
