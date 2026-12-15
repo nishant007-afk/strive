@@ -2,15 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme_colors.dart';
 import 'package:strive/core/theme/app_layout.dart';
 import '../../core/data/strive_rpg.dart';
 import '../../data/providers/app_state.dart';
 
 const Color _accent = Color(0xFF5B5CFF);
-const Color _block = Color(0xFF14141B);
-const Color _hairline = Color(0x14FFFFFF);
 const List<String> _dayLetters = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
 class WeeklyReviewScreen extends StatelessWidget {
@@ -23,15 +20,38 @@ class WeeklyReviewScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(
-          onPressed: () => Navigator.pop(context),
-          icon: Icon(Icons.arrow_back_ios_new_rounded,
-              color: AppThemeColors.text(context)),
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 12),
+          child: Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: AppThemeColors.card(context),
+              shape: BoxShape.circle,
+              border:
+                  Border.all(color: AppThemeColors.border(context), width: 1),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.05),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: IconButton(
+              onPressed: () => Navigator.pop(context),
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+              icon: Icon(Icons.arrow_back_ios_new_rounded,
+                  size: 17, color: AppThemeColors.text(context)),
+            ),
+          ),
         ),
         title: Text('Weekly Review',
             style: GoogleFonts.poppins(
-                fontSize: 20,
-                fontWeight: FontWeight.w700,
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.5,
                 color: AppThemeColors.text(context))),
       ),
       body: Consumer<AppState>(
@@ -198,108 +218,136 @@ class WeeklyReviewScreen extends StatelessWidget {
           String nextIdx() => (sectionIndex++).toString().padLeft(2, '0');
 
           Widget insightRow(int i, String text) => Padding(
-                padding: const EdgeInsets.symmetric(vertical: 10),
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(minHeight: 24),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      SizedBox(
-                        width: 28,
-                        child: Text(i.toString().padLeft(2, '0'),
-                            style: GoogleFonts.jetBrainsMono(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                                letterSpacing: 1,
-                                color: _accent)),
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      width: 28,
+                      height: 28,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: _accent.withValues(alpha: 0.10),
+                        shape: BoxShape.circle,
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(text,
-                            softWrap: true,
-                            style: GoogleFonts.poppins(
-                                fontSize: 14,
-                                height: 1.5,
-                                color:
-                                    AppThemeColors.textSecondary(context))),
-                      ),
-                    ],
-                  ),
+                      child: Text(i.toString(),
+                          style: GoogleFonts.poppins(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w800,
+                              color: _accent)),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(text,
+                          softWrap: true,
+                          style: GoogleFonts.poppins(
+                              fontSize: 14.5,
+                              height: 1.5,
+                              color:
+                                  AppThemeColors.textSecondary(context))),
+                    ),
+                  ],
                 ),
               );
 
-          Widget insightSection(List<String> items) => Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  for (var i = 0; i < items.length; i++) ...[
-                    if (i > 0)
-                      const Divider(height: 1, thickness: 1, color: _hairline),
-                    insightRow(i + 1, items[i]),
+          Widget insightSection(List<String> items) => AppSurface(
+                showShadow: true,
+                borderRadius: 22,
+                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (var i = 0; i < items.length; i++) ...[
+                      if (i > 0)
+                        Divider(
+                            height: 1,
+                            thickness: 1,
+                            color: AppThemeColors.border(context)),
+                      insightRow(i + 1, items[i]),
+                    ],
                   ],
-                ],
+                ),
               );
 
           return ListView(
             padding: AppLayout.pagePadding,
             children: [
               const SizedBox(height: 12),
-              // Hero: total XP numeral + delta.
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('XP THIS WEEK',
-                      style: GoogleFonts.jetBrainsMono(
-                          fontSize: 10,
-                          fontWeight: FontWeight.w600,
-                          letterSpacing: 2,
-                          color: AppThemeColors.textTertiary(context))),
-                  const SizedBox(height: 8),
-                  Text('$weekXp',
-                      style: GoogleFonts.poppins(
-                          fontSize: 44,
-                          fontWeight: FontWeight.w800,
-                          height: 1,
-                          letterSpacing: -1.5,
-                          color: AppThemeColors.text(context))),
-                  const SizedBox(height: 8),
-                  if (prev > 0)
-                    Text(
-                      '${weekXp >= prev ? 'Up' : 'Down'} ${(((weekXp - prev) / prev) * 100).abs().round()}% from last week',
-                      style: GoogleFonts.poppins(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w500,
-                          color: weekXp >= prev
-                              ? AppColors.success
-                              : AppColors.danger),
-                    )
-                  else
-                    Text('Your first tracked week. Baseline set.',
-                        softWrap: true,
-                        style: GoogleFonts.poppins(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w500,
-                            color: AppThemeColors.textSecondary(context))),
-                  const SizedBox(height: 6),
-                  Text('$questsDone quests \u00B7 $missionsDone missions',
-                      softWrap: true,
-                      style: GoogleFonts.poppins(
-                          fontSize: 13,
-                          color: AppThemeColors.textTertiary(context))),
-                ],
+              // Hero: total XP numeral + delta on an indigo card.
+              AppSurface(
+                showShadow: true,
+                borderRadius: 24,
+                padding: const EdgeInsets.all(22),
+                color: _accent,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('XP THIS WEEK',
+                              style: GoogleFonts.poppins(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: 1.6,
+                                  color: Colors.white.withValues(alpha: 0.75))),
+                          const SizedBox(height: 8),
+                          Text('$weekXp',
+                              style: GoogleFonts.poppins(
+                                  fontSize: 44,
+                                  fontWeight: FontWeight.w800,
+                                  height: 1,
+                                  letterSpacing: -1.5,
+                                  color: Colors.white)),
+                          const SizedBox(height: 8),
+                          if (prev > 0)
+                            Text(
+                              '${weekXp >= prev ? 'Up' : 'Down'} ${(((weekXp - prev) / prev) * 100).abs().round()}% from last week',
+                              style: GoogleFonts.poppins(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.white.withValues(alpha: 0.88)),
+                            )
+                          else
+                            Text('Your first tracked week. Baseline set.',
+                                softWrap: true,
+                                style: GoogleFonts.poppins(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w500,
+                                    color: Colors.white.withValues(alpha: 0.85))),
+                          const SizedBox(height: 6),
+                          Text('$questsDone quests \u00B7 $missionsDone missions',
+                              softWrap: true,
+                              style: GoogleFonts.poppins(
+                                  fontSize: 13,
+                                  color: Colors.white.withValues(alpha: 0.75))),
+                        ],
+                      ),
+                    ),
+                    Container(
+                      width: 48,
+                      height: 48,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.18),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(Icons.bolt_rounded,
+                          size: 24, color: Colors.white),
+                    ),
+                  ],
+                ),
               )
                   .animate()
                   .fadeIn(duration: 400.ms)
                   .slideY(begin: 0.1, end: 0),
               const SizedBox(height: AppLayout.xl),
 
-                      // Week rhythm block: 7 thin day bars.
-                      Container(
+                      // Week rhythm block: 7 pill day bars on a white card.
+                      AppSurface(
+                        showShadow: true,
+                        borderRadius: 24,
                         padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
-                        decoration: BoxDecoration(
-                          color: _block,
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        clipBehavior: Clip.antiAlias,
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
@@ -309,7 +357,7 @@ class WeeklyReviewScreen extends StatelessWidget {
                                   mainAxisAlignment: MainAxisAlignment.end,
                                   children: [
                                     Container(
-                                      width: 6,
+                                      width: 10,
                                       height: (8 +
                                               (dayXp[d] / maxDayXp * 64)
                                                   .round())
@@ -317,9 +365,12 @@ class WeeklyReviewScreen extends StatelessWidget {
                                       decoration: BoxDecoration(
                                         color: d == 6
                                             ? _accent
-                                            : Colors.white.withValues(alpha: 0.18),
+                                            : dayXp[d] == 0
+                                                ? AppThemeColors.border(context)
+                                                : _accent
+                                                    .withValues(alpha: 0.35),
                                         borderRadius:
-                                            BorderRadius.circular(3),
+                                            BorderRadius.circular(999),
                                       ),
                                     ),
                                     const SizedBox(height: 10),
@@ -367,14 +418,12 @@ class WeeklyReviewScreen extends StatelessWidget {
               _NumberedHead(nextIdx(), 'Next Focus'),
               insightSection([nextFocus]),
               const SizedBox(height: AppLayout.xl),
-              Divider(height: 1, thickness: 1, color: _hairline),
-              const SizedBox(height: AppLayout.md),
               Text(
                 'Coach: one honest week teaches more than a perfect plan.',
+                textAlign: TextAlign.center,
                 softWrap: true,
                 style: GoogleFonts.poppins(
-                    fontSize: 12.5,
-                    fontStyle: FontStyle.italic,
+                    fontSize: 13,
                     height: 1.5,
                     color: AppThemeColors.textTertiary(context))),
               const SizedBox(height: AppLayout.xl),
@@ -398,27 +447,33 @@ class _NumberedHead extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: AppLayout.md),
       child: Row(
         children: [
-          Text(
-            index,
-            style: GoogleFonts.jetBrainsMono(
-              fontSize: 10,
-              fontWeight: FontWeight.w600,
-              letterSpacing: 2,
-              color: _accent,
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(
+              color: _accent.withValues(alpha: 0.10),
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Text(
+              index,
+              style: GoogleFonts.poppins(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                color: _accent,
+              ),
             ),
           ),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              title.toUpperCase(),
+              title,
               softWrap: false,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: GoogleFonts.poppins(
-                fontSize: 11,
+                fontSize: 19,
                 fontWeight: FontWeight.w700,
-                letterSpacing: 1.6,
-                color: AppThemeColors.textTertiary(context),
+                letterSpacing: -0.4,
+                color: AppThemeColors.text(context),
               ),
             ),
           ),
