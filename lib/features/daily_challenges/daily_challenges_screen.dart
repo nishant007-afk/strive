@@ -9,8 +9,6 @@ import '../../data/providers/app_state.dart';
 import '../../core/data/strive_rpg.dart';
 
 const Color _accent = Color(0xFF5B5CFF);
-const Color _block = Color(0xFF14141B);
-const Color _hairline = Color(0x14FFFFFF);
 
 class DailyChallengesScreen extends StatefulWidget {
   const DailyChallengesScreen({super.key});
@@ -84,11 +82,39 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen> {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(
-          onPressed: () => Navigator.pop(context),
-          icon: Icon(Icons.arrow_back_ios_new_rounded, color: AppThemeColors.text(context)),
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 12),
+          child: Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: AppThemeColors.card(context),
+              shape: BoxShape.circle,
+              border:
+                  Border.all(color: AppThemeColors.border(context), width: 1),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.05),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: IconButton(
+              onPressed: () => Navigator.pop(context),
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+              icon: Icon(Icons.arrow_back_ios_new_rounded,
+                  size: 17, color: AppThemeColors.text(context)),
+            ),
+          ),
         ),
-        title: Text("Today's Challenge", style: GoogleFonts.poppins(fontSize: 20, fontWeight: FontWeight.w700, color: AppThemeColors.text(context))),
+        title: Text("Today's Challenge",
+            style: GoogleFonts.poppins(
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.5,
+                color: AppThemeColors.text(context))),
       ),
       body: Consumer<AppState>(
         builder: (context, appState, _) {
@@ -132,9 +158,19 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen> {
             padding: AppLayout.pagePadding,
             children: [
               Row(
-                crossAxisAlignment: CrossAxisAlignment.baseline,
-                textBaseline: TextBaseline.alphabetic,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
+                  Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: AppColors.warning.withValues(alpha: 0.14),
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(Icons.local_fire_department_rounded,
+                        size: 21, color: AppColors.warning),
+                  ),
+                  const SizedBox(width: 12),
                   Text('$streak',
                       softWrap: false,
                       style: GoogleFonts.poppins(
@@ -162,14 +198,21 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen> {
 
               // Main challenge: full-width statement card.
               InkWell(
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(24),
                 onTap: mainDone ? null : () => _claimMain(appState, mainId, mainReward),
                 child: Container(
                   width: double.infinity,
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    color: _block,
-                    borderRadius: BorderRadius.circular(20),
+                    color: _accent,
+                    borderRadius: BorderRadius.circular(24),
+                    boxShadow: [
+                      BoxShadow(
+                        color: _accent.withValues(alpha: 0.35),
+                        blurRadius: 20,
+                        offset: const Offset(0, 8),
+                      ),
+                    ],
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -177,15 +220,15 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen> {
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(_attrTag(appState, mainTitle),
+                          Text(_attrTag(appState, mainTitle).toUpperCase(),
                               softWrap: false,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: GoogleFonts.jetBrainsMono(
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w600,
-                                  letterSpacing: 2,
-                                  color: AppThemeColors.textTertiary(context))),
+                              style: GoogleFonts.poppins(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: 1.4,
+                                  color: Colors.white.withValues(alpha: 0.72))),
                           const Spacer(),
                           Text('${_xpOf(mainReward)}',
                               softWrap: false,
@@ -194,21 +237,17 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen> {
                                   fontWeight: FontWeight.w800,
                                   height: 1,
                                   letterSpacing: -1,
-                                  color: mainDone
-                                      ? AppColors.success
-                                      : AppThemeColors.text(context))),
+                                  color: Colors.white)),
                           const SizedBox(width: 4),
                           Padding(
                             padding: const EdgeInsets.only(top: 4),
                             child: Text('XP',
                                 softWrap: false,
-                                style: GoogleFonts.jetBrainsMono(
+                                style: GoogleFonts.poppins(
                                     fontSize: 11,
-                                    fontWeight: FontWeight.w600,
+                                    fontWeight: FontWeight.w700,
                                     letterSpacing: 1,
-                                    color: mainDone
-                                        ? AppColors.success
-                                        : AppThemeColors.textTertiary(context))),
+                                    color: Colors.white.withValues(alpha: 0.72))),
                           ),
                         ],
                       ),
@@ -217,15 +256,16 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen> {
                           softWrap: true,
                           style: GoogleFonts.poppins(
                               fontSize: 24,
-                              fontWeight: FontWeight.w700,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: -0.4,
                               height: 1.25,
-                              color: AppThemeColors.text(context))),
+                              color: Colors.white)),
                       const SizedBox(height: 6),
                       Text(mainSubtitle,
                           softWrap: true,
                           style: GoogleFonts.poppins(
                               fontSize: 13,
-                              color: AppThemeColors.textSecondary(context),
+                              color: Colors.white.withValues(alpha: 0.82),
                               height: 1.45)),
                       const SizedBox(height: 20),
                       Row(
@@ -242,7 +282,7 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen> {
                               border: Border.all(
                                 color: mainDone
                                     ? AppColors.success
-                                    : Colors.white.withValues(alpha: 0.22),
+                                    : Colors.white.withValues(alpha: 0.35),
                                 width: 1.5,
                               ),
                             ),
@@ -250,7 +290,7 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen> {
                                 size: 30,
                                 color: mainDone
                                     ? Colors.white
-                                    : AppThemeColors.textTertiary(context)),
+                                    : Colors.white.withValues(alpha: 0.55)),
                           ),
                           const SizedBox(width: 14),
                           Expanded(
@@ -263,9 +303,7 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen> {
                                   fontSize: 14,
                                   fontWeight: FontWeight.w600,
                                   height: 1.35,
-                                  color: mainDone
-                                      ? AppColors.success
-                                      : AppThemeColors.textSecondary(context)),
+                                  color: Colors.white.withValues(alpha: 0.88)),
                             ),
                           ),
                         ],
@@ -295,25 +333,40 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen> {
       final done = appState.rpg.challengeDoneToday(ch['title']!);
       final row = InkWell(
           onTap: done ? null : () => _claim(appState, ch['title']!, ch['reward']!),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 56),
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 14),
-                child: Row(
+          child: Container(
+            margin: const EdgeInsets.only(bottom: 12),
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: AppThemeColors.card(context),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: AppThemeColors.border(context), width: 1),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(
+                      alpha: AppThemeColors.isDark(context) ? 0.22 : 0.045),
+                  blurRadius: 18,
+                  offset: const Offset(0, 7),
+                ),
+              ],
+            ),
+            child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SizedBox(
-                      width: 28,
-                      child: Text((i + 1).toString().padLeft(2, '0'),
-                          style: GoogleFonts.jetBrainsMono(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              letterSpacing: 1,
-                              color: done
-                                  ? AppColors.success
-                                  : _accent)),
+                    Container(
+                      width: 34,
+                      height: 34,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: done
+                            ? AppColors.success.withValues(alpha: 0.12)
+                            : _accent.withValues(alpha: 0.10),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Text('${i + 1}',
+                          style: GoogleFonts.poppins(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w800,
+                              color: done ? AppColors.success : _accent)),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
@@ -325,7 +378,7 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen> {
                               softWrap: true,
                               style: GoogleFonts.poppins(
                                   fontSize: 16,
-                                  fontWeight: FontWeight.w600,
+                                  fontWeight: FontWeight.w700,
                                   decoration: done
                                       ? TextDecoration.lineThrough
                                       : null,
@@ -359,10 +412,10 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen> {
                         const SizedBox(height: 3),
                         Text(done ? 'DONE' : 'XP',
                             softWrap: false,
-                            style: GoogleFonts.jetBrainsMono(
-                                fontSize: 9,
-                                fontWeight: FontWeight.w600,
-                                letterSpacing: 1.5,
+                            style: GoogleFonts.poppins(
+                                fontSize: 10,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: 1,
                                 color: done
                                     ? AppColors.success
                                     : AppThemeColors
@@ -371,8 +424,6 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen> {
                     ),
                   ],
                 ),
-              ),
-            ),
           ),
         );
       widgets.add(
@@ -381,9 +432,6 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen> {
             .fadeIn(duration: (500 + i * 60).ms)
             .slideY(begin: 0.1, end: 0),
       );
-      if (i < challenges.length - 1) {
-        widgets.add(const Divider(height: 1, thickness: 1, color: _hairline));
-      }
     }
     return widgets;
   }
@@ -445,27 +493,33 @@ class _NumberedHead extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: AppLayout.md),
       child: Row(
         children: [
-          Text(
-            index,
-            style: GoogleFonts.jetBrainsMono(
-              fontSize: 10,
-              fontWeight: FontWeight.w600,
-              letterSpacing: 2,
-              color: _accent,
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(
+              color: _accent.withValues(alpha: 0.10),
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Text(
+              index,
+              style: GoogleFonts.poppins(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                color: _accent,
+              ),
             ),
           ),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              title.toUpperCase(),
+              title,
               softWrap: false,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: GoogleFonts.poppins(
-                fontSize: 11,
+                fontSize: 19,
                 fontWeight: FontWeight.w700,
-                letterSpacing: 1.6,
-                color: AppThemeColors.textTertiary(context),
+                letterSpacing: -0.4,
+                color: AppThemeColors.text(context),
               ),
             ),
           ),

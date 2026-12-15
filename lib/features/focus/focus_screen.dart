@@ -182,19 +182,42 @@ class _FocusScreenState extends State<FocusScreen>
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(
-          onPressed: () {
-            _timer?.cancel();
-            Navigator.pop(context);
-          },
-          icon: Icon(Icons.arrow_back_ios_new_rounded,
-              color: AppThemeColors.text(context)),
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 12),
+          child: Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: AppThemeColors.card(context),
+              shape: BoxShape.circle,
+              border:
+                  Border.all(color: AppThemeColors.border(context), width: 1),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.05),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: IconButton(
+              onPressed: () {
+                _timer?.cancel();
+                Navigator.pop(context);
+              },
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+              icon: Icon(Icons.arrow_back_ios_new_rounded,
+                  size: 17, color: AppThemeColors.text(context)),
+            ),
+          ),
         ),
         title: Text(
           _isBreak ? 'Recovery Time' : 'Focus Mode',
           style: GoogleFonts.poppins(
-            fontSize: 20,
-            fontWeight: FontWeight.w700,
+            fontSize: 24,
+            fontWeight: FontWeight.w800,
+            letterSpacing: -0.5,
             color: AppThemeColors.text(context),
           ),
         ),
@@ -208,14 +231,11 @@ class _FocusScreenState extends State<FocusScreen>
               // Mode selector — underline tabs
               if (!_isRunning && !_isBreak) ...[
                 Container(
+                  padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(
-                    border: Border(
-                      bottom: BorderSide(
-                        color:
-                            AppThemeColors.border(context).withValues(alpha: 0.6),
-                        width: 1,
-                      ),
-                    ),
+                    color: AppThemeColors.border(context)
+                        .withValues(alpha: 0.45),
+                    borderRadius: BorderRadius.circular(999),
                   ),
                   child: Row(
                     children: ['Pomodoro', 'Deep Work'].map((mode) {
@@ -235,39 +255,29 @@ class _FocusScreenState extends State<FocusScreen>
                               _remainingSeconds = _selectedDuration;
                             });
                           },
-                          child: ConstrainedBox(
-                            constraints:
-                                const BoxConstraints(minHeight: 48),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.end,
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      vertical: 12),
-                                  child: Text(
-                                    mode.toUpperCase(),
-                                    softWrap: true,
-                                    style: GoogleFonts.poppins(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w700,
-                                      letterSpacing: 1.2,
-                                      color: isSelected
-                                          ? AppThemeColors.text(context)
-                                          : AppThemeColors.textTertiary(
-                                              context),
-                                    ),
-                                  ),
-                                ),
-                                AnimatedContainer(
-                                  duration:
-                                      const Duration(milliseconds: 250),
-                                  curve: Curves.easeOut,
-                                  height: 2,
-                                  color: isSelected
-                                      ? AppColors.primary
-                                      : Colors.transparent,
-                                ),
-                              ],
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 250),
+                            curve: Curves.easeOut,
+                            height: 46,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: isSelected
+                                  ? AppColors.primary
+                                  : Colors.transparent,
+                              borderRadius: BorderRadius.circular(999),
+                            ),
+                            child: Text(
+                              mode,
+                              softWrap: false,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: GoogleFonts.poppins(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w700,
+                                color: isSelected
+                                    ? Colors.white
+                                    : AppThemeColors.textSecondary(context),
+                              ),
                             ),
                           ),
                         ),
@@ -275,7 +285,7 @@ class _FocusScreenState extends State<FocusScreen>
                     }).toList(),
                   ),
                 ).animate().fadeIn(duration: 400.ms),
-                const SizedBox(height: 40),
+                const SizedBox(height: 36),
               ],
 
               // Giant timer numerals
@@ -288,33 +298,63 @@ class _FocusScreenState extends State<FocusScreen>
                       curve: Curves.easeOut,
                       builder: (context, value, _) {
                         final pct = (value.clamp(0.0, 1.0) * 100).round();
-                        return Text(
-                          '${pct.toString().padLeft(2, '0')}%',
-                          style: GoogleFonts.poppins(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 1.6,
-                            color: AppThemeColors.textTertiary(context),
+                        return SizedBox(
+                          width: 196,
+                          height: 196,
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              Positioned.fill(
+                                child: CircularProgressIndicator(
+                                  value: value.clamp(0.0, 1.0),
+                                  strokeWidth: 10,
+                                  backgroundColor:
+                                      AppThemeColors.border(context),
+                                  valueColor: AlwaysStoppedAnimation<Color>(
+                                      _isBreak
+                                          ? AppColors.success
+                                          : AppColors.primary),
+                                ),
+                              ),
+                              Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    _formatTime(_remainingSeconds),
+                                    softWrap: false,
+                                    maxLines: 1,
+                                    style: GoogleFonts.poppins(
+                                      fontSize: 46,
+                                      fontWeight: FontWeight.w800,
+                                      letterSpacing: -1.5,
+                                      height: 1.0,
+                                      fontFeatures: const [
+                                        FontFeature.tabularFigures()
+                                      ],
+                                      color: _isBreak
+                                          ? AppColors.success
+                                          : AppThemeColors.text(context),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    '${pct.toString().padLeft(2, '0')}%',
+                                    style: GoogleFonts.poppins(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w700,
+                                      letterSpacing: 1.4,
+                                      color:
+                                          AppThemeColors.textTertiary(context),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
                           ),
                         );
                       },
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      _formatTime(_remainingSeconds),
-                      softWrap: true,
-                      style: GoogleFonts.plusJakartaSans(
-                        fontSize: 56,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: -1.5,
-                        height: 1.0,
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                        color: AppThemeColors.text(context),
-                      ),
-                    )
-                        .animate(delay: 80.ms)
-                        .fadeIn(duration: 500.ms)
-                        .slideY(begin: -0.2, end: 0, duration: 500.ms),
+                    ).animate(delay: 80.ms).fadeIn(duration: 500.ms).slideY(
+                        begin: -0.12, end: 0, duration: 500.ms),
                     const SizedBox(height: 14),
                     Text(
                       _isBreak
@@ -360,20 +400,24 @@ class _FocusScreenState extends State<FocusScreen>
               // Full-width start button
               SizedBox(
                 width: double.infinity,
-                height: 56,
+                height: 58,
                 child: ElevatedButton(
                   onPressed: () {
                     HapticFeedback.mediumImpact();
                     _isRunning ? _pauseTimer() : _startTimer();
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primary,
+                    backgroundColor: _isBreak
+                        ? AppColors.success
+                        : AppColors.primary,
                     foregroundColor: Colors.white,
                     disabledBackgroundColor:
                         AppColors.primary.withValues(alpha: 0.6),
                     elevation: 0,
+                    shadowColor: (_isBreak ? AppColors.success : AppColors.primary)
+                        .withValues(alpha: 0.35),
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(18)),
+                        borderRadius: BorderRadius.circular(999)),
                   ),
                   child: Text(
                     _isRunning
@@ -415,13 +459,13 @@ class _FocusScreenState extends State<FocusScreen>
               // Duration selector
               if (!_isRunning && !_isBreak) ...[
                 const SizedBox(height: AppLayout.sectionGap),
-                Text('DURATION',
+                Text('Duration',
                     softWrap: true,
                     style: GoogleFonts.poppins(
-                        fontSize: 11,
+                        fontSize: 17,
                         fontWeight: FontWeight.w700,
-                        letterSpacing: 1.6,
-                        color: AppThemeColors.textTertiary(context))),
+                        letterSpacing: -0.3,
+                        color: AppThemeColors.text(context))),
                 const SizedBox(height: AppLayout.md),
                 Wrap(
                   spacing: 10,
@@ -446,14 +490,13 @@ class _FocusScreenState extends State<FocusScreen>
                             vertical: 10, horizontal: 8),
                         decoration: BoxDecoration(
                           color: isSelected
-                              ? AppColors.primary.withValues(alpha: 0.14)
-                              : Colors.transparent,
-                          borderRadius: BorderRadius.circular(14),
+                              ? AppColors.primary
+                              : AppThemeColors.card(context),
+                          borderRadius: BorderRadius.circular(999),
                           border: Border.all(
                             color: isSelected
                                 ? AppColors.primary
-                                : AppThemeColors.border(context)
-                                    .withValues(alpha: 0.6),
+                                : AppThemeColors.border(context),
                             width: 1,
                           ),
                         ),
@@ -464,7 +507,7 @@ class _FocusScreenState extends State<FocusScreen>
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
                             color: isSelected
-                                ? AppColors.primary
+                                ? Colors.white
                                 : AppThemeColors.textSecondary(context),
                           ),
                         ),
@@ -475,19 +518,23 @@ class _FocusScreenState extends State<FocusScreen>
               ],
               const SizedBox(height: AppLayout.sectionGap),
 
-              // Inline stats
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  _buildFocusStat(
-                      context, '$_sessionsCompleted', 'SESSIONS'),
-                  _buildFocusStat(
-                      context,
-                      '${(_totalFocusMinutes / 60).toStringAsFixed(1)}h',
-                      'FOCUS TIME'),
-                  _buildFocusStat(
-                      context, '$_sessionsCompleted', 'STREAK'),
-                ],
+              // Inline stats card
+              AppSurface(
+                showShadow: true,
+                borderRadius: 24,
+                padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 12),
+                child: Row(
+                  children: [
+                    _buildFocusStat(
+                        context, '$_sessionsCompleted', 'SESSIONS'),
+                    _buildFocusStat(
+                        context,
+                        '${(_totalFocusMinutes / 60).toStringAsFixed(1)}h',
+                        'FOCUS TIME'),
+                    _buildFocusStat(
+                        context, '$_sessionsCompleted', 'STREAK'),
+                  ],
+                ),
               ).animate(delay: 320.ms).fadeIn(duration: 420.ms).slideY(
                     begin: 0.1,
                     end: 0,
@@ -509,40 +556,58 @@ class _FocusScreenState extends State<FocusScreen>
     required VoidCallback onTap,
     required double size,
   }) {
-    return IconButton(
-      tooltip: tooltip,
-      onPressed: () {
-        HapticFeedback.lightImpact();
-        onTap();
-      },
-      icon: Icon(icon, color: AppThemeColors.textSecondary(context), size: 24),
-      padding: const EdgeInsets.all(12),
-      constraints:
-          BoxConstraints(minWidth: size, minHeight: size),
+    return Tooltip(
+      message: tooltip,
+      child: GestureDetector(
+        onTap: () {
+          HapticFeedback.lightImpact();
+          onTap();
+        },
+        child: Container(
+          width: size,
+          height: size,
+          decoration: BoxDecoration(
+            color: AppThemeColors.card(context),
+            shape: BoxShape.circle,
+            border: Border.all(color: AppThemeColors.border(context), width: 1),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.05),
+                blurRadius: 12,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+          child: Icon(icon,
+              color: AppThemeColors.textSecondary(context), size: 22),
+        ),
+      ),
     );
   }
 
   Widget _buildFocusStat(BuildContext context, String value, String label) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(value,
-            softWrap: true,
-            style: GoogleFonts.plusJakartaSans(
-                fontSize: 24,
-                fontWeight: FontWeight.w800,
-                letterSpacing: -0.5,
-                height: 1.0,
-                color: AppThemeColors.text(context))),
-        const SizedBox(height: 4),
-        Text(label,
-            softWrap: true,
-            style: GoogleFonts.poppins(
-                fontSize: 10,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 1.2,
-                color: AppThemeColors.textTertiary(context))),
-      ],
+    return Expanded(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(value,
+              softWrap: true,
+              style: GoogleFonts.poppins(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -0.5,
+                  height: 1.0,
+                  color: AppThemeColors.text(context))),
+          const SizedBox(height: 5),
+          Text(label,
+              softWrap: true,
+              style: GoogleFonts.poppins(
+                  fontSize: 10.5,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 1.1,
+                  color: AppThemeColors.textTertiary(context))),
+        ],
+      ),
     );
   }
 }

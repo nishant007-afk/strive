@@ -27,16 +27,39 @@ class _CalendarScreenState extends State<CalendarScreen> {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(
-          onPressed: () => Navigator.pop(context),
-          icon: Icon(Icons.arrow_back_ios_new_rounded,
-              color: AppThemeColors.text(context)),
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 12),
+          child: Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: AppThemeColors.card(context),
+              shape: BoxShape.circle,
+              border:
+                  Border.all(color: AppThemeColors.border(context), width: 1),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.05),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: IconButton(
+              onPressed: () => Navigator.pop(context),
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+              icon: Icon(Icons.arrow_back_ios_new_rounded,
+                  size: 17, color: AppThemeColors.text(context)),
+            ),
+          ),
         ),
         title: Text(
           'Calendar',
           style: GoogleFonts.poppins(
-            fontSize: 20,
-            fontWeight: FontWeight.w700,
+            fontSize: 24,
+            fontWeight: FontWeight.w800,
+            letterSpacing: -0.5,
             color: AppThemeColors.text(context),
           ),
         ),
@@ -49,15 +72,10 @@ class _CalendarScreenState extends State<CalendarScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 _head('01', 'This Month'),
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    color: AppThemeColors.isDark(context)
-                        ? const Color(0xFF14141B)
-                        : AppThemeColors.card(context),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
+                AppSurface(
+                  showShadow: true,
+                  borderRadius: 24,
+                  padding: const EdgeInsets.all(16),
                   child: TableCalendar(
                     firstDay: DateTime.utc(2020, 1, 1),
                     lastDay: DateTime.utc(2030, 12, 31),
@@ -93,16 +111,16 @@ class _CalendarScreenState extends State<CalendarScreen> {
                     ),
                     calendarStyle: CalendarStyle(
                       cellMargin: const EdgeInsets.all(4),
-                      defaultTextStyle: GoogleFonts.inter(
+                      defaultTextStyle: GoogleFonts.poppins(
                           color: AppThemeColors.text(context), fontSize: 13),
-                      weekendTextStyle: GoogleFonts.inter(
+                      weekendTextStyle: GoogleFonts.poppins(
                           color: AppThemeColors.textSecondary(context),
                           fontSize: 13),
                       todayDecoration: const BoxDecoration(
                         color: AppColors.primary,
                         shape: BoxShape.circle,
                       ),
-                      todayTextStyle: GoogleFonts.inter(
+                      todayTextStyle: GoogleFonts.poppins(
                           fontSize: 13,
                           color: Colors.white,
                           fontWeight: FontWeight.w700),
@@ -112,19 +130,19 @@ class _CalendarScreenState extends State<CalendarScreen> {
                         border:
                             Border.all(color: AppColors.primary, width: 1.5),
                       ),
-                      selectedTextStyle: GoogleFonts.inter(
+                      selectedTextStyle: GoogleFonts.poppins(
                           fontSize: 13,
                           color: AppColors.primary,
                           fontWeight: FontWeight.w700),
                       outsideDaysVisible: false,
                     ),
                     daysOfWeekStyle: DaysOfWeekStyle(
-                      weekdayStyle: GoogleFonts.inter(
+                      weekdayStyle: GoogleFonts.poppins(
                           fontSize: 10.5,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 1,
                           color: AppThemeColors.textTertiary(context)),
-                      weekendStyle: GoogleFonts.inter(
+                      weekendStyle: GoogleFonts.poppins(
                           fontSize: 10.5,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 1,
@@ -176,21 +194,27 @@ class _CalendarScreenState extends State<CalendarScreen> {
         padding: const EdgeInsets.only(bottom: AppLayout.md),
         child: Row(
           children: [
-            Text(index,
-                style: GoogleFonts.jetBrainsMono(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 2,
-                    color: AppColors.primary)),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(title.toUpperCase(),
-                  softWrap: true,
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: AppColors.primary.withValues(alpha: 0.10),
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: Text(index,
                   style: GoogleFonts.poppins(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
-                      letterSpacing: 1.6,
-                      color: AppThemeColors.textTertiary(context))),
+                      color: AppColors.primary)),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(title,
+                  softWrap: true,
+                  style: GoogleFonts.poppins(
+                      fontSize: 19,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: -0.4,
+                      color: AppThemeColors.text(context))),
             ),
           ],
         ),
@@ -208,8 +232,11 @@ class _CalendarScreenState extends State<CalendarScreen> {
     Widget? trailing,
   }) {
     final day = _selectedDay!;
-    return ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 60),
+    return AppSurface(
+      showShadow: true,
+      borderRadius: 20,
+      padding: const EdgeInsets.all(14),
+      margin: const EdgeInsets.only(bottom: 10),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
@@ -221,7 +248,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
               children: [
                 Text('${day.day}',
                     softWrap: true,
-                    style: GoogleFonts.plusJakartaSans(
+                    style: GoogleFonts.poppins(
                         fontSize: 22,
                         fontWeight: FontWeight.w800,
                         letterSpacing: -0.5,
