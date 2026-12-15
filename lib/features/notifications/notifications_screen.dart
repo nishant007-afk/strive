@@ -8,10 +8,10 @@ import '../../core/theme/app_layout.dart';
 import '../../core/navigation/route_transitions.dart';
 import '../../core/data/strive_rpg.dart';
 import '../../data/providers/app_state.dart';
+import '../../widgets/daily_switch.dart';
 import 'notification_detail_screen.dart';
 
 const Color _accent = Color(0xFF5B5CFF);
-const Color _hairline = Color(0x14FFFFFF);
 
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});
@@ -54,22 +54,36 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         ),
         title: Text('Notifications',
             style: GoogleFonts.poppins(
-                fontSize: 20, fontWeight: FontWeight.w700, color: AppThemeColors.text(context))),
+                fontSize: 22,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.5,
+                color: AppThemeColors.text(context))),
         actions: [
           if (_notifications.isNotEmpty && !_cleared)
-            TextButton(
-              onPressed: () {
-                setState(() {
-                  _notifications.clear();
-                  _cleared = true;
-                });
-                final appState = context.read<AppState>();
-                appState.notificationsCleared = true;
-                appState.clearNotifications();
-                appState.notifyListeners();
-              },
-              child: Text('Clear all',
-                  style: GoogleFonts.poppins(fontSize: 13, color: _accent)),
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: TextButton(
+                style: TextButton.styleFrom(
+                  backgroundColor: _accent.withValues(alpha: 0.10),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(999)),
+                ),
+                onPressed: () {
+                  setState(() {
+                    _notifications.clear();
+                    _cleared = true;
+                  });
+                  final appState = context.read<AppState>();
+                  appState.notificationsCleared = true;
+                  appState.clearNotifications();
+                  appState.notifyListeners();
+                },
+                child: Text('Clear all',
+                    style: GoogleFonts.poppins(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: _accent)),
+              ),
             ),
         ],
       ),
@@ -78,55 +92,35 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           return ListView(
             padding: AppLayout.pagePadding,
             children: [
-              const _NumberedHead('01', 'Reminders'),
-              _ToggleRow(
-                title: 'Habit Reminders',
-                subtitle: 'Your routines, nudged at the right moment.',
-                value: appState.habitReminders,
-                onChanged: (v) => appState.setHabitReminders(v),
-              ),
-              const Divider(height: 1, thickness: 1, color: _hairline),
-              _ToggleRow(
-                title: 'Daily Motivation',
-                subtitle: 'A short push when momentum dips.',
-                value: appState.dailyMotivation,
-                onChanged: (v) => appState.setDailyMotivation(v),
-              ),
-              const SizedBox(height: AppLayout.xxl),
-
-              const _NumberedHead('02', 'Recaps'),
-              _ToggleRow(
-                title: 'Push Notifications',
-                subtitle: 'The essentials only. Nothing noisy.',
-                value: appState.pushNotifications,
-                onChanged: (v) => appState.setPushNotifications(v),
-              ),
-              const Divider(height: 1, thickness: 1, color: _hairline),
-              _ToggleRow(
-                title: 'Insights',
-                subtitle: 'Patterns your Coach spots in your week.',
-                value: appState.aiInsights,
-                onChanged: (v) => appState.setAiInsights(v),
-              ),
-              const SizedBox(height: AppLayout.xxl),
-
+              const _NumberedHead('01', 'Today'),
               if (_notifications.isEmpty)
                 Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 40),
+                  padding: const EdgeInsets.symmetric(vertical: 28),
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Icon(Icons.notifications_none_rounded,
-                          size: 44, color: AppThemeColors.textTertiary(context)),
+                      Container(
+                        width: 72,
+                        height: 72,
+                        decoration: BoxDecoration(
+                          color: _accent.withValues(alpha: 0.10),
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(Icons.notifications_none_rounded,
+                            size: 32, color: _accent),
+                      ),
                       const SizedBox(height: 16),
                       Text("You're all caught up",
+                          textAlign: TextAlign.center,
                           softWrap: true,
                           style: GoogleFonts.poppins(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w600,
+                              fontSize: 19,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: -0.3,
                               color: AppThemeColors.text(context))),
                       const SizedBox(height: 6),
                       Text('Nothing needs you right now. Go build something.',
+                          textAlign: TextAlign.center,
                           softWrap: true,
                           style: GoogleFonts.poppins(
                               fontSize: 13,
@@ -135,10 +129,47 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                     ],
                   ),
                 ).animate().fadeIn(duration: 450.ms)
-              else ...[
-                const _NumberedHead('03', 'Today'),
+              else
                 ..._buildNotificationItems(),
-              ],
+              const SizedBox(height: AppLayout.xxl),
+
+              const _NumberedHead('02', 'Preferences'),
+              AppSurface(
+                showShadow: true,
+                borderRadius: 24,
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                child: Column(
+                  children: [
+                    _ToggleRow(
+                      title: 'Push Notifications',
+                      subtitle: 'The essentials only. Nothing noisy.',
+                      value: appState.pushNotifications,
+                      onChanged: (v) => appState.setPushNotifications(v),
+                    ),
+                    Divider(height: 1, thickness: 1, color: AppThemeColors.border(context)),
+                    _ToggleRow(
+                      title: 'Habit Reminders',
+                      subtitle: 'Your routines, nudged at the right moment.',
+                      value: appState.habitReminders,
+                      onChanged: (v) => appState.setHabitReminders(v),
+                    ),
+                    Divider(height: 1, thickness: 1, color: AppThemeColors.border(context)),
+                    _ToggleRow(
+                      title: 'Daily Motivation',
+                      subtitle: 'A short push when momentum dips.',
+                      value: appState.dailyMotivation,
+                      onChanged: (v) => appState.setDailyMotivation(v),
+                    ),
+                    Divider(height: 1, thickness: 1, color: AppThemeColors.border(context)),
+                    _ToggleRow(
+                      title: 'Insights',
+                      subtitle: 'Patterns your Coach spots in your week.',
+                      value: appState.aiInsights,
+                      onChanged: (v) => appState.setAiInsights(v),
+                    ),
+                  ],
+                ),
+              ),
               const SizedBox(height: AppLayout.xl),
             ],
           );
@@ -148,14 +179,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   }
 
   List<Widget> _buildNotificationItems() {
-    final widgets = <Widget>[];
-    for (var i = 0; i < _notifications.length; i++) {
-      widgets.add(_buildNotificationRow(_notifications[i]));
-      if (i < _notifications.length - 1) {
-        widgets.add(const Divider(height: 1, thickness: 1, color: _hairline));
-      }
-    }
-    return widgets;
+    return _notifications.map(_buildNotificationRow).toList();
   }
 
   List<Map<String, dynamic>> _buildNotifications(AppState appState) {
@@ -281,68 +305,75 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   }
 
   Widget _buildNotificationRow(Map<String, dynamic> item) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: () => Navigator.push(
-            context, SlideUpRoute(page: NotificationDetailScreen(item: item))),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 56),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 12),
-            child: Row(
+    final color = item['color'] as Color? ?? _accent;
+    final icon = item['icon'] as IconData? ?? Icons.notifications_outlined;
+    return AppSurface(
+      showShadow: true,
+      borderRadius: 20,
+      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.only(bottom: 12),
+      onTap: () => Navigator.push(
+          context, SlideUpRoute(page: NotificationDetailScreen(item: item))),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 42,
+            height: 42,
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.12),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(icon, size: 20, color: color),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(item['title'],
-                                softWrap: true,
-                                style: GoogleFonts.poppins(
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.w600,
-                                    color: AppThemeColors.text(context))),
-                          ),
-                          if (item['unread'])
-                            Container(
-                              width: 7,
-                              height: 7,
-                              decoration: const BoxDecoration(
-                                color: _accent,
-                                shape: BoxShape.circle,
-                              ),
-                            ),
-                        ],
-                      ),
-                      const SizedBox(height: 3),
-                      Text(item['summary'],
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(item['title'],
                           softWrap: true,
                           style: GoogleFonts.poppins(
-                              fontSize: 12.5,
-                              color: AppThemeColors.textSecondary(context),
-                              height: 1.4)),
-                      const SizedBox(height: 3),
-                      Text(item['time'],
-                          softWrap: false,
-                          style: GoogleFonts.jetBrainsMono(
-                              fontSize: 10,
-                              letterSpacing: 1.5,
-                              color:
-                                  AppThemeColors.textTertiary(context))),
-                    ],
-                  ),
+                              fontSize: 15,
+                              fontWeight: FontWeight.w700,
+                              color: AppThemeColors.text(context))),
+                    ),
+                    if (item['unread'] == true)
+                      Container(
+                        width: 8,
+                        height: 8,
+                        decoration: const BoxDecoration(
+                          color: _accent,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                  ],
                 ),
-                const SizedBox(width: 8),
-                Icon(Icons.arrow_forward_ios_rounded,
-                    size: 14, color: AppThemeColors.textTertiary(context)),
+                const SizedBox(height: 3),
+                Text(item['summary'],
+                    softWrap: true,
+                    style: GoogleFonts.poppins(
+                        fontSize: 12.5,
+                        color: AppThemeColors.textSecondary(context),
+                        height: 1.4)),
+                const SizedBox(height: 6),
+                Text(item['time'],
+                    softWrap: false,
+                    style: GoogleFonts.poppins(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 0.8,
+                        color: AppThemeColors.textTertiary(context))),
               ],
             ),
           ),
-        ),
+          const SizedBox(width: 8),
+          Icon(Icons.arrow_forward_rounded,
+              size: 18, color: AppThemeColors.textTertiary(context)),
+        ],
       ),
     );
   }
@@ -360,27 +391,33 @@ class _NumberedHead extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: AppLayout.md),
       child: Row(
         children: [
-          Text(
-            index,
-            style: GoogleFonts.jetBrainsMono(
-              fontSize: 10,
-              fontWeight: FontWeight.w600,
-              letterSpacing: 2,
-              color: _accent,
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(
+              color: _accent.withValues(alpha: 0.10),
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Text(
+              index,
+              style: GoogleFonts.poppins(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                color: _accent,
+              ),
             ),
           ),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              title.toUpperCase(),
+              title,
               softWrap: false,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: GoogleFonts.poppins(
-                fontSize: 11,
+                fontSize: 19,
                 fontWeight: FontWeight.w700,
-                letterSpacing: 1.6,
-                color: AppThemeColors.textTertiary(context),
+                letterSpacing: -0.4,
+                color: AppThemeColors.text(context),
               ),
             ),
           ),
@@ -432,7 +469,7 @@ class _ToggleRow extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 12),
-          Switch(value: value, onChanged: onChanged),
+          DailySwitch(value: value, onChanged: onChanged),
         ],
       ),
     );

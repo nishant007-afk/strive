@@ -5,6 +5,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme_colors.dart';
 import '../../data/providers/app_state.dart';
 import '../../widgets/animated_button.dart';
+import '../../widgets/daily_switch.dart';
 import '../../widgets/strive_logo.dart';
 import '../../core/theme/app_layout.dart';
 import '../../core/services/auth_service.dart';
@@ -23,20 +24,31 @@ class _Eyebrow extends StatelessWidget {
     return Row(
       children: [
         if (index.isNotEmpty) ...[
-          Text(index,
-              style: GoogleFonts.poppins(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 1.2,
-                  color: AppThemeColors.textTertiary(context))),
-          const SizedBox(width: 12),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(
+              color: AppColors.primary.withValues(alpha: 0.10),
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Text(index,
+                style: GoogleFonts.poppins(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.primary)),
+          ),
+          const SizedBox(width: 10),
         ],
-        Text(text.toUpperCase(),
-            style: GoogleFonts.poppins(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 1.2,
-                color: AppThemeColors.textTertiary(context))),
+        Expanded(
+          child: Text(text,
+              softWrap: false,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: GoogleFonts.poppins(
+                  fontSize: 19,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: -0.4,
+                  color: AppThemeColors.text(context))),
+        ),
       ],
     );
   }
@@ -62,102 +74,165 @@ class SettingsScreen extends StatelessWidget {
               children: [
                 Align(
                   alignment: Alignment.centerLeft,
-                  child: IconButton(
-                    onPressed: () => Navigator.pop(context),
-                    padding: EdgeInsets.zero,
-                    constraints:
-                        const BoxConstraints(minWidth: 44, minHeight: 44),
-                    icon: Icon(Icons.arrow_back_ios_new_rounded,
-                        color: AppThemeColors.text(context)),
+                  child: Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      color: AppThemeColors.card(context),
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                          color: AppThemeColors.border(context), width: 1),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.05),
+                          blurRadius: 14,
+                          offset: const Offset(0, 5),
+                        ),
+                      ],
+                    ),
+                    child: IconButton(
+                      onPressed: () => Navigator.pop(context),
+                      padding: EdgeInsets.zero,
+                      constraints:
+                          const BoxConstraints(minWidth: 44, minHeight: 44),
+                      icon: Icon(Icons.arrow_back_ios_new_rounded,
+                          color: AppThemeColors.text(context), size: 20),
+                    ),
                   ),
                 ),
-                const SizedBox(height: AppLayout.xs),
+                const SizedBox(height: 16),
                 Text('Settings',
                     style: GoogleFonts.poppins(
-                        fontSize: 24,
-                        fontWeight: FontWeight.w700,
+                        fontSize: 28,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: -0.8,
                         color: AppThemeColors.text(context))),
                 const SizedBox(height: 28),
 
-                _Eyebrow('ACCOUNT', index: '01'),
+                _Eyebrow('Account', index: '01'),
                 const SizedBox(height: 12),
-                _buildAccountRow(context, appState),
-                _hairline(context),
+                AppSurface(
+                  showShadow: true,
+                  borderRadius: 24,
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                  child: _buildAccountRow(context, appState),
+                ),
                 const SizedBox(height: 28),
 
-                _Eyebrow('PREFERENCES', index: '02'),
+                _Eyebrow('Preferences', index: '02'),
                 const SizedBox(height: 12),
-                _buildThemeSelector(context, appState),
-                const SizedBox(height: 16),
-                _buildSwitchRow(
-                    'Push Notifications', appState.pushNotifications,
-                    (v) => appState.setPushNotifications(v), context),
-                _hairline(context),
-                _buildSwitchRow(
-                    'Habit Reminders',
-                    appState.habitReminders,
-                    (v) => appState.setHabitReminders(v),
-                    context),
-                _hairline(context),
-                _buildSwitchRow(
-                    'Daily Motivation',
-                    appState.dailyMotivation,
-                    (v) => appState.setDailyMotivation(v),
-                    context),
-                _hairline(context),
-                _buildSwitchRow('Insights',
-                    appState.aiInsights, (v) => appState.setAiInsights(v), context),
+                AppSurface(
+                  showShadow: true,
+                  borderRadius: 24,
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    children: [
+                      _buildThemeSelector(context, appState),
+                      const SizedBox(height: 8),
+                      _buildSwitchRow(
+                          'Push Notifications', appState.pushNotifications,
+                          (v) => appState.setPushNotifications(v), context),
+                      _hairline(context),
+                      _buildSwitchRow(
+                          'Habit Reminders',
+                          appState.habitReminders,
+                          (v) => appState.setHabitReminders(v),
+                          context),
+                      _hairline(context),
+                      _buildSwitchRow(
+                          'Daily Motivation',
+                          appState.dailyMotivation,
+                          (v) => appState.setDailyMotivation(v),
+                          context),
+                      _hairline(context),
+                      _buildSwitchRow('Insights', appState.aiInsights,
+                          (v) => appState.setAiInsights(v), context),
+                    ],
+                  ),
+                ),
                 const SizedBox(height: 28),
 
-                _Eyebrow('DATA', index: '03'),
+                _Eyebrow('Data', index: '03'),
                 const SizedBox(height: 12),
-                _buildNavRow('Export backup', context,
-                    () => BackupService.export(context, appState)),
-                _hairline(context),
-                _buildNavRow('Import backup',
-                    context, () => BackupService.import(context, appState)),
-                _hairline(context),
-                _buildNavRow('Clear All Data',
-                    context, () => _confirmClearAllData(context),
-                    color: AppColors.danger),
-                _hairline(context),
-                _buildNavRow('Delete account', context,
-                    () => _confirmDeleteAccount(context, appState),
-                    color: AppColors.danger),
+                AppSurface(
+                  showShadow: true,
+                  borderRadius: 24,
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                  child: Column(
+                    children: [
+                      _buildNavRow('Export backup', context,
+                          () => BackupService.export(context, appState),
+                          icon: Icons.ios_share_rounded),
+                      _hairline(context),
+                      _buildNavRow('Import backup',
+                          context, () => BackupService.import(context, appState),
+                          icon: Icons.file_download_outlined),
+                      _hairline(context),
+                      _buildNavRow('Clear All Data',
+                          context, () => _confirmClearAllData(context),
+                          color: AppColors.danger,
+                          icon: Icons.delete_outline_rounded),
+                      _hairline(context),
+                      _buildNavRow('Delete account', context,
+                          () => _confirmDeleteAccount(context, appState),
+                          color: AppColors.danger,
+                          icon: Icons.person_remove_outlined),
+                    ],
+                  ),
+                ),
                 const SizedBox(height: 28),
 
-                _Eyebrow('SUPPORT', index: '04'),
+                _Eyebrow('Support', index: '04'),
                 const SizedBox(height: 12),
-                _buildNavRow('Help & Tutorials',
-                    context, () => _openPage(context, const HelpTutorialScreen())),
-                _hairline(context),
-                _buildNavRow('Contact Us', context,
-                    () => _openPage(context, const _ContactPage())),
-                _hairline(context),
-                _buildNavRow('Suggestions',
-                    context, () => _openPage(context, const _SuggestionsPage())),
-                _hairline(context),
-                _buildNavRow('About Strive',
-                    context, () => _openPage(context, const _AboutPage())),
-                _hairline(context),
-                _buildNavRow('Privacy Policy',
-                    context, () => _openPage(context, const _PrivacyPolicyPage())),
-                _hairline(context),
-                _buildNavRow('Terms of Service',
-                    context, () => _openPage(context, const _TermsPage())),
-                const SizedBox(height: 40),
+                AppSurface(
+                  showShadow: true,
+                  borderRadius: 24,
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                  child: Column(
+                    children: [
+                      _buildNavRow('Help & Tutorials', context,
+                          () => _openPage(context, const HelpTutorialScreen()),
+                          icon: Icons.help_outline_rounded),
+                      _hairline(context),
+                      _buildNavRow('Contact Us', context,
+                          () => _openPage(context, const _ContactPage()),
+                          icon: Icons.mail_outline_rounded),
+                      _hairline(context),
+                      _buildNavRow('Suggestions', context,
+                          () => _openPage(context, const _SuggestionsPage()),
+                          icon: Icons.lightbulb_outline_rounded),
+                      _hairline(context),
+                      _buildNavRow('About Strive', context,
+                          () => _openPage(context, const _AboutPage()),
+                          icon: Icons.info_outline_rounded),
+                      _hairline(context),
+                      _buildNavRow('Privacy Policy', context,
+                          () => _openPage(context, const _PrivacyPolicyPage()),
+                          icon: Icons.shield_outlined),
+                      _hairline(context),
+                      _buildNavRow('Terms of Service', context,
+                          () => _openPage(context, const _TermsPage()),
+                          icon: Icons.description_outlined),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 32),
 
-                Text('Strive \u00B7 Version 1.0.0',
-                    style: GoogleFonts.poppins(
-                        fontSize: 11,
-                        letterSpacing: 0.3,
-                        color: AppThemeColors.textTertiary(context))),
+                Center(
+                  child: Text('Strive \u00B7 Version 1.0.58',
+                      style: GoogleFonts.poppins(
+                          fontSize: 11,
+                          letterSpacing: 0.3,
+                          color: AppThemeColors.textTertiary(context))),
+                ),
                 const SizedBox(height: 4),
-                Text('Copyright 2026 Nishant Dahal',
-                    style: GoogleFonts.poppins(
-                        fontSize: 11,
-                        letterSpacing: 0.3,
-                        color: AppThemeColors.textTertiary(context))),
+                Center(
+                  child: Text('Copyright 2026 Nishant Dahal',
+                      style: GoogleFonts.poppins(
+                          fontSize: 11,
+                          letterSpacing: 0.3,
+                          color: AppThemeColors.textTertiary(context))),
+                ),
                 const SizedBox(height: 24),
               ],
             );
@@ -184,13 +259,13 @@ class SettingsScreen extends StatelessWidget {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: AppThemeColors.cardElevated(context),
+              color: AppColors.primary.withValues(alpha: 0.12),
             ),
             child: Text(initial,
                 style: GoogleFonts.poppins(
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
-                    color: AppThemeColors.text(context))),
+                    color: AppColors.primary)),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -237,74 +312,59 @@ class SettingsScreen extends StatelessWidget {
   }
 
   Widget _buildThemeSelector(BuildContext context, AppState appState) {
-    return Row(
-      children: [
-        _buildThemeButton(
-            context, 'Dark', Icons.dark_mode_outlined, ThemeMode.dark, appState),
-        const SizedBox(width: 8),
-        _buildThemeButton(context, 'Light', Icons.light_mode_outlined,
-            ThemeMode.light, appState),
-        const SizedBox(width: 8),
-        _buildThemeButton(context, 'Device', Icons.phone_android_outlined,
-            ThemeMode.system, appState),
-      ],
-    );
-  }
-
-  Widget _buildThemeButton(BuildContext context, String label, IconData icon,
-      ThemeMode mode, AppState appState) {
-    final isSelected = appState.themeMode == mode;
-    final labelStyle = GoogleFonts.poppins(
-        fontSize: 13,
-        fontWeight: FontWeight.w600,
-        color: isSelected ? Colors.white : AppThemeColors.textSecondary(context));
-    if (isSelected) {
-      return GestureDetector(
-        onTap: () => appState.setThemeMode(mode),
-        child: Container(
-          height: 52,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: AppColors.primary,
-            borderRadius: BorderRadius.circular(16),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, size: 16, color: Colors.white),
-              const SizedBox(width: 6),
-              Flexible(
-                child: Text(label,
-                    maxLines: 1,
-                    softWrap: false,
-                    overflow: TextOverflow.ellipsis,
-                    style: labelStyle),
-              ),
-            ],
+    Widget segment(String label, IconData icon, ThemeMode mode) {
+      final selected = appState.themeMode == mode;
+      return Expanded(
+        child: GestureDetector(
+          onTap: () => appState.setThemeMode(mode),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeOut,
+            height: 46,
+            decoration: BoxDecoration(
+              color: selected ? AppColors.primary : Colors.transparent,
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(icon,
+                    size: 16,
+                    color: selected
+                        ? Colors.white
+                        : AppThemeColors.textSecondary(context)),
+                const SizedBox(width: 6),
+                Flexible(
+                  child: Text(label,
+                      maxLines: 1,
+                      softWrap: false,
+                      overflow: TextOverflow.ellipsis,
+                      style: GoogleFonts.poppins(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: selected
+                              ? Colors.white
+                              : AppThemeColors.textSecondary(context))),
+                ),
+              ],
+            ),
           ),
         ),
       );
     }
-    return SizedBox(
-      height: 52,
-      child: TextButton(
-        onPressed: () => appState.setThemeMode(mode),
-        style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 4)),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon,
-                size: 16, color: AppThemeColors.textSecondary(context)),
-            const SizedBox(width: 6),
-            Flexible(
-              child: Text(label,
-                  maxLines: 1,
-                  softWrap: false,
-                  overflow: TextOverflow.ellipsis,
-                  style: labelStyle),
-            ),
-          ],
-        ),
+
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: AppThemeColors.border(context).withValues(alpha: 0.45),
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Row(
+        children: [
+          segment('Dark', Icons.dark_mode_outlined, ThemeMode.dark),
+          segment('Light', Icons.light_mode_outlined, ThemeMode.light),
+          segment('Device', Icons.phone_android_outlined, ThemeMode.system),
+        ],
       ),
     );
   }
@@ -323,11 +383,7 @@ class SettingsScreen extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                     color: AppThemeColors.text(context))),
           ),
-          Switch(
-            value: value,
-            onChanged: onChanged,
-            activeThumbColor: AppColors.primary,
-          ),
+          DailySwitch(value: value, onChanged: onChanged),
         ],
       ),
     );
@@ -335,7 +391,8 @@ class SettingsScreen extends StatelessWidget {
 
   Widget _buildNavRow(String label, BuildContext context,
       VoidCallback onTap,
-      {Color? color}) {
+      {Color? color, IconData? icon}) {
+    final tint = color ?? AppColors.primary;
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -344,16 +401,28 @@ class SettingsScreen extends StatelessWidget {
           constraints: const BoxConstraints(minHeight: 52),
           child: Row(
             children: [
+              if (icon != null) ...[
+                Container(
+                  width: 36,
+                  height: 36,
+                  decoration: BoxDecoration(
+                    color: tint.withValues(alpha: 0.10),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(icon, size: 18, color: tint),
+                ),
+                const SizedBox(width: 12),
+              ],
               Expanded(
                 child: Text(label,
                     softWrap: true,
                     style: GoogleFonts.poppins(
-                        fontSize: 14,
+                        fontSize: 14.5,
                         fontWeight: FontWeight.w600,
                         color: color ?? AppThemeColors.text(context))),
               ),
-              Icon(Icons.arrow_forward_ios_rounded,
-                  size: 14, color: AppThemeColors.textTertiary(context)),
+              Icon(Icons.arrow_forward_rounded,
+                  size: 18, color: AppThemeColors.textTertiary(context)),
             ],
           ),
         ),
