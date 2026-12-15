@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <rect width="512" height="512" rx="112" fill="#5B5CFF"/>
-  <text x="256" y="382" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="410" font-style="italic" font-weight="900" fill="#FFFFFF">S</text>
-  <rect x="-60" y="228" width="632" height="28" fill="#5B5CFF" transform="rotate(-14 256 256)"/>
+  <path d="M335 153 C303 108, 226 98, 185 134 C145 170, 162 220, 230 241 C301 263, 359 277, 359 335 C359 397, 265 421, 207 391 C188 381, 173 365, 164 346" fill="none" stroke="#FFFFFF" stroke-width="68" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M120 363 L319 229 L298 198 L100 332 Z" fill="#5B5CFF"/>
+  <path d="M346 268 L394 156 L271 158 Z" fill="#5B5CFF"/>
 </svg>
