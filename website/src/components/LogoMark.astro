@@ -1,0 +1,31 @@
+---
+interface Props {
+  size?: number;
+}
+
+const { size = 32 } = Astro.props;
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 512 512"
+  role="img"
+  aria-label="Strive logo"
+  style="flex:none;display:block"
+>
+  <defs>
+    <linearGradient id="strive-logo-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5B5CFF"></stop>
+      <stop offset="1" stop-color="#8B5CF6"></stop>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#strive-logo-g)"></rect>
+  <path
+    d="M330 160 C300 118, 228 108, 190 142 C152 176, 168 222, 232 242 C298 263, 352 276, 352 330 C352 388, 264 410, 210 382 C192 373, 178 358, 170 340"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="76"
+    stroke-linecap="round"
+    stroke-linejoin="round"></path>
+</svg>
