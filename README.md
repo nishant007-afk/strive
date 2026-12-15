@@ -1,6 +1,6 @@
 # Strive
 
-Strive is an Android app I built to keep my habits, tasks and journal in one place. There are streaks, XP, levels, charts and a focus timer, plus an AI coach if you want one.
+Strive is an Android app for habits, tasks and journaling. It has streaks, XP, levels, charts and a focus timer, plus an AI coach.
 
 ## Features
 
