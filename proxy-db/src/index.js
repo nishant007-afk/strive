@@ -339,7 +339,38 @@ export default {
                   from: env.EMAIL_FROM || 'Strive <onboarding@resend.dev>',
                   to: [normEmail],
                   subject: 'Your Strive password reset code',
-                  text: `Your Strive password reset code is:\n\n${token}\n\nIt expires in 30 minutes and can be used once. If you did not request this, ignore this email.`,
+                  text: `Strive password reset\n\nYour one-time reset code is:\n\n${token}\n\nIt expires in 30 minutes and can be used once. Enter it in the Strive app under Forgot password.\n\nIf you did not request this, ignore this email. Your password will not change.`,
+                  html: `<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background:#f2f2f7;font-family:Arial,Helvetica,sans-serif;">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">Your one-time Strive password reset code. It expires in 30 minutes.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f2f7;padding:36px 16px;">
+<tr><td align="center">
+<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="width:100%;max-width:560px;background:#ffffff;border:1px solid #e4e4ef;border-radius:18px;overflow:hidden;">
+<tr><td style="background:#5B5CFF;padding:30px 36px;">
+<div style="color:#ffffff;font-size:13px;font-weight:700;letter-spacing:4px;">STRIVE</div>
+<div style="color:#cdcfff;font-size:13px;margin-top:6px;">Level up your life</div>
+</td></tr>
+<tr><td style="padding:36px 36px 8px 36px;">
+<h1 style="margin:0 0 14px 0;font-size:24px;line-height:1.25;color:#17171F;font-weight:700;">Reset your password</h1>
+<p style="margin:0 0 24px 0;font-size:15px;line-height:1.65;color:#4c4c61;">Use this one-time code to set a new password for your Strive account. Enter it in the app under <strong style="color:#17171F;">Forgot password</strong>.</p>
+<div style="background:#f4f4fb;border:1px dashed #5B5CFF;border-radius:14px;padding:22px 18px;text-align:center;">
+<div style="font-size:11px;font-weight:700;letter-spacing:2.5px;color:#76768c;margin-bottom:10px;">RESET CODE</div>
+<div style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:22px;font-weight:700;color:#17171F;word-break:break-all;line-height:1.45;">${token}</div>
+</div>
+<p style="margin:22px 0 0 0;font-size:14px;line-height:1.65;color:#4c4c61;">This code expires in <strong style="color:#17171F;">30 minutes</strong> and can be used once.</p>
+<p style="margin:14px 0 28px 0;font-size:14px;line-height:1.65;color:#4c4c61;">If you did not request this, you can safely ignore this email. Your password will not change.</p>
+</td></tr>
+<tr><td style="background:#17171F;padding:22px 36px;">
+<div style="color:#ffffff;font-size:13px;font-weight:700;letter-spacing:2px;">STRIVE</div>
+<div style="color:#9a9ab0;font-size:12px;line-height:1.6;margin-top:6px;">You received this because a password reset was requested for this email address.<br>Strive will never ask for your password by email.</div>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>`,
                 }),
                 signal: ac.signal,
               });
