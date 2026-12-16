@@ -269,7 +269,12 @@ class _AddHabitSheetState extends State<AddHabitSheet> {
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                       decoration: BoxDecoration(color: AppColors.accent.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(999)),
-                      child: Text('+${_getXpForDifficulty()} XP per completion', style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.accent)),
+                      child: TweenAnimationBuilder<double>(
+                        tween: Tween(end: _getXpForDifficulty().toDouble()),
+                        duration: const Duration(milliseconds: 250),
+                        curve: Curves.easeOut,
+                        builder: (_, v, __) => Text('+${v.round()} XP per completion', style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.accent)),
+                      ),
                     ),
                   ),
                   const SizedBox(height: 40),
@@ -302,7 +307,12 @@ class _AddHabitSheetState extends State<AddHabitSheet> {
                   Navigator.pop(context);
                 },
                 style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999))),
-                child: Text(widget.editHabit != null ? 'Update Habit' : '+ Create Habit', style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.white)),
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween(end: _getXpForDifficulty().toDouble()),
+                  duration: const Duration(milliseconds: 250),
+                  curve: Curves.easeOut,
+                  builder: (_, v, __) => Text(widget.editHabit != null ? 'Update Habit • +${v.round()} XP' : '+ Create Habit • +${v.round()} XP', style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.white)),
+                ),
               ),
             ),
           ),

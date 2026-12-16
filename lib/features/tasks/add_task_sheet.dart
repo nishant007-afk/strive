@@ -260,12 +260,18 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
                         color: AppColors.accent.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(999),
                       ),
-                      child: Text(
-                        '+${_getXpForDifficulty()} XP',
-                        style: GoogleFonts.poppins(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.accent,
+                      child: TweenAnimationBuilder<double>(
+                        tween:
+                            Tween(end: _getXpForDifficulty().toDouble()),
+                        duration: const Duration(milliseconds: 250),
+                        curve: Curves.easeOut,
+                        builder: (_, v, __) => Text(
+                          '+${v.round()} XP',
+                          style: GoogleFonts.poppins(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.accent,
+                          ),
                         ),
                       ),
                     ),
@@ -372,12 +378,19 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
                     borderRadius: BorderRadius.circular(999),
                   ),
                 ),
-                child: Text(
-                  widget.editTask != null ? 'Update Quest' : '+ Create Quest',
-                  style: GoogleFonts.poppins(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.white,
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween(end: _getXpForDifficulty().toDouble()),
+                  duration: const Duration(milliseconds: 250),
+                  curve: Curves.easeOut,
+                  builder: (_, v, __) => Text(
+                    widget.editTask != null
+                        ? 'Update Quest • +${v.round()} XP'
+                        : '+ Create Quest • +${v.round()} XP',
+                    style: GoogleFonts.poppins(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white,
+                    ),
                   ),
                 ),
               ),
