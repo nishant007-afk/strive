@@ -567,29 +567,56 @@ class _JourneyScreenState extends State<JourneyScreen> {
 
       final label = skipped ? '$title (skipped)' : title;
 
+      final isLast = i == missions.length - 1;
       return Container(
         constraints: const BoxConstraints(minHeight: 56),
         padding: const EdgeInsets.symmetric(horizontal: 4),
-        child: Row(
+        child: IntrinsicHeight(
+          child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _missionBadge(
-              context,
-              index: i,
-              done: done,
-              skipped: skipped,
-              isCurrent: isCurrent,
+            Column(
+              children: [
+                const SizedBox(height: 16),
+                _missionBadge(
+                  context,
+                  index: i,
+                  done: done,
+                  skipped: skipped,
+                  isCurrent: isCurrent,
+                ),
+                Expanded(
+                  child: Container(
+                    width: 2,
+                    margin: const EdgeInsets.symmetric(vertical: 3),
+                    decoration: BoxDecoration(
+                      color: isLast
+                          ? Colors.transparent
+                          : (done
+                              ? AppColors.success.withValues(alpha: 0.35)
+                              : AppThemeColors.border(context)),
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                  ),
+                ),
+              ],
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: Text(label,
-                  softWrap: true,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: style),
+              child: Padding(
+                padding: const EdgeInsets.only(top: 16, bottom: 10),
+                child: Text(label,
+                    softWrap: true,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: style),
+              ),
             ),
             if (isCurrent) ...[
               const SizedBox(width: 8),
-              SizedBox(
+              Align(
+                alignment: Alignment.center,
+                child: SizedBox(
                 height: 40,
                 child: ElevatedButton(
                   onPressed: () => _completeMission(appState, id),
@@ -607,9 +634,11 @@ class _JourneyScreenState extends State<JourneyScreen> {
                           fontWeight: FontWeight.w700,
                           color: Colors.white)),
                 ),
+                ),
               ),
             ],
           ],
+          ),
         ),
       );
     });

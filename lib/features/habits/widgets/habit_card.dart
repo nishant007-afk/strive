@@ -174,6 +174,8 @@ class _HabitCardState extends State<HabitCard> {
                       ),
                     ],
                   ),
+                  const SizedBox(height: 9),
+                  _weekStrip(context),
                 ],
               ),
             ),
@@ -251,6 +253,37 @@ class _HabitCardState extends State<HabitCard> {
           ],
         ),
       ),
+    );
+  }
+
+  /// Last 7 days as dots, filled when the habit was completed that day.
+  /// Read-only: derived from the existing completionHistory dates.
+  Widget _weekStrip(BuildContext context) {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    bool doneOn(DateTime d) => widget.habit.completionHistory.any(
+        (e) => e.year == d.year && e.month == d.month && e.day == d.day);
+    return Row(
+      children: [
+        for (var i = 6; i >= 0; i--) ...[
+          if (i < 6) const SizedBox(width: 7),
+          Container(
+            width: 9,
+            height: 9,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: doneOn(today.subtract(Duration(days: i)))
+                  ? AppColors.success
+                  : AppThemeColors.border(context),
+              border: i == 0
+                  ? Border.all(
+                      color: AppColors.success.withValues(alpha: 0.55),
+                      width: 1.4)
+                  : null,
+            ),
+          ),
+        ],
+      ],
     );
   }
 
