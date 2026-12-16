@@ -165,7 +165,7 @@ class HomeSidebar extends StatelessWidget {
                   const StriveLogo(
                       size: 28, borderRadius: 8, showGlow: false),
                   const SizedBox(height: 8),
-                  Text('Strive v1.0.59',
+                  Text('Strive v1.0.60',
                       style: GoogleFonts.poppins(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,

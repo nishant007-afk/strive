@@ -824,7 +824,7 @@ class _CustomProgramSheetState extends State<_CustomProgramSheet> {
             const SizedBox(height: 18),
             SizedBox(
               width: double.infinity,
-              height: 50,
+              height: 54,
               child: ElevatedButton(
                 onPressed: _busy ? null : _generate,
                 style: ElevatedButton.styleFrom(
@@ -832,7 +832,7 @@ class _CustomProgramSheetState extends State<_CustomProgramSheet> {
                   backgroundColor: _accent,
                   disabledBackgroundColor: _accent.withValues(alpha: 0.6),
                   shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14)),
+                      borderRadius: BorderRadius.circular(999)),
                 ),
                 child: _busy
                     ? const SizedBox(
