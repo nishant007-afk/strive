@@ -103,13 +103,10 @@ class _GroomingScreenState extends State<GroomingScreen> {
   Widget _hero(BuildContext context) {
     final doneCount =
         _tasks.where((t) => _isDoneToday(t.$1)).length;
-    return Container(
-      width: double.infinity,
+    return AppSurface(
+      showShadow: true,
+      borderRadius: 24,
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: AppThemeColors.card(context),
-        borderRadius: BorderRadius.circular(20),
-      ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -124,7 +121,7 @@ class _GroomingScreenState extends State<GroomingScreen> {
                         height: 1,
                         color: AppThemeColors.text(context))),
                 const SizedBox(height: 8),
-                Text('DAY STREAK',
+                Text('Day streak',
                     style: GoogleFonts.poppins(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
@@ -145,7 +142,7 @@ class _GroomingScreenState extends State<GroomingScreen> {
                           ? AppColors.success
                           : AppThemeColors.text(context))),
               const SizedBox(height: 8),
-              Text('TODAY',
+              Text('Today',
                   style: GoogleFonts.poppins(
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
@@ -199,9 +196,7 @@ class _GroomingScreenState extends State<GroomingScreen> {
       if (i > 0) guideWidgets.add(const SizedBox(height: 28));
       guideWidgets.add(_Eyebrow(section.$1));
       guideWidgets.add(_guideLine(1, section.$2));
-      guideWidgets.add(const AppDivider());
       guideWidgets.add(_guideLine(2, section.$3));
-      guideWidgets.add(const AppDivider());
       guideWidgets.add(_guideLine(3, section.$4));
     }
     return Scaffold(
@@ -209,10 +204,38 @@ class _GroomingScreenState extends State<GroomingScreen> {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 12),
+          child: Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: AppThemeColors.card(context),
+              shape: BoxShape.circle,
+              border:
+                  Border.all(color: AppThemeColors.border(context), width: 1),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.05),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: IconButton(
+              onPressed: () => Navigator.pop(context),
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+              icon: Icon(Icons.arrow_back_ios_new_rounded,
+                  size: 17, color: AppThemeColors.text(context)),
+            ),
+          ),
+        ),
         title: Text('Grooming',
             style: GoogleFonts.poppins(
-                fontSize: 20,
-                fontWeight: FontWeight.w700,
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.5,
                 color: AppThemeColors.text(context))),
       ),
       body: SafeArea(
@@ -228,41 +251,53 @@ class _GroomingScreenState extends State<GroomingScreen> {
               const _Eyebrow('This Week'),
               Column(
                 children: [
-                  for (var i = 0; i < _tasks.length; i++) ...[
-                    if (i > 0) const AppDivider(),
-                    InkWell(
+                  for (var i = 0; i < _tasks.length; i++)
+                    AppSurface(
+                      showShadow: true,
+                      borderRadius: 20,
+                      padding: const EdgeInsets.all(16),
+                      margin: const EdgeInsets.only(bottom: 12),
                       onTap: () => _toggle(_tasks[i].$1),
-                      child: Container(
-                        constraints:
-                            const BoxConstraints(minHeight: 52),
-                        alignment: Alignment.centerLeft,
-                        padding: const EdgeInsets.symmetric(
-                            vertical: AppLayout.sm),
-                        child: Row(
-                          children: [
-                            Icon(
-                              _isDoneToday(_tasks[i].$1)
-                                  ? Icons.check_circle_rounded
-                                  : Icons.radio_button_unchecked_rounded,
-                              size: 22,
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 34,
+                            height: 34,
+                            decoration: BoxDecoration(
                               color: _isDoneToday(_tasks[i].$1)
                                   ? AppColors.success
-                                  : AppThemeColors.textTertiary(context),
+                                  : Colors.transparent,
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: _isDoneToday(_tasks[i].$1)
+                                    ? AppColors.success
+                                    : AppThemeColors.textTertiary(context)
+                                        .withValues(alpha: 0.55),
+                                width: 1.8,
+                              ),
                             ),
-                            const SizedBox(width: 14),
-                            Expanded(
-                              child: Text(_tasks[i].$2,
-                                  softWrap: true,
-                                  style: GoogleFonts.poppins(
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.w600,
-                                      color: AppThemeColors.text(context))),
-                            ),
-                          ],
-                        ),
+                            child: _isDoneToday(_tasks[i].$1)
+                                ? const Icon(Icons.check_rounded,
+                                    size: 18, color: Colors.white)
+                                : null,
+                          ),
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: Text(_tasks[i].$2,
+                                softWrap: true,
+                                style: GoogleFonts.poppins(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w700,
+                                    decoration: _isDoneToday(_tasks[i].$1)
+                                        ? TextDecoration.lineThrough
+                                        : null,
+                                    color: _isDoneToday(_tasks[i].$1)
+                                        ? AppThemeColors.textSecondary(context)
+                                        : AppThemeColors.text(context))),
+                          ),
+                        ],
                       ),
                     ),
-                  ],
                 ],
               ),
               const SizedBox(height: 28),
@@ -283,12 +318,12 @@ class _Eyebrow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child: Text(title.toUpperCase(),
+      child: Text(title,
           style: GoogleFonts.poppins(
-              fontSize: 11,
+              fontSize: 19,
               fontWeight: FontWeight.w700,
-              letterSpacing: 1.2,
-              color: AppThemeColors.textTertiary(context))),
+              letterSpacing: -0.4,
+              color: AppThemeColors.text(context))),
     );
   }
 }

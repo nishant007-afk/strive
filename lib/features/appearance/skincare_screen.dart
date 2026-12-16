@@ -147,13 +147,14 @@ class _SkincareScreenState extends State<SkincareScreen> {
     bool multi = false,
   }) {
     const c = AppColors.primary;
-    return InkWell(
+    return AppSurface(
+      showShadow: true,
+      borderRadius: 20,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      margin: const EdgeInsets.only(bottom: 10),
+      color: selected ? c.withValues(alpha: 0.07) : null,
       onTap: onTap,
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 52),
-        alignment: Alignment.centerLeft,
-        padding: const EdgeInsets.symmetric(vertical: 14),
-        child: Row(
+      child: Row(
           children: [
             _optionIndicator(selected: selected, multi: multi),
             const SizedBox(width: 12),
@@ -169,7 +170,6 @@ class _SkincareScreenState extends State<SkincareScreen> {
                           : AppThemeColors.textSecondary(context))),
             ),
           ],
-        ),
       ),
     );
   }
@@ -210,15 +210,13 @@ class _SkincareScreenState extends State<SkincareScreen> {
       required ValueChanged<String> onTap}) {
     return Column(
       children: [
-        for (var i = 0; i < options.length; i++) ...[
-          if (i > 0) const AppDivider(),
+        for (var i = 0; i < options.length; i++)
           _optionCard(
             label: options[i],
             multi: multi,
             selected: selected(options[i]),
             onTap: () => onTap(options[i]),
           ),
-        ],
       ],
     );
   }
@@ -229,13 +227,10 @@ class _SkincareScreenState extends State<SkincareScreen> {
     final steps = amSteps + pmSteps;
     final skinType = (_profile['skinType'] ?? '').toString();
     final hasRoutine = steps > 0;
-    return Container(
-      width: double.infinity,
+    return AppSurface(
+      showShadow: true,
+      borderRadius: 24,
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: AppThemeColors.card(context),
-        borderRadius: BorderRadius.circular(20),
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -251,7 +246,7 @@ class _SkincareScreenState extends State<SkincareScreen> {
               const SizedBox(width: 12),
               Padding(
                 padding: const EdgeInsets.only(bottom: 4),
-                child: Text('ROUTINE STEPS',
+                child: Text('Routine steps',
                     style: GoogleFonts.poppins(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
@@ -278,10 +273,11 @@ class _SkincareScreenState extends State<SkincareScreen> {
 
   Widget _numberedRow(int index, String text, {Map<String, String>? product}) {
     final rec = product;
-    return Container(
-      constraints: const BoxConstraints(minHeight: 52),
-      alignment: Alignment.centerLeft,
-      padding: const EdgeInsets.symmetric(vertical: AppLayout.md),
+    return AppSurface(
+      showShadow: true,
+      borderRadius: 20,
+      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.only(bottom: 10),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -332,12 +328,10 @@ class _SkincareScreenState extends State<SkincareScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _Eyebrow(titleKey == 'amRoutine' ? 'Morning Routine' : 'Night Routine'),
-        ...List.generate(steps.length * 2 - 1, (i) {
-          if (i.isOdd) return const AppDivider();
-          final step = steps[i ~/ 2];
-          return _numberedRow(i ~/ 2 + 1, step,
-              product: _recommend(step));
-        }),
+        ...List.generate(
+            steps.length,
+            (i) => _numberedRow(i + 1, steps[i],
+                product: _recommend(steps[i]))),
       ],
     );
   }
@@ -352,10 +346,38 @@ class _SkincareScreenState extends State<SkincareScreen> {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 12),
+          child: Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: AppThemeColors.card(context),
+              shape: BoxShape.circle,
+              border:
+                  Border.all(color: AppThemeColors.border(context), width: 1),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.05),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: IconButton(
+              onPressed: () => Navigator.pop(context),
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+              icon: Icon(Icons.arrow_back_ios_new_rounded,
+                  size: 17, color: AppThemeColors.text(context)),
+            ),
+          ),
+        ),
         title: Text('Skincare',
             style: GoogleFonts.poppins(
-                fontSize: 20,
-                fontWeight: FontWeight.w700,
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.5,
                 color: AppThemeColors.text(context))),
       ),
       body: SafeArea(
@@ -412,7 +434,7 @@ class _SkincareScreenState extends State<SkincareScreen> {
                           disabledBackgroundColor:
                               AppThemeColors.border(context).withValues(alpha: 0.4),
                           shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(18)),
+                              borderRadius: BorderRadius.circular(999)),
                         ),
                         child: Text('Build my routine',
                             style: GoogleFonts.poppins(
@@ -487,12 +509,12 @@ class _Eyebrow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child: Text(title.toUpperCase(),
+      child: Text(title,
           style: GoogleFonts.poppins(
-              fontSize: 11,
+              fontSize: 19,
               fontWeight: FontWeight.w700,
-              letterSpacing: 1.2,
-              color: AppThemeColors.textTertiary(context))),
+              letterSpacing: -0.4,
+              color: AppThemeColors.text(context))),
     );
   }
 }
