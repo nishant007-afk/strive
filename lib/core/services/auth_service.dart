@@ -201,6 +201,14 @@ class AuthService {
     await box.put(_authEmailKey, email.toLowerCase().trim());
   }
 
+  /// Forgets the remembered account on this device so the next launch opens
+  /// the auth screen instead of resuming the session. The live session and
+  /// the server are left untouched.
+  static Future<void> forgetRememberedAccount() async {
+    final box = await _settings();
+    await box.delete(_authEmailKey);
+  }
+
   static Future<void> signOut() async {
     await clearSecureSession();
     final box = await _settings();
