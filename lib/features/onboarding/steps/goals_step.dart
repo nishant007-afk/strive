@@ -37,37 +37,59 @@ class GoalsStep extends StatelessWidget {
   Widget build(BuildContext context) {
     final selected = kFocusAreas.where(selectedFocusAreas.contains).toList();
     return OnboardingScrollable([
-      const OnboardingHeadline('What do you want to improve?'),
-      const SizedBox(height: 40),
-      OnboardingChipGrid(
+      const OnboardingEyebrow('Step 02 · Your focus'),
+      const SizedBox(height: 14),
+      const OnboardingHeadline('What do you want\nto improve?'),
+      const SizedBox(height: 12),
+      const OnboardingHelper(
+          'Pick the areas that matter most. Coach tunes your path around them.'),
+      const SizedBox(height: 24),
+      OnboardingTileGrid(
         children: kFocusAreas.map((area) {
-          return FlowChip(
+          return OnboardingChoiceTile(
             label: area,
+            icon: focusAreaIcon(area),
             selected: selectedFocusAreas.contains(area),
             onTap: () => onToggleFocus(area),
           );
         }).toList(),
       ).animate().fadeIn(delay: 150.ms),
       for (final area in selected) ...[
-        const SizedBox(height: 32),
-        OnboardingLabel(area),
-        const SizedBox(height: 16),
-        OnboardingChipGrid(
+        const SizedBox(height: 14),
+        OnboardingPanel(
           children: [
-            for (final option in kStrugglesByArea[area] ?? const <String>[])
-              FlowChip(
-                label: option,
-                selected: struggles[area]?.contains(option) ?? false,
-                onTap: () => onToggleStruggle(area, option),
+            OnboardingSectionTitle(
+              label: area,
+              icon: focusAreaIcon(area),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              'What feels hardest right now?',
+              style: GoogleFonts.poppins(
+                fontSize: 12.5,
+                color: kOnboardingSub,
               ),
+            ),
+            const SizedBox(height: 14),
+            OnboardingChipGrid(
+              children: [
+                for (final option in kStrugglesByArea[area] ?? const <String>[])
+                  FlowChip(
+                    label: option,
+                    selected: struggles[area]?.contains(option) ?? false,
+                    onTap: () => onToggleStruggle(area, option),
+                  ),
+              ],
+            ),
           ],
         ),
       ],
-      const SizedBox(height: 40),
-      const OnboardingHeadline('Anything specific?'),
-      const SizedBox(height: 16),
-      const OnboardingHelper('Pick up to 8. Coach builds programs around them.'),
-      const SizedBox(height: 24),
+      const SizedBox(height: 34),
+      const OnboardingHeadline('Anything specific?', size: 26),
+      const SizedBox(height: 10),
+      const OnboardingHelper(
+          'Pick up to 8. Coach builds programs around them.'),
+      const SizedBox(height: 20),
       OnboardingChipGrid(
         children: [
           for (final item in [...kSuggestedInterests, ...customInterests])
@@ -78,16 +100,17 @@ class GoalsStep extends StatelessWidget {
             ),
         ],
       ).animate().fadeIn(delay: 150.ms),
-      const SizedBox(height: 24),
+      const SizedBox(height: 20),
       Row(
         children: [
           Expanded(
             child: SizedBox(
-              height: 48,
+              height: 52,
               child: TextField(
                 controller: customController,
                 textInputAction: TextInputAction.done,
                 onSubmitted: (_) => onAddCustom(),
+                cursorColor: kOnboardingAccentBright,
                 style: GoogleFonts.poppins(
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
@@ -99,47 +122,38 @@ class GoalsStep extends StatelessWidget {
                       fontSize: 14, color: kOnboardingSub),
                   filled: true,
                   fillColor: kOnboardingCard,
-                  contentPadding:
-                      const EdgeInsets.symmetric(horizontal: 16),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 16),
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14),
-                    borderSide:
-                        const BorderSide(color: kOnboardingBorder),
+                    borderRadius: BorderRadius.circular(16),
+                    borderSide: const BorderSide(color: kOnboardingBorder),
                   ),
                   enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14),
-                    borderSide:
-                        const BorderSide(color: kOnboardingBorder),
+                    borderRadius: BorderRadius.circular(16),
+                    borderSide: const BorderSide(color: kOnboardingBorder),
                   ),
                   focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(16),
                     borderSide:
-                        const BorderSide(color: kOnboardingAccent, width: 1.4),
+                        const BorderSide(color: kOnboardingAccentBright, width: 1.4),
                   ),
                 ),
               ),
             ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 10),
           GestureDetector(
             onTap: onAddCustom,
             behavior: HitTestBehavior.opaque,
             child: Container(
-              height: 48,
-              padding: const EdgeInsets.symmetric(horizontal: 20),
+              width: 52,
+              height: 52,
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: kOnboardingAccent,
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(16),
               ),
-              child: Text(
-                'Add',
-                style: GoogleFonts.poppins(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: kOnboardingBg,
-                ),
-              ),
+              child: const Icon(Icons.add_rounded,
+                  color: Colors.white, size: 22),
             ),
           ),
         ],

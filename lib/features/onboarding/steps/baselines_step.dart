@@ -56,47 +56,31 @@ class BaselinesStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return OnboardingScrollable([
-      const OnboardingHeadline('Your starting point'),
-      const SizedBox(height: 40),
+      const OnboardingEyebrow('Step 03 · Starting point'),
+      const SizedBox(height: 14),
+      const OnboardingHeadline('Be honest about\ntoday.'),
+      const SizedBox(height: 12),
+      const OnboardingHelper(
+          'This sets your level, not your limits. Nothing here is a grade.'),
+      const SizedBox(height: 24),
       for (final area in selectedAreas) ...[
-        _BaselineRow(
+        _BaselineCard(
+          area: area,
           label: kSliderLabels[area] ?? area,
           value: baselineDraft[area] ?? 5,
           onChanged: (v) => onBaselineChanged(area, v),
+          screenTime: screenTime,
+          sleepHours: sleepHours,
+          onScreenTimeChanged: onScreenTimeChanged,
+          onSleepChanged: onSleepChanged,
         ),
-        if (area == 'Digital Control') ...[
-          const SizedBox(height: 16),
-          const OnboardingLabel('Daily screen time'),
-          const SizedBox(height: 16),
-          OnboardingChipGrid(
-            children: kScreenTimeOptions.map((option) {
-              return FlowChip(
-                label: option,
-                selected: screenTime == option,
-                onTap: () => onScreenTimeChanged(option),
-              );
-            }).toList(),
-          ),
-        ],
-        if (area == 'Sleep') ...[
-          const SizedBox(height: 16),
-          const OnboardingLabel('Sleep duration'),
-          const SizedBox(height: 16),
-          OnboardingChipGrid(
-            children: kSleepOptions.map((option) {
-              return FlowChip(
-                label: option,
-                selected: sleepHours == option,
-                onTap: () => onSleepChanged(option),
-              );
-            }).toList(),
-          ),
-        ],
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
       ],
-      const SizedBox(height: 24),
-      const OnboardingHeadline('What do you want to accomplish?'),
-      const SizedBox(height: 40),
+      const SizedBox(height: 22),
+      const OnboardingEyebrow('Your goals'),
+      const SizedBox(height: 14),
+      const OnboardingHeadline('What do you want\nto accomplish?', size: 28),
+      const SizedBox(height: 20),
       OnboardingChipGrid(
         children: [
           for (final goal in goals)
@@ -111,70 +95,119 @@ class BaselinesStep extends StatelessWidget {
   }
 }
 
-class _BaselineRow extends StatelessWidget {
+class _BaselineCard extends StatelessWidget {
+  final String area;
   final String label;
   final double value;
   final ValueChanged<double> onChanged;
+  final String? screenTime;
+  final String? sleepHours;
+  final ValueChanged<String> onScreenTimeChanged;
+  final ValueChanged<String> onSleepChanged;
 
-  const _BaselineRow({
+  const _BaselineCard({
+    required this.area,
     required this.label,
     required this.value,
     required this.onChanged,
+    required this.screenTime,
+    required this.sleepHours,
+    required this.onScreenTimeChanged,
+    required this.onSleepChanged,
   });
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 48,
-      child: Row(
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+      decoration: BoxDecoration(
+        color: kOnboardingCard,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: kOnboardingBorder),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(
-            width: 118,
-            child: Text(
-              label,
-              maxLines: 1,
-              softWrap: false,
-              overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.poppins(
-                fontSize: 12.5,
-                fontWeight: FontWeight.w500,
-                color: kOnboardingSub,
+          Row(
+            children: [
+              OnboardingIconBadge(icon: focusAreaIcon(area), size: 30),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  softWrap: false,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.poppins(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w600,
+                    color: kOnboardingText,
+                  ),
+                ),
               ),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                decoration: BoxDecoration(
+                  color: kOnboardingAccent.withValues(alpha: 0.18),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  '${value.round()}',
+                  style: GoogleFonts.poppins(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w800,
+                    color: kOnboardingAccentBright,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          SliderTheme(
+            data: SliderTheme.of(context).copyWith(
+              trackHeight: 4,
+              activeTrackColor: kOnboardingAccentBright,
+              inactiveTrackColor: kOnboardingBorder,
+              thumbColor: kOnboardingAccentBright,
+              overlayColor: kOnboardingAccent.withValues(alpha: 0.14),
+              thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 7),
+              overlayShape: const RoundSliderOverlayShape(overlayRadius: 14),
+            ),
+            child: Slider(
+              value: value,
+              min: 1,
+              max: 10,
+              divisions: 9,
+              onChanged: onChanged,
             ),
           ),
-          Expanded(
-            child: SliderTheme(
-              data: SliderTheme.of(context).copyWith(
-                trackHeight: 3,
-                activeTrackColor: kOnboardingAccent,
-                inactiveTrackColor: kOnboardingBorder,
-                thumbColor: kOnboardingAccent,
-                overlayColor: kOnboardingAccent.withValues(alpha: 0.12),
-                thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 7),
-                overlayShape: const RoundSliderOverlayShape(overlayRadius: 12),
-              ),
-              child: Slider(
-                value: value,
-                min: 1,
-                max: 10,
-                divisions: 9,
-                onChanged: onChanged,
-              ),
+          if (area == 'Digital Control') ...[
+            const OnboardingLabel('Daily screen time'),
+            const SizedBox(height: 10),
+            OnboardingChipGrid(
+              children: kScreenTimeOptions.map((option) {
+                return FlowChip(
+                  label: option,
+                  selected: screenTime == option,
+                  onTap: () => onScreenTimeChanged(option),
+                );
+              }).toList(),
             ),
-          ),
-          SizedBox(
-            width: 40,
-            child: Text(
-              '${value.round()}',
-              textAlign: TextAlign.right,
-              softWrap: false,
-              style: GoogleFonts.poppins(
-                fontSize: 18,
-                fontWeight: FontWeight.w800,
-                color: kOnboardingText,
-              ),
+          ],
+          if (area == 'Sleep') ...[
+            const OnboardingLabel('Sleep duration'),
+            const SizedBox(height: 10),
+            OnboardingChipGrid(
+              children: kSleepOptions.map((option) {
+                return FlowChip(
+                  label: option,
+                  selected: sleepHours == option,
+                  onTap: () => onSleepChanged(option),
+                );
+              }).toList(),
             ),
-          ),
+          ],
+          const SizedBox(height: 8),
         ],
       ),
     ).animate().fadeIn(delay: 100.ms);

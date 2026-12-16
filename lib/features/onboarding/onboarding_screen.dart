@@ -23,6 +23,7 @@ const Color _kBorder = Color(0xFF38332B);
 const Color _kText = Color(0xFFF5F0E6);
 const Color _kSub = Color(0xFFB9B0A0);
 const Color _kAccent = Color(0xFF145C8A);
+const Color _kAccentBright = Color(0xFF4A90C2);
 
 enum _AssessPhase { flow, analyzing, results }
 
@@ -394,38 +395,57 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         bottom: false,
         child: Column(
           children: [
-            ClipRect(
-              child: SizedBox(
-                height: 3,
-                width: double.infinity,
-                child: LinearProgressIndicator(
-                  value: (_currentPage + 1) / _totalPages,
-                  backgroundColor: _kCard,
-                  valueColor: const AlwaysStoppedAnimation<Color>(_kAccent),
-                  minHeight: 3,
-                ),
-              ),
-            ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(12, 4, 20, 0),
+              padding: const EdgeInsets.fromLTRB(16, 6, 20, 4),
               child: Row(
                 children: [
                   if (_currentPage > 0)
-                    IconButton(
-                      onPressed: _goBack,
-                      padding: const EdgeInsets.all(12),
-                      constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-                      icon: const Icon(Icons.arrow_back_ios_new,
-                          color: _kSub, size: 20),
+                    GestureDetector(
+                      onTap: _goBack,
+                      behavior: HitTestBehavior.opaque,
+                      child: Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: _kCard,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: _kBorder),
+                        ),
+                        child: const Icon(Icons.arrow_back_ios_new_rounded,
+                            color: _kText, size: 16),
+                      ),
                     )
                   else
-                    const SizedBox(width: 48, height: 48),
-                  const Spacer(),
+                    const SizedBox(width: 40, height: 40),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Row(
+                      children: [
+                        for (var i = 0; i < _totalPages; i++)
+                          Expanded(
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 260),
+                              curve: Curves.easeOut,
+                              height: 4,
+                              margin: EdgeInsets.only(
+                                  right: i == _totalPages - 1 ? 0 : 6),
+                              decoration: BoxDecoration(
+                                color: i <= _currentPage
+                                    ? _kAccentBright
+                                    : _kCard,
+                                borderRadius: BorderRadius.circular(2),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 14),
                   Text(
                     '${_pad(_currentPage + 1)} / ${_pad(_totalPages)}',
                     style: GoogleFonts.poppins(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
                       letterSpacing: 1,
                       color: _kSub,
                     ),
@@ -551,18 +571,26 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         style: ElevatedButton.styleFrom(
           elevation: 0,
           backgroundColor: _kAccent,
-          foregroundColor: _kBg,
+          foregroundColor: Colors.white,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(999),
           ),
         ),
-        child: Text(
-          label,
-          style: GoogleFonts.poppins(
-            fontSize: 16,
-            fontWeight: FontWeight.w700,
-            color: _kBg,
-          ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              label,
+              style: GoogleFonts.poppins(
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+                color: Colors.white,
+              ),
+            ),
+            const SizedBox(width: 10),
+            const Icon(Icons.arrow_forward_rounded,
+                size: 18, color: Colors.white),
+          ],
         ),
       ),
     ).animate().fadeIn(delay: 200.ms);
@@ -672,34 +700,122 @@ class _AnalyzingScreenState extends State<_AnalyzingScreen>
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: _kBg,
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const SizedBox(
-              width: 44,
-              height: 44,
-              child: CircularProgressIndicator(
-                strokeWidth: 2.5,
-                strokeCap: StrokeCap.round,
-                valueColor: AlwaysStoppedAnimation<Color>(_kAccent),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 40, 24, 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    width: 18,
+                    height: 2,
+                    color: _kAccentBright,
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    'BUILDING YOUR PATH',
+                    style: GoogleFonts.poppins(
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 1.6,
+                      color: _kSub,
+                    ),
+                  ),
+                ],
               ),
-            ),
-            const SizedBox(height: 24),
-            AnimatedSwitcher(
-              duration: const Duration(milliseconds: 250),
-              child: Text(
-                _stages[_stage],
-                key: ValueKey(_stage),
+              const SizedBox(height: 16),
+              Text(
+                'Shaping your\nStrive Path.',
                 style: GoogleFonts.poppins(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                  color: _kSub,
+                  fontSize: 34,
+                  height: 1.08,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -1.1,
+                  color: _kText,
                 ),
               ),
-            ),
-          ],
+              const SizedBox(height: 12),
+              Text(
+                'This takes a few seconds.',
+                style: GoogleFonts.poppins(fontSize: 14, color: _kSub),
+              ),
+              const SizedBox(height: 36),
+              for (var i = 0; i < _stages.length; i++) _stageRow(i),
+            ],
+          ),
         ),
+      ),
+    );
+  }
+
+  Widget _stageRow(int index) {
+    final done = index < _stage;
+    final active = index == _stage;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Row(
+        children: [
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 250),
+            width: 28,
+            height: 28,
+            decoration: BoxDecoration(
+              color: done
+                  ? _kAccent
+                  : active
+                      ? _kAccent.withValues(alpha: 0.18)
+                      : Colors.transparent,
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: done || active ? _kAccentBright : _kBorder,
+              ),
+            ),
+            child: Center(
+              child: done
+                  ? const Icon(Icons.check_rounded,
+                      size: 16, color: Colors.white)
+                  : active
+                      ? const SizedBox(
+                          width: 12,
+                          height: 12,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                                _kAccentBright),
+                          ),
+                        )
+                      : Text(
+                          '${index + 1}',
+                          style: GoogleFonts.poppins(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            color: _kSub,
+                          ),
+                        ),
+            ),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: AnimatedDefaultTextStyle(
+              duration: const Duration(milliseconds: 250),
+              style: GoogleFonts.poppins(
+                fontSize: 14,
+                fontWeight: active ? FontWeight.w600 : FontWeight.w400,
+                color: done
+                    ? _kSub
+                    : active
+                        ? _kText
+                        : _kSub.withValues(alpha: 0.55),
+              ),
+              child: Text(_stages[index]),
+            ),
+          ),
+          if (done)
+            const Icon(Icons.check_rounded,
+                size: 15, color: Color(0xFF4C9A68)),
+        ],
       ),
     );
   }
@@ -746,18 +862,6 @@ class _ResultScreenState extends State<_ResultScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            ClipRect(
-              child: SizedBox(
-                height: 3,
-                width: double.infinity,
-                child: LinearProgressIndicator(
-                  value: 1,
-                  backgroundColor: _kCard,
-                  valueColor: const AlwaysStoppedAnimation<Color>(_kAccent),
-                  minHeight: 3,
-                ),
-              ),
-            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
@@ -765,18 +869,49 @@ class _ResultScreenState extends State<_ResultScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    Container(
+                      width: 52,
+                      height: 52,
+                      decoration: BoxDecoration(
+                        color: _kAccent,
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: _kAccent.withValues(alpha: 0.35),
+                            blurRadius: 20,
+                            offset: const Offset(0, 8),
+                          ),
+                        ],
+                      ),
+                      child: const Icon(Icons.check_rounded,
+                          color: Colors.white, size: 26),
+                    )
+                        .animate()
+                        .scale(
+                            begin: const Offset(0.7, 0.7),
+                            curve: Curves.easeOutBack),
+                    const SizedBox(height: 20),
                     Text(
                       'Your Strive Path',
                       maxLines: 2,
                       softWrap: true,
                       style: GoogleFonts.poppins(
-                        fontSize: 32,
+                        fontSize: 30,
                         height: 1.1,
                         fontWeight: FontWeight.w800,
-                        letterSpacing: -1.2,
+                        letterSpacing: -1.1,
                         color: _kText,
                       ),
                     ).animate().fadeIn(),
+                    const SizedBox(height: 10),
+                    Text(
+                      '${path.length} programs ready. Every mission moves one attribute forward.',
+                      style: GoogleFonts.poppins(
+                        fontSize: 13.5,
+                        height: 1.45,
+                        color: _kSub,
+                      ),
+                    ).animate().fadeIn(delay: 80.ms),
                     if (widget.showAiRetry) ...[
                       const SizedBox(height: 16),
                       Row(
@@ -796,10 +931,9 @@ class _ResultScreenState extends State<_ResultScreen> {
                         ],
                       ),
                     ],
-                    const SizedBox(height: 40),
+                    const SizedBox(height: 26),
                     for (var i = 0; i < path.length; i++)
-                      _pathRow(context, path[i],
-                          isLast: i == path.length - 1, index: i),
+                      _pathRow(context, path[i], index: i),
                   ],
                 ),
               ),
@@ -816,18 +950,26 @@ class _ResultScreenState extends State<_ResultScreen> {
                     style: ElevatedButton.styleFrom(
                       elevation: 0,
                       backgroundColor: _kAccent,
-                      foregroundColor: _kBg,
+                      foregroundColor: Colors.white,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(18),
+                        borderRadius: BorderRadius.circular(999),
                       ),
                     ),
-                    child: Text(
-                      'Start Level 1',
-                      style: GoogleFonts.poppins(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                        color: _kBg,
-                      ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          'Start Level 1',
+                          style: GoogleFonts.poppins(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                            color: Colors.white,
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        const Icon(Icons.arrow_forward_rounded,
+                            size: 18, color: Colors.white),
+                      ],
                     ),
                   ),
                 ).animate().fadeIn(delay: 300.ms),
@@ -840,72 +982,95 @@ class _ResultScreenState extends State<_ResultScreen> {
   }
 
   Widget _pathRow(BuildContext context, Map<String, dynamic> program,
-      {required bool isLast, required int index}) {
+      {required int index}) {
     final title = program['title'] as String? ?? '';
+    final area = program['area'] as String? ?? '';
     final days = program['days'] as int? ?? 0;
     final isAi = program['source'] == 'ai';
-    return IntrinsicHeight(
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: _kCard,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: _kBorder),
+      ),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SizedBox(
-            width: 22,
-            child: Column(
-              children: [
-                Container(
-                  margin: const EdgeInsets.only(top: 6),
-                  width: 11,
-                  height: 11,
-                  decoration: const BoxDecoration(
-                    color: _kAccent,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-                if (!isLast)
-                  Expanded(
-                    child: Container(width: 2, color: _kBorder),
-                  ),
-              ],
+          Container(
+            width: 34,
+            height: 34,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: _kAccent.withValues(alpha: 0.18),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Text(
+              '${index + 1}',
+              style: GoogleFonts.poppins(
+                fontSize: 13,
+                fontWeight: FontWeight.w800,
+                color: _kAccentBright,
+              ),
             ),
           ),
-          const SizedBox(width: 14),
+          const SizedBox(width: 12),
           Expanded(
-            child: Padding(
-              padding: EdgeInsets.only(bottom: isLast ? 0 : 24),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      title,
-                      maxLines: 2,
-                      softWrap: true,
-                      style: GoogleFonts.poppins(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                        color: _kText,
-                      ),
-                    ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  maxLines: 2,
+                  softWrap: true,
+                  style: GoogleFonts.poppins(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: _kText,
                   ),
-                  if (isAi) ...[
-                    const SizedBox(width: 6),
-                    const Icon(Icons.auto_awesome_rounded,
-                        size: 13, color: _kAccent),
-                  ],
-                  const SizedBox(width: 12),
+                ),
+                if (area.isNotEmpty) ...[
+                  const SizedBox(height: 2),
                   Text(
-                    '$days days',
+                    area,
+                    maxLines: 1,
+                    softWrap: false,
+                    overflow: TextOverflow.ellipsis,
                     style: GoogleFonts.poppins(
-                      fontSize: 12.5,
+                      fontSize: 11,
                       color: _kSub,
                     ),
                   ),
                 ],
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          if (isAi)
+            const Icon(Icons.auto_awesome_rounded,
+                size: 13, color: _kAccentBright),
+          const SizedBox(width: 6),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(
+              color: _kBorder.withValues(alpha: 0.4),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Text(
+              '$days d',
+              style: GoogleFonts.poppins(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: _kSub,
               ),
             ),
           ),
         ],
       ),
-    ).animate(delay: (150.ms + 90.ms * index)).fadeIn(duration: 350.ms);
+    )
+        .animate(delay: (120.ms + 70.ms * index))
+        .fadeIn(duration: 320.ms)
+        .slideY(begin: 0.06, curve: Curves.easeOut);
   }
 }
 

@@ -33,50 +33,67 @@ class BasicsStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return OnboardingScrollable([
-      const StriveLogo(size: 64, borderRadius: 16, showGlow: false)
+      Row(
+        children: [
+          const StriveLogo(size: 30, borderRadius: 9, showGlow: false),
+          const SizedBox(width: 10),
+          Text(
+            'STRIVE',
+            style: GoogleFonts.poppins(
+              fontSize: 11,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 3.2,
+              color: kOnboardingSub,
+            ),
+          ),
+        ],
+      ).animate().fadeIn(duration: 400.ms),
+      const SizedBox(height: 28),
+      const OnboardingEyebrow('Step 01 · About you')
           .animate()
-          .fadeIn(duration: 400.ms),
-      const SizedBox(height: 24),
-      Text(
-        'STRIVE',
-        style: GoogleFonts.poppins(
-          fontSize: 12,
-          fontWeight: FontWeight.w700,
-          letterSpacing: 4,
-          color: kOnboardingSub,
-        ),
-      ).animate().fadeIn(delay: 120.ms),
-      const SizedBox(height: 16),
-      const OnboardingHeadline('Level up\nwho you are.', size: 36)
+          .fadeIn(delay: 80.ms),
+      const SizedBox(height: 14),
+      const OnboardingHeadline("Let's start\nwith you.")
           .animate()
-          .fadeIn(delay: 220.ms)
-          .slideY(begin: 0.12),
-      const SizedBox(height: 40),
-      OnboardingField(controller: nameController, hint: 'Your name'),
-      const SizedBox(height: 16),
+          .fadeIn(delay: 140.ms)
+          .slideY(begin: 0.08, curve: Curves.easeOut),
+      const SizedBox(height: 12),
+      const OnboardingHelper('A few basics so Coach can shape your path.')
+          .animate()
+          .fadeIn(delay: 200.ms),
+      const SizedBox(height: 28),
+      OnboardingField(
+        controller: nameController,
+        hint: 'Your name',
+        icon: Icons.person_outline_rounded,
+      ),
+      const SizedBox(height: 12),
       OnboardingField(
         controller: ageController,
         hint: 'Age',
+        icon: Icons.cake_outlined,
         keyboardType: TextInputType.number,
       ),
-      const SizedBox(height: 16),
+      const SizedBox(height: 12),
       OnboardingField(
         controller: occupationController,
         hint: 'What you do',
+        icon: Icons.work_outline_rounded,
         action: TextInputAction.done,
       ),
-      const SizedBox(height: 24),
-      const OnboardingLabel('Status'),
-      const SizedBox(height: 16),
-      OnboardingChipGrid(
+      const SizedBox(height: 30),
+      const OnboardingLabel("I'm currently"),
+      const SizedBox(height: 12),
+      OnboardingTileGrid(
         children: kStudentOptions.map((option) {
-          return FlowChip(
+          return OnboardingChoiceTile(
             label: option,
+            icon: studentStatusIcon(option),
             selected: studentStatus == option,
             onTap: () => onStatusChanged(option),
           );
         }).toList(),
-      ),
+      ).animate().fadeIn(delay: 260.ms),
     ]);
   }
 }
