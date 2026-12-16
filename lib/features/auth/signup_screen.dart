@@ -1,5 +1,3 @@
-import 'dart:ui' show ImageFilter;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -7,7 +5,6 @@ import 'package:provider/provider.dart';
 
 import '../../core/services/auth_service.dart';
 import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_layout.dart';
 import '../../core/theme/app_theme_colors.dart';
 import '../../data/providers/app_state.dart';
 import '../../widgets/strive_logo.dart';
@@ -105,9 +102,7 @@ class _SignupScreenState extends State<SignupScreen> {
   Widget _pill(BuildContext context, Widget child) {
     return Container(
       decoration: BoxDecoration(
-        color: AppThemeColors.isDark(context)
-            ? AppThemeColors.card(context)
-            : const Color(0xFFF7F4EE),
+        color: AppThemeColors.card(context),
         borderRadius: BorderRadius.circular(24),
         border: Border.all(color: AppThemeColors.border(context), width: 1),
         boxShadow: [
@@ -347,104 +342,55 @@ class _SignupScreenState extends State<SignupScreen> {
     );
   }
 
+  static const Color _heroInk = Color(0xFF141210);
+  static const Color _heroPaper = Color(0xFFF5F0E6);
+
   @override
   Widget build(BuildContext context) {
-    final isDark = AppThemeColors.isDark(context);
     return Scaffold(
-      backgroundColor: AppThemeColors.background(context),
-      body: Stack(
-        children: [
-          // Ambient artwork behind the hero and the glass card.
-          Positioned(
-            top: -120,
-            right: -90,
-            child: _blob(320, _artPrimary(context), isDark ? 0.14 : 0.10),
-          ),
-          Positioned(
-            top: 150,
-            left: -110,
-            child: _blob(260, AppColors.secondary, isDark ? 0.10 : 0.08),
-          ),
-          Positioned(
-            top: 70,
-            right: 60,
-            child: _ring(130, _artPrimary(context), 0.20),
-          ),
-          Positioned(
-            top: 330,
-            right: -40,
-            child: _blob(180, AppColors.accent, isDark ? 0.07 : 0.05),
-          ),
-          Positioned(
-            bottom: -80,
-            left: -60,
-            child: _blob(240, _artPrimary(context), isDark ? 0.12 : 0.08),
-          ),
-          SafeArea(
-            bottom: false,
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                return SingleChildScrollView(
-                  physics: const BouncingScrollPhysics(),
-                  keyboardDismissBehavior:
-                      ScrollViewKeyboardDismissBehavior.onDrag,
-                  child: ConstrainedBox(
-                    constraints:
-                        BoxConstraints(minHeight: constraints.maxHeight),
-                    child: IntrinsicHeight(
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(20, 14, 20, 20),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            _hero(context),
-                            const SizedBox(height: AppLayout.xl),
-                            _glassForm(context, isDark),
-                          ],
+      backgroundColor: _heroInk,
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final heroHeight =
+              (constraints.maxHeight * 0.42).clamp(250.0, 350.0);
+          return Column(
+            children: [
+              SizedBox(height: heroHeight, child: _hero(context)),
+              Expanded(
+                child: Transform.translate(
+                  offset: const Offset(0, -26),
+                  child: Container(
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      color: AppThemeColors.background(context),
+                      borderRadius: const BorderRadius.vertical(
+                          top: Radius.circular(34)),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.20),
+                          blurRadius: 28,
+                          offset: const Offset(0, -8),
                         ),
-                      ),
+                      ],
+                    ),
+                    child: SingleChildScrollView(
+                      physics: const BouncingScrollPhysics(),
+                      keyboardDismissBehavior:
+                          ScrollViewKeyboardDismissBehavior.onDrag,
+                      padding: const EdgeInsets.fromLTRB(20, 12, 20, 40),
+                      child: _form(context),
                     ),
                   ),
-                );
-              },
-            ),
-          ),
-        ],
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
 
-  Color _artPrimary(BuildContext context) =>
-      AppThemeColors.isDark(context) ? AppColors.primaryLight : AppColors.primary;
-
-  Widget _blob(double size, Color color, double alpha) {
-    return IgnorePointer(
-      child: Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: color.withValues(alpha: alpha),
-        ),
-      ),
-    );
-  }
-
-  Widget _ring(double size, Color color, double alpha) {
-    return IgnorePointer(
-      child: Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: Border.all(color: color.withValues(alpha: alpha), width: 1.5),
-        ),
-      ),
-    );
-  }
-
-  // ── Hero ──────────────────────────────────────────────────────────
+  // ── Ink poster hero ───────────────────────────────────────────────
   Widget _hero(BuildContext context) {
     final title = _verifyMode
         ? 'Check your\ninbox.'
@@ -460,371 +406,383 @@ class _SignupScreenState extends State<SignupScreen> {
             : _isSignUp
                 ? 'Your path, programs and coach, shaped around your goals.'
                 : 'Pick up where you left off.';
-    final accent = _artPrimary(context);
     final lines = title.split('\n');
+    const accent = AppColors.primaryLight;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Stack(
+      clipBehavior: Clip.hardEdge,
       children: [
-        Row(
-          children: [
-            const StriveLogo(size: 32, borderRadius: 10, showGlow: false),
-            const SizedBox(width: 10),
-            Text(
-              'STRIVE',
-              style: GoogleFonts.poppins(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 3.2,
-                color: AppThemeColors.textTertiary(context),
+        Positioned(
+          top: -90,
+          right: -70,
+          child: Container(
+            width: 260,
+            height: 260,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: _heroPaper.withValues(alpha: 0.10),
+                width: 1.5,
               ),
             ),
-          ],
-        ).animate().fadeIn(duration: 400.ms),
-        const SizedBox(height: 30),
-        Row(
-          children: [
-            Container(width: 18, height: 2, color: accent),
-            const SizedBox(width: 8),
-            Text(
-              _verifyMode
-                  ? 'ONE LAST STEP'
-                  : _resetMode
-                      ? 'ACCOUNT RECOVERY'
-                      : 'WELCOME TO STRIVE',
-              style: GoogleFonts.poppins(
-                fontSize: 10.5,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 1.6,
-                color: AppThemeColors.textTertiary(context),
-              ),
+          ),
+        ),
+        Positioned(
+          top: 26,
+          right: 34,
+          child: Container(
+            width: 120,
+            height: 120,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: AppColors.primary.withValues(alpha: 0.35),
             ),
-          ],
-        ).animate().fadeIn(delay: 60.ms),
-        const SizedBox(height: 14),
-        Text.rich(
-          TextSpan(
-            children: [
-              TextSpan(text: '${lines.first}\n'),
-              if (lines.length > 1)
-                TextSpan(
-                  text: lines.sublist(1).join('\n'),
-                  style: TextStyle(color: accent),
-                ),
-            ],
           ),
-          maxLines: 3,
-          softWrap: true,
-          style: GoogleFonts.poppins(
-            fontSize: 36,
-            height: 1.06,
-            fontWeight: FontWeight.w800,
-            letterSpacing: -1.3,
-            color: AppThemeColors.text(context),
+        ),
+        Positioned(
+          bottom: 38,
+          right: -26,
+          child: Container(
+            width: 92,
+            height: 92,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: AppColors.secondary.withValues(alpha: 0.35),
+            ),
           ),
-        )
-            .animate()
-            .fadeIn(duration: 420.ms)
-            .slideY(begin: 0.10, curve: Curves.easeOutCubic),
-        const SizedBox(height: 10),
-        Text(
-          sub,
-          maxLines: 2,
-          softWrap: true,
-          style: GoogleFonts.poppins(
-            fontSize: 14,
-            height: 1.45,
-            color: AppThemeColors.textSecondary(context),
+        ),
+        SafeArea(
+          bottom: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const StriveLogo(
+                        size: 32, borderRadius: 10, showGlow: false),
+                    const SizedBox(width: 10),
+                    Text(
+                      'STRIVE',
+                      style: GoogleFonts.poppins(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 3.2,
+                        color: _heroPaper.withValues(alpha: 0.55),
+                      ),
+                    ),
+                  ],
+                ).animate().fadeIn(duration: 400.ms),
+                const SizedBox(height: 24),
+                Row(
+                  children: [
+                    Container(
+                        width: 18, height: 2, color: accent),
+                    const SizedBox(width: 8),
+                    Text(
+                      _verifyMode
+                          ? 'ONE LAST STEP'
+                          : _resetMode
+                              ? 'ACCOUNT RECOVERY'
+                              : 'WELCOME TO STRIVE',
+                      style: GoogleFonts.poppins(
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 1.6,
+                        color: _heroPaper.withValues(alpha: 0.55),
+                      ),
+                    ),
+                  ],
+                ).animate().fadeIn(delay: 60.ms),
+                const SizedBox(height: 12),
+                Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(text: '${lines.first}\n'),
+                      if (lines.length > 1)
+                        TextSpan(
+                          text: lines.sublist(1).join('\n'),
+                          style: const TextStyle(color: accent),
+                        ),
+                    ],
+                  ),
+                  maxLines: 3,
+                  softWrap: true,
+                  style: GoogleFonts.poppins(
+                    fontSize: 34,
+                    height: 1.07,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -1.2,
+                    color: _heroPaper,
+                  ),
+                )
+                    .animate()
+                    .fadeIn(duration: 420.ms)
+                    .slideY(begin: 0.10, curve: Curves.easeOutCubic),
+                const SizedBox(height: 10),
+                Text(
+                  sub,
+                  maxLines: 2,
+                  softWrap: true,
+                  style: GoogleFonts.poppins(
+                    fontSize: 13.5,
+                    height: 1.45,
+                    color: _heroPaper.withValues(alpha: 0.62),
+                  ),
+                ).animate().fadeIn(delay: 100.ms),
+              ],
+            ),
           ),
-        ).animate().fadeIn(delay: 100.ms),
+        ),
       ],
     );
   }
 
-  // ── Liquid-glass form card ────────────────────────────────────────
-  Widget _glassForm(BuildContext context, bool isDark) {
-    final base = isDark ? AppColors.darkSurface : Colors.white;
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(30),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(18, 10, 18, 20),
-          decoration: BoxDecoration(
-            color: base.withValues(alpha: isDark ? 0.55 : 0.72),
-            borderRadius: BorderRadius.circular(30),
-            border: Border.all(
-              color: AppThemeColors.border(context).withValues(alpha: 0.9),
+  // ── Form on the rising sheet ──────────────────────────────────────
+  Widget _form(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Center(
+          child: Container(
+            width: 40,
+            height: 4,
+            decoration: BoxDecoration(
+              color: AppThemeColors.border(context),
+              borderRadius: BorderRadius.circular(2),
             ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black
-                    .withValues(alpha: isDark ? 0.30 : 0.06),
-                blurRadius: 30,
-                offset: const Offset(0, 12),
-              ),
-            ],
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Center(
-                child: Container(
-                  width: 40,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: AppThemeColors.border(context),
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 16),
-              if (!_verifyMode && !_resetMode) _modeSwitch(context),
-              if (_verifyMode || _resetMode) _modeHeader(context),
-              const SizedBox(height: 18),
-              _fieldLabel(context, 'Email address'),
-              const SizedBox(height: 8),
-              _pill(
-                context,
-                TextField(
-                  controller: _emailController,
-                  keyboardType: TextInputType.emailAddress,
-                  autocorrect: false,
-                  textInputAction: TextInputAction.next,
-                  style: GoogleFonts.poppins(
-                      fontSize: 15, color: AppThemeColors.text(context)),
-                  decoration: _decoration(
-                    context,
-                    'you@example.com',
-                    prefixIcon: Icons.alternate_email_rounded,
-                  ),
-                ),
-              ),
-              if (_verifyMode) ...[
-                const SizedBox(height: 16),
-                _fieldLabel(context, 'Verification code'),
-                const SizedBox(height: 8),
-                _OtpCodeField(controller: _tokenController),
-              ],
-              if (_resetMode && _resetSent) ...[
-                const SizedBox(height: 16),
-                _fieldLabel(context, 'Reset code'),
-                const SizedBox(height: 8),
-                _pill(
-                  context,
-                  TextField(
-                    controller: _tokenController,
-                    autocorrect: false,
-                    enableSuggestions: false,
-                    textInputAction: TextInputAction.next,
-                    style: GoogleFonts.poppins(
-                        fontSize: 15,
-                        letterSpacing: 1.5,
-                        color: AppThemeColors.text(context)),
-                    decoration: _decoration(
-                      context,
-                      'Paste your reset code',
-                      prefixIcon: Icons.key_rounded,
-                    ),
-                  ),
-                ),
-              ],
-              if (!_verifyMode && (!_resetMode || _resetSent)) ...[
-                const SizedBox(height: 16),
-                _fieldLabel(
-                    context, _resetMode ? 'New password' : 'Password'),
-                const SizedBox(height: 8),
-                _pill(
-                  context,
-                  TextField(
-                    controller: _passwordController,
-                    obscureText: !_showPassword,
-                    textInputAction: TextInputAction.done,
-                    onSubmitted: (_) => _submit(),
-                    style: GoogleFonts.poppins(
-                        fontSize: 15, color: AppThemeColors.text(context)),
-                    decoration: _decoration(
-                      context,
-                      _resetMode ? 'New password' : 'Your password',
-                      prefixIcon: Icons.lock_outline_rounded,
-                      suffixIcon: IconButton(
-                        onPressed: () =>
-                            setState(() => _showPassword = !_showPassword),
-                        icon: Icon(
-                          _showPassword
-                              ? Icons.visibility_off_outlined
-                              : Icons.visibility_outlined,
-                          size: 20,
-                          color: AppThemeColors.textTertiary(context),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                if (_isSignUp && !_resetMode) _passwordStrength(context),
-              ],
-              if (_error != null) ...[
-                const SizedBox(height: 14),
-                _notice(context, _error!, isError: true),
-              ],
-              if (_info != null) ...[
-                const SizedBox(height: 14),
-                _notice(context, _info!, isError: false),
-              ],
-              if (!_isSignUp && !_resetMode && !_verifyMode)
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: TextButton(
-                    style: TextButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 4, vertical: 2),
-                      minimumSize: const Size(0, 32),
-                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    ),
-                    onPressed: _busy
-                        ? null
-                        : () => setState(() {
-                              _resetMode = true;
-                              _resetSent = false;
-                              _error = null;
-                              _info = null;
-                            }),
-                    child: Text(
-                      'Forgot password?',
-                      style: GoogleFonts.poppins(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.primary,
-                      ),
-                    ),
-                  ),
-                ),
-              const SizedBox(height: 14),
-              _submitButton(context),
-              if (_verifyMode)
-                Center(
-                  child: TextButton(
-                    onPressed: _busy ? null : _resendVerification,
-                    child: Text(
-                      'Resend code',
-                      style: GoogleFonts.poppins(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.primary,
-                      ),
-                    ),
-                  ),
-                ),
-              if (_verifyMode || _resetMode) ...[
-                const SizedBox(height: 4),
-                Center(
-                  child: TextButton.icon(
-                    onPressed: _busy
-                        ? null
-                        : () {
-                            setState(() {
-                              if (_verifyMode) {
-                                _verifyMode = false;
-                              } else {
-                                _resetMode = false;
-                                _resetSent = false;
-                              }
-                              _info = null;
-                              _error = null;
-                            });
-                          },
-                    icon: Icon(Icons.arrow_back_rounded,
-                        size: 15,
-                        color: AppThemeColors.textSecondary(context)),
-                    label: Text(
-                      _verifyMode
-                          ? 'Wrong email? Back'
-                          : 'Remembered it? Back to sign in',
-                      style: GoogleFonts.poppins(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
-                        color: AppThemeColors.textSecondary(context),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ],
           ),
         ),
-      ),
-    ).animate(delay: 120.ms).fadeIn(duration: 420.ms).slideY(
-          begin: 0.06,
-          curve: Curves.easeOutCubic,
-        );
+        const SizedBox(height: 18),
+        if (!_verifyMode && !_resetMode) _modeSwitch(context),
+        if (_verifyMode || _resetMode) _modeHeader(context),
+        const SizedBox(height: 20),
+        _fieldLabel(context, 'Email address'),
+        const SizedBox(height: 8),
+        _pill(
+          context,
+          TextField(
+            controller: _emailController,
+            keyboardType: TextInputType.emailAddress,
+            autocorrect: false,
+            textInputAction: TextInputAction.next,
+            style: GoogleFonts.poppins(
+                fontSize: 15, color: AppThemeColors.text(context)),
+            decoration: _decoration(
+              context,
+              'you@example.com',
+              prefixIcon: Icons.alternate_email_rounded,
+            ),
+          ),
+        ),
+        if (_verifyMode) ...[
+          const SizedBox(height: 16),
+          _fieldLabel(context, 'Verification code'),
+          const SizedBox(height: 8),
+          _OtpCodeField(controller: _tokenController),
+        ],
+        if (_resetMode && _resetSent) ...[
+          const SizedBox(height: 16),
+          _fieldLabel(context, 'Reset code'),
+          const SizedBox(height: 8),
+          _pill(
+            context,
+            TextField(
+              controller: _tokenController,
+              autocorrect: false,
+              enableSuggestions: false,
+              textInputAction: TextInputAction.next,
+              style: GoogleFonts.poppins(
+                  fontSize: 15,
+                  letterSpacing: 1.5,
+                  color: AppThemeColors.text(context)),
+              decoration: _decoration(
+                context,
+                'Paste your reset code',
+                prefixIcon: Icons.key_rounded,
+              ),
+            ),
+          ),
+        ],
+        if (!_verifyMode && (!_resetMode || _resetSent)) ...[
+          const SizedBox(height: 16),
+          _fieldLabel(context, _resetMode ? 'New password' : 'Password'),
+          const SizedBox(height: 8),
+          _pill(
+            context,
+            TextField(
+              controller: _passwordController,
+              obscureText: !_showPassword,
+              textInputAction: TextInputAction.done,
+              onSubmitted: (_) => _submit(),
+              style: GoogleFonts.poppins(
+                  fontSize: 15, color: AppThemeColors.text(context)),
+              decoration: _decoration(
+                context,
+                _resetMode ? 'New password' : 'Your password',
+                prefixIcon: Icons.lock_outline_rounded,
+                suffixIcon: IconButton(
+                  onPressed: () =>
+                      setState(() => _showPassword = !_showPassword),
+                  icon: Icon(
+                    _showPassword
+                        ? Icons.visibility_off_outlined
+                        : Icons.visibility_outlined,
+                    size: 20,
+                    color: AppThemeColors.textTertiary(context),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          if (_isSignUp && !_resetMode) _passwordStrength(context),
+        ],
+        if (_error != null) ...[
+          const SizedBox(height: 14),
+          _notice(context, _error!, isError: true),
+        ],
+        if (_info != null) ...[
+          const SizedBox(height: 14),
+          _notice(context, _info!, isError: false),
+        ],
+        if (!_isSignUp && !_resetMode && !_verifyMode)
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton(
+              style: TextButton.styleFrom(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                minimumSize: const Size(0, 32),
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              ),
+              onPressed: _busy
+                  ? null
+                  : () => setState(() {
+                        _resetMode = true;
+                        _resetSent = false;
+                        _error = null;
+                        _info = null;
+                      }),
+              child: Text(
+                'Forgot password?',
+                style: GoogleFonts.poppins(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.primary,
+                ),
+              ),
+            ),
+          ),
+        const SizedBox(height: 14),
+        _submitButton(context),
+        if (_verifyMode)
+          Center(
+            child: TextButton(
+              onPressed: _busy ? null : _resendVerification,
+              child: Text(
+                'Resend code',
+                style: GoogleFonts.poppins(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.primary,
+                ),
+              ),
+            ),
+          ),
+        if (_verifyMode || _resetMode) ...[
+          const SizedBox(height: 4),
+          Center(
+            child: TextButton.icon(
+              onPressed: _busy
+                  ? null
+                  : () {
+                      setState(() {
+                        if (_verifyMode) {
+                          _verifyMode = false;
+                        } else {
+                          _resetMode = false;
+                          _resetSent = false;
+                        }
+                        _info = null;
+                        _error = null;
+                      });
+                    },
+              icon: Icon(Icons.arrow_back_rounded,
+                  size: 15, color: AppThemeColors.textSecondary(context)),
+              label: Text(
+                _verifyMode
+                    ? 'Wrong email? Back'
+                    : 'Remembered it? Back to sign in',
+                style: GoogleFonts.poppins(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w500,
+                  color: AppThemeColors.textSecondary(context),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ],
+    );
   }
 
   Widget _modeSwitch(BuildContext context) {
     Widget tab(String label, bool active, VoidCallback onTap) {
-      return Expanded(
-        child: GestureDetector(
-          onTap: _busy ? null : onTap,
-          behavior: HitTestBehavior.opaque,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 220),
-            curve: Curves.easeOut,
-            height: 42,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: active
-                  ? AppThemeColors.card(context)
-                  : Colors.transparent,
-              borderRadius: BorderRadius.circular(999),
-              boxShadow: active
-                  ? [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.06),
-                        blurRadius: 10,
-                        offset: const Offset(0, 3),
-                      ),
-                    ]
-                  : null,
-            ),
-            child: Text(
-              label,
-              style: GoogleFonts.poppins(
-                fontSize: 13.5,
-                fontWeight: active ? FontWeight.w700 : FontWeight.w500,
-                color: active
-                    ? AppThemeColors.text(context)
-                    : AppThemeColors.textTertiary(context),
+      return GestureDetector(
+        onTap: _busy ? null : onTap,
+        behavior: HitTestBehavior.opaque,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                label,
+                style: GoogleFonts.poppins(
+                  fontSize: 15,
+                  fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+                  color: active
+                      ? AppThemeColors.text(context)
+                      : AppThemeColors.textTertiary(context),
+                ),
               ),
-            ),
+              const SizedBox(height: 6),
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 220),
+                curve: Curves.easeOut,
+                height: 3,
+                width: active ? 26 : 0,
+                decoration: BoxDecoration(
+                  color: AppColors.primary,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+            ],
           ),
         ),
       );
     }
 
-    return Container(
-      padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(
-        color: AppThemeColors.background(context).withValues(alpha: 0.7),
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: AppThemeColors.border(context)),
-      ),
-      child: Row(
-        children: [
-          tab('Sign in', !_isSignUp, () {
-            setState(() {
-              _isSignUp = false;
-              _error = null;
-              _info = null;
-            });
-          }),
-          tab('Sign up', _isSignUp, () {
-            setState(() {
-              _isSignUp = true;
-              _error = null;
-              _info = null;
-            });
-          }),
-        ],
-      ),
+    return Row(
+      children: [
+        tab('Sign in', !_isSignUp, () {
+          setState(() {
+            _isSignUp = false;
+            _error = null;
+            _info = null;
+          });
+        }),
+        const SizedBox(width: 26),
+        tab('Sign up', _isSignUp, () {
+          setState(() {
+            _isSignUp = true;
+            _error = null;
+            _info = null;
+          });
+        }),
+      ],
     );
   }
 
