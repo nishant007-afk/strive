@@ -100,15 +100,18 @@ class _SignupScreenState extends State<SignupScreen> {
   }
 
   Widget _pill(BuildContext context, Widget child) {
+    final isDark = AppThemeColors.isDark(context);
     return Container(
       decoration: BoxDecoration(
-        color: AppThemeColors.card(context),
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: AppThemeColors.border(context), width: 1),
+        color: isDark ? AppThemeColors.card(context) : _authTint,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: isDark ? AppThemeColors.border(context) : _authTintStrong,
+          width: 1,
+        ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(
-                alpha: AppThemeColors.isDark(context) ? 0.18 : 0.05),
+            color: Colors.black.withValues(alpha: isDark ? 0.18 : 0.03),
             blurRadius: 18,
             offset: const Offset(0, 6),
           ),
@@ -342,17 +345,21 @@ class _SignupScreenState extends State<SignupScreen> {
     );
   }
 
-  static const Color _heroInk = Color(0xFF141210);
-  static const Color _heroPaper = Color(0xFFF5F0E6);
+  static const Color _authBlue = Color(0xFF1161A5);
+  static const Color _authTint = Color(0xFFEEF3F9);
+  static const Color _authTintStrong = Color(0xFFDDE7F1);
+
+  Color _authAccent(BuildContext context) =>
+      AppThemeColors.isDark(context) ? AppColors.primaryLight : _authBlue;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _heroInk,
+      backgroundColor: AppThemeColors.background(context),
       body: LayoutBuilder(
         builder: (context, constraints) {
           final heroHeight =
-              (constraints.maxHeight * 0.42).clamp(250.0, 350.0);
+              (constraints.maxHeight * 0.40).clamp(240.0, 340.0);
           return Column(
             children: [
               SizedBox(height: heroHeight, child: _hero(context)),
@@ -362,12 +369,20 @@ class _SignupScreenState extends State<SignupScreen> {
                   child: Container(
                     width: double.infinity,
                     decoration: BoxDecoration(
-                      color: AppThemeColors.background(context),
+                      color: AppThemeColors.surface(context),
                       borderRadius: const BorderRadius.vertical(
-                          top: Radius.circular(34)),
+                          top: Radius.circular(32)),
+                      border: Border(
+                        top: BorderSide(
+                          color: AppThemeColors.border(context),
+                        ),
+                      ),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.20),
+                          color: Colors.black.withValues(
+                              alpha: AppThemeColors.isDark(context)
+                                  ? 0.25
+                                  : 0.05),
                           blurRadius: 28,
                           offset: const Offset(0, -8),
                         ),
@@ -390,7 +405,7 @@ class _SignupScreenState extends State<SignupScreen> {
     );
   }
 
-  // ── Ink poster hero ───────────────────────────────────────────────
+  // ── Airy hero ────────────────────────────────────────────────────
   Widget _hero(BuildContext context) {
     final title = _verifyMode
         ? 'Check your\ninbox.'
@@ -407,47 +422,50 @@ class _SignupScreenState extends State<SignupScreen> {
                 ? 'Your path, programs and coach, shaped around your goals.'
                 : 'Pick up where you left off.';
     final lines = title.split('\n');
-    const accent = AppColors.primaryLight;
+    final accent = _authAccent(context);
+    final isDark = AppThemeColors.isDark(context);
 
     return Stack(
       clipBehavior: Clip.hardEdge,
       children: [
         Positioned(
-          top: -90,
-          right: -70,
+          top: -110,
+          right: -90,
           child: Container(
-            width: 260,
-            height: 260,
+            width: 300,
+            height: 300,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: isDark
+                  ? AppColors.primary.withValues(alpha: 0.14)
+                  : _authTintStrong,
+            ),
+          ),
+        ),
+        Positioned(
+          top: 44,
+          right: 30,
+          child: Container(
+            width: 150,
+            height: 150,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(
-                color: _heroPaper.withValues(alpha: 0.10),
+                color: accent.withValues(alpha: 0.18),
                 width: 1.5,
               ),
             ),
           ),
         ),
         Positioned(
-          top: 26,
-          right: 34,
+          top: 96,
+          right: 82,
           child: Container(
-            width: 120,
-            height: 120,
+            width: 32,
+            height: 32,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: AppColors.primary.withValues(alpha: 0.35),
-            ),
-          ),
-        ),
-        Positioned(
-          bottom: 38,
-          right: -26,
-          child: Container(
-            width: 92,
-            height: 92,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: AppColors.secondary.withValues(alpha: 0.35),
+              color: accent.withValues(alpha: 0.14),
             ),
           ),
         ),
@@ -465,11 +483,11 @@ class _SignupScreenState extends State<SignupScreen> {
                     const SizedBox(width: 10),
                     Text(
                       'STRIVE',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.sora(
                         fontSize: 11,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w600,
                         letterSpacing: 3.2,
-                        color: _heroPaper.withValues(alpha: 0.55),
+                        color: AppThemeColors.textTertiary(context),
                       ),
                     ),
                   ],
@@ -477,8 +495,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 const SizedBox(height: 24),
                 Row(
                   children: [
-                    Container(
-                        width: 18, height: 2, color: accent),
+                    Container(width: 18, height: 2, color: accent),
                     const SizedBox(width: 8),
                     Text(
                       _verifyMode
@@ -486,11 +503,11 @@ class _SignupScreenState extends State<SignupScreen> {
                           : _resetMode
                               ? 'ACCOUNT RECOVERY'
                               : 'WELCOME TO STRIVE',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.sora(
                         fontSize: 10.5,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w600,
                         letterSpacing: 1.6,
-                        color: _heroPaper.withValues(alpha: 0.55),
+                        color: AppThemeColors.textTertiary(context),
                       ),
                     ),
                   ],
@@ -503,18 +520,18 @@ class _SignupScreenState extends State<SignupScreen> {
                       if (lines.length > 1)
                         TextSpan(
                           text: lines.sublist(1).join('\n'),
-                          style: const TextStyle(color: accent),
+                          style: TextStyle(color: accent),
                         ),
                     ],
                   ),
                   maxLines: 3,
                   softWrap: true,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.sora(
                     fontSize: 34,
-                    height: 1.07,
-                    fontWeight: FontWeight.w800,
+                    height: 1.08,
+                    fontWeight: FontWeight.w700,
                     letterSpacing: -1.2,
-                    color: _heroPaper,
+                    color: AppThemeColors.text(context),
                   ),
                 )
                     .animate()
@@ -528,7 +545,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   style: GoogleFonts.poppins(
                     fontSize: 13.5,
                     height: 1.45,
-                    color: _heroPaper.withValues(alpha: 0.62),
+                    color: AppThemeColors.textSecondary(context),
                   ),
                 ).animate().fadeIn(delay: 100.ms),
               ],
@@ -669,7 +686,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 style: GoogleFonts.poppins(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.primary,
+                  color: _authAccent(context),
                 ),
               ),
             ),
@@ -685,7 +702,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 style: GoogleFonts.poppins(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.primary,
+                  color: _authAccent(context),
                 ),
               ),
             ),
@@ -740,9 +757,9 @@ class _SignupScreenState extends State<SignupScreen> {
             children: [
               Text(
                 label,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.sora(
                   fontSize: 15,
-                  fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+                  fontWeight: active ? FontWeight.w700 : FontWeight.w400,
                   color: active
                       ? AppThemeColors.text(context)
                       : AppThemeColors.textTertiary(context),
@@ -755,7 +772,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 height: 3,
                 width: active ? 26 : 0,
                 decoration: BoxDecoration(
-                  color: AppColors.primary,
+                  color: _authAccent(context),
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -793,7 +810,7 @@ class _SignupScreenState extends State<SignupScreen> {
           width: 38,
           height: 38,
           decoration: BoxDecoration(
-            color: AppColors.primary.withValues(alpha: 0.10),
+            color: _authAccent(context).withValues(alpha: 0.10),
             borderRadius: BorderRadius.circular(12),
           ),
           child: Icon(
@@ -801,7 +818,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 ? Icons.mark_email_read_outlined
                 : Icons.lock_reset_rounded,
             size: 19,
-            color: AppColors.primary,
+            color: _authAccent(context),
           ),
         ),
         const SizedBox(width: 12),
@@ -814,7 +831,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 maxLines: 1,
                 softWrap: false,
                 overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.sora(
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
                   color: AppThemeColors.text(context),
@@ -847,10 +864,10 @@ class _SignupScreenState extends State<SignupScreen> {
   Widget _fieldLabel(BuildContext context, String text) {
     return Text(
       text.toUpperCase(),
-      style: GoogleFonts.poppins(
+      style: GoogleFonts.sora(
         fontSize: 10.5,
-        fontWeight: FontWeight.w700,
-        letterSpacing: 1.2,
+        fontWeight: FontWeight.w600,
+        letterSpacing: 1.3,
         color: AppThemeColors.textTertiary(context),
       ),
     );
@@ -930,7 +947,7 @@ class _SignupScreenState extends State<SignupScreen> {
           const SizedBox(width: 10),
           Text(
             label,
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.sora(
               fontSize: 10.5,
               fontWeight: FontWeight.w600,
               color: color,
@@ -942,6 +959,7 @@ class _SignupScreenState extends State<SignupScreen> {
   }
 
   Widget _submitButton(BuildContext context) {
+    final accent = _authAccent(context);
     final label = _verifyMode
         ? 'Verify email'
         : _resetMode
@@ -956,7 +974,7 @@ class _SignupScreenState extends State<SignupScreen> {
         onPressed: (_busy || !_formValid) ? null : _submit,
         style: ElevatedButton.styleFrom(
           elevation: 0,
-          backgroundColor: AppColors.primary,
+          backgroundColor: accent,
           foregroundColor: Colors.white,
           disabledBackgroundColor: AppThemeColors.isDark(context)
               ? const Color(0xFF23232E)
@@ -978,10 +996,10 @@ class _SignupScreenState extends State<SignupScreen> {
                 children: [
                   Text(
                     label,
-                    style: GoogleFonts.poppins(
-                      fontSize: 15.5,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0.2,
+                    style: GoogleFonts.sora(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 0.1,
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -1004,6 +1022,7 @@ class _OtpCodeField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final digits = controller.text.replaceAll(RegExp(r'[^0-9]'), '');
+    final isDark = AppThemeColors.isDark(context);
     return SizedBox(
       height: 50,
       child: Stack(
@@ -1017,18 +1036,22 @@ class _OtpCodeField extends StatelessWidget {
                     height: 50,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: AppThemeColors.card(context),
+                      color: isDark
+                          ? AppThemeColors.card(context)
+                          : const Color(0xFFEEF3F9),
                       borderRadius: BorderRadius.circular(11),
                       border: Border.all(
                         color: i == digits.length
-                            ? AppColors.primary
-                            : AppThemeColors.border(context),
+                            ? const Color(0xFF1161A5)
+                            : (isDark
+                                ? AppThemeColors.border(context)
+                                : const Color(0xFFDDE7F1)),
                         width: i == digits.length ? 1.4 : 1,
                       ),
                     ),
                     child: Text(
                       i < digits.length ? digits[i] : '',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.sora(
                         fontSize: 17,
                         fontWeight: FontWeight.w700,
                         color: AppThemeColors.text(context),
