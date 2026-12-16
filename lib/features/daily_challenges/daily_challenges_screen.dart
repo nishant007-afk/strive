@@ -28,6 +28,43 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen> {
   String _dayKey(DateTime d) =>
       '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
+  /// Last 7 days as dots, filled when challenges were claimed that day.
+  /// Read-only: derived from the same challengeLog day keys as the streak.
+  Widget _weekDots(AppState appState) {
+    final days = <String>{};
+    appState.rpg.challengeLog.forEach((_, entry) {
+      if (entry is Map && entry['id'] is String) {
+        days.add(entry['id'] as String);
+      }
+    });
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    return Builder(
+      builder: (context) => Row(
+        children: [
+          for (var i = 6; i >= 0; i--) ...[
+            if (i < 6) const SizedBox(width: 8),
+            Container(
+              width: 11,
+              height: 11,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: days.contains(_dayKey(today.subtract(Duration(days: i))))
+                    ? AppColors.warning
+                    : AppThemeColors.border(context),
+                border: i == 0
+                    ? Border.all(
+                        color: AppColors.warning.withValues(alpha: 0.55),
+                        width: 1.5)
+                    : null,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
   int _challengeStreak(AppState appState) {
     final days = <String>{};
     appState.rpg.challengeLog.forEach((_, entry) {
@@ -194,6 +231,8 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen> {
                   ),
                 ],
               ).animate().fadeIn(duration: 400.ms).slideY(begin: 0.1, end: 0),
+              const SizedBox(height: 12),
+              _weekDots(appState).animate().fadeIn(duration: 400.ms),
               const SizedBox(height: AppLayout.lg),
 
               // Main challenge: full-width statement card.
