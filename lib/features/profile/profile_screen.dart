@@ -19,7 +19,7 @@ import 'attributes_page.dart';
 import 'league_screen.dart';
 import 'achievements_page.dart';
 
-const Color _accent = Color(0xFF5B5CFF);
+const Color _accent = Color(0xFF145C8A);
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});

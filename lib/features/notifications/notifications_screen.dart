@@ -11,7 +11,7 @@ import '../../data/providers/app_state.dart';
 import '../../widgets/daily_switch.dart';
 import 'notification_detail_screen.dart';
 
-const Color _accent = Color(0xFF5B5CFF);
+const Color _accent = Color(0xFF145C8A);
 
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});

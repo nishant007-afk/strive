@@ -62,7 +62,7 @@ class HabitModel extends HiveObject {
     required this.id,
     required this.name,
     this.icon = '',
-    this.color = '#5B5CFF',
+    this.color = '#145C8A',
     this.category = 'Custom',
     this.frequency = 'Daily',
     this.difficulty = 'Medium',

@@ -7,7 +7,7 @@ import '../../core/theme/app_layout.dart';
 import '../../core/theme/app_theme_colors.dart';
 import '../../data/providers/app_state.dart';
 
-const Color _accent = Color(0xFF5B5CFF);
+const Color _accent = Color(0xFF145C8A);
 class AchievementTile extends StatelessWidget {
   final AchievementData achievement;
   final VoidCallback? onTap;

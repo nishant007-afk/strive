@@ -17,12 +17,12 @@ import 'steps/goals_step.dart';
 import 'steps/baselines_step.dart';
 import 'steps/preview_step.dart';
 
-const Color _kBg = Color(0xFF0B0B0F);
-const Color _kCard = Color(0xFF14141B);
-const Color _kBorder = Color(0xFF1E1E2E);
-const Color _kText = Color(0xFFF8FAFC);
-const Color _kSub = Color(0xFF94A3B8);
-const Color _kAccent = Color(0xFF5B5CFF);
+const Color _kBg = Color(0xFF141210);
+const Color _kCard = Color(0xFF211E1A);
+const Color _kBorder = Color(0xFF38332B);
+const Color _kText = Color(0xFFF5F0E6);
+const Color _kSub = Color(0xFFB9B0A0);
+const Color _kAccent = Color(0xFF145C8A);
 
 enum _AssessPhase { flow, analyzing, results }
 

@@ -14,7 +14,7 @@ import '../../core/services/content_guard.dart';
 import '../../widgets/animated_overlay.dart';
 import 'new_focus_area_page.dart';
 
-const Color _accent = Color(0xFF5B5CFF);
+const Color _accent = Color(0xFF145C8A);
 
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});

@@ -5,11 +5,11 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../data/providers/app_state.dart';
 import '../home/home_screen.dart';
 
-const Color _kBg = Color(0xFF0B0B0F);
-const Color _kCard = Color(0xFF14141B);
-const Color _kText = Color(0xFFF8FAFC);
-const Color _kSub = Color(0xFF94A3B8);
-const Color _kAccent = Color(0xFF5B5CFF);
+const Color _kBg = Color(0xFF141210);
+const Color _kCard = Color(0xFF211E1A);
+const Color _kText = Color(0xFFF5F0E6);
+const Color _kSub = Color(0xFFB9B0A0);
+const Color _kAccent = Color(0xFF145C8A);
 
 class _Slide {
   final String title;

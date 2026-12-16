@@ -6,7 +6,7 @@ import '../../core/theme/app_theme_colors.dart';
 import '../../core/theme/app_layout.dart';
 import '../onboarding/walkthrough_screen.dart';
 
-const Color _accent = Color(0xFF5B5CFF);
+const Color _accent = Color(0xFF145C8A);
 
 class HelpTutorialScreen extends StatefulWidget {
   const HelpTutorialScreen({super.key});

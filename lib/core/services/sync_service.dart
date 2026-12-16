@@ -321,7 +321,7 @@ class SyncService {
       id: id,
       name: name,
       icon: m['icon'] is String ? m['icon'] as String : '',
-      color: m['color'] is String ? m['color'] as String : '#5B5CFF',
+      color: m['color'] is String ? m['color'] as String : '#145C8A',
       category: m['category'] is String ? m['category'] as String : 'Custom',
       frequency: m['frequency'] is String ? m['frequency'] as String : 'Daily',
       difficulty:

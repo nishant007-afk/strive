@@ -9,25 +9,30 @@ import 'package:flutter/material.dart';
 /// Never reuse a state/accent color for chrome (surfaces, dividers, icons of convenience).
 class AppColors {
   // ────────────────────────────────────────────────────────────────
-  // PREMIUM ACCENT PALETTE (vivid, glassmorphism-ready)
+  // INK & SIGNAL PALETTE (warm paper surfaces, flat color, no glow)
   // ────────────────────────────────────────────────────────────────
-  // Electric Indigo — primary action & brand
-  static const Color electricIndigo = Color(0xFF5B5CFF);
-  static const Color electricIndigoLight = Color(0xFF7B7DFF);
-  static const Color electricIndigoDark = Color(0xFF4547D9);
-  static const Color electricIndigoGlow = Color(0xFF5B5CFF);
+  // Steel blue — primary action & brand. (Legacy names below keep every
+  // existing call site compiling; their values now point at this palette.)
+  static const Color electricIndigo = Color(0xFF145C8A);
+  static const Color electricIndigoLight = Color(0xFF4A90C2);
+  static const Color electricIndigoDark = Color(0xFF0E476B);
+  static const Color electricIndigoGlow = Color(0xFF145C8A);
 
-  // Vivid Violet — secondary / premium moments
-  static const Color vividViolet = Color(0xFF8B5CF6);
-  static const Color vividVioletLight = Color(0xFFA78BFA);
-  static const Color vividVioletDark = Color(0xFF7C3AED);
-  static const Color vividVioletGlow = Color(0xFF8B5CF6);
+  // Clay — secondary / premium moments
+  static const Color vividViolet = Color(0xFFB85C38);
+  static const Color vividVioletLight = Color(0xFFD07A52);
+  static const Color vividVioletDark = Color(0xFF96452A);
+  static const Color vividVioletGlow = Color(0xFFB85C38);
 
-  // Mint Emerald — success / XP / growth
-  static const Color mintEmerald = Color(0xFF10B981);
-  static const Color mintEmeraldLight = Color(0xFF34D399);
-  static const Color mintEmeraldDark = Color(0xFF059669);
-  static const Color mintEmeraldGlow = Color(0xFF10B981);
+  // Leaf — success / completion
+  static const Color mintEmerald = Color(0xFF2E7D4F);
+  static const Color mintEmeraldLight = Color(0xFF4C9A68);
+  static const Color mintEmeraldDark = Color(0xFF256B42);
+  static const Color mintEmeraldGlow = Color(0xFF2E7D4F);
+
+  // Flame — XP, streaks & highlight moments (the "accent" semantic below)
+  static const Color flame = Color(0xFFE4572E);
+  static const Color flameLight = Color(0xFFF07A52);
 
   // ────────────────────────────────────────────────────────────────
   // SEMANTIC (keep existing names for backward compat)
@@ -39,57 +44,57 @@ class AppColors {
   static const Color secondary = vividViolet;
   static const Color secondaryLight = vividVioletLight;
 
-  static const Color accent = mintEmerald;
-  static const Color accentLight = mintEmeraldLight;
+  static const Color accent = flame;
+  static const Color accentLight = flameLight;
 
   static const Color success = mintEmerald;
-  static const Color warning = Color(0xFFF59E0B);
-  static const Color danger = Color(0xFFEF4444);
-  static const Color info = Color(0xFF3B82F6);
+  static const Color warning = Color(0xFF9C6A12);
+  static const Color danger = Color(0xFFB3402E);
+  static const Color info = Color(0xFF2F6FBA);
 
   // ────────────────────────────────────────────────────────────────
   // CATEGORY COLORS (unchanged identity)
   // ────────────────────────────────────────────────────────────────
-  static const Color health = Color(0xFFEF4444);
-  static const Color fitness = Color(0xFFF97316);
-  static const Color study = Color(0xFF3B82F6);
-  static const Color career = Color(0xFF8B5CF6);
-  static const Color money = Color(0xFF22C55E);
-  static const Color reading = Color(0xFF06B6D4);
-  static const Color meditation = Color(0xFFEC4899);
-  static const Color relationships = Color(0xFFF59E0B);
-  static const Color social = Color(0xFF14B8A6);
-  static const Color discipline = Color(0xFF6366F1);
-  static const Color mentalHealth = Color(0xFFA855F7);
-  static const Color business = Color(0xFF10B981);
+  static const Color health = Color(0xFFB3402E);
+  static const Color fitness = Color(0xFFC25E2E);
+  static const Color study = Color(0xFF2F6FBA);
+  static const Color career = Color(0xFF6B5B8E);
+  static const Color money = Color(0xFF5F7A3A);
+  static const Color reading = Color(0xFF177E89);
+  static const Color meditation = Color(0xFFB65D7A);
+  static const Color relationships = Color(0xFFB7791F);
+  static const Color social = Color(0xFF4C956C);
+  static const Color discipline = Color(0xFF46627F);
+  static const Color mentalHealth = Color(0xFF7A6AA0);
+  static const Color business = Color(0xFF2E7D5B);
 
   // ────────────────────────────────────────────────────────────────
   // DEEP SLATE / OBSIDIAN DARK THEME (glassmorphism base)
   // ────────────────────────────────────────────────────────────────
-  static const Color darkBackground = Color(0xFF0B0B0F);      // obsidian background
-  static const Color darkSurface = Color(0xFF121218);         // flat surface
-  static const Color darkSurfaceElevated = Color(0xFF17171F); // lifted surface
-  static const Color darkCard = Color(0xFF17171F);            // flat card
-  static const Color darkCardElevated = Color(0xFF1C1C28);    // pressed/hover card
-  static const Color darkBorder = Color(0xFF1E1E2E);          // hairline glass border
-  static const Color darkBorderBright = Color(0xFF2A2A3E);    // subtle highlight border
-  static const Color darkText = Color(0xFFF8FAFC);            // pure white text
-  static const Color darkTextSecondary = Color(0xFF94A3B8);   // slate-400
-  static const Color darkTextTertiary = Color(0xFF64748B);    // slate-500
+  static const Color darkBackground = Color(0xFF141210);      // warm charcoal canvas
+  static const Color darkSurface = Color(0xFF1C1A17);         // flat surface
+  static const Color darkSurfaceElevated = Color(0xFF262320); // lifted surface
+  static const Color darkCard = Color(0xFF211E1A);            // flat card
+  static const Color darkCardElevated = Color(0xFF2B2721);    // pressed/hover card
+  static const Color darkBorder = Color(0xFF38332B);          // hairline border
+  static const Color darkBorderBright = Color(0xFF4A4438);    // subtle highlight border
+  static const Color darkText = Color(0xFFF5F0E6);            // warm paper white
+  static const Color darkTextSecondary = Color(0xFFB9B0A0);   // warm taupe
+  static const Color darkTextTertiary = Color(0xFF8A8175);    // muted warm grey
 
   // ────────────────────────────────────────────────────────────────
   // LIGHT THEME (clean, airy)
   // ────────────────────────────────────────────────────────────────
-  static const Color lightBackground = Color(0xFFF8FAFC);     // slate-50
+  static const Color lightBackground = Color(0xFFF6F2EA);     // warm paper canvas
   static const Color lightSurface = Color(0xFFFFFFFF);        // pure white
-  static const Color lightSurfaceElevated = Color(0xFFF1F5F9); // slate-100
+  static const Color lightSurfaceElevated = Color(0xFFEFE8DC); // warm sand
   static const Color lightCard = Color(0xFFFFFFFF);
-  static const Color lightCardElevated = Color(0xFFF1F5F9);
-  static const Color lightBorder = Color(0xFFE2E8F0);         // slate-200
-  static const Color lightBorderBright = Color(0xFFCBD5E1);   // slate-300
-  static const Color lightText = Color(0xFF0F172A);           // slate-900
-  static const Color lightTextSecondary = Color(0xFF475569);  // slate-600
-  static const Color lightTextTertiary = Color(0xFF94A3B8);   // slate-400
+  static const Color lightCardElevated = Color(0xFFEFE8DC);
+  static const Color lightBorder = Color(0xFFE2D9C8);         // warm hairline
+  static const Color lightBorderBright = Color(0xFFCFC4AE);   // sand-300
+  static const Color lightText = Color(0xFF1C1917);           // warm ink
+  static const Color lightTextSecondary = Color(0xFF57534E);  // stone-600
+  static const Color lightTextTertiary = Color(0xFF857A6B);   // muted warm grey
 
   // ────────────────────────────────────────────────────────────────
   // AMOLED THEME (true black)
@@ -101,16 +106,16 @@ class AppColors {
   static const Color amoledBorder = Color(0xFF222222);
 
   // ────────────────────────────────────────────────────────────────
-  // GRADIENT PRESETS (glass-ready, sweeping)
+  // GRADIENT PRESETS (kept flat on purpose — solid color per token)
   // ────────────────────────────────────────────────────────────────
-  // Main brand sweep: Electric Indigo → Vivid Violet → Mint Emerald
+  // Main brand color used flat (all stops identical by design)
   static const LinearGradient xpGradient = LinearGradient(
     colors: [electricIndigo, electricIndigo, electricIndigo],
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,
   );
 
-  // Sweeping ring gradient for DailyRing (clockwise from top)
+  // Ring gradient for DailyRing (flat primary, clockwise from top)
   static const SweepGradient ringSweepGradient = SweepGradient(
     colors: [
       electricIndigo,
@@ -170,9 +175,9 @@ class AppColors {
     end: Alignment.centerRight,
   );
 
-  // Danger gradient
+  // Danger gradient (flat brick red)
   static const LinearGradient dangerGradient = LinearGradient(
-    colors: [Color(0xFFEF4444), Color(0xFFEF4444)],
+    colors: [Color(0xFFB3402E), Color(0xFFB3402E)],
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,
   );
@@ -184,9 +189,9 @@ class AppColors {
   static const double cardElevation = 0.0; // pure glass, no material elevation
 
   // Glow colors (used for box-shadows on interactive elements)
-  static const Color electricIndigoGlowColor = Color(0x335B5CFF); // 20% opacity
-  static const Color vividVioletGlowColor = Color(0x338B5CF6);
-  static const Color mintEmeraldGlowColor = Color(0x3310B981);
+  static const Color electricIndigoGlowColor = Color(0x33145C8A); // 20% opacity
+  static const Color vividVioletGlowColor = Color(0x33B85C38);
+  static const Color mintEmeraldGlowColor = Color(0x332E7D4F);
 
   // ────────────────────────────────────────────────────────────────
   // HELPERS

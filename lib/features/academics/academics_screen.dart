@@ -184,7 +184,7 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
 
   Color _blockColor(BuildContext context) =>
       AppThemeColors.isDark(context)
-          ? const Color(0xFF14141B)
+          ? const Color(0xFF211E1A)
           : AppThemeColors.card(context);
 
   bool get _examSoon {

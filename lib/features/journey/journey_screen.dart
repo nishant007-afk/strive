@@ -15,7 +15,7 @@ import '../habits/habits_screen.dart';
 import '../profile/attributes_page.dart';
 import '../../widgets/action_feedback.dart';
 
-const Color _accent = Color(0xFF5B5CFF);
+const Color _accent = Color(0xFF145C8A);
 const List<String> _phases = ['Foundation', 'Build', 'Strengthen', 'Master'];
 
 class JourneyScreen extends StatefulWidget {

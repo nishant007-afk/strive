@@ -229,7 +229,7 @@ class _AiThinkingAnimationState extends State<AiThinkingAnimation> with TickerPr
                       width: 8,
                       height: 8,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF5B5CFF),
+                        color: const Color(0xFF145C8A),
                         shape: BoxShape.circle,
                       ),
                     ),
@@ -330,7 +330,7 @@ class EmptyStateWidget extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, size: 56, color: const Color(0xFF5B5CFF).withValues(alpha: 0.3)),
+            Icon(icon, size: 56, color: const Color(0xFF145C8A).withValues(alpha: 0.3)),
             const SizedBox(height: 20),
             Text(title,
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: isDark ? Colors.white : Colors.grey[800]),

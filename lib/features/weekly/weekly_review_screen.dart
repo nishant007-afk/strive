@@ -7,7 +7,7 @@ import 'package:strive/core/theme/app_layout.dart';
 import '../../core/data/strive_rpg.dart';
 import '../../data/providers/app_state.dart';
 
-const Color _accent = Color(0xFF5B5CFF);
+const Color _accent = Color(0xFF145C8A);
 const List<String> _dayLetters = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
 class WeeklyReviewScreen extends StatelessWidget {

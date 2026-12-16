@@ -73,7 +73,7 @@ class CoachMessageList extends StatelessWidget {
         children: [
           CircleAvatar(
             radius: 14,
-            backgroundColor: Color(0x265B5CFF),
+            backgroundColor: Color(0x26145C8A),
             child: Icon(
               Icons.shield_rounded,
               size: 15,

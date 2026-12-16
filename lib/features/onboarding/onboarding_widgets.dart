@@ -3,13 +3,13 @@ import 'package:google_fonts/google_fonts.dart';
 
 /// Shared building blocks for the onboarding step widgets.
 /// Flat Obsidian styling: ink surfaces, hairline borders, single accent.
-const Color kOnboardingBg = Color(0xFF0B0B0F);
-const Color kOnboardingCard = Color(0xFF17171F);
-const Color kOnboardingBorder = Color(0xFF1E1E2E);
-const Color kOnboardingBorderBright = Color(0xFF2A2A3E);
-const Color kOnboardingText = Color(0xFFF8FAFC);
-const Color kOnboardingSub = Color(0xFF94A3B8);
-const Color kOnboardingAccent = Color(0xFF5B5CFF);
+const Color kOnboardingBg = Color(0xFF141210);
+const Color kOnboardingCard = Color(0xFF211E1A);
+const Color kOnboardingBorder = Color(0xFF38332B);
+const Color kOnboardingBorderBright = Color(0xFF4A4438);
+const Color kOnboardingText = Color(0xFFF5F0E6);
+const Color kOnboardingSub = Color(0xFFB9B0A0);
+const Color kOnboardingAccent = Color(0xFF145C8A);
 
 final List<Map<String, String>> kSuggestedInterests = [
   {'title': 'Poetry', 'area': 'Personal Growth'},
@@ -185,7 +185,7 @@ class OnboardingChipGrid extends StatelessWidget {
   }
 }
 
-/// Chip matching the single-accent system: solid #5B5CFF fill with dark
+/// Chip matching the single-accent system: solid steel-blue fill with dark
 /// text when selected, flat card surface otherwise, >=48dp touch target.
 class FlowChip extends StatefulWidget {
   final String label;

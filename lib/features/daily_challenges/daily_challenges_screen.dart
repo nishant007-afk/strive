@@ -8,7 +8,7 @@ import '../../core/theme/app_layout.dart';
 import '../../data/providers/app_state.dart';
 import '../../core/data/strive_rpg.dart';
 
-const Color _accent = Color(0xFF5B5CFF);
+const Color _accent = Color(0xFF145C8A);
 
 class DailyChallengesScreen extends StatefulWidget {
   const DailyChallengesScreen({super.key});

@@ -16,7 +16,7 @@ import '../academics/academics_screen.dart';
 import '../digital/digital_control_screen.dart';
 import '../explore/explore_screen.dart';
 
-const Color _accent = Color(0xFF5B5CFF);
+const Color _accent = Color(0xFF145C8A);
 
 class CoachScreen extends StatelessWidget {
   const CoachScreen({super.key});
