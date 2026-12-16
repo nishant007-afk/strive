@@ -121,13 +121,10 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
   }
 
   Widget _hero(BuildContext context, int count, int categories) {
-    return Container(
-      width: double.infinity,
+    return AppSurface(
+      showShadow: true,
+      borderRadius: 24,
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: AppThemeColors.card(context),
-        borderRadius: BorderRadius.circular(20),
-      ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -216,8 +213,11 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
 
   Widget _pieceRow(Map<String, dynamic> item) {
     final formality = (item['formality'] ?? '').toString();
-    return ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 56),
+    return AppSurface(
+      showShadow: true,
+      borderRadius: 20,
+      padding: const EdgeInsets.all(14),
+      margin: const EdgeInsets.only(bottom: 12),
       child: Row(
         children: [
           Container(
@@ -284,10 +284,38 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 12),
+          child: Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: AppThemeColors.card(context),
+              shape: BoxShape.circle,
+              border:
+                  Border.all(color: AppThemeColors.border(context), width: 1),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.05),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: IconButton(
+              onPressed: () => Navigator.pop(context),
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+              icon: Icon(Icons.arrow_back_ios_new_rounded,
+                  size: 17, color: AppThemeColors.text(context)),
+            ),
+          ),
+        ),
         title: Text('Wardrobe',
             style: GoogleFonts.poppins(
-                fontSize: 20,
-                fontWeight: FontWeight.w700,
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.5,
                 color: AppThemeColors.text(context))),
       ),
       body: SafeArea(
@@ -317,7 +345,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                             horizontal: 24, vertical: 14),
                         elevation: 0,
                         shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16)),
+                            borderRadius: BorderRadius.circular(999)),
                       ),
                     ),
                   ],
@@ -355,12 +383,15 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 16, vertical: 10),
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(16),
+                              color: active
+                                  ? AppColors.primary.withValues(alpha: 0.10)
+                                  : AppThemeColors.card(context),
+                              borderRadius: BorderRadius.circular(999),
                               border: Border.all(
                                 color: active
                                     ? AppColors.primary
                                     : AppThemeColors.border(context),
-                                width: active ? 1.2 : 0.5,
+                                width: active ? 1.2 : 1,
                               ),
                             ),
                             child: Text(o,
@@ -430,10 +461,8 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                     ),
                     Column(
                       children: [
-                        for (var i = 0; i < items.length; i++) ...[
-                          if (i > 0) const AppDivider(),
+                        for (var i = 0; i < items.length; i++)
                           _pieceRow(items[i]),
-                        ],
                       ],
                     ),
                     const SizedBox(height: 32),
@@ -458,12 +487,12 @@ class _Eyebrow extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
-            child: Text(title.toUpperCase(),
+            child: Text(title,
                 style: GoogleFonts.poppins(
-                    fontSize: 11,
+                    fontSize: 19,
                     fontWeight: FontWeight.w700,
-                    letterSpacing: 1.2,
-                    color: AppThemeColors.textTertiary(context))),
+                    letterSpacing: -0.4,
+                    color: AppThemeColors.text(context))),
           ),
           if (trailing != null) trailing!,
         ],
