@@ -494,9 +494,44 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
     );
   }
 
+  /// Parcel-style scan-frame corners over the photo zone.
+  Widget _scanCorners(Color color) {
+    Widget corner({required bool top, required bool left}) {
+      final side = BorderSide(color: color, width: 2.5);
+      return Container(
+        width: 22,
+        height: 22,
+        decoration: BoxDecoration(
+          border: Border(
+            top: top ? side : BorderSide.none,
+            bottom: top ? BorderSide.none : side,
+            left: left ? side : BorderSide.none,
+            right: left ? BorderSide.none : side,
+          ),
+        ),
+      );
+    }
+
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        Positioned(
+            top: 10, left: 10, child: corner(top: true, left: true)),
+        Positioned(
+            top: 10, right: 10, child: corner(top: true, left: false)),
+        Positioned(
+            bottom: 10, left: 10, child: corner(top: false, left: true)),
+        Positioned(
+            bottom: 10, right: 10, child: corner(top: false, left: false)),
+      ],
+    );
+  }
+
   Widget _buildPhotoZone() {
     if (_photoPath == null) {
-      return Container(
+      return Stack(
+        children: [
+          Container(
         width: double.infinity,
         constraints: const BoxConstraints(minHeight: 180),
         padding: const EdgeInsets.symmetric(
@@ -530,17 +565,28 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
             ),
           ],
         ),
+          ),
+          Positioned.fill(
+            child: _scanCorners(
+                AppColors.primary.withValues(alpha: 0.55)),
+          ),
+        ],
       );
     }
     return Stack(
       children: [
         ClipRRect(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(24),
           child: Image.file(
             File(_photoPath!),
             height: 240,
             width: double.infinity,
             fit: BoxFit.cover,
+          ),
+        ),
+        Positioned.fill(
+          child: IgnorePointer(
+            child: _scanCorners(Colors.white.withValues(alpha: 0.9)),
           ),
         ),
         Positioned(

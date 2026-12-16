@@ -76,7 +76,7 @@ class _AddWardrobeItemPageState extends State<AddWardrobeItemPage> {
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: picked ? Colors.transparent : AppThemeColors.card(context),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(24),
         border: Border.all(color: AppThemeColors.border(context), width: 1),
       ),
       child: picked
@@ -197,10 +197,38 @@ class _AddWardrobeItemPageState extends State<AddWardrobeItemPage> {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 12),
+          child: Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: AppThemeColors.card(context),
+              shape: BoxShape.circle,
+              border:
+                  Border.all(color: AppThemeColors.border(context), width: 1),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.05),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: IconButton(
+              onPressed: () => Navigator.pop(context),
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+              icon: Icon(Icons.arrow_back_ios_new_rounded,
+                  size: 17, color: AppThemeColors.text(context)),
+            ),
+          ),
+        ),
         title: Text('Add item',
             style: GoogleFonts.poppins(
-                fontSize: 20,
-                fontWeight: FontWeight.w700,
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.5,
                 color: AppThemeColors.text(context))),
       ),
       body: SafeArea(
@@ -283,7 +311,7 @@ class _AddWardrobeItemPageState extends State<AddWardrobeItemPage> {
               AppLayout.sm, AppLayout.pageHorizontal, AppLayout.md),
           child: SizedBox(
             width: double.infinity,
-            height: 50,
+            height: 54,
             child: ElevatedButton(
               onPressed: _ready ? _save : null,
               style: ElevatedButton.styleFrom(
@@ -292,7 +320,7 @@ class _AddWardrobeItemPageState extends State<AddWardrobeItemPage> {
                 disabledBackgroundColor:
                     AppThemeColors.border(context).withValues(alpha: 0.4),
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12)),
+                    borderRadius: BorderRadius.circular(999)),
               ),
               child: Text('Save item',
                   style: GoogleFonts.poppins(
