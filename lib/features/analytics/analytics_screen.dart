@@ -78,6 +78,13 @@ class AnalyticsScreen extends StatelessWidget {
                     .animate().fadeIn(delay: 300.ms),
                 const SizedBox(height: 28),
 
+                // XP share by attribute (this week)
+                const _Eyebrow('XP By Attribute'),
+                const SizedBox(height: 12),
+                _buildAttrShare(context, appState)
+                    .animate().fadeIn(delay: 350.ms),
+                const SizedBox(height: 28),
+
                 // Habit Consistency
                 const _Eyebrow('Habit Consistency'),
                 const SizedBox(height: 12),
@@ -264,16 +271,16 @@ class AnalyticsScreen extends StatelessWidget {
                 BarChartRodData(
                   toY: maxY,
                   width: 20,
+                  // Pin the base rod color to the track token; otherwise
+                  // fl_chart's default cyan rod shows through the stack.
+                  color: AppThemeColors.border(context),
                   borderRadius: const BorderRadius.vertical(
                       top: Radius.circular(4)),
                   rodStackItems: [
                     BarChartRodStackItem(
                         0, v, AppColors.electricIndigo),
                     BarChartRodStackItem(
-                        v,
-                        maxY,
-                        AppThemeColors.border(context)
-                            .withValues(alpha: 0.35)),
+                        v, maxY, AppThemeColors.border(context)),
                   ],
                 ),
               ],
@@ -347,6 +354,96 @@ class AnalyticsScreen extends StatelessWidget {
           ],
         ),
       ],
+    );
+  }
+
+  /// Stacked share of this week's positive XP per attribute, from the same
+  /// xpEvents the weekly chart uses. Read-only presentation.
+  Widget _buildAttrShare(BuildContext context, AppState appState) {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final since = today.subtract(const Duration(days: 6));
+    final totals = <String, int>{};
+    for (final e in appState.rpg.xpEvents) {
+      final xp = (e['xp'] as num?)?.toInt() ?? 0;
+      if (xp <= 0) continue;
+      final t = DateTime.tryParse(e['t'] as String? ?? '');
+      if (t == null || t.isBefore(since)) continue;
+      final attr = (e['attr'] as String?)?.trim().toLowerCase() ?? '';
+      if (attr.isEmpty) continue;
+      totals[attr] = (totals[attr] ?? 0) + xp;
+    }
+    final entries = totals.entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
+    final total = entries.fold<int>(0, (s, e) => s + e.value);
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: AppThemeColors.card(context),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppThemeColors.border(context), width: 1),
+      ),
+      child: entries.isEmpty
+          ? Text('No XP earned this week yet.',
+              softWrap: true,
+              style: GoogleFonts.poppins(
+                  fontSize: 13,
+                  color: AppThemeColors.textSecondary(context)))
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(999),
+                  child: Row(
+                    children: [
+                      for (final en in entries)
+                        Expanded(
+                          flex: en.value,
+                          child: Container(
+                            height: 14,
+                            color: AppColors.getCategoryColor(en.key),
+                          ),
+                        ),
+                      if (total == 0)
+                        Expanded(
+                            child: Container(
+                                height: 14,
+                                color: AppThemeColors.border(context))),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Wrap(
+                  spacing: 16,
+                  runSpacing: 8,
+                  children: [
+                    for (final en in entries)
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            width: 10,
+                            height: 10,
+                            decoration: BoxDecoration(
+                              color: AppColors.getCategoryColor(en.key),
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            '${en.key[0].toUpperCase()}${en.key.substring(1)} • ${en.value} XP',
+                            style: GoogleFonts.poppins(
+                                fontSize: 12.5,
+                                color: AppThemeColors.textSecondary(context)),
+                          ),
+                        ],
+                      ),
+                  ],
+                ),
+              ],
+            ),
     );
   }
 
