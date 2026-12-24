@@ -245,7 +245,7 @@ class _TasksScreenState extends State<TasksScreen>
             ),
             const SizedBox(height: 6),
             Text(
-              'Start with one important thing',
+              'Add your first quest.',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,

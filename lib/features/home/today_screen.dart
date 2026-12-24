@@ -277,11 +277,44 @@ class _TodayScreenState extends State<TodayScreen> {
                   const SizedBox(height: 6),
                   if (quests.isEmpty)
                     Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      child: Text(
-                        'No quests today.',
-                        style: AppType.bodySmall(context),
-                      ),
+                      padding: const EdgeInsets.symmetric(vertical: 20),
+                      child: _doneQuestKeys.isEmpty
+                          ? Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'No quests for today.',
+                                  style: AppType.bodySmall(context),
+                                ),
+                                const SizedBox(height: 8),
+                                GestureDetector(
+                                  onTap: () => Navigator.push(
+                                    context,
+                                    SlideUpRoute(page: const TasksScreen()),
+                                  ),
+                                  child: Text(
+                                    'Add a quest',
+                                    style: GoogleFonts.manrope(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.primary,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            )
+                          : Row(
+                              children: [
+                                Icon(Icons.check_circle_outline_rounded,
+                                    size: 18,
+                                    color: AppThemeColors.textTertiary(context)),
+                                const SizedBox(width: 8),
+                                Text(
+                                  'All done for today.',
+                                  style: AppType.bodySmall(context),
+                                ),
+                              ],
+                            ),
                     ).animate(delay: 200.ms).fadeIn(duration: 400.ms)
                   else
                     ListView.separated(
