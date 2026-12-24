@@ -78,3 +78,10 @@ config/dart_defines.local.json
 # Website build output (Astro; deployed via .github/workflows/deploy-site.yml)
 website/dist/
 website/.astro/
+
+# Android release signing (local only)
+android/key.properties
+android/app/upload-keystore.jks
+*.keystore
+*.jks
+

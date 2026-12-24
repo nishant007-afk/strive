@@ -48,6 +48,21 @@ async function authorized(request, env) {
   return token && token === env.APP_TOKEN ? { legacy: true } : null;
 }
 
+async function enforceQuota(identity, env) {
+  // Quota is enforced only when a KV binding is configured.
+  // Bind a KV namespace as AI_QUOTA to enable the daily cap.
+  const kv = env.AI_QUOTA;
+  if (!kv) return { ok: true };
+  const limit = Math.max(1, parseInt(env.AI_DAILY_LIMIT || '20', 10) || 20);
+  const who = String(identity?.sub || identity?.id || identity?.email || (identity?.legacy ? 'legacy' : 'anon'));
+  const day = new Date().toISOString().slice(0, 10);
+  const key = `ai:${day}:${who}`;
+  const used = parseInt((await kv.get(key)) || '0', 10) || 0;
+  if (used >= limit) return { ok: false, limit, used };
+  await kv.put(key, String(used + 1), { expirationTtl: 172800 });
+  return { ok: true, limit, used: used + 1 };
+}
+
 export default {
   async fetch(request, env) {
     if (request.method === 'OPTIONS') {
@@ -56,8 +71,13 @@ export default {
     if (request.method !== 'POST') {
       return json({ error: 'Method not allowed' }, 405);
     }
-    if (!(await authorized(request, env))) {
+    const identity = await authorized(request, env);
+    if (!identity) {
       return json({ error: 'Unauthorized' }, 401);
+    }
+    const quota = await enforceQuota(identity, env);
+    if (!quota.ok) {
+      return json({ error: 'quota_exceeded', limit: quota.limit, used: quota.used }, 429);
     }
     let body;
     try {
