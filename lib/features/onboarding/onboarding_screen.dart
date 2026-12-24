@@ -8,6 +8,8 @@ import 'package:http/http.dart' as http;
 import '../../core/constants/app_secrets.dart';
 import '../../core/data/strive_rpg.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_layout.dart';
+import '../../core/theme/app_theme_colors.dart';
 import '../../data/providers/app_state.dart';
 import 'walkthrough_screen.dart';
 import '../../core/services/content_guard.dart';
@@ -16,14 +18,6 @@ import 'steps/basics_step.dart';
 import 'steps/goals_step.dart';
 import 'steps/baselines_step.dart';
 import 'steps/preview_step.dart';
-
-const Color _kBg = Color(0xFF141210);
-const Color _kCard = Color(0xFF211E1A);
-const Color _kBorder = Color(0xFF38332B);
-const Color _kText = Color(0xFFF5F0E6);
-const Color _kSub = Color(0xFFB9B0A0);
-const Color _kAccent = Color(0xFF145C8A);
-const Color _kAccentBright = Color(0xFF4A90C2);
 
 enum _AssessPhase { flow, analyzing, results }
 
@@ -100,23 +94,31 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     _errorOverlay = OverlayEntry(
       builder: (context) => Positioned(
         top: MediaQuery.of(context).padding.top + 8,
-        left: 20, right: 20,
+        left: 20,
+        right: 20,
         child: Material(
           color: Colors.transparent,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             decoration: BoxDecoration(
               color: AppColors.danger.withValues(alpha: 0.95),
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(12),
             ),
             child: Row(
               children: [
-                const Icon(Icons.error_outline_rounded, color: Colors.white, size: 20),
+                const Icon(Icons.error_outline_rounded,
+                    color: Colors.white, size: 20),
                 const SizedBox(width: 10),
-                Expanded(child: Text(message, style: GoogleFonts.poppins(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w500))),
+                Expanded(
+                    child: Text(message,
+                        style: GoogleFonts.manrope(
+                            color: Colors.white,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500))),
                 GestureDetector(
                   onTap: _removeErrorOverlay,
-                  child: const Icon(Icons.close_rounded, color: Colors.white, size: 18),
+                  child: const Icon(Icons.close_rounded,
+                      color: Colors.white, size: 18),
                 ),
               ],
             ),
@@ -236,7 +238,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   List<String> get _flatStruggles => <String>[
-        for (final area in _selectedFocusAreas) ...(_struggles[area] ?? const <String>[]),
+        for (final area in _selectedFocusAreas)
+          ...(_struggles[area] ?? const <String>[]),
       ];
 
   List<String> get _goalUnion {
@@ -253,9 +256,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Map<String, dynamic> get _currentBaselines {
     final baselines = <String, dynamic>{
       for (final entry in _baselineDraft.entries)
-        if (_selectedFocusAreas.contains(entry.key)) entry.key: entry.value.round(),
+        if (_selectedFocusAreas.contains(entry.key))
+          entry.key: entry.value.round(),
     };
-    if (_selectedFocusAreas.contains('Digital Control') && _screenTime != null) {
+    if (_selectedFocusAreas.contains('Digital Control') &&
+        _screenTime != null) {
       baselines['Digital Control'] = _screenTime!;
     }
     if (_selectedFocusAreas.contains('Sleep') && _sleepHours != null) {
@@ -324,7 +329,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           if (accepted.isNotEmpty) {
             // Catalog programs whose area is fully covered by an AI program
             // are dropped; AI instances are then appended.
-            final aiAreas = <String>{for (final p in accepted) p['area'] as String};
+            final aiAreas = <String>{
+              for (final p in accepted) p['area'] as String
+            };
             final merged = [
               for (final p in appState.rpg.programs)
                 if (!aiAreas.contains(p['area'] as String?)) p,
@@ -390,7 +397,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   Widget _buildFlow(BuildContext context) {
     return Scaffold(
-      backgroundColor: _kBg,
+      backgroundColor: AppThemeColors.background(context),
       body: SafeArea(
         bottom: false,
         child: Column(
@@ -407,12 +414,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         width: 40,
                         height: 40,
                         decoration: BoxDecoration(
-                          color: _kCard,
+                          color: AppThemeColors.card(context),
                           shape: BoxShape.circle,
-                          border: Border.all(color: _kBorder),
+                          border:
+                              Border.all(color: AppThemeColors.border(context)),
                         ),
-                        child: const Icon(Icons.arrow_back_ios_new_rounded,
-                            color: _kText, size: 16),
+                        child: Icon(Icons.arrow_back_ios_new_rounded,
+                            color: AppThemeColors.text(context), size: 16),
                       ),
                     )
                   else
@@ -431,8 +439,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   right: i == _totalPages - 1 ? 0 : 6),
                               decoration: BoxDecoration(
                                 color: i <= _currentPage
-                                    ? _kAccentBright
-                                    : _kCard,
+                                    ? AppColors.primaryLight
+                                    : AppThemeColors.card(context),
                                 borderRadius: BorderRadius.circular(2),
                               ),
                             ),
@@ -443,11 +451,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   const SizedBox(width: 14),
                   Text(
                     '${_pad(_currentPage + 1)} / ${_pad(_totalPages)}',
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 1,
-                      color: _kSub,
+                      color: AppThemeColors.textSecondary(context),
                     ),
                   ),
                 ],
@@ -570,7 +578,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
           elevation: 0,
-          backgroundColor: _kAccent,
+          backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(999),
@@ -581,7 +589,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           children: [
             Text(
               label,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.manrope(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
                 color: Colors.white,
@@ -595,8 +603,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       ),
     ).animate().fadeIn(delay: 200.ms);
   }
-
-
 }
 
 /// Wraps a PageView page with a subtle parallax translate + fade driven by
@@ -680,7 +686,9 @@ class _AnalyzingScreenState extends State<_AnalyzingScreen>
       duration: Duration(milliseconds: 1200 * _stages.length),
     );
     _controller.addListener(() {
-      final s = (_controller.value * _stages.length).floor().clamp(0, _stages.length - 1);
+      final s = (_controller.value * _stages.length)
+          .floor()
+          .clamp(0, _stages.length - 1);
       if (s != _stage) setState(() => _stage = s);
     });
     _controller.forward().then((_) {
@@ -699,7 +707,7 @@ class _AnalyzingScreenState extends State<_AnalyzingScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _kBg,
+      backgroundColor: AppThemeColors.background(context),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(24, 40, 24, 24),
@@ -711,16 +719,16 @@ class _AnalyzingScreenState extends State<_AnalyzingScreen>
                   Container(
                     width: 18,
                     height: 2,
-                    color: _kAccentBright,
+                    color: AppColors.primaryLight,
                   ),
                   const SizedBox(width: 8),
                   Text(
                     'BUILDING YOUR PATH',
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                       fontSize: 10.5,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 1.6,
-                      color: _kSub,
+                      color: AppThemeColors.textSecondary(context),
                     ),
                   ),
                 ],
@@ -728,18 +736,14 @@ class _AnalyzingScreenState extends State<_AnalyzingScreen>
               const SizedBox(height: 16),
               Text(
                 'Shaping your\nStrive Path.',
-                style: GoogleFonts.poppins(
-                  fontSize: 34,
-                  height: 1.08,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -1.1,
-                  color: _kText,
-                ),
+                style: AppType.display(context),
               ),
               const SizedBox(height: 12),
               Text(
                 'This takes a few seconds.',
-                style: GoogleFonts.poppins(fontSize: 14, color: _kSub),
+                style: AppType.body(context).copyWith(
+                  color: AppThemeColors.textSecondary(context),
+                ),
               ),
               const SizedBox(height: 36),
               for (var i = 0; i < _stages.length; i++) _stageRow(i),
@@ -763,13 +767,15 @@ class _AnalyzingScreenState extends State<_AnalyzingScreen>
             height: 28,
             decoration: BoxDecoration(
               color: done
-                  ? _kAccent
+                  ? AppColors.primary
                   : active
-                      ? _kAccent.withValues(alpha: 0.18)
+                      ? AppColors.primary.withValues(alpha: 0.18)
                       : Colors.transparent,
               shape: BoxShape.circle,
               border: Border.all(
-                color: done || active ? _kAccentBright : _kBorder,
+                color: done || active
+                    ? AppColors.primaryLight
+                    : AppThemeColors.border(context),
               ),
             ),
             child: Center(
@@ -783,15 +789,15 @@ class _AnalyzingScreenState extends State<_AnalyzingScreen>
                           child: CircularProgressIndicator(
                             strokeWidth: 2,
                             valueColor: AlwaysStoppedAnimation<Color>(
-                                _kAccentBright),
+                                AppColors.primaryLight),
                           ),
                         )
                       : Text(
                           '${index + 1}',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.manrope(
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
-                            color: _kSub,
+                            color: AppThemeColors.textSecondary(context),
                           ),
                         ),
             ),
@@ -800,21 +806,21 @@ class _AnalyzingScreenState extends State<_AnalyzingScreen>
           Expanded(
             child: AnimatedDefaultTextStyle(
               duration: const Duration(milliseconds: 250),
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.manrope(
                 fontSize: 14,
                 fontWeight: active ? FontWeight.w600 : FontWeight.w400,
                 color: done
-                    ? _kSub
+                    ? AppThemeColors.textSecondary(context)
                     : active
-                        ? _kText
-                        : _kSub.withValues(alpha: 0.55),
+                        ? AppThemeColors.text(context)
+                        : AppThemeColors.textSecondary(context)
+                            .withValues(alpha: 0.55),
               ),
               child: Text(_stages[index]),
             ),
           ),
           if (done)
-            const Icon(Icons.check_rounded,
-                size: 15, color: Color(0xFF4C9A68)),
+            const Icon(Icons.check_rounded, size: 15, color: Color(0xFF4C9A68)),
         ],
       ),
     );
@@ -856,7 +862,7 @@ class _ResultScreenState extends State<_ResultScreen> {
   Widget build(BuildContext context) {
     final path = widget.path;
     return Scaffold(
-      backgroundColor: _kBg,
+      backgroundColor: AppThemeColors.background(context),
       body: SafeArea(
         bottom: false,
         child: Column(
@@ -873,58 +879,40 @@ class _ResultScreenState extends State<_ResultScreen> {
                       width: 52,
                       height: 52,
                       decoration: BoxDecoration(
-                        color: _kAccent,
+                        color: AppColors.primary,
                         shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: _kAccent.withValues(alpha: 0.35),
-                            blurRadius: 20,
-                            offset: const Offset(0, 8),
-                          ),
-                        ],
                       ),
                       child: const Icon(Icons.check_rounded,
                           color: Colors.white, size: 26),
-                    )
-                        .animate()
-                        .scale(
-                            begin: const Offset(0.7, 0.7),
-                            curve: Curves.easeOutBack),
+                    ).animate().scale(
+                        begin: const Offset(0.7, 0.7),
+                        curve: Curves.easeOutBack),
                     const SizedBox(height: 20),
                     Text(
                       'Your Strive Path',
                       maxLines: 2,
                       softWrap: true,
-                      style: GoogleFonts.poppins(
-                        fontSize: 30,
-                        height: 1.1,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: -1.1,
-                        color: _kText,
-                      ),
+                      style: AppType.h1(context),
                     ).animate().fadeIn(),
                     const SizedBox(height: 10),
                     Text(
                       '${path.length} programs ready. Every mission moves one attribute forward.',
-                      style: GoogleFonts.poppins(
-                        fontSize: 13.5,
-                        height: 1.45,
-                        color: _kSub,
-                      ),
+                      style: AppType.bodySmall(context),
                     ).animate().fadeIn(delay: 80.ms),
                     if (widget.showAiRetry) ...[
                       const SizedBox(height: 16),
                       Row(
                         children: [
                           Icon(Icons.cloud_off_rounded,
-                              size: 14, color: _kSub),
+                              size: 14,
+                              color: AppThemeColors.textSecondary(context)),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
                               'Custom programs failed to load. Retry later in Explore.',
-                              style: GoogleFonts.poppins(
+                              style: GoogleFonts.manrope(
                                 fontSize: 12.5,
-                                color: _kSub,
+                                color: AppThemeColors.textSecondary(context),
                               ),
                             ),
                           ),
@@ -949,7 +937,7 @@ class _ResultScreenState extends State<_ResultScreen> {
                     onPressed: widget.onStart,
                     style: ElevatedButton.styleFrom(
                       elevation: 0,
-                      backgroundColor: _kAccent,
+                      backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(999),
@@ -960,7 +948,7 @@ class _ResultScreenState extends State<_ResultScreen> {
                       children: [
                         Text(
                           'Start Level 1',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.manrope(
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
                             color: Colors.white,
@@ -991,9 +979,9 @@ class _ResultScreenState extends State<_ResultScreen> {
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: _kCard,
+        color: AppThemeColors.card(context),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: _kBorder),
+        border: Border.all(color: AppThemeColors.border(context)),
       ),
       child: Row(
         children: [
@@ -1002,15 +990,15 @@ class _ResultScreenState extends State<_ResultScreen> {
             height: 34,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: _kAccent.withValues(alpha: 0.18),
-              borderRadius: BorderRadius.circular(10),
+              color: AppColors.primary.withValues(alpha: 0.18),
+              borderRadius: BorderRadius.circular(12),
             ),
             child: Text(
               '${index + 1}',
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.manrope(
                 fontSize: 13,
-                fontWeight: FontWeight.w800,
-                color: _kAccentBright,
+                fontWeight: FontWeight.w700,
+                color: AppColors.primaryLight,
               ),
             ),
           ),
@@ -1023,10 +1011,10 @@ class _ResultScreenState extends State<_ResultScreen> {
                   title,
                   maxLines: 2,
                   softWrap: true,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
-                    color: _kText,
+                    color: AppThemeColors.text(context),
                   ),
                 ),
                 if (area.isNotEmpty) ...[
@@ -1036,9 +1024,9 @@ class _ResultScreenState extends State<_ResultScreen> {
                     maxLines: 1,
                     softWrap: false,
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                       fontSize: 11,
-                      color: _kSub,
+                      color: AppThemeColors.textSecondary(context),
                     ),
                   ),
                 ],
@@ -1048,20 +1036,20 @@ class _ResultScreenState extends State<_ResultScreen> {
           const SizedBox(width: 8),
           if (isAi)
             const Icon(Icons.auto_awesome_rounded,
-                size: 13, color: _kAccentBright),
+                size: 13, color: AppColors.primaryLight),
           const SizedBox(width: 6),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(
-              color: _kBorder.withValues(alpha: 0.4),
+              color: AppThemeColors.border(context).withValues(alpha: 0.4),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Text(
               '$days d',
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.manrope(
                 fontSize: 11,
                 fontWeight: FontWeight.w600,
-                color: _kSub,
+                color: AppThemeColors.textSecondary(context),
               ),
             ),
           ),
@@ -1119,13 +1107,15 @@ class AiProgramService {
           )
           .timeout(const Duration(seconds: 45));
 
-      if (res.statusCode != 200) return const AiGenerateResult(networkError: true);
+      if (res.statusCode != 200)
+        return const AiGenerateResult(networkError: true);
       final data = jsonDecode(res.body) as Map<String, dynamic>;
       final choices = data['choices'] as List?;
       if (choices == null || choices.isEmpty) {
         return const AiGenerateResult(networkError: true);
       }
-      final message = (choices.first as Map)['message'] as Map<String, dynamic>?;
+      final message =
+          (choices.first as Map)['message'] as Map<String, dynamic>?;
       final content = (message?['content'] ?? '').toString();
       final start = content.indexOf('[');
       final end = content.lastIndexOf(']');
@@ -1169,10 +1159,10 @@ class AiProgramService {
           {
             'title': (m['title'] ?? '').toString().trim(),
             'xp': ((m['xp'] as num?)?.toInt() ?? 20).clamp(5, 100),
-            'difficulty': const ['Easy', 'Medium', 'Hard']
-                    .contains(m['difficulty'])
-                ? m['difficulty'] as String
-                : 'Medium',
+            'difficulty':
+                const ['Easy', 'Medium', 'Hard'].contains(m['difficulty'])
+                    ? m['difficulty'] as String
+                    : 'Medium',
           },
     ];
     return {
@@ -1206,4 +1196,3 @@ class AiGenerateResult {
     this.rejected = const [],
   });
 }
-

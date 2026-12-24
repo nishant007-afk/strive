@@ -132,8 +132,7 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
           socialMinutes += minutes;
         } else if (key.contains('youtube')) {
           youtubeMinutes += minutes;
-        } else if (key.contains('game') ||
-            _gamingNames.any(compact.contains)) {
+        } else if (key.contains('game') || _gamingNames.any(compact.contains)) {
           gamingMinutes += minutes;
         }
       }
@@ -163,32 +162,7 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
 
   Widget _head(String index, String title) => Padding(
         padding: const EdgeInsets.only(bottom: AppLayout.md),
-        child: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              decoration: BoxDecoration(
-                color: AppColors.primary.withValues(alpha: 0.10),
-                borderRadius: BorderRadius.circular(999),
-              ),
-              child: Text(index,
-                  style: GoogleFonts.poppins(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.primary)),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(title,
-                  softWrap: true,
-                  style: GoogleFonts.poppins(
-                      fontSize: 19,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: -0.4,
-                      color: AppThemeColors.text(context))),
-            ),
-          ],
-        ),
+        child: Text(title, style: AppType.title(context)),
       );
 
   Widget _hairline() => Divider(
@@ -229,7 +203,7 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
         behavior: SnackBarBehavior.floating,
         backgroundColor: AppThemeColors.cardElevated(context),
         content: Text('Today saved',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.manrope(
                 fontSize: 13, color: AppThemeColors.text(context))),
       ),
     );
@@ -244,7 +218,7 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
           Expanded(
             child: Text(label,
                 softWrap: true,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: AppThemeColors.text(context))),
@@ -253,7 +227,7 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
             width: 66,
             child: Text('$value min',
                 textAlign: TextAlign.end,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
                     letterSpacing: -0.3,
@@ -290,8 +264,8 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
                   color: AppColors.primary.withValues(alpha: 0.12),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(Icons.add_rounded,
-                    size: 18, color: AppColors.primary),
+                child:
+                    Icon(Icons.add_rounded, size: 18, color: AppColors.primary),
               ),
             ),
           ),
@@ -384,8 +358,7 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
       final areas = rpg.focusAreas.join(', ');
       final goals = rpg.goals.join(', ');
       final now = DateTime.now();
-      final instruction =
-          'Today is ${DateFormat('MMMM d, yyyy').format(now)}. '
+      final instruction = 'Today is ${DateFormat('MMMM d, yyyy').format(now)}. '
           'You plan screen time cuts for a student. Their real logged minutes '
           'for the last 7 days, one entry per logged day: ${jsonEncode(week)}. '
           'Daily averages: social ${avg['social']}m, gaming ${avg['gaming']}m, '
@@ -474,7 +447,7 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
         behavior: SnackBarBehavior.floating,
         backgroundColor: AppThemeColors.cardElevated(context),
         content: Text('Grant screen time access first.',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.manrope(
                 fontSize: 13, color: AppThemeColors.text(context))),
       ),
     );
@@ -516,8 +489,8 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
       heroValue = '$todayTotalMin';
       heroUnit = 'MIN';
     }
-    final planTargets = Map<String, dynamic>.from(
-        (rpg.digitalPlan['targets'] as Map?) ?? {});
+    final planTargets =
+        Map<String, dynamic>.from((rpg.digitalPlan['targets'] as Map?) ?? {});
     int tgtOf(String k) => ((planTargets[k] as num?) ?? 0).toInt();
     final targetMin = tgtOf('social') + tgtOf('gaming') + tgtOf('youtube');
 
@@ -526,12 +499,7 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        title: Text('Digital Control',
-            style: GoogleFonts.poppins(
-                fontSize: 24,
-                fontWeight: FontWeight.w800,
-                letterSpacing: -0.5,
-                color: AppThemeColors.text(context))),
+        title: Text('Digital Control', style: AppType.h1(context)),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -541,7 +509,6 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
             children: [
               _head('01', 'Today'),
               AppSurface(
-                showShadow: true,
                 borderRadius: 24,
                 padding: const EdgeInsets.all(20),
                 child: Column(
@@ -553,20 +520,19 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
                       children: [
                         Text(heroValue,
                             softWrap: true,
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.manrope(
                                 fontSize: 40,
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w700,
                                 letterSpacing: -1.5,
                                 height: 1.0,
                                 color: AppThemeColors.text(context))),
                         const SizedBox(width: 8),
                         Text(heroUnit + ' ON SCREEN',
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.manrope(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,
                                 letterSpacing: 1.2,
-                                color:
-                                    AppThemeColors.textTertiary(context))),
+                                color: AppThemeColors.textTertiary(context))),
                       ],
                     ).animate(delay: 80.ms).fadeIn(duration: 420.ms).slideY(
                           begin: -0.2,
@@ -580,7 +546,7 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
                           ? 'Target ${(targetMin / 60).toStringAsFixed(1)}h a day. Close the gap.'
                           : 'No target yet. Build a plan and one lands here.',
                       softWrap: true,
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.manrope(
                           fontSize: 12,
                           height: 1.4,
                           color: AppThemeColors.textTertiary(context)),
@@ -596,7 +562,6 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
               const SizedBox(height: AppLayout.lg),
               _head('02', 'Screen Time Access'),
               AppSurface(
-                showShadow: true,
                 borderRadius: 24,
                 padding: const EdgeInsets.all(20),
                 child: Column(
@@ -612,7 +577,7 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
                       const SizedBox(height: AppLayout.xs),
                       Text('Grant access first. Plans use your real usage.',
                           softWrap: true,
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.manrope(
                               fontSize: 12,
                               height: 1.45,
                               color: AppThemeColors.textTertiary(context))),
@@ -623,7 +588,6 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
               const SizedBox(height: AppLayout.sectionGap),
               _head('03', 'Your Plan'),
               AppSurface(
-                showShadow: true,
                 borderRadius: 24,
                 padding: const EdgeInsets.all(20),
                 child: DigitalPlanSection(
@@ -640,9 +604,9 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
               const SizedBox(height: AppLayout.sectionGap),
               _head('04', todayAuto ? 'Manual adjust' : 'Log Today'),
               AppSurface(
-                showShadow: true,
                 borderRadius: 24,
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 child: Column(
                   children: [
                     _logRow('Social media', _social, 15, 0),
@@ -669,14 +633,13 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
                         borderRadius: BorderRadius.circular(999)),
                   ),
                   child: Text('Save today',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.manrope(
                           fontSize: 14, fontWeight: FontWeight.w600)),
                 ),
               ),
               const SizedBox(height: AppLayout.sectionGap),
               _head('05', 'This Week'),
               AppSurface(
-                showShadow: true,
                 borderRadius: 24,
                 padding: const EdgeInsets.all(20),
                 child: Column(
@@ -706,8 +669,7 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
                                         color: AppThemeColors.textTertiary(
                                             context))
                                     : ClipRRect(
-                                        borderRadius:
-                                            BorderRadius.circular(5),
+                                        borderRadius: BorderRadius.circular(5),
                                         child: SizedBox(
                                           width: double.infinity,
                                           child: Builder(builder: (_) {
@@ -750,7 +712,8 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
                                                 for (final s in segments)
                                                   Expanded(
                                                     flex: s.$1,
-                                                    child: Container(color: s.$2),
+                                                    child:
+                                                        Container(color: s.$2),
                                                   ),
                                               ],
                                             );
@@ -760,7 +723,7 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
                               ),
                               const SizedBox(height: 8),
                               Text(_dayName(e['day'] as DateTime),
-                                  style: GoogleFonts.poppins(
+                                  style: GoogleFonts.manrope(
                                       fontSize: 10,
                                       fontWeight: FontWeight.w600,
                                       color: AppThemeColors.textTertiary(
@@ -793,19 +756,19 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
                               ),
                               const SizedBox(width: 6),
                               Text(legend.$1,
-                                  style: GoogleFonts.poppins(
+                                  style: GoogleFonts.manrope(
                                       fontSize: 11,
                                       fontWeight: FontWeight.w600,
-                                      color: AppThemeColors.textSecondary(context))),
+                                      color: AppThemeColors.textSecondary(
+                                          context))),
                             ],
                           ),
                       ],
                     ),
                     const SizedBox(height: AppLayout.md),
-                    Text(
-                        'Total screen time per day. Focus minutes included.',
+                    Text('Total screen time per day. Focus minutes included.',
                         softWrap: true,
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.manrope(
                             fontSize: 11,
                             height: 1.35,
                             color: AppThemeColors.textTertiary(context))),
@@ -820,7 +783,6 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
               const SizedBox(height: AppLayout.sectionGap),
               _head('06', 'Patterns'),
               AppSurface(
-                showShadow: true,
                 borderRadius: 24,
                 padding: const EdgeInsets.all(20),
                 child: DigitalPatternsSection(week: week),
@@ -828,59 +790,58 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
               const SizedBox(height: AppLayout.sectionGap),
               _head('07', 'Program'),
               AppSurface(
-                showShadow: true,
                 borderRadius: 24,
                 padding: const EdgeInsets.all(20),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     if (!resetActive)
-                Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                      Row(
                         children: [
-                          Text('Digital Reset \u00B7 21 days',
-                              softWrap: true,
-                              style: GoogleFonts.poppins(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w600,
-                                  color:
-                                      AppThemeColors.text(context))),
-                          const SizedBox(height: 2),
-                          Text('Cut screen time step by step.',
-                              softWrap: true,
-                              style: GoogleFonts.poppins(
-                                  fontSize: 12,
-                                  color: AppThemeColors
-                                      .textSecondary(context))),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text('Digital Reset \u00B7 21 days',
+                                    softWrap: true,
+                                    style: GoogleFonts.manrope(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppThemeColors.text(context))),
+                                const SizedBox(height: 2),
+                                Text('Cut screen time step by step.',
+                                    softWrap: true,
+                                    style: GoogleFonts.manrope(
+                                        fontSize: 12,
+                                        color: AppThemeColors.textSecondary(
+                                            context))),
+                              ],
+                            ),
+                          ),
+                          TextButton(
+                            onPressed: () async {
+                              await context
+                                  .read<AppState>()
+                                  .addProgramFromCatalog('digital_reset');
+                              if (mounted) setState(() {});
+                            },
+                            child: Text('Add',
+                                style: GoogleFonts.manrope(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.primary)),
+                          ),
                         ],
-                      ),
-                    ),
-                    TextButton(
-                      onPressed: () async {
-                        await context
-                            .read<AppState>()
-                            .addProgramFromCatalog('digital_reset');
-                        if (mounted) setState(() {});
-                      },
-                      child: Text('Add',
-                          style: GoogleFonts.poppins(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.primary)),
-                    ),
-                  ],
-                    )
-                  else ..._resetProgress(rpg),
+                      )
+                    else
+                      ..._resetProgress(rpg),
                   ],
                 ),
               ),
               const SizedBox(height: AppLayout.xl),
               Text('Usage statistics are processed on this device only.',
                   softWrap: true,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                       fontSize: 13,
                       height: 1.4,
                       color: AppThemeColors.textTertiary(context))),
@@ -904,7 +865,7 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
             const SizedBox(width: 10),
             Text('Digital Reset completed.',
                 softWrap: true,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: AppThemeColors.text(context))),
@@ -926,7 +887,7 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
               children: [
                 Text('Digital Reset \u00B7 $pct% complete',
                     softWrap: true,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                         color: AppThemeColors.text(context))),
@@ -934,11 +895,10 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
                   const SizedBox(height: 2),
                   Text('Next mission: $nextTitle',
                       softWrap: true,
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.manrope(
                           fontSize: 12,
                           height: 1.35,
-                          color:
-                              AppThemeColors.textSecondary(context))),
+                          color: AppThemeColors.textSecondary(context))),
                 ],
                 const SizedBox(height: 8),
                 ClipRRect(
@@ -948,8 +908,7 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
                     minHeight: 5,
                     backgroundColor:
                         AppThemeColors.border(context).withValues(alpha: 0.5),
-                    valueColor:
-                        const AlwaysStoppedAnimation(AppColors.primary),
+                    valueColor: const AlwaysStoppedAnimation(AppColors.primary),
                   ),
                 ),
               ],

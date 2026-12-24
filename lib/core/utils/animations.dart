@@ -33,9 +33,8 @@ class AppAnimations {
 
   // Shimmer effect
   static Widget shimmer(Widget child, {Duration? delay}) {
-    return child
-        .animate(delay: delay ?? 0.ms)
-        .shimmer(duration: 1200.ms, color: AppColors.primary.withValues(alpha: 0.15));
+    return child.animate(delay: delay ?? 0.ms).shimmer(
+        duration: 1200.ms, color: AppColors.primary.withValues(alpha: 0.15));
   }
 
   // Pulse animation
@@ -97,7 +96,7 @@ class AppAnimations {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
       decoration: BoxDecoration(
         color: AppColors.accent,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
             color: AppColors.accent.withValues(alpha: 0.3),
@@ -113,7 +112,12 @@ class AppAnimations {
           fontSize: 16,
         ),
       ),
-    ).animate().fadeIn().slideY(begin: 0.5, end: 0).then(delay: 500.ms).fadeOut();
+    )
+        .animate()
+        .fadeIn()
+        .slideY(begin: 0.5, end: 0)
+        .then(delay: 500.ms)
+        .fadeOut();
   }
 
   // Level up overlay
@@ -124,15 +128,16 @@ class AppAnimations {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.celebration_rounded, size: 60)
-                .animate()
-                .scale(begin: const Offset(0, 0), duration: 600.ms, curve: Curves.elasticOut),
+            const Icon(Icons.celebration_rounded, size: 60).animate().scale(
+                begin: const Offset(0, 0),
+                duration: 600.ms,
+                curve: Curves.elasticOut),
             const SizedBox(height: 20),
             Text(
               'LEVEL UP!',
               style: TextStyle(
                 fontSize: 36,
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w700,
                 foreground: Paint()
                   ..shader = AppColors.xpGradient.createShader(
                     const Rect.fromLTWH(0, 0, 300, 50),
@@ -147,7 +152,10 @@ class AppAnimations {
                 fontWeight: FontWeight.w700,
                 color: AppColors.primary,
               ),
-            ).animate().fadeIn(delay: 500.ms).scale(begin: const Offset(0.5, 0.5)),
+            )
+                .animate()
+                .fadeIn(delay: 500.ms)
+                .scale(begin: const Offset(0.5, 0.5)),
           ],
         ),
       ),
@@ -160,7 +168,8 @@ class AppAnimations {
       child: Stack(
         children: List.generate(30, (index) {
           final random = index % 3;
-          final color = [AppColors.primary, AppColors.accent, AppColors.warning][random];
+          final color =
+              [AppColors.primary, AppColors.accent, AppColors.warning][random];
           return Positioned(
             left: (index * 40.0) % 400,
             top: -20,
@@ -171,17 +180,20 @@ class AppAnimations {
                 color: color,
                 borderRadius: BorderRadius.circular(2),
               ),
-            ).animate(
-              delay: Duration(milliseconds: index * 30),
-            ).slideY(
-              begin: 0,
-              end: 3 + (index % 5) * 0.5,
-              duration: Duration(milliseconds: 800 + index * 50),
-              curve: Curves.easeOut,
-            ).fadeOut(
-              delay: Duration(milliseconds: 400 + index * 30),
-              duration: 400.ms,
-            ),
+            )
+                .animate(
+                  delay: Duration(milliseconds: index * 30),
+                )
+                .slideY(
+                  begin: 0,
+                  end: 3 + (index % 5) * 0.5,
+                  duration: Duration(milliseconds: 800 + index * 50),
+                  curve: Curves.easeOut,
+                )
+                .fadeOut(
+                  delay: Duration(milliseconds: 400 + index * 30),
+                  duration: 400.ms,
+                ),
           );
         }),
       ),
@@ -237,11 +249,12 @@ class AppAnimations {
       maxScale: maxScale,
       bounceScale: bounceScale,
       animationDuration: animationDuration,
-      spring: spring ?? const SpringDescription(
-        mass: 1.0,
-        stiffness: 300.0,
-        damping: 12.0,
-      ),
+      spring: spring ??
+          const SpringDescription(
+            mass: 1.0,
+            stiffness: 300.0,
+            damping: 12.0,
+          ),
       enableHaptic: enableHaptic,
     );
   }
@@ -290,12 +303,12 @@ class AppAnimations {
     double maxOpacity = 0.4,
   }) {
     return child.animate(onPlay: (controller) => controller.repeat()).shimmer(
-      delay: 0.ms,
-      duration: pulseDuration,
-      color: glowColor.withValues(alpha: maxOpacity),
-      angle: -0.05,
-      size: glowRadius * 0.2,
-    );
+          delay: 0.ms,
+          duration: pulseDuration,
+          color: glowColor.withValues(alpha: maxOpacity),
+          angle: -0.05,
+          size: glowRadius * 0.2,
+        );
   }
 
   /// Creates a shimmer loading skeleton (more premium version).
@@ -314,12 +327,12 @@ class AppAnimations {
         color: baseColor,
       ),
     ).animate(onPlay: (controller) => controller.repeat()).shimmer(
-      delay: 0.ms,
-      duration: 1200.ms,
-      color: highlightColor,
-      angle: 0.1,
-      size: 0.5,
-    );
+          delay: 0.ms,
+          duration: 1200.ms,
+          color: highlightColor,
+          angle: 0.1,
+          size: 0.5,
+        );
   }
 
   // Animated counter

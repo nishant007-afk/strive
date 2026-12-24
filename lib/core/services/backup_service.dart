@@ -31,8 +31,8 @@ class BackupService {
           .substring(0, 19)
           .replaceAll(RegExp(r'[:.]'), '-');
       final dir = await getTemporaryDirectory();
-      final file = File(
-          '${dir.path}${Platform.pathSeparator}strive-backup-$stamp.json');
+      final file =
+          File('${dir.path}${Platform.pathSeparator}strive-backup-$stamp.json');
       await file.writeAsString(json);
       await Share.shareXFiles([XFile(file.path)], text: 'Strive backup');
     } catch (_) {

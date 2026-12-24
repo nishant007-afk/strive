@@ -47,8 +47,7 @@ class _AiCoachScreenState extends State<AiCoachScreen>
     final appState = context.read<AppState>();
     if (!_coachBrainInited) {
       _coachBrainInited = true;
-      unawaited(
-          CoachBrain.init(appState.authEmail?.trim() ?? 'local'));
+      unawaited(CoachBrain.init(appState.authEmail?.trim() ?? 'local'));
     }
     if (appState.aiCurrentMessages.isEmpty) {
       appState.startNewAiConversation();
@@ -98,9 +97,12 @@ class _AiCoachScreenState extends State<AiCoachScreen>
     final conv = appState.aiConversations[index];
     List<Map<String, String>> msgs;
     if (index < appState.savedConversations.length) {
-      msgs = List.from(appState.savedConversations[index].map((m) => Map<String, String>.from(m)));
+      msgs = List.from(appState.savedConversations[index]
+          .map((m) => Map<String, String>.from(m)));
     } else {
-      msgs = [{'role': 'ai', 'message': 'Conversation loaded.'}];
+      msgs = [
+        {'role': 'ai', 'message': 'Conversation loaded.'}
+      ];
     }
     appState.setCurrentAiConversation(msgs, conv['title'] ?? 'Conversation');
     setState(() {
@@ -238,7 +240,8 @@ class _AiCoachScreenState extends State<AiCoachScreen>
           final amount = int.tryParse(act.value);
           if (amount == null || amount <= 0) return null;
           final preLevel = appState.currentUser?.level ?? 1;
-          await appState.addChallengeReward(amount, appState.attrForKeyword(''));
+          await appState.addChallengeReward(
+              amount, appState.attrForKeyword(''));
           _showXpFeedback(amount, preLevel);
           return 'XP logged';
         default:
@@ -379,6 +382,17 @@ class _AiCoachScreenState extends State<AiCoachScreen>
     }
 
     if (res.statusCode != 200) {
+      if (res.statusCode == 429) {
+        try {
+          final errBody = await res.stream.bytesToString();
+          final decoded = jsonDecode(errBody);
+          if (decoded is Map && decoded['error'] == 'quota_exceeded') {
+            sink.write('You\'ve reached today\'s free AI Coach limit. Try again tomorrow.');
+            client.close();
+            return _CoachStreamResult.completed;
+          }
+        } catch (_) {}
+      }
       client.close();
       return _CoachStreamResult.failed;
     }
@@ -389,7 +403,9 @@ class _AiCoachScreenState extends State<AiCoachScreen>
       final payload = line.substring(5).trim();
       if (payload.isEmpty) return;
       if (payload == '[DONE]') {
-        settle(gotContent ? _CoachStreamResult.completed : _CoachStreamResult.failed);
+        settle(gotContent
+            ? _CoachStreamResult.completed
+            : _CoachStreamResult.failed);
         return;
       }
       Object? decoded;
@@ -416,10 +432,12 @@ class _AiCoachScreenState extends State<AiCoachScreen>
         .transform(const LineSplitter())
         .listen(
           handleLine,
-          onError: (Object _) => settle(
-              gotContent ? _CoachStreamResult.partial : _CoachStreamResult.failed),
-          onDone: () => settle(
-              gotContent ? _CoachStreamResult.partial : _CoachStreamResult.failed),
+          onError: (Object _) => settle(gotContent
+              ? _CoachStreamResult.partial
+              : _CoachStreamResult.failed),
+          onDone: () => settle(gotContent
+              ? _CoachStreamResult.partial
+              : _CoachStreamResult.failed),
           cancelOnError: true,
         );
 
@@ -441,7 +459,8 @@ class _AiCoachScreenState extends State<AiCoachScreen>
   void _scrollToBottom() {
     Future.delayed(const Duration(milliseconds: 100), () {
       if (_scrollController.hasClients) {
-        _scrollController.animateTo(_scrollController.position.maxScrollExtent, duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
+        _scrollController.animateTo(_scrollController.position.maxScrollExtent,
+            duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
       }
     });
   }
@@ -494,7 +513,8 @@ class _AiCoachScreenState extends State<AiCoachScreen>
   }
 
   /// Pick a varied phrasing deterministically from available data.
-  String _v(List<String> options, int seed) => options[seed.abs() % options.length];
+  String _v(List<String> options, int seed) =>
+      options[seed.abs() % options.length];
 
   String _firstName(AppState appState) {
     final n = appState.currentUser?.name ?? '';
@@ -524,12 +544,14 @@ class _AiCoachScreenState extends State<AiCoachScreen>
     final topTask = _topPriorityPendingTask(appState);
     final weakHabit = _weakestHabit(appState);
     final weakest = _weakestArea(appState);
-    final seed = (pendingTasks.length + habitsDone + streak + todayCompleted) + input.hashCode;
+    final seed = (pendingTasks.length + habitsDone + streak + todayCompleted) +
+        input.hashCode;
 
     // MAKE ME A PLAN
     if (lower.contains('make me a plan') || lower == 'plan') {
       final facts = CoachBrain.build(appState);
-      final highTask = appState.pendingTasks.where((t) => t.priority == 'High').toList();
+      final highTask =
+          appState.pendingTasks.where((t) => t.priority == 'High').toList();
       final line1 = highTask.isNotEmpty
           ? highTask.first.title
           : 'Add one quest in Journey';
@@ -541,8 +563,9 @@ class _AiCoachScreenState extends State<AiCoachScreen>
         line2 = '${p['nextMission']} (${p['title']})';
       }
 
-      final openHabits =
-          appState.habits.where((h) => h.isActive && !h.isCompletedToday).toList();
+      final openHabits = appState.habits
+          .where((h) => h.isActive && !h.isCompletedToday)
+          .toList();
       final line3 = openHabits.isNotEmpty
           ? openHabits.first.name
           : 'Create one habit in Journey';
@@ -554,7 +577,8 @@ class _AiCoachScreenState extends State<AiCoachScreen>
     }
 
     // ANALYZE MY WEEK / ANALYZE MY PROGRESS
-    if (lower.contains('analyze my week') || lower.contains('analyze my progress')) {
+    if (lower.contains('analyze my week') ||
+        lower.contains('analyze my progress')) {
       final facts = CoachBrain.build(appState);
       final cur = (facts['weekXp'] as num).toInt();
       final prev = (facts['prevWeekXp'] as num).toInt();
@@ -660,9 +684,12 @@ class _AiCoachScreenState extends State<AiCoachScreen>
     }
 
     // WHY AM I FAILING
-    if (lower.contains('why am i failing') || lower.contains('why failing') || lower.contains('failing')) {
+    if (lower.contains('why am i failing') ||
+        lower.contains('why failing') ||
+        lower.contains('failing')) {
       final lowHabitRate = appState.habitCompletionRate < 0.5;
-      final highPostponed = appState.tasks.where((t) => t.state == 'Postponed').length > 3;
+      final highPostponed =
+          appState.tasks.where((t) => t.state == 'Postponed').length > 3;
       final noPlan = todayTasks.isEmpty;
 
       String problem;
@@ -671,53 +698,83 @@ class _AiCoachScreenState extends State<AiCoachScreen>
 
       if (lowHabitRate) {
         problem = 'Your habits just aren\'t landing consistently right now.';
-        cause = 'Only ${(appState.habitCompletionRate * 100).toStringAsFixed(0)}% of your ${activeHabits.length} active habits are done today.';
-        fix = 'Cut back to your 3 most important habits and do them at the same time each day. Master those before adding anything else.';
+        cause =
+            'Only ${(appState.habitCompletionRate * 100).toStringAsFixed(0)}% of your ${activeHabits.length} active habits are done today.';
+        fix =
+            'Cut back to your 3 most important habits and do them at the same time each day. Master those before adding anything else.';
       } else if (highPostponed) {
-        final count = appState.tasks.where((t) => t.state == 'Postponed').length;
+        final count =
+            appState.tasks.where((t) => t.state == 'Postponed').length;
         problem = 'You keep deferring the harder tasks.';
-        cause = 'You have $count postponed tasks, and they are usually the bigger, vaguer ones.';
-        fix = 'Split the first postponed task into three tiny steps and ship the smallest one today.';
+        cause =
+            'You have $count postponed tasks, and they are usually the bigger, vaguer ones.';
+        fix =
+            'Split the first postponed task into three tiny steps and ship the smallest one today.';
       } else if (noPlan) {
         problem = 'You are moving without a clear plan.';
-        cause = 'No tasks are scheduled for today, so your effort has no direction to follow.';
-        fix = 'Spend two minutes tonight picking your top three outcomes for tomorrow and add them as tasks.';
+        cause =
+            'No tasks are scheduled for today, so your effort has no direction to follow.';
+        fix =
+            'Spend two minutes tonight picking your top three outcomes for tomorrow and add them as tasks.';
       } else {
         problem = 'You are consistent, but you have stopped growing.';
-        cause = 'Your numbers are steady, yet there is little new challenge in your routine.';
-        fix = 'Raise the difficulty on one habit, or add a stretch task this week.';
+        cause =
+            'Your numbers are steady, yet there is little new challenge in your routine.';
+        fix =
+            'Raise the difficulty on one habit, or add a stretch task this week.';
       }
 
       String likelyCause = 'Overcommitment or poor scheduling';
-      if (highPostponed) likelyCause = 'Avoiding tasks that feel unclear or too big';
-      else if (!lowHabitRate && !highPostponed) likelyCause = 'Not reflecting and not adding new challenge';
+      if (highPostponed)
+        likelyCause = 'Avoiding tasks that feel unclear or too big';
+      else if (!lowHabitRate && !highPostponed)
+        likelyCause = 'Not reflecting and not adding new challenge';
 
-      return '${_v(['Straight talk,', 'Honestly,', 'Let\'s figure this out:'], seed)} $problem\n\n'
+      return '${_v([
+            'Straight talk,',
+            'Honestly,',
+            'Let\'s figure this out:'
+          ], seed)} $problem\n\n'
           'Here is the evidence: $cause\n\n'
           'The likely cause is $likelyCause.\n\n'
           'So the change I\'d make is this: $fix';
     }
 
     // GREETING / WHAT SHOULD I DO / MOTIVATION / LOST, prioritized and specific
-    final wantsDirection = lower == 'hi' || lower == 'hello' || lower == 'hey' || lower == 'yo' || lower == 'sup' ||
-        lower.contains('what should i do') || lower.contains('what to do') || lower.contains('help me') ||
-        lower.contains('bored') || lower.contains('lost') || lower.contains('suggest') ||
-        lower.contains('motivat') || lower.contains('inspire') || lower.contains('struggling') ||
-        lower.contains('hard') || lower.contains('giving up');
+    final wantsDirection = lower == 'hi' ||
+        lower == 'hello' ||
+        lower == 'hey' ||
+        lower == 'yo' ||
+        lower == 'sup' ||
+        lower.contains('what should i do') ||
+        lower.contains('what to do') ||
+        lower.contains('help me') ||
+        lower.contains('bored') ||
+        lower.contains('lost') ||
+        lower.contains('suggest') ||
+        lower.contains('motivat') ||
+        lower.contains('inspire') ||
+        lower.contains('struggling') ||
+        lower.contains('hard') ||
+        lower.contains('giving up');
 
     if (wantsDirection) {
       // Build a concrete, prioritized plan from real data.
       final steps = <String>[];
       if (topTask != null) {
-        steps.add('Start with "${topTask.title}", since it is your ${topTask.priority.toLowerCase()} priority task'
+        steps.add(
+            'Start with "${topTask.title}", since it is your ${topTask.priority.toLowerCase()} priority task'
             '${topTask.isOverdue ? ' and it is overdue' : (topTask.deadline != null ? ' (due ${_shortDate(topTask.deadline!)})' : '')}');
       }
       if (weakHabit != null && habitsDone < activeHabits.length) {
-        steps.add('Then do "${weakHabit.name}", your weakest habit with a ${weakHabit.currentStreak}-day streak, so you protect that consistency');
+        steps.add(
+            'Then do "${weakHabit.name}", your weakest habit with a ${weakHabit.currentStreak}-day streak, so you protect that consistency');
       } else if (habitsDone < activeHabits.length && activeHabits.isNotEmpty) {
-        steps.add('Get your habits back on track by finishing $habitsDone of your ${activeHabits.length} today ($habitRate% done)');
+        steps.add(
+            'Get your habits back on track by finishing $habitsDone of your ${activeHabits.length} today ($habitRate% done)');
       }
-      steps.add('Finally, review tomorrow\'s top task tonight so you start the day with direction');
+      steps.add(
+          'Finally, review tomorrow\'s top task tonight so you start the day with direction');
 
       final opener = _v([
         '$name, here is where I would focus:',
@@ -732,7 +789,8 @@ class _AiCoachScreenState extends State<AiCoachScreen>
             'check off any habit you have not done yet, and run a Focus session for some deep work.';
       }
 
-      final body = steps.map((s) => '${s[0].toUpperCase()}${s.substring(1)}.').join(' ');
+      final body =
+          steps.map((s) => '${s[0].toUpperCase()}${s.substring(1)}.').join(' ');
       final weakLine = '\n\nYour soft spot right now is $weakest.';
       final close = _v([
         '\n\nDo the first one within the hour.',
@@ -745,8 +803,12 @@ class _AiCoachScreenState extends State<AiCoachScreen>
     // TASK-RELATED
     if (lower.contains('task') || lower.contains('priorit')) {
       if (topTask != null) {
-        final due = topTask.deadline != null ? ' (due ${_shortDate(topTask.deadline!)})' : '';
-        final overdue = topTask.isOverdue ? ' It is already overdue, so this is your number one right now.' : '';
+        final due = topTask.deadline != null
+            ? ' (due ${_shortDate(topTask.deadline!)})'
+            : '';
+        final overdue = topTask.isOverdue
+            ? ' It is already overdue, so this is your number one right now.'
+            : '';
         return 'Of your ${pendingTasks.length} pending tasks, the one that matters most is '
             '"${topTask.title}", a ${topTask.priority} priority task$due.$overdue\n\n'
             'You have finished $todayCompleted of the ${todayTasks.length} tasks dated for today '
@@ -767,7 +829,9 @@ class _AiCoachScreenState extends State<AiCoachScreen>
     }
 
     // HABIT-RELATED
-    if (lower.contains('habit') || lower.contains('streak') || lower.contains('routine')) {
+    if (lower.contains('habit') ||
+        lower.contains('streak') ||
+        lower.contains('routine')) {
       if (activeHabits.isEmpty) {
         return 'You don\'t have any active habits yet. A few that tend to stick are '
             'a five minute morning routine like hydrating and stretching, '
@@ -786,11 +850,14 @@ class _AiCoachScreenState extends State<AiCoachScreen>
       }
       return 'You are on a $streak-day streak. Habit completion today is $habitRate% '
           '($habitsDone of ${activeHabits.length}). '
-          '${weakHabit != null ? 'Your weakest is "${weakHabit.name}" with a ${weakHabit.currentStreak}-day streak, so give it some attention.' : 'Keep the chain alive by never skipping twice in a row.'}';
+          '${weakHabit != null ? 'Your weakest is "${weakHabit.name}" with a ${weakHabit.currentStreak}-day streak, so give it some attention.' : 'Skipping twice in a row is what breaks streaks — close one habit today.'}';
     }
 
     // PRODUCTIVITY / FOCUS
-    if (lower.contains('productiv') || lower.contains('focus') || lower.contains('energy') || lower.contains('work')) {
+    if (lower.contains('productiv') ||
+        lower.contains('focus') ||
+        lower.contains('energy') ||
+        lower.contains('work')) {
       final wake = user?.wakeUpTime ?? '07:00';
       final sleep = user?.sleepTime ?? '23:00';
       return 'Your usual rhythm is waking at $wake and sleeping at $sleep. '
@@ -802,19 +869,29 @@ class _AiCoachScreenState extends State<AiCoachScreen>
     }
 
     // SLEEP
-    if (lower.contains('sleep') || lower.contains('tired') || lower.contains('rest')) {
+    if (lower.contains('sleep') ||
+        lower.contains('tired') ||
+        lower.contains('rest')) {
       final wake = user?.wakeUpTime ?? '07:00';
       final sleep = user?.sleepTime ?? '23:00';
       return 'Your schedule: sleep $sleep, wake $wake. '
-            'Adults need 7 to 9 consistent hours. '
-            'Keep the same $sleep/$wake window daily and drop screens 30 minutes before $sleep.';
+          'Adults need 7 to 9 consistent hours. '
+          'Keep the same $sleep/$wake window daily and drop screens 30 minutes before $sleep.';
     }
 
     // EXERCISE
-    if (lower.contains('exercise') || lower.contains('workout') || lower.contains('fitness') || lower.contains('gym')) {
-      final workoutHabits = appState.habits.where((h) => h.isActive &&
-          (h.name.toLowerCase().contains('workout') || h.name.toLowerCase().contains('exercise') ||
-              h.name.toLowerCase().contains('gym') || h.category.toLowerCase().contains('fitness'))).toList();
+    if (lower.contains('exercise') ||
+        lower.contains('workout') ||
+        lower.contains('fitness') ||
+        lower.contains('gym')) {
+      final workoutHabits = appState.habits
+          .where((h) =>
+              h.isActive &&
+              (h.name.toLowerCase().contains('workout') ||
+                  h.name.toLowerCase().contains('exercise') ||
+                  h.name.toLowerCase().contains('gym') ||
+                  h.category.toLowerCase().contains('fitness')))
+          .toList();
       if (workoutHabits.isNotEmpty) {
         final wh = workoutHabits.first;
         return 'Your fitness habit "${wh.name}" has a ${wh.currentStreak}-day streak and '
@@ -822,11 +899,14 @@ class _AiCoachScreenState extends State<AiCoachScreen>
             '${wh.currentStreak >= 3 ? 'That is consistent. Keep the schedule.' : 'It needs steadier repetition, so anchor it to a routine you already have.'}';
       }
       return 'No workout habit yet. '
-          'Add a three times a week, twenty minute session to get started.';
+          'Add a three-times-a-week, twenty-minute session to get started.';
     }
 
     // REFLECTION / REVIEW
-    if (lower.contains('reflect') || lower.contains('review') || lower.contains('gratitude') || lower.contains('write')) {
+    if (lower.contains('reflect') ||
+        lower.contains('review') ||
+        lower.contains('gratitude') ||
+        lower.contains('write')) {
       final habitsLeft = activeHabits.length - habitsDone;
       if (habitsLeft > 0) {
         return 'You still have $habitsLeft ${habitsLeft == 1 ? 'habit' : 'habits'} to check off today. '
@@ -834,12 +914,16 @@ class _AiCoachScreenState extends State<AiCoachScreen>
             'what you learned, and one thing to change.';
       }
       return 'All $habitsDone habits are done today, $name. '
-            'Close the day by reviewing tomorrow\'s top task and noting one thing you learned. '
-            'Regular review shows patterns earlier.';
+          'Close the day by reviewing tomorrow\'s top task and noting one thing you learned. '
+          'Regular review shows patterns earlier.';
     }
 
     // STATUS / PROGRESS / LEVEL
-    if (lower.contains('score') || lower.contains('progress') || lower.contains('how am i') || lower.contains('status') || lower.contains('level')) {
+    if (lower.contains('score') ||
+        lower.contains('progress') ||
+        lower.contains('how am i') ||
+        lower.contains('status') ||
+        lower.contains('level')) {
       final facts = CoachBrain.build(appState);
       final streakF = (facts['streak'] as num).toInt();
       final weekXpF = (facts['weekXp'] as num).toInt();
@@ -860,7 +944,8 @@ class _AiCoachScreenState extends State<AiCoachScreen>
       final rankLine = nextRank.isNotEmpty
           ? 'You are ranked $rank, $toNext levels from $nextRank'
           : 'You are ranked $rank, the top league';
-      final xpPart = prevF > 0 ? ' (${deltaF >= 0 ? '+' : ''}$deltaF% vs last week)' : '';
+      final xpPart =
+          prevF > 0 ? ' (${deltaF >= 0 ? '+' : ''}$deltaF% vs last week)' : '';
       return 'Here is where you stand, $name. '
           '$rankLine. '
           'This week you earned $weekXpF XP$xpPart. '
@@ -872,14 +957,18 @@ class _AiCoachScreenState extends State<AiCoachScreen>
     }
 
     // ADVICE / TIPS
-    if (lower.contains('advice') || lower.contains('tip') || lower.contains('recommend')) {
+    if (lower.contains('advice') ||
+        lower.contains('tip') ||
+        lower.contains('recommend')) {
       if (appState.habitCompletionRate < 0.5 && activeHabits.isNotEmpty) {
         return 'Your habit rate is $habitRate% today, so fix that first. '
             'Do your easiest habit first thing in the morning, set a reminder for each one, '
             'and watch the streak counter. When habits hold, the rest follows.';
       }
       final scoreLine = dailyScore >= 70 ? 'hold that line' : 'push toward 70%';
-      final streakLine = streak > 0 ? 'guard your $streak-day streak' : 'start a streak with one habit today';
+      final streakLine = streak > 0
+          ? 'guard your $streak-day streak'
+          : 'start a streak with one habit today';
       final reviewLine = habitsDone < activeHabits.length
           ? 'finish the ${activeHabits.length - habitsDone} habits you have left today'
           : 'review tomorrow\'s top task tonight';
@@ -913,7 +1002,20 @@ class _AiCoachScreenState extends State<AiCoachScreen>
   }
 
   String _shortDate(DateTime d) {
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec'
+    ];
     return '${months[d.month - 1]} ${d.day}';
   }
 
@@ -937,158 +1039,59 @@ class _AiCoachScreenState extends State<AiCoachScreen>
         setState(() => _showHistory = false);
       },
       child: Scaffold(
-      backgroundColor: AppThemeColors.background(context),
-      appBar: AppBar(
         backgroundColor: AppThemeColors.background(context),
-        elevation: 0,
-        leading: Padding(
-          padding: const EdgeInsets.only(left: 12),
-          child: Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              color: AppThemeColors.card(context),
-              shape: BoxShape.circle,
-              border:
-                  Border.all(color: AppThemeColors.border(context), width: 1),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.05),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-            ),
-            child: IconButton(
-              onPressed: () {
-                if (_showHistory) {
-                  setState(() => _showHistory = false);
-                  return;
-                }
-                _maybeSave();
-                Navigator.pop(context);
-              },
-              padding: EdgeInsets.zero,
-              constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
-              icon: Icon(Icons.arrow_back_ios_new_rounded,
-                  size: 17, color: AppThemeColors.text(context)),
-            ),
+        appBar: AppBar(
+          backgroundColor: AppThemeColors.background(context),
+          elevation: 0,
+          leading: IconButton(
+            onPressed: () {
+              if (_showHistory) {
+                setState(() => _showHistory = false);
+                return;
+              }
+              _maybeSave();
+              Navigator.pop(context);
+            },
+            icon: Icon(Icons.arrow_back_ios_new_rounded,
+                size: 18, color: AppThemeColors.text(context)),
           ),
-        ),
-        title: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: AppColors.primary.withValues(alpha: 0.15),
-                borderRadius: BorderRadius.circular(10),
+          title: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(_showHistory ? 'History' : 'Coach',
+                  style: AppType.h2(context)),
+              if (!_showHistory)
+                Text(_localTitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppType.caption(context)),
+            ],
+          ),
+          actions: [
+            if (!_showHistory)
+              IconButton(
+                tooltip: 'New chat',
+                onPressed: _startNewConversation,
+                icon: Icon(Icons.add_rounded,
+                    size: 22, color: AppThemeColors.textSecondary(context)),
               ),
-              child: const Icon(Icons.support_agent_rounded, color: AppColors.primary, size: 22),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(_showHistory ? 'History' : 'Coach',
-                      style: GoogleFonts.poppins(fontSize: 20, fontWeight: FontWeight.w800, letterSpacing: -0.4, color: AppThemeColors.text(context))),
-                  if (!_showHistory)
-                    Text(_localTitle, maxLines: 1, overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.poppins(fontSize: 12.5, color: AppThemeColors.textTertiary(context))),
-                ],
+            if (!_showHistory)
+              IconButton(
+                onPressed: () => setState(() => _showHistory = true),
+                icon: Icon(Icons.history_rounded,
+                    size: 22, color: AppThemeColors.textSecondary(context)),
               ),
-            ),
+            if (_showHistory)
+              IconButton(
+                onPressed: _startNewConversation,
+                icon: Icon(Icons.add_rounded,
+                    size: 22, color: AppThemeColors.textSecondary(context)),
+              ),
+            const SizedBox(width: 4),
           ],
         ),
-        actions: [
-          if (!_showHistory) ...[
-            Padding(
-              padding: const EdgeInsets.only(right: 8),
-              child: Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: AppThemeColors.card(context),
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                      color: AppThemeColors.border(context), width: 1),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.05),
-                      blurRadius: 12,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: IconButton(
-                  tooltip: 'New chat',
-                  onPressed: _startNewConversation,
-                  padding: EdgeInsets.zero,
-                  constraints:
-                      const BoxConstraints(minWidth: 40, minHeight: 40),
-                  icon: Icon(Icons.add_rounded,
-                      size: 19,
-                      color: AppThemeColors.textSecondary(context)),
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(right: 12),
-              child: Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: AppThemeColors.card(context),
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                      color: AppThemeColors.border(context), width: 1),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.05),
-                      blurRadius: 12,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: IconButton(
-                  onPressed: () => setState(() => _showHistory = true),
-                  padding: EdgeInsets.zero,
-                  constraints:
-                      const BoxConstraints(minWidth: 40, minHeight: 40),
-                  icon: Icon(Icons.history_rounded,
-                      size: 19,
-                      color: AppThemeColors.textSecondary(context)),
-                ),
-              ),
-            ),
-          ],
-          if (_showHistory)
-            Padding(
-              padding: const EdgeInsets.only(right: 12),
-              child: Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: AppThemeColors.card(context),
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                      color: AppThemeColors.border(context), width: 1),
-                ),
-                child: IconButton(
-                  onPressed: _startNewConversation,
-                  padding: EdgeInsets.zero,
-                  constraints:
-                      const BoxConstraints(minWidth: 40, minHeight: 40),
-                  icon: Icon(Icons.add_rounded,
-                      size: 19,
-                      color: AppThemeColors.textSecondary(context)),
-                ),
-              ),
-            ),
-        ],
-      ),
-      body: _showHistory ? _buildHistoryView() : _buildChatView(),
+        body: _showHistory ? _buildHistoryView() : _buildChatView(),
       ),
     );
   }
@@ -1102,11 +1105,19 @@ class _AiCoachScreenState extends State<AiCoachScreen>
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.chat_bubble_outline_rounded, size: 60, color: AppColors.primary.withValues(alpha: 0.3)),
+            Icon(Icons.chat_bubble_outline_rounded,
+                size: 60, color: AppColors.primary.withValues(alpha: 0.3)),
             const SizedBox(height: 16),
-            Text('No conversations yet', style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w600, color: AppThemeColors.text(context))),
+            Text('No conversations yet',
+                style: GoogleFonts.manrope(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                    color: AppThemeColors.text(context))),
             const SizedBox(height: 8),
-            Text('Start a chat and it will appear here', style: GoogleFonts.poppins(fontSize: 14, color: AppThemeColors.textSecondary(context))),
+            Text('Start a chat and it will appear here',
+                style: GoogleFonts.manrope(
+                    fontSize: 14,
+                    color: AppThemeColors.textSecondary(context))),
           ],
         ),
       );
@@ -1124,51 +1135,62 @@ class _AiCoachScreenState extends State<AiCoachScreen>
           key: Key('conv_row_$index'),
           children: [
             Dismissible(
-          key: Key('conv_$index'),
-          direction: DismissDirection.endToStart,
-          background: Container(
-            alignment: Alignment.centerRight,
-            padding: const EdgeInsets.only(right: 20),
-            decoration: BoxDecoration(color: AppColors.danger, borderRadius: BorderRadius.circular(14)),
-            child: const Icon(Icons.delete_rounded, color: Colors.white),
-          ),
-          onDismissed: (_) => appState.deleteAiConversation(index),
-          child: GestureDetector(
-            onTap: () => _loadConversation(index),
-              child: Container(
-                margin: const EdgeInsets.only(bottom: 10),
-                padding: const EdgeInsets.symmetric(vertical: 16),
-                child: Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: AppColors.primary.withValues(alpha: 0.15),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: const Icon(Icons.support_agent_rounded, color: AppColors.primary, size: 20),
+              key: Key('conv_$index'),
+              direction: DismissDirection.endToStart,
+              background: Container(
+                alignment: Alignment.centerRight,
+                padding: const EdgeInsets.only(right: 20),
+                decoration: BoxDecoration(
+                    color: AppColors.danger,
+                    borderRadius: BorderRadius.circular(12)),
+                child: const Icon(Icons.delete_rounded, color: Colors.white),
+              ),
+              onDismissed: (_) => appState.deleteAiConversation(index),
+              child: GestureDetector(
+                onTap: () => _loadConversation(index),
+                child: Container(
+                  margin: const EdgeInsets.only(bottom: 10),
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  child: Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: AppColors.primary.withValues(alpha: 0.15),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: const Icon(Icons.support_agent_rounded,
+                            color: AppColors.primary, size: 20),
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(conv['title'] ?? 'Conversation',
+                                style: GoogleFonts.manrope(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppThemeColors.text(context))),
+                            const SizedBox(height: 4),
+                            Text(lastMsg['message'] ?? '',
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: GoogleFonts.manrope(
+                                    fontSize: 12,
+                                    color:
+                                        AppThemeColors.textSecondary(context))),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(conv['title'] ?? 'Conversation',
-                            style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w600, color: AppThemeColors.text(context))),
-                        const SizedBox(height: 4),
-                        Text(lastMsg['message'] ?? '', maxLines: 2, overflow: TextOverflow.ellipsis,
-                            style: GoogleFonts.poppins(fontSize: 12, color: AppThemeColors.textSecondary(context))),
-                      ],
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
-          ),
-          ),
-          const AppDivider(),
-        ],
-      );
+            const AppDivider(),
+          ],
+        );
       },
     );
   }
@@ -1197,7 +1219,6 @@ class _AiCoachScreenState extends State<AiCoachScreen>
       ],
     );
   }
-
 }
 
 class _CoachAct {

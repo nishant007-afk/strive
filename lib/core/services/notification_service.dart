@@ -26,8 +26,7 @@ class NotificationService {
 
   Future<void> init() async {
     if (_initialized) return;
-    const androidInit =
-        AndroidInitializationSettings('@mipmap/launcher');
+    const androidInit = AndroidInitializationSettings('@mipmap/launcher');
     const settings = InitializationSettings(android: androidInit);
     try {
       await _plugin.initialize(settings);
@@ -73,16 +72,15 @@ class NotificationService {
 
   tz.TZDateTime _next(int hour, int minute) {
     final now = tz.TZDateTime.now(tz.local);
-    var scheduled = tz.TZDateTime(tz.local, now.year, now.month, now.day,
-        hour, minute);
+    var scheduled =
+        tz.TZDateTime(tz.local, now.year, now.month, now.day, hour, minute);
     if (!scheduled.isAfter(now)) {
       scheduled = scheduled.add(const Duration(days: 1));
     }
     return scheduled;
   }
 
-  Future<void> _zoned(
-      int id, String title, String body, tz.TZDateTime when,
+  Future<void> _zoned(int id, String title, String body, tz.TZDateTime when,
       {DateTimeComponents? match}) async {
     for (final mode in [
       AndroidScheduleMode.exactAllowWhileIdle,
@@ -137,8 +135,8 @@ class NotificationService {
     }
   }
 
-  Future<void> scheduleWeekly(
-      int id, String title, String body, int weekday, int hour, int minute) async {
+  Future<void> scheduleWeekly(int id, String title, String body, int weekday,
+      int hour, int minute) async {
     if (!_initialized) return;
     var scheduled = _next(hour, minute);
     while (scheduled.weekday != weekday) {

@@ -2,6 +2,10 @@ class AppConstants {
   static const String appName = 'Strive';
   static const String appTagline = 'Become Your Best Self';
 
+  /// Single source for the version shown in the UI. Keep in step with
+  /// `version:` in pubspec.yaml at release time.
+  static const String appVersion = '1.0.60';
+
   // XP Rewards
   static const int xpCompleteTask = 20;
   static const int xpHardTask = 60;
@@ -79,18 +83,4 @@ class AppConstants {
   static const List<int> pomodoroDurations = [15, 25, 30, 45, 60, 90];
   static const int breakDuration = 5;
   static const int longBreakDuration = 15;
-
-  // Quotes
-  static const List<String> quotes = [
-    "The only way to do great work is to love what you do. - Steve Jobs",
-    "It is during our darkest moments that we must focus to see the light. - Aristotle",
-    "Success is not final, failure is not fatal: it is the courage to continue that counts. - Winston Churchill",
-    "Believe you can and you're halfway there. - Theodore Roosevelt",
-    "The future belongs to those who believe in the beauty of their dreams. - Eleanor Roosevelt",
-    "Don't watch the clock; do what it does. Keep going. - Sam Levenson",
-    "Quality is not an act, it is a habit. - Aristotle",
-    "The secret of getting ahead is getting started. - Mark Twain",
-    "Discipline is the bridge between goals and accomplishment. - Jim Rohn",
-    "You don't have to be great to start, but you have to start to be great. - Zig Ziglar",
-  ];
 }

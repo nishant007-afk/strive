@@ -49,7 +49,7 @@ class _TaskCardState extends State<TaskCard>
       ),
       child: Text(
         label,
-        style: GoogleFonts.poppins(
+        style: GoogleFonts.manrope(
           fontSize: 11,
           fontWeight: FontWeight.w700,
           color: color,
@@ -72,16 +72,8 @@ class _TaskCardState extends State<TaskCard>
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: AppThemeColors.card(context),
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(16),
           border: Border.all(color: AppThemeColors.border(context), width: 1),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(
-                  alpha: AppThemeColors.isDark(context) ? 0.22 : 0.045),
-              blurRadius: 18,
-              offset: const Offset(0, 7),
-            ),
-          ],
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -99,9 +91,7 @@ class _TaskCardState extends State<TaskCard>
                 width: 30,
                 height: 30,
                 decoration: BoxDecoration(
-                  color: completed
-                      ? AppColors.success
-                      : Colors.transparent,
+                  color: completed ? AppColors.success : Colors.transparent,
                   shape: BoxShape.circle,
                   border: Border.all(
                     color: completed
@@ -130,15 +120,14 @@ class _TaskCardState extends State<TaskCard>
                       Expanded(
                         child: Text(
                           widget.task.title,
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.manrope(
                             fontSize: 15,
                             fontWeight: FontWeight.w700,
                             color: completed
                                 ? AppThemeColors.textSecondary(context)
                                 : AppThemeColors.text(context),
-                            decoration: completed
-                                ? TextDecoration.lineThrough
-                                : null,
+                            decoration:
+                                completed ? TextDecoration.lineThrough : null,
                           ),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
@@ -154,7 +143,7 @@ class _TaskCardState extends State<TaskCard>
                         ),
                         child: Text(
                           '+${widget.task.xpForTask} XP',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.manrope(
                             fontSize: 11.5,
                             fontWeight: FontWeight.w700,
                             color: AppColors.primary,
@@ -167,7 +156,7 @@ class _TaskCardState extends State<TaskCard>
                     const SizedBox(height: 4),
                     Text(
                       widget.task.description,
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.manrope(
                         fontSize: 12.5,
                         color: AppThemeColors.textTertiary(context),
                       ),
@@ -206,7 +195,7 @@ class _TaskCardState extends State<TaskCard>
                               const SizedBox(width: 4),
                               Text(
                                 _formatDeadline(widget.task.deadline!),
-                                style: GoogleFonts.poppins(
+                                style: GoogleFonts.manrope(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w600,
                                   color: isOverdue

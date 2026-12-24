@@ -67,7 +67,6 @@ class AppState extends ChangeNotifier {
   List<Map<String, String>> get aiCurrentMessages => _aiCurrentMessages;
   String get aiCurrentTitle => _aiCurrentTitle;
 
-
   // Getters
   UserModel? get currentUser => _currentUser;
   List<TaskModel> get tasks => _tasks;
@@ -75,7 +74,8 @@ class AppState extends ChangeNotifier {
   bool get isLoading => _isLoading;
   bool get sessionReady => !_isLoading && !_switching;
   ThemeMode get themeMode => _themeMode;
-  String? get authEmail => _isLoading ? null : (_settingsBox.get('authEmail') as String?);
+  String? get authEmail =>
+      _isLoading ? null : (_settingsBox.get('authEmail') as String?);
   bool get authEmailIsSet => authEmail != null;
   bool get isOnboardingComplete => _currentUser?.isOnboardingComplete ?? false;
   bool get isFirstLaunch => _isFirstLaunch;
@@ -115,8 +115,7 @@ class AppState extends ChangeNotifier {
   List<TaskModel> get completedTasks =>
       _tasks.where((t) => t.isCompleted).toList();
 
-  int get todayCompletedCount =>
-      todayTasks.where((t) => t.isCompleted).length;
+  int get todayCompletedCount => todayTasks.where((t) => t.isCompleted).length;
 
   double get dailyProgress {
     if (todayTasks.isEmpty) return 0.0;
@@ -153,19 +152,72 @@ class AppState extends ChangeNotifier {
       }
       return fallback;
     }
+
     final out = pick(const {
-      'academics': ['exam', 'study', 'assignment', 'homework', 'class', 'chapter', 'revision', 'subject', 'school', 'college', 'gpa', 'grade'],
-      'fitness': ['workout', 'gym', 'exercise', 'run', 'push up', 'walk', 'training', 'protein'],
+      'academics': [
+        'exam',
+        'study',
+        'assignment',
+        'homework',
+        'class',
+        'chapter',
+        'revision',
+        'subject',
+        'school',
+        'college',
+        'gpa',
+        'grade'
+      ],
+      'fitness': [
+        'workout',
+        'gym',
+        'exercise',
+        'run',
+        'push up',
+        'walk',
+        'training',
+        'protein'
+      ],
       'sleep': ['sleep', 'bedtime', 'wake up', 'morning routine', 'nap'],
-      'digital': ['screen time', 'social media', 'youtube', 'instagram', 'game', 'phone', 'scroll', 'notification'],
-      'confidence': ['confidence', 'posture', 'eye contact', 'speak', 'presentation', 'talk'],
-      'social': ['friend', 'conversation', 'hello', 'compliment', 'group', 'invite', 'lunch'],
+      'digital': [
+        'screen time',
+        'social media',
+        'youtube',
+        'instagram',
+        'game',
+        'phone',
+        'scroll',
+        'notification'
+      ],
+      'confidence': [
+        'confidence',
+        'posture',
+        'eye contact',
+        'speak',
+        'presentation',
+        'talk'
+      ],
+      'social': [
+        'friend',
+        'conversation',
+        'hello',
+        'compliment',
+        'group',
+        'invite',
+        'lunch'
+      ],
       'style': ['outfit', 'clothes', 'wardrobe', 'wear', 'fit check', 'style'],
       'grooming': ['hair', 'beard', 'nails', 'fragrance', 'shower', 'oral'],
       'skincare': ['skin', 'cleanser', 'moisturizer', 'sunscreen', 'acne'],
       'money': ['money', 'spend', 'save', 'budget', 'expense'],
       'knowledge': ['read', 'book', 'learn', 'course'],
-      'discipline': ['discipline', 'routine', 'consistency', 'no snooze', 'non negotiable'],
+      'discipline': [
+        'discipline',
+        'routine',
+        'consistency',
+        'no snooze',
+        'non negotiable'
+      ],
     }, '');
     if (out.isNotEmpty) return out;
     final areas = rpg.focusAreas;
@@ -224,7 +276,8 @@ class AppState extends ChangeNotifier {
           'title': h.name,
           'xp': h.xpReward,
           'attr': attrForKeyword('${h.category} ${h.name}'),
-          'subtitle': h.currentStreak > 0 ? '${h.currentStreak} day streak' : null,
+          'subtitle':
+              h.currentStreak > 0 ? '${h.currentStreak} day streak' : null,
         });
         break;
       }
@@ -317,12 +370,14 @@ class AppState extends ChangeNotifier {
     _isFirstLaunch = _settingsBox.get('isFirstLaunch', defaultValue: true);
 
     // Load notification preferences
-    _pushNotifications = _settingsBox.get('pushNotifications', defaultValue: true);
+    _pushNotifications =
+        _settingsBox.get('pushNotifications', defaultValue: true);
     _habitReminders = _settingsBox.get('habitReminders', defaultValue: true);
     _dailyMotivation = _settingsBox.get('dailyMotivation', defaultValue: true);
     _aiInsights = _settingsBox.get('aiInsights', defaultValue: true);
     _unreadNotificationCount = _settingsBox.get('unreadCount', defaultValue: 0);
-    notificationsCleared = _settingsBox.get('notificationsCleared', defaultValue: false);
+    notificationsCleared =
+        _settingsBox.get('notificationsCleared', defaultValue: false);
 
     if (_currentUser == null) {
       _currentUser = UserModel();
@@ -506,8 +561,7 @@ class AppState extends ChangeNotifier {
 
         final now = DateTime.now();
         final today = DateTime(now.year, now.month, now.day);
-        final exams =
-            ((rpg.academics['exams'] as List?) ?? []);
+        final exams = ((rpg.academics['exams'] as List?) ?? []);
         for (final raw in exams) {
           if (raw is! Map) continue;
           final exam = Map<String, dynamic>.from(raw);
@@ -599,7 +653,12 @@ class AppState extends ChangeNotifier {
     if (_activeUid != null) {
       final uid = _activeUid!;
       await rpg.close();
-      for (final name in [s('user'), s('tasks'), s('habits'), 'strive_rpg_$uid']) {
+      for (final name in [
+        s('user'),
+        s('tasks'),
+        s('habits'),
+        'strive_rpg_$uid'
+      ]) {
         if (await Hive.boxExists(name)) {
           final box = await Hive.openBox(name);
           await box.clear();
@@ -751,8 +810,8 @@ class AppState extends ChangeNotifier {
       _currentUser!.totalTasksCompleted++;
       _currentUser!.coins += AppConstants.coinsPerTask;
       await _userBox.put('current', _currentUser!);
-      await rpg.addXpEvent(
-          updated.xpForTask, 'Quest', attrForKeyword('${updated.category} ${updated.title}'));
+      await rpg.addXpEvent(updated.xpForTask, 'Quest',
+          attrForKeyword('${updated.category} ${updated.title}'));
       notifyListeners();
     }
   }
@@ -835,7 +894,8 @@ class AppState extends ChangeNotifier {
         _currentUser?.totalHabitsCompleted++;
         _currentUser?.coins += AppConstants.coinsPerHabit;
         await _userBox.put('current', _currentUser!);
-        await rpg.addXpEvent(habit.xpReward, 'Routine', attrForKeyword('${habit.category} ${habit.name}'));
+        await rpg.addXpEvent(habit.xpReward, 'Routine',
+            attrForKeyword('${habit.category} ${habit.name}'));
       }
 
       _habits[index] = habit;
@@ -862,14 +922,18 @@ class AppState extends ChangeNotifier {
   void saveAiConversation() {
     if (_aiCurrentMessages.length > 1) {
       // Check if we're updating an existing conversation by title
-      final existingIndex = _aiConversations.indexWhere((c) => c['title'] == _aiCurrentTitle);
+      final existingIndex =
+          _aiConversations.indexWhere((c) => c['title'] == _aiCurrentTitle);
       if (existingIndex != -1) {
         // Update existing
-        _savedConversations[existingIndex] = List.from(_aiCurrentMessages.map((m) => Map<String, String>.from(m)));
-        _aiConversations[existingIndex]['messages'] = _savedConversations[existingIndex];
+        _savedConversations[existingIndex] = List.from(
+            _aiCurrentMessages.map((m) => Map<String, String>.from(m)));
+        _aiConversations[existingIndex]['messages'] =
+            _savedConversations[existingIndex];
       } else {
         // Add new
-        _savedConversations.add(List.from(_aiCurrentMessages.map((m) => Map<String, String>.from(m))));
+        _savedConversations.add(List.from(
+            _aiCurrentMessages.map((m) => Map<String, String>.from(m))));
         _aiConversations.add({
           'title': _aiCurrentTitle,
           'time': DateTime.now().toIso8601String(),
@@ -884,14 +948,17 @@ class AppState extends ChangeNotifier {
 
   void loadAiConversations() {
     try {
-      final savedData = _settingsBox.get(s('aiConvData'), defaultValue: <dynamic>[]);
-      final savedMeta = _settingsBox.get(s('aiConvMeta'), defaultValue: <dynamic>[]);
+      final savedData =
+          _settingsBox.get(s('aiConvData'), defaultValue: <dynamic>[]);
+      final savedMeta =
+          _settingsBox.get(s('aiConvMeta'), defaultValue: <dynamic>[]);
       if (savedData is List) {
         _savedConversations = savedData.map((conv) {
           if (conv is List) {
             return conv.map((m) {
               if (m is Map) {
-                return Map<String, String>.from(m.map((k, v) => MapEntry(k.toString(), v.toString())));
+                return Map<String, String>.from(
+                    m.map((k, v) => MapEntry(k.toString(), v.toString())));
               }
               return <String, String>{};
             }).toList();
@@ -911,8 +978,10 @@ class AppState extends ChangeNotifier {
     }
   }
 
-  void setCurrentAiConversation(List<Map<String, String>> messages, String title) {
-    _aiCurrentMessages = List.from(messages.map((m) => Map<String, String>.from(m)));
+  void setCurrentAiConversation(
+      List<Map<String, String>> messages, String title) {
+    _aiCurrentMessages =
+        List.from(messages.map((m) => Map<String, String>.from(m)));
     _aiCurrentTitle = title;
     notifyListeners();
   }
@@ -931,7 +1000,11 @@ class AppState extends ChangeNotifier {
 
   void startNewAiConversation() {
     _aiCurrentMessages = [
-      {'role': 'ai', 'message': 'Hey! Ask me about your tasks, habits, productivity, or anything you need help with.'},
+      {
+        'role': 'ai',
+        'message':
+            'Hey! Ask me about your tasks, habits, productivity, or anything you need help with.'
+      },
     ];
     _aiCurrentTitle = 'New Conversation';
     notifyListeners();
@@ -992,19 +1065,28 @@ class AppState extends ChangeNotifier {
     _notifications = List<Map<String, dynamic>>.from(
       (data as List).map((e) => Map<String, dynamic>.from(e)),
     );
-    _unreadNotificationCount = _notifications.where((n) => n['read'] == false).length;
+    _unreadNotificationCount =
+        _notifications.where((n) => n['read'] == false).length;
   }
 
   void addNotification(String title, String body, {String type = 'info'}) {
-    _notifications.insert(0, {'title': title, 'body': body, 'type': type, 'read': false, 'time': DateTime.now().toIso8601String()});
-    _unreadNotificationCount = _notifications.where((n) => n['read'] == false).length;
+    _notifications.insert(0, {
+      'title': title,
+      'body': body,
+      'type': type,
+      'read': false,
+      'time': DateTime.now().toIso8601String()
+    });
+    _unreadNotificationCount =
+        _notifications.where((n) => n['read'] == false).length;
     _settingsBox.put('notifications', _notifications);
     _settingsBox.put('unreadCount', _unreadNotificationCount);
     notifyListeners();
   }
 
   // Demo data
-  bool get hasDemoData => _settingsBox.get(s('hasDemoData'), defaultValue: false);
+  bool get hasDemoData =>
+      _settingsBox.get(s('hasDemoData'), defaultValue: false);
 
   void markDemoDataCreated() {
     _settingsBox.put(s('hasDemoData'), true);
@@ -1120,4 +1202,3 @@ class AppState extends ChangeNotifier {
     super.dispose();
   }
 }
-

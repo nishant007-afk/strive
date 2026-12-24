@@ -20,7 +20,11 @@ class AcademicsScreen extends StatefulWidget {
 class _AcademicsScreenState extends State<AcademicsScreen> {
   static const List<String> _grades = ['A', 'B', 'C', 'D', 'F'];
   static const Map<String, double> _gradePoints = {
-    'A': 4, 'B': 3, 'C': 2, 'D': 1, 'F': 0,
+    'A': 4,
+    'B': 3,
+    'C': 2,
+    'D': 1,
+    'F': 0,
   };
 
   List<Map<String, dynamic>> _subjects(Map<String, dynamic> acad) =>
@@ -82,19 +86,18 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
       builder: (ctx) => AlertDialog(
         backgroundColor: AppThemeColors.surface(context),
         shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-            side: BorderSide(
-                color: AppThemeColors.border(context), width: 0.5)),
+            borderRadius: BorderRadius.circular(12),
+            side:
+                BorderSide(color: AppThemeColors.border(context), width: 0.5)),
         title: Text('Remove exam?',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.manrope(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
                 color: AppThemeColors.text(context))),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child:
-                Text('Cancel', style: GoogleFonts.poppins(fontSize: 13)),
+            child: Text('Cancel', style: GoogleFonts.manrope(fontSize: 13)),
           ),
           TextButton(
             onPressed: () {
@@ -105,7 +108,7 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
               _persist(_subjects(acad), exams);
             },
             child: Text('Remove',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                     color: AppColors.danger)),
@@ -127,32 +130,11 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
       ? AppColors.danger
       : (days <= 14 ? AppColors.warning : AppThemeColors.textTertiary(context));
 
-  Widget _head(String index, String title, {Widget? trailing}) => Padding(
+  Widget _head(String title, {Widget? trailing}) => Padding(
         padding: const EdgeInsets.only(bottom: AppLayout.md),
         child: Row(
           children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              decoration: BoxDecoration(
-                color: AppColors.primary.withValues(alpha: 0.10),
-                borderRadius: BorderRadius.circular(999),
-              ),
-              child: Text(index,
-                  style: GoogleFonts.poppins(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.primary)),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(title,
-                  softWrap: true,
-                  style: GoogleFonts.poppins(
-                      fontSize: 19,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: -0.4,
-                      color: AppThemeColors.text(context))),
-            ),
+            Expanded(child: Text(title, style: AppType.title(context))),
             if (trailing != null) trailing,
           ],
         ),
@@ -182,10 +164,9 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
       thickness: 0.5,
       color: AppThemeColors.border(context).withValues(alpha: 0.6));
 
-  Color _blockColor(BuildContext context) =>
-      AppThemeColors.isDark(context)
-          ? const Color(0xFF211E1A)
-          : AppThemeColors.card(context);
+  Color _blockColor(BuildContext context) => AppThemeColors.isDark(context)
+      ? const Color(0xFF211E1A)
+      : AppThemeColors.card(context);
 
   bool get _examSoon {
     final rpg = context.read<AppState>().rpg;
@@ -236,17 +217,16 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(((exam['subject'] ?? '') as String).toUpperCase(),
+                Text(((exam['subject'] ?? '') as String),
                     softWrap: true,
-                    style: GoogleFonts.poppins(
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 1.2,
+                    style: GoogleFonts.manrope(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
                         color: AppThemeColors.textTertiary(context))),
                 const SizedBox(height: 6),
                 Text(exam['name']?.toString() ?? '',
                     softWrap: true,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
                         height: 1.25,
@@ -260,15 +240,15 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
             textBaseline: TextBaseline.alphabetic,
             children: [
               Text('$days',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                       fontSize: 44,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       letterSpacing: -1.5,
                       height: 1.0,
                       color: AppThemeColors.text(context))),
               const SizedBox(width: 6),
               Text('DAYS',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 1.2,
@@ -292,14 +272,14 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
             Expanded(
               child: Text('${exam['name']} \u00B7 ${exam['subject']}',
                   softWrap: true,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: AppThemeColors.textSecondary(context))),
             ),
             const SizedBox(width: 8),
             Text('$days days',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
                     color: _countdownColor(days))),
@@ -344,13 +324,6 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
               shape: BoxShape.circle,
               border:
                   Border.all(color: AppThemeColors.border(context), width: 1),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.05),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ],
             ),
             child: IconButton(
               onPressed: () => Navigator.pop(context),
@@ -361,12 +334,7 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
             ),
           ),
         ),
-        title: Text('Academics',
-            style: GoogleFonts.poppins(
-                fontSize: 24,
-                fontWeight: FontWeight.w800,
-                letterSpacing: -0.5,
-                color: AppThemeColors.text(context))),
+        title: Text('Academics', style: AppType.h1(context)),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -374,7 +342,7 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _head('01', 'Next Exam',
+              _head('Next Exam',
                   trailing: _addButton('Add exam', _openExamForm)),
               Container(
                 width: double.infinity,
@@ -384,35 +352,14 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
                   borderRadius: BorderRadius.circular(24),
                   border: Border.all(
                       color: AppThemeColors.border(context), width: 1),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(
-                          alpha: AppThemeColors.isDark(context) ? 0.22 : 0.045),
-                      blurRadius: 18,
-                      offset: const Offset(0, 7),
-                    ),
-                  ],
                 ),
                 child: exams.isEmpty
-                    ? Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('No exams coming.',
-                              softWrap: true,
-                              style: GoogleFonts.poppins(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w700,
-                                  color: AppThemeColors.text(context))),
-                          const SizedBox(height: 4),
-                          Text('Breathe. Stack the small reps instead.',
-                              softWrap: true,
-                              style: GoogleFonts.poppins(
-                                  fontSize: 12.5,
-                                  height: 1.4,
-                                  color:
-                                      AppThemeColors.textTertiary(context))),
-                        ],
-                      )
+                    ? Text('No exams coming.',
+                        softWrap: true,
+                        style: GoogleFonts.manrope(
+                            fontSize: 13,
+                            height: 1.45,
+                            color: AppThemeColors.textSecondary(context)))
                     : GestureDetector(
                         behavior: HitTestBehavior.opaque,
                         onLongPress: () => _confirmDeleteExam(0),
@@ -446,10 +393,9 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
                   child: Row(
                     children: [
                       Expanded(
-                        child: Text(
-                            'Exams close. Start Exam Preparation?',
+                        child: Text('Exams close. Start Exam Preparation?',
                             softWrap: true,
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.manrope(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
                                 height: 1.4,
@@ -464,7 +410,7 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
                           if (mounted) setState(() {});
                         },
                         child: Text('Start',
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.manrope(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.primary)),
@@ -474,23 +420,22 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
                 ),
               ],
               const SizedBox(height: AppLayout.sectionGap),
-              _head('02', 'Subjects & Grades',
-                  trailing: _addButton('Add subject', _openSubjectForm))
+              _head('Subjects & Grades',
+                      trailing: _addButton('Add subject', _openSubjectForm))
                   .animate(delay: 120.ms)
                   .fadeIn(duration: 400.ms)
                   .slideY(begin: 0.2, end: 0, duration: 400.ms),
               if (subjects.isEmpty)
                 Text('No subjects yet. Track what you are taking.',
                     softWrap: true,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 13,
                         height: 1.45,
                         color: AppThemeColors.textSecondary(context)))
               else ...[
                 for (var i = 0; i < subjects.length; i++) ...[
                   AppSurface(
-                    showShadow: true,
-                    borderRadius: 20,
+                    borderRadius: AppRadius.lg,
                     padding: const EdgeInsets.all(14),
                     margin: const EdgeInsets.only(bottom: 12),
                     onTap: () => _cycleGrade(i),
@@ -501,27 +446,29 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
                           height: 46,
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
-                            color: ((subjects[i]['grade'] ?? 'F') as String == 'F'
-                                    ? AppColors.danger
-                                    : AppColors.primary)
-                                .withValues(alpha: 0.12),
+                            color:
+                                ((subjects[i]['grade'] ?? 'F') as String == 'F'
+                                        ? AppColors.danger
+                                        : AppColors.primary)
+                                    .withValues(alpha: 0.12),
                             shape: BoxShape.circle,
                           ),
-                          child: Text(
-                              (subjects[i]['grade'] ?? 'F') as String,
-                              style: GoogleFonts.poppins(
+                          child: Text((subjects[i]['grade'] ?? 'F') as String,
+                              style: GoogleFonts.manrope(
                                   fontSize: 18,
-                                  fontWeight: FontWeight.w800,
+                                  fontWeight: FontWeight.w700,
                                   height: 1.0,
-                                  color: (subjects[i]['grade'] ?? 'F') as String == 'F'
-                                      ? AppColors.danger
-                                      : AppColors.primary)),
+                                  color:
+                                      (subjects[i]['grade'] ?? 'F') as String ==
+                                              'F'
+                                          ? AppColors.danger
+                                          : AppColors.primary)),
                         ),
                         const SizedBox(width: 14),
                         Expanded(
                           child: Text(subjects[i]['name'] as String,
                               softWrap: true,
-                              style: GoogleFonts.poppins(
+                              style: GoogleFonts.manrope(
                                   fontSize: 15,
                                   fontWeight: FontWeight.w700,
                                   color: AppThemeColors.text(context))),
@@ -545,11 +492,10 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
                           ? 'Grades land here once subjects exist.'
                           : gpaLine,
                       softWrap: true,
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.manrope(
                           fontSize: 12,
                           height: 1.4,
-                          color:
-                              AppThemeColors.textTertiary(context))),
+                          color: AppThemeColors.textTertiary(context))),
                 ),
               ],
               InkWell(
@@ -572,7 +518,7 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
                         ),
                         const SizedBox(width: 12),
                         Text('Add subject',
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.manrope(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.primary)),
@@ -582,23 +528,21 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
                 ),
               ),
               const SizedBox(height: AppLayout.sectionGap),
-              _head('03', 'Study Plan')
+              _head('Study Plan')
                   .animate(delay: 200.ms)
                   .fadeIn(duration: 400.ms)
                   .slideY(begin: 0.2, end: 0, duration: 400.ms),
               if (studyQuests.isEmpty)
-                Text('Nothing assigned today. Rest earns the next rep.',
+                Text('Nothing assigned today.',
                     softWrap: true,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 13,
                         height: 1.45,
-                        color:
-                            AppThemeColors.textSecondary(context)))
+                        color: AppThemeColors.textSecondary(context)))
               else
                 for (var i = 0; i < studyQuests.length; i++) ...[
                   AppSurface(
-                    showShadow: true,
-                    borderRadius: 20,
+                    borderRadius: AppRadius.lg,
                     padding: const EdgeInsets.all(14),
                     margin: const EdgeInsets.only(bottom: 12),
                     onTap: () async {
@@ -622,7 +566,7 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
                         Expanded(
                           child: Text(studyQuests[i]['title'] as String,
                               softWrap: true,
-                              style: GoogleFonts.poppins(
+                              style: GoogleFonts.manrope(
                                   fontSize: 14.5,
                                   fontWeight: FontWeight.w700,
                                   color: AppThemeColors.text(context))),
@@ -636,7 +580,7 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
                             borderRadius: BorderRadius.circular(999),
                           ),
                           child: Text('+${studyQuests[i]['xp']} XP',
-                              style: GoogleFonts.poppins(
+                              style: GoogleFonts.manrope(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
                                   color: AppColors.accent)),
@@ -645,7 +589,6 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
                     ),
                   ),
                 ],
-
               InkWell(
                 onTap: _openStudyQuestForm,
                 child: ConstrainedBox(
@@ -666,7 +609,7 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
                         ),
                         const SizedBox(width: 12),
                         Text('Add study quest',
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.manrope(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.primary)),

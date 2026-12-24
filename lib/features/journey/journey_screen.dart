@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme_colors.dart';
@@ -13,6 +12,7 @@ import '../../core/data/strive_rpg.dart';
 import '../tasks/tasks_screen.dart';
 import '../habits/habits_screen.dart';
 import '../profile/attributes_page.dart';
+import '../future_me/future_me_screen.dart';
 import '../../widgets/action_feedback.dart';
 
 const Color _accent = Color(0xFF145C8A);
@@ -44,30 +44,39 @@ class _JourneyScreenState extends State<JourneyScreen> {
     setState(() {});
   }
 
-  Future<void> _removeProgram(BuildContext context, AppState appState, Map<String, dynamic> program) async {
+  Future<void> _removeProgram(BuildContext context, AppState appState,
+      Map<String, dynamic> program) async {
     final ok = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
         backgroundColor: AppThemeColors.card(dialogContext),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
-          side: BorderSide(color: AppThemeColors.border(dialogContext), width: 0.5),
+          borderRadius: BorderRadius.circular(12),
+          side: BorderSide(
+              color: AppThemeColors.border(dialogContext), width: 0.5),
         ),
         title: Text('Remove program?',
-            style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w700, color: AppThemeColors.text(dialogContext))),
+            style: GoogleFonts.manrope(
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+                color: AppThemeColors.text(dialogContext))),
         content: Text(
           '${program['title']} will be removed with its progress.',
-          style: GoogleFonts.poppins(fontSize: 13, color: AppThemeColors.textSecondary(dialogContext), height: 1.4),
+          style: GoogleFonts.manrope(
+              fontSize: 13,
+              color: AppThemeColors.textSecondary(dialogContext),
+              height: 1.4),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text('Cancel', style: GoogleFonts.poppins(fontSize: 13)),
+            child: Text('Cancel', style: GoogleFonts.manrope(fontSize: 13)),
           ),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, true),
             child: Text('Remove',
-                style: GoogleFonts.poppins(fontSize: 13, color: AppColors.danger)),
+                style:
+                    GoogleFonts.manrope(fontSize: 13, color: AppColors.danger)),
           ),
         ],
       ),
@@ -128,51 +137,45 @@ class _JourneyScreenState extends State<JourneyScreen> {
     return SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(
-            horizontal: AppLayout.pageHorizontal, vertical: AppLayout.pageVertical),
+            horizontal: AppLayout.pageHorizontal,
+            vertical: AppLayout.pageVertical),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              'Your journey',
-              softWrap: false,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.poppins(
-                fontSize: 30,
-                fontWeight: FontWeight.w800,
-                letterSpacing: -0.8,
-                color: AppThemeColors.text(context),
-              ),
-            ).animate().fadeIn(duration: 400.ms).slideY(begin: -0.1, end: 0),
-            const SizedBox(height: 12),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              decoration: BoxDecoration(
-                color: _accent.withValues(alpha: 0.10),
-                borderRadius: BorderRadius.circular(999),
-              ),
-              child: Text(
-                '$phase phase'.toUpperCase(),
-                style: GoogleFonts.poppins(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.0,
-                  color: _accent,
+            Row(
+              children: [
+                Expanded(
+                  child: Text('Your journey', style: AppType.h1(context)),
                 ),
-              ),
+                TextButton(
+                  onPressed: () => Navigator.push(
+                      context, SlideUpRoute(page: const FutureMeScreen())),
+                  child: Text('Future me',
+                      style: GoogleFonts.manrope(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.primary)),
+                ),
+              ],
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 6),
+            Text(
+              '$phase phase',
+              style: AppType.micro(context),
+            ),
+            const SizedBox(height: 14),
             TweenAnimationBuilder<double>(
               duration: const Duration(milliseconds: 600),
               curve: Curves.easeOutCubic,
               tween: Tween<double>(begin: 0, end: railFill.clamp(0.0, 1.0)),
               builder: (_, v, __) => ClipRRect(
-                borderRadius: BorderRadius.circular(999),
+                borderRadius: BorderRadius.circular(AppRadius.pill),
                 child: LinearProgressIndicator(
                   value: v,
-                  minHeight: 7,
+                  minHeight: 4,
                   backgroundColor: AppThemeColors.border(context),
-                  valueColor: const AlwaysStoppedAnimation<Color>(_accent),
+                  valueColor:
+                      const AlwaysStoppedAnimation<Color>(AppColors.primary),
                 ),
               ),
             ),
@@ -180,26 +183,20 @@ class _JourneyScreenState extends State<JourneyScreen> {
             Text(
               totalMissions == 0
                   ? 'No missions yet. Pick a program below.'
-                  : '$doneMissions of $totalMissions missions done. Keep moving.',
-              softWrap: true,
-              style: GoogleFonts.poppins(
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
-                color: AppThemeColors.textSecondary(context),
-              ),
+                  : '$doneMissions of $totalMissions missions done.',
+              style: AppType.bodySmall(context),
             ),
-
-            const SizedBox(height: AppLayout.xxl),
-
-            _NumberedHead('01', 'Active Programs'),
+            const SizedBox(height: AppLayout.xl),
+            const _SectionHead('Active programs'),
             if (openPrograms.isEmpty)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 child: Text(
-                  'Nothing running. Start one in Explore.',
+                  'No active programs.',
                   softWrap: true,
-                  style: GoogleFonts.poppins(
-                      fontSize: 14, color: AppThemeColors.textTertiary(context)),
+                  style: GoogleFonts.manrope(
+                      fontSize: 14,
+                      color: AppThemeColors.textTertiary(context)),
                 ),
               )
             else
@@ -214,7 +211,8 @@ class _JourneyScreenState extends State<JourneyScreen> {
                         ? _expandedPrograms.remove(p['id'])
                         : _expandedPrograms.add(p['id'] as String);
                   }),
-                  onMissionComplete: (programId) => _completeMission(appState, programId),
+                  onMissionComplete: (programId) =>
+                      _completeMission(appState, programId),
                   onPause: () async {
                     await appState.rpg.pauseProgram(p['id'] as String);
                     _notify(appState);
@@ -227,19 +225,15 @@ class _JourneyScreenState extends State<JourneyScreen> {
                   missionRows: _missionRows(context, appState, rpg, p),
                 );
               }),
-
             if (completedPrograms.isNotEmpty) ...[
               const SizedBox(height: AppLayout.xxl),
-              _NumberedHead('02', 'Completed'),
+              const _SectionHead('Completed'),
               ...completedPrograms.map(_completedRow),
             ],
-
-            const SizedBox(height: AppLayout.xxl),
-
-            _NumberedHead(completedPrograms.isEmpty ? '02' : '03', 'Routines'),
+            const SizedBox(height: AppLayout.xl),
+            const _SectionHead('Routines'),
             AppSurface(
-              showShadow: true,
-              borderRadius: 24,
+              borderRadius: AppRadius.xl,
               padding: const EdgeInsets.all(18),
               onTap: () => Navigator.push(
                   context, SlideUpRoute(page: const HabitsScreen())),
@@ -247,12 +241,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
                 children: [
                   Text(
                     '$activeHabits',
-                    style: GoogleFonts.poppins(
-                      fontSize: 30,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: -0.5,
-                      color: AppThemeColors.text(context),
-                    ),
+                    style: AppType.number(context, size: 26),
                   ),
                   const SizedBox(width: 16),
                   Expanded(
@@ -260,22 +249,13 @@ class _JourneyScreenState extends State<JourneyScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Routines',
-                          softWrap: true,
-                          style: GoogleFonts.poppins(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                            color: AppThemeColors.text(context),
-                          ),
+                          'Daily routine',
+                          style: AppType.title(context),
                         ),
                         const SizedBox(height: 2),
                         Text(
                           '$doneToday/$activeHabits done today',
-                          softWrap: true,
-                          style: GoogleFonts.poppins(
-                            fontSize: 12.5,
-                            color: AppThemeColors.textTertiary(context),
-                          ),
+                          style: AppType.bodySmall(context),
                         ),
                       ],
                     ),
@@ -285,48 +265,45 @@ class _JourneyScreenState extends State<JourneyScreen> {
                     width: 34,
                     height: 34,
                     decoration: BoxDecoration(
-                      color: _accent.withValues(alpha: 0.10),
+                      color: AppColors.primary.withValues(alpha: 0.10),
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(Icons.arrow_forward_rounded,
-                        size: 17, color: _accent),
+                    child: const Icon(Icons.arrow_forward_rounded,
+                        size: 17, color: AppColors.primary),
                   ),
                 ],
               ),
             ),
-
             const SizedBox(height: AppLayout.xl),
-
-            _NumberedHead(completedPrograms.isEmpty ? '03' : '04', 'Quests'),
+            const _SectionHead('Quests'),
             if (lastTasks.isEmpty)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 child: Text(
                   'No quests yet.',
                   softWrap: true,
-                  style: GoogleFonts.poppins(
-                      fontSize: 14, color: AppThemeColors.textTertiary(context)),
+                  style: GoogleFonts.manrope(
+                      fontSize: 14,
+                      color: AppThemeColors.textTertiary(context)),
                 ),
               )
             else
               ...lastTasks.map((task) => _questRow(context, task)),
-
             const SizedBox(height: AppLayout.xl),
-
-            _NumberedHead(completedPrograms.isEmpty ? '04' : '05', 'Attributes'),
+            const _SectionHead('Attributes'),
             if (attributes.isEmpty)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 child: Text(
-                  'Attributes appear as you progress.',
+                  'No attributes yet.',
                   softWrap: true,
-                  style: GoogleFonts.poppins(
-                      fontSize: 14, color: AppThemeColors.textTertiary(context)),
+                  style: GoogleFonts.manrope(
+                      fontSize: 14,
+                      color: AppThemeColors.textTertiary(context)),
                 ),
               )
             else
               ...attributes.map((a) => _attributeRow(context, a)),
-
             const SizedBox(height: AppLayout.xl * 2),
           ],
         ),
@@ -337,12 +314,11 @@ class _JourneyScreenState extends State<JourneyScreen> {
   Widget _questRow(BuildContext context, dynamic task) {
     final stateColor = _questStateColor(task.state);
     return AppSurface(
-      showShadow: true,
-      borderRadius: 20,
+      borderRadius: AppRadius.lg,
       padding: const EdgeInsets.all(16),
       margin: const EdgeInsets.only(bottom: 10),
-      onTap: () => Navigator.push(
-          context, SlideUpRoute(page: const TasksScreen())),
+      onTap: () =>
+          Navigator.push(context, SlideUpRoute(page: const TasksScreen())),
       child: Row(
         children: [
           Expanded(
@@ -351,7 +327,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
               maxLines: 2,
               softWrap: true,
               overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.manrope(
                 fontSize: 14.5,
                 fontWeight: FontWeight.w600,
                 color: AppThemeColors.text(context),
@@ -366,14 +342,13 @@ class _JourneyScreenState extends State<JourneyScreen> {
               borderRadius: BorderRadius.circular(999),
             ),
             child: Text(
-              task.state.toUpperCase(),
+              task.state,
               softWrap: false,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.poppins(
-                fontSize: 10,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 0.8,
+              style: GoogleFonts.manrope(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
                 color: stateColor,
               ),
             ),
@@ -386,8 +361,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
   Widget _completedRow(Map<String, dynamic> program) {
     final date = _formatDate(program['completedAt'] as String?);
     return AppSurface(
-      showShadow: true,
-      borderRadius: 20,
+      borderRadius: AppRadius.lg,
       padding: const EdgeInsets.all(16),
       margin: const EdgeInsets.only(bottom: 10),
       child: Row(
@@ -399,7 +373,8 @@ class _JourneyScreenState extends State<JourneyScreen> {
               color: AppColors.success.withValues(alpha: 0.12),
               shape: BoxShape.circle,
             ),
-            child: Icon(Icons.check_rounded, size: 18, color: AppColors.success),
+            child:
+                Icon(Icons.check_rounded, size: 18, color: AppColors.success),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -408,7 +383,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
               maxLines: 2,
               softWrap: true,
               overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.manrope(
                 fontSize: 15,
                 fontWeight: FontWeight.w700,
                 color: AppThemeColors.text(context),
@@ -419,7 +394,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
           Text(
             date,
             softWrap: false,
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.manrope(
               fontSize: 12,
               fontWeight: FontWeight.w600,
               color: AppThemeColors.textTertiary(context),
@@ -437,16 +412,16 @@ class _JourneyScreenState extends State<JourneyScreen> {
       orElse: () => AttrMeta(key, key),
     );
     final level = (summary['level'] as num).toInt();
-    final progress = ((summary['progress'] as num?)?.toDouble() ?? 0.0).clamp(0.0, 1.0);
+    final progress =
+        ((summary['progress'] as num?)?.toDouble() ?? 0.0).clamp(0.0, 1.0);
     final delta = (summary['delta'] as num?)?.toInt() ?? 0;
 
     return AppSurface(
-      showShadow: true,
-      borderRadius: 20,
+      borderRadius: AppRadius.lg,
       padding: const EdgeInsets.all(16),
       margin: const EdgeInsets.only(bottom: 12),
-      onTap: () => Navigator.push(
-          context, SlideUpRoute(page: const AttributesPage())),
+      onTap: () =>
+          Navigator.push(context, SlideUpRoute(page: const AttributesPage())),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -456,7 +431,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
                 child: Text(
                   meta.label,
                   softWrap: true,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
                     color: AppThemeColors.text(context),
@@ -473,7 +448,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
                 child: Text(
                   'Lv $level',
                   softWrap: false,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
                     color: _accent,
@@ -492,22 +467,20 @@ class _JourneyScreenState extends State<JourneyScreen> {
               valueColor: const AlwaysStoppedAnimation<Color>(_accent),
             ),
           ),
-            if (delta != 0) ...[
-              const SizedBox(height: 6),
-              Text(
-                '${delta > 0 ? '+' : ''}$delta% this month',
-                softWrap: true,
-                style: GoogleFonts.poppins(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w500,
-                  color: delta > 0
-                      ? AppColors.success
-                      : AppColors.danger,
-                ),
+          if (delta != 0) ...[
+            const SizedBox(height: 6),
+            Text(
+              '${delta > 0 ? '+' : ''}$delta% this month',
+              softWrap: true,
+              style: GoogleFonts.manrope(
+                fontSize: 11,
+                fontWeight: FontWeight.w500,
+                color: delta > 0 ? AppColors.success : AppColors.danger,
               ),
-            ],
+            ),
           ],
-        ),
+        ],
+      ),
     );
   }
 
@@ -528,19 +501,31 @@ class _JourneyScreenState extends State<JourneyScreen> {
     final d = DateTime.tryParse(iso ?? '');
     if (d == null) return '';
     const months = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
     ];
     return '${months[d.month - 1]} ${d.day}';
   }
 
-  List<Widget> _missionRows(BuildContext context, AppState appState, StriveRpg rpg, Map<String, dynamic> program) {
+  List<Widget> _missionRows(BuildContext context, AppState appState,
+      StriveRpg rpg, Map<String, dynamic> program) {
     final id = program['id'] as String;
     final status = program['status'] as String? ?? 'active';
     final adapted = program['adapted'] == true;
     final missions = StriveRpg.missionsOf(id);
     final doneIdx = List<int>.from(program['doneMissionIdx'] as List? ?? []);
-    final currentIndex = status == 'active' ? rpg.currentMissionIndex(program) : -1;
+    final currentIndex =
+        status == 'active' ? rpg.currentMissionIndex(program) : -1;
 
     return List<Widget>.generate(missions.length, (i) {
       final title = missions[i]['title'] as String? ?? '';
@@ -548,7 +533,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
       final skipped = adapted && i % 3 == 2 && !done;
       final isCurrent = i == currentIndex;
 
-      TextStyle style = GoogleFonts.poppins(
+      TextStyle style = GoogleFonts.manrope(
         fontSize: 13,
         color: skipped
             ? AppThemeColors.textTertiary(context)
@@ -558,7 +543,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
       );
 
       if (isCurrent) {
-        style = GoogleFonts.poppins(
+        style = GoogleFonts.manrope(
           fontSize: 13,
           fontWeight: FontWeight.w500,
           color: AppThemeColors.text(context),
@@ -573,71 +558,71 @@ class _JourneyScreenState extends State<JourneyScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 4),
         child: IntrinsicHeight(
           child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Column(
-              children: [
-                const SizedBox(height: 16),
-                _missionBadge(
-                  context,
-                  index: i,
-                  done: done,
-                  skipped: skipped,
-                  isCurrent: isCurrent,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Column(
+                children: [
+                  const SizedBox(height: 16),
+                  _missionBadge(
+                    context,
+                    index: i,
+                    done: done,
+                    skipped: skipped,
+                    isCurrent: isCurrent,
+                  ),
+                  Expanded(
+                    child: Container(
+                      width: 2,
+                      margin: const EdgeInsets.symmetric(vertical: 3),
+                      decoration: BoxDecoration(
+                        color: isLast
+                            ? Colors.transparent
+                            : (done
+                                ? AppColors.success.withValues(alpha: 0.35)
+                                : AppThemeColors.border(context)),
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 16, bottom: 10),
+                  child: Text(label,
+                      softWrap: true,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: style),
                 ),
-                Expanded(
-                  child: Container(
-                    width: 2,
-                    margin: const EdgeInsets.symmetric(vertical: 3),
-                    decoration: BoxDecoration(
-                      color: isLast
-                          ? Colors.transparent
-                          : (done
-                              ? AppColors.success.withValues(alpha: 0.35)
-                              : AppThemeColors.border(context)),
-                      borderRadius: BorderRadius.circular(999),
+              ),
+              if (isCurrent) ...[
+                const SizedBox(width: 8),
+                Align(
+                  alignment: Alignment.center,
+                  child: SizedBox(
+                    height: 40,
+                    child: ElevatedButton(
+                      onPressed: () => _completeMission(appState, id),
+                      style: ElevatedButton.styleFrom(
+                        minimumSize: const Size(64, 40),
+                        padding: const EdgeInsets.symmetric(horizontal: 18),
+                        elevation: 0,
+                        backgroundColor: _accent,
+                        foregroundColor: Colors.white,
+                        shape: const StadiumBorder(),
+                      ),
+                      child: Text('Done',
+                          style: GoogleFonts.manrope(
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white)),
                     ),
                   ),
                 ),
               ],
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.only(top: 16, bottom: 10),
-                child: Text(label,
-                    softWrap: true,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: style),
-              ),
-            ),
-            if (isCurrent) ...[
-              const SizedBox(width: 8),
-              Align(
-                alignment: Alignment.center,
-                child: SizedBox(
-                height: 40,
-                child: ElevatedButton(
-                  onPressed: () => _completeMission(appState, id),
-                  style: ElevatedButton.styleFrom(
-                    minimumSize: const Size(64, 40),
-                    padding: const EdgeInsets.symmetric(horizontal: 18),
-                    elevation: 0,
-                    backgroundColor: _accent,
-                    foregroundColor: Colors.white,
-                    shape: const StadiumBorder(),
-                  ),
-                  child: Text('Done',
-                      style: GoogleFonts.poppins(
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w700,
-                          color: Colors.white)),
-                ),
-                ),
-              ),
             ],
-          ],
           ),
         ),
       );
@@ -681,57 +666,23 @@ class _JourneyScreenState extends State<JourneyScreen> {
       child: child ??
           Text(
             '${index + 1}',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.manrope(
                 fontSize: 11, fontWeight: FontWeight.w600, color: fg),
           ),
     );
   }
 }
 
-class _NumberedHead extends StatelessWidget {
-  final String index;
+class _SectionHead extends StatelessWidget {
   final String title;
 
-  const _NumberedHead(this.index, this.title);
+  const _SectionHead(this.title);
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: AppLayout.md),
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(
-              color: _accent.withValues(alpha: 0.10),
-              borderRadius: BorderRadius.circular(999),
-            ),
-            child: Text(
-              index,
-              style: GoogleFonts.poppins(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                color: _accent,
-              ),
-            ),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(
-              title,
-              softWrap: false,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.poppins(
-                fontSize: 19,
-                fontWeight: FontWeight.w700,
-                letterSpacing: -0.4,
-                color: AppThemeColors.text(context),
-              ),
-            ),
-          ),
-        ],
-      ),
+      child: Text(title, style: AppType.title(context)),
     );
   }
 }
@@ -770,12 +721,10 @@ class _ProgramRow extends StatelessWidget {
     final since = start == null ? 0 : DateTime.now().difference(start).inDays;
     final day = (since + 1).clamp(1, days);
     final isActive = status == 'active';
-    final statusLine = isActive
-        ? 'Day $day of $days'
-        : 'Day $day of $days · Paused';
+    final statusLine =
+        isActive ? 'Day $day of $days' : 'Day $day of $days · Paused';
 
     return AppSurface(
-      showShadow: true,
       borderRadius: 24,
       padding: const EdgeInsets.all(18),
       margin: const EdgeInsets.only(bottom: 14),
@@ -789,9 +738,9 @@ class _ProgramRow extends StatelessWidget {
               children: [
                 Text(
                   '$pct%',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                     fontSize: 24,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     letterSpacing: -0.5,
                     height: 1,
                     color: _accent,
@@ -807,7 +756,7 @@ class _ProgramRow extends StatelessWidget {
                         maxLines: 2,
                         softWrap: true,
                         overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.manrope(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
                           color: AppThemeColors.text(context),
@@ -817,7 +766,7 @@ class _ProgramRow extends StatelessWidget {
                       Text(
                         statusLine,
                         softWrap: true,
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.manrope(
                           fontSize: 12.5,
                           color: AppThemeColors.textTertiary(context),
                         ),
@@ -870,7 +819,7 @@ class _ProgramRow extends StatelessWidget {
                           Text(
                             program['why'] as String,
                             softWrap: true,
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.manrope(
                               fontSize: 13,
                               height: 1.4,
                               color: AppThemeColors.textSecondary(context),

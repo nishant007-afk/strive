@@ -2,17 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:google_fonts/google_fonts.dart';
+
+import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_layout.dart';
+import '../../core/theme/app_theme_colors.dart';
 import '../../data/providers/app_state.dart';
 import '../../widgets/strive_logo.dart';
 import '../home/home_screen.dart';
-
-const Color _kBg = Color(0xFF141210);
-const Color _kCard = Color(0xFF211E1A);
-const Color _kBorder = Color(0xFF38332B);
-const Color _kText = Color(0xFFF5F0E6);
-const Color _kSub = Color(0xFFB9B0A0);
-const Color _kAccent = Color(0xFF145C8A);
-const Color _kAccentBright = Color(0xFF4A90C2);
 
 class _Slide {
   final String title;
@@ -39,10 +35,20 @@ class _WalkthroughScreenState extends State<WalkthroughScreen> {
         'TODAY', '+20 XP', Icons.today_rounded, Icons.bolt_rounded),
     _Slide('One path', 'Programs break goals into daily missions.', 'JOURNEY',
         '3 programs', Icons.route_rounded, Icons.flag_rounded),
-    _Slide('Coached by your data', 'Ask Coach anything. Analysis, not pep talk.',
-        'COACH', 'AI coach', Icons.insights_rounded, Icons.auto_awesome_rounded),
-    _Slide('Progress you can see', 'Levels, ranks and attributes track growth.',
-        'PROGRESS', 'Level 7', Icons.trending_up_rounded, Icons.military_tech_rounded),
+    _Slide(
+        'Coached by your data',
+        'Ask Coach anything. Analysis, not pep talk.',
+        'COACH',
+        'AI coach',
+        Icons.insights_rounded,
+        Icons.auto_awesome_rounded),
+    _Slide(
+        'Progress you can see',
+        'Levels, ranks and attributes track growth.',
+        'PROGRESS',
+        'Level 7',
+        Icons.trending_up_rounded,
+        Icons.military_tech_rounded),
   ];
 
   final PageController _pageController = PageController();
@@ -58,7 +64,7 @@ class _WalkthroughScreenState extends State<WalkthroughScreen> {
     HapticFeedback.lightImpact();
     if (_currentPage < _slides.length - 1) {
       _pageController.nextPage(
-        duration: const Duration(milliseconds: 400),
+        duration: const Duration(milliseconds: 320),
         curve: Curves.easeOutCubic,
       );
     } else {
@@ -74,12 +80,10 @@ class _WalkthroughScreenState extends State<WalkthroughScreen> {
     );
   }
 
-  String _pad(int n) => n.toString().padLeft(2, '0');
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _kBg,
+      backgroundColor: AppThemeColors.background(context),
       body: SafeArea(
         bottom: false,
         child: Column(
@@ -92,12 +96,7 @@ class _WalkthroughScreenState extends State<WalkthroughScreen> {
                   const SizedBox(width: 9),
                   Text(
                     'STRIVE',
-                    style: GoogleFonts.poppins(
-                      fontSize: 10.5,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 3,
-                      color: _kSub,
-                    ),
+                    style: AppType.micro(context).copyWith(letterSpacing: 2.4),
                   ),
                   const Spacer(),
                   TextButton(
@@ -105,16 +104,9 @@ class _WalkthroughScreenState extends State<WalkthroughScreen> {
                     style: TextButton.styleFrom(
                       minimumSize: const Size(48, 44),
                       padding: const EdgeInsets.symmetric(horizontal: 14),
-                      foregroundColor: _kSub,
+                      foregroundColor: AppThemeColors.textSecondary(context),
                     ),
-                    child: Text(
-                      'Skip',
-                      style: GoogleFonts.poppins(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
-                        color: _kSub,
-                      ),
-                    ),
+                    child: Text('Skip', style: AppType.bodySmall(context)),
                   ),
                 ],
               ),
@@ -133,37 +125,21 @@ class _WalkthroughScreenState extends State<WalkthroughScreen> {
                       children: [
                         Expanded(child: _SlideVisual(slide: s)),
                         const SizedBox(height: 28),
-                        Text(
-                          '${_pad(index + 1)} / ${_pad(_slides.length)}  ·  ${s.eyebrow}',
-                          style: GoogleFonts.poppins(
-                            fontSize: 10.5,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 1.4,
-                            color: _kSub,
-                          ),
-                        ),
-                        const SizedBox(height: 12),
+                        Text(s.eyebrow, style: AppType.micro(context)),
+                        const SizedBox(height: 10),
                         Text(
                           s.title,
                           maxLines: 2,
                           softWrap: true,
-                          style: GoogleFonts.poppins(
-                            fontSize: 30,
-                            height: 1.12,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: -1,
-                            color: _kText,
-                          ),
+                          style: AppType.display(context),
                         ),
-                        const SizedBox(height: 10),
+                        const SizedBox(height: 8),
                         Text(
                           s.line,
                           maxLines: 2,
                           softWrap: true,
-                          style: GoogleFonts.poppins(
-                            fontSize: 14,
-                            height: 1.45,
-                            color: _kSub,
+                          style: AppType.body(context).copyWith(
+                            color: AppThemeColors.textSecondary(context),
                           ),
                         ),
                       ],
@@ -183,15 +159,15 @@ class _WalkthroughScreenState extends State<WalkthroughScreen> {
                       children: [
                         for (var i = 0; i < _slides.length; i++)
                           AnimatedContainer(
-                            duration: const Duration(milliseconds: 260),
+                            duration: const Duration(milliseconds: 220),
                             curve: Curves.easeOut,
                             width: i == _currentPage ? 22 : 6,
                             height: 6,
                             margin: const EdgeInsets.symmetric(horizontal: 3),
                             decoration: BoxDecoration(
                               color: i == _currentPage
-                                  ? _kAccentBright
-                                  : _kBorder,
+                                  ? AppColors.primary
+                                  : AppThemeColors.border(context),
                               borderRadius: BorderRadius.circular(3),
                             ),
                           ),
@@ -200,37 +176,33 @@ class _WalkthroughScreenState extends State<WalkthroughScreen> {
                     const SizedBox(height: 16),
                     SizedBox(
                       width: double.infinity,
-                      height: 56,
+                      height: 54,
                       child: ElevatedButton(
                         onPressed: _nextPage,
                         style: ElevatedButton.styleFrom(
                           elevation: 0,
-                          backgroundColor: _kAccent,
+                          backgroundColor: AppColors.primary,
                           foregroundColor: Colors.white,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(999),
-                          ),
+                          shape: const StadiumBorder(),
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
                               _currentPage == _slides.length - 1
-                                  ? 'Get Started'
+                                  ? 'Get started'
                                   : 'Continue',
-                              style: GoogleFonts.poppins(
-                                fontSize: 16,
+                              style: GoogleFonts.manrope(
+                                fontSize: 15,
                                 fontWeight: FontWeight.w700,
-                                color: Colors.white,
                               ),
                             ),
-                            const SizedBox(width: 10),
+                            const SizedBox(width: 8),
                             Icon(
                               _currentPage == _slides.length - 1
                                   ? Icons.check_rounded
                                   : Icons.arrow_forward_rounded,
                               size: 18,
-                              color: Colors.white,
                             ),
                           ],
                         ),
@@ -247,41 +219,29 @@ class _WalkthroughScreenState extends State<WalkthroughScreen> {
   }
 }
 
-/// Composed hero visual for a walkthrough slide: layered shapes, a central
-/// icon tile and two floating pills. Built from primitives so it needs no
-/// image assets.
+/// Composed hero visual for a walkthrough slide: a flat card, a central icon
+/// tile and two floating pills. Built from primitives, no image assets.
 class _SlideVisual extends StatelessWidget {
   final _Slide slide;
 
   const _SlideVisual({required this.slide});
 
-  Widget _pill(String label, IconData icon) {
+  Widget _pill(BuildContext context, String label, IconData icon) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
       decoration: BoxDecoration(
-        color: _kCard,
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: _kBorder),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.3),
-            blurRadius: 16,
-            offset: const Offset(0, 6),
-          ),
-        ],
+        color: AppThemeColors.card(context),
+        borderRadius: BorderRadius.circular(AppRadius.pill),
+        border: Border.all(color: AppThemeColors.border(context)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 13, color: _kAccentBright),
+          Icon(icon, size: 13, color: AppColors.primary),
           const SizedBox(width: 6),
           Text(
             label,
-            style: GoogleFonts.poppins(
-              fontSize: 10.5,
-              fontWeight: FontWeight.w600,
-              color: _kText,
-            ),
+            style: AppType.label(context).copyWith(fontSize: 10.5),
           ),
         ],
       ),
@@ -293,67 +253,32 @@ class _SlideVisual extends StatelessWidget {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(28),
-        gradient: const LinearGradient(
-          colors: [_kCard, _kBg],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        border: Border.all(color: _kBorder),
+        color: AppThemeColors.card(context),
+        borderRadius: BorderRadius.circular(AppRadius.xl),
+        border: Border.all(color: AppThemeColors.border(context)),
       ),
       clipBehavior: Clip.antiAlias,
       child: Stack(
         children: [
-          Positioned(
-            top: -60,
-            right: -40,
-            child: Container(
-              width: 220,
-              height: 220,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: _kAccent.withValues(alpha: 0.16),
-              ),
-            ),
-          ),
-          Positioned(
-            bottom: -70,
-            left: -50,
-            child: Container(
-              width: 200,
-              height: 200,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: _kAccent.withValues(alpha: 0.08),
-              ),
-            ),
-          ),
           Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Container(
-                  width: 92,
-                  height: 92,
+                  width: 88,
+                  height: 88,
                   decoration: BoxDecoration(
-                    color: _kAccent,
-                    borderRadius: BorderRadius.circular(26),
-                    boxShadow: [
-                      BoxShadow(
-                        color: _kAccent.withValues(alpha: 0.45),
-                        blurRadius: 34,
-                        offset: const Offset(0, 14),
-                      ),
-                    ],
+                    color: AppColors.primary,
+                    borderRadius: BorderRadius.circular(AppRadius.xl),
                   ),
-                  child: Icon(slide.icon, size: 42, color: Colors.white),
+                  child: Icon(slide.icon, size: 40, color: Colors.white),
                 ),
                 const SizedBox(height: 18),
                 Container(
                   width: 150,
                   height: 9,
                   decoration: BoxDecoration(
-                    color: _kText.withValues(alpha: 0.5),
+                    color: AppThemeColors.text(context).withValues(alpha: 0.18),
                     borderRadius: BorderRadius.circular(5),
                   ),
                 ),
@@ -362,7 +287,8 @@ class _SlideVisual extends StatelessWidget {
                   width: 104,
                   height: 7,
                   decoration: BoxDecoration(
-                    color: _kSub.withValues(alpha: 0.35),
+                    color: AppThemeColors.textTertiary(context)
+                        .withValues(alpha: 0.25),
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),
@@ -376,7 +302,9 @@ class _SlideVisual extends StatelessWidget {
                         height: 7,
                         margin: const EdgeInsets.symmetric(horizontal: 3),
                         decoration: BoxDecoration(
-                          color: i == 0 ? _kAccentBright : _kBorder,
+                          color: i == 0
+                              ? AppColors.primary
+                              : AppThemeColors.border(context),
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
@@ -385,9 +313,14 @@ class _SlideVisual extends StatelessWidget {
               ],
             ),
           ),
-          Positioned(top: 18, left: 18, child: _pill('STRIVE', Icons.bolt_rounded)),
           Positioned(
-              bottom: 18, right: 18, child: _pill(slide.badge, slide.badgeIcon)),
+              top: 18,
+              left: 18,
+              child: _pill(context, 'STRIVE', Icons.bolt_rounded)),
+          Positioned(
+              bottom: 18,
+              right: 18,
+              child: _pill(context, slide.badge, slide.badgeIcon)),
           Positioned(
             bottom: 20,
             left: 18,
@@ -399,13 +332,18 @@ class _SlideVisual extends StatelessWidget {
                     height: 24,
                     margin: const EdgeInsets.only(right: 6),
                     decoration: BoxDecoration(
-                      color: _kBorder.withValues(alpha: 0.4),
+                      color:
+                          AppThemeColors.border(context).withValues(alpha: 0.4),
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
-                      [Icons.local_fire_department_rounded, Icons.workspace_premium_rounded, Icons.bolt_rounded][i],
+                      [
+                        Icons.local_fire_department_rounded,
+                        Icons.workspace_premium_rounded,
+                        Icons.bolt_rounded
+                      ][i],
                       size: 12,
-                      color: _kSub,
+                      color: AppThemeColors.textTertiary(context),
                     ),
                   ),
               ],

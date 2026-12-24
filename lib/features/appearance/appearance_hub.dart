@@ -29,13 +29,6 @@ class AppearanceHub extends StatelessWidget {
               shape: BoxShape.circle,
               border:
                   Border.all(color: AppThemeColors.border(context), width: 1),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.05),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ],
             ),
             child: IconButton(
               onPressed: () => Navigator.pop(context),
@@ -46,12 +39,7 @@ class AppearanceHub extends StatelessWidget {
             ),
           ),
         ),
-        title: Text('Appearance',
-            style: GoogleFonts.poppins(
-                fontSize: 24,
-                fontWeight: FontWeight.w800,
-                letterSpacing: -0.5,
-                color: AppThemeColors.text(context))),
+        title: Text('Appearance', style: AppType.h1(context)),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -76,8 +64,8 @@ class AppearanceHub extends StatelessWidget {
                     child: _HubTile(
                       label: 'Style',
                       caption: 'Build your rotation.',
-                      onTap: () => Navigator.push(context,
-                          SlideUpRoute(page: const WardrobeScreen())),
+                      onTap: () => Navigator.push(
+                          context, SlideUpRoute(page: const WardrobeScreen())),
                     ),
                   ),
                 ],
@@ -86,16 +74,12 @@ class AppearanceHub extends StatelessWidget {
               const _Eyebrow('Maintenance'),
               const SizedBox(height: 4),
               _ToolRow(
-                index: '01',
-                tick: AppColors.secondary,
                 label: 'Skincare',
                 onTap: () => Navigator.push(
                     context, SlideUpRoute(page: const SkincareScreen())),
               ),
               const SizedBox(height: 12),
               _ToolRow(
-                index: '02',
-                tick: AppColors.warning,
                 label: 'Grooming',
                 onTap: () => Navigator.push(
                     context, SlideUpRoute(page: const GroomingScreen())),
@@ -144,11 +128,7 @@ class _HubTile extends StatelessWidget {
                   softWrap: true,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.poppins(
-                      fontSize: 32,
-                      fontWeight: FontWeight.w800,
-                      height: 1.05,
-                      color: AppThemeColors.text(context))),
+                  style: AppType.h1(context).copyWith(height: 1.05)),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.end,
@@ -156,11 +136,10 @@ class _HubTile extends StatelessWidget {
                   Expanded(
                     child: Text(caption,
                         softWrap: true,
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.manrope(
                             fontSize: 12,
                             height: 1.35,
-                            color:
-                                AppThemeColors.textTertiary(context))),
+                            color: AppThemeColors.textTertiary(context))),
                   ),
                   const SizedBox(width: 8),
                   Container(
@@ -184,14 +163,10 @@ class _HubTile extends StatelessWidget {
 }
 
 class _ToolRow extends StatelessWidget {
-  final String index;
-  final Color tick;
   final String label;
   final VoidCallback onTap;
 
   const _ToolRow({
-    required this.index,
-    required this.tick,
     required this.label,
     required this.onTap,
   });
@@ -199,34 +174,13 @@ class _ToolRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppSurface(
-      showShadow: true,
-      borderRadius: 20,
+      borderRadius: AppRadius.lg,
       padding: const EdgeInsets.all(16),
       onTap: onTap,
       child: Row(
         children: [
-          Container(
-            width: 38,
-            height: 38,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: tick.withValues(alpha: 0.14),
-              shape: BoxShape.circle,
-            ),
-            child: Text(index,
-                style: GoogleFonts.poppins(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w800,
-                    color: tick)),
-          ),
-          const SizedBox(width: 14),
           Expanded(
-            child: Text(label,
-                softWrap: true,
-                style: GoogleFonts.poppins(
-                    fontSize: 15.5,
-                    fontWeight: FontWeight.w700,
-                    color: AppThemeColors.text(context))),
+            child: Text(label, style: AppType.title(context)),
           ),
           Icon(Icons.arrow_forward_ios_rounded,
               size: 15, color: AppThemeColors.textTertiary(context)),
@@ -243,11 +197,6 @@ class _Eyebrow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(title,
-        style: GoogleFonts.poppins(
-            fontSize: 19,
-            fontWeight: FontWeight.w700,
-            letterSpacing: -0.4,
-            color: AppThemeColors.text(context)));
+    return Text(title, style: AppType.title(context));
   }
 }

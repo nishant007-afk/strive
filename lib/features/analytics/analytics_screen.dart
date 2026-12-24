@@ -16,12 +16,7 @@ class _Eyebrow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(text.toUpperCase(),
-        style: GoogleFonts.poppins(
-            fontSize: 11,
-            fontWeight: FontWeight.w700,
-            letterSpacing: 1.2,
-            color: AppThemeColors.textTertiary(context)));
+    return Text(text, style: AppType.micro(context));
   }
 }
 
@@ -42,11 +37,7 @@ class AnalyticsScreen extends StatelessWidget {
         ),
         title: Text(
           'Analytics',
-          style: GoogleFonts.poppins(
-            fontSize: 22,
-            fontWeight: FontWeight.w700,
-            color: AppThemeColors.text(context),
-          ),
+          style: AppType.h2(context),
         ),
       ),
       body: Consumer<AppState>(
@@ -59,37 +50,59 @@ class AnalyticsScreen extends StatelessWidget {
                 // Weekly XP headline
                 const SizedBox(height: 4),
                 Text('${_weekXpTotal(appState)}',
-                    style: GoogleFonts.poppins(
-                        fontSize: 44,
-                        fontWeight: FontWeight.w800,
-                        height: 1,
-                        color: AppThemeColors.text(context))),
+                    style: AppType.number(context, size: 44)),
                 const SizedBox(height: 10),
-                const _Eyebrow('XP This Week'),
+                Row(
+                  children: [
+                    const _Eyebrow('XP This Week'),
+                    const SizedBox(width: 10),
+                    if (_weekXpDelta(appState) != 0)
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            _weekXpDelta(appState) > 0
+                                ? Icons.arrow_upward_rounded
+                                : Icons.arrow_downward_rounded,
+                            size: 12,
+                            color: AppThemeColors.textTertiary(context),
+                          ),
+                          Text(
+                            '${_weekXpDelta(appState).abs()} vs last week',
+                            style: AppType.caption(context),
+                          ),
+                        ],
+                      ),
+                  ],
+                ),
                 const SizedBox(height: 16),
                 _buildWeeklyChart(context, appState)
-                    .animate().fadeIn(delay: 200.ms),
+                    .animate()
+                    .fadeIn(delay: 200.ms),
                 const SizedBox(height: 28),
 
                 // Key Metrics (bento 2x2)
                 const _Eyebrow('Key Metrics'),
                 const SizedBox(height: 12),
                 _buildInlineStats(context, appState)
-                    .animate().fadeIn(delay: 300.ms),
+                    .animate()
+                    .fadeIn(delay: 300.ms),
                 const SizedBox(height: 28),
 
                 // XP share by attribute (this week)
                 const _Eyebrow('XP By Attribute'),
                 const SizedBox(height: 12),
                 _buildAttrShare(context, appState)
-                    .animate().fadeIn(delay: 350.ms),
+                    .animate()
+                    .fadeIn(delay: 350.ms),
                 const SizedBox(height: 28),
 
                 // Habit Consistency
                 const _Eyebrow('Habit Consistency'),
                 const SizedBox(height: 12),
                 _buildHabitConsistency(context, appState)
-                    .animate().fadeIn(delay: 400.ms),
+                    .animate()
+                    .fadeIn(delay: 400.ms),
                 const SizedBox(height: 28),
 
                 // Life Score
@@ -105,14 +118,28 @@ class AnalyticsScreen extends StatelessWidget {
   Widget _buildLifeScore(BuildContext context, AppState appState) {
     // Same formula as LifeScorePage.
     final user = appState.currentUser;
-    final discipline = (appState.habitCompletionRate * 100).clamp(0, 100).toInt();
+    final discipline =
+        (appState.habitCompletionRate * 100).clamp(0, 100).toInt();
     final productivity = (appState.dailyProgress * 100).clamp(0, 100).toInt();
-    final consistency = ((user?.currentStreak ?? 0) * 3.5).clamp(0, 100).toInt();
+    final consistency =
+        ((user?.currentStreak ?? 0) * 3.5).clamp(0, 100).toInt();
     final totalHabits = appState.habits.where((h) => h.isActive).length;
-    final health = totalHabits > 0 ? (appState.activeHabitsCompletedToday / totalHabits * 100).clamp(0, 100).toInt() : 50;
+    final health = totalHabits > 0
+        ? (appState.activeHabitsCompletedToday / totalHabits * 100)
+            .clamp(0, 100)
+            .toInt()
+        : 50;
     final learning = (totalHabits * 8).clamp(0, 100).toInt();
     final recovery = ((user?.currentStreak ?? 0) > 3 ? 80 : 40);
-    final score = ((discipline + productivity + consistency + health + learning + recovery) / 6).clamp(0, 100).toInt();
+    final score = ((discipline +
+                productivity +
+                consistency +
+                health +
+                learning +
+                recovery) /
+            6)
+        .clamp(0, 100)
+        .toInt();
 
     Color tierColor;
     String tier;
@@ -135,21 +162,21 @@ class AnalyticsScreen extends StatelessWidget {
     final content = Material(
       color: Colors.transparent,
       child: InkWell(
-        onTap: () => Navigator.push(
-            context, SlideUpRoute(page: const LifeScorePage())),
+        onTap: () =>
+            Navigator.push(context, SlideUpRoute(page: const LifeScorePage())),
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 52),
           child: Row(
             children: [
               Text('$score',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                       fontSize: 28,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       height: 1,
                       color: tierColor)),
               const SizedBox(width: 6),
               Text('/100',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 1.2,
@@ -161,14 +188,14 @@ class AnalyticsScreen extends StatelessWidget {
                   children: [
                     Text(tier,
                         softWrap: true,
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.manrope(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
                             color: AppThemeColors.text(context))),
                     const SizedBox(height: 2),
                     Text('Tap for detailed breakdown',
                         softWrap: true,
-                        style: GoogleFonts.inter(
+                        style: GoogleFonts.manrope(
                             fontSize: 12,
                             color: AppThemeColors.textTertiary(context))),
                   ],
@@ -212,6 +239,27 @@ class AnalyticsScreen extends StatelessWidget {
   int _weekXpTotal(AppState appState) =>
       _weekXp(appState).reduce((a, b) => a + b);
 
+  /// XP earned in the seven days before this one, for the hero comparison.
+  int _prevWeekXpTotal(AppState appState) {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final start = today.subtract(const Duration(days: 13));
+    final end = today.subtract(const Duration(days: 7));
+    var sum = 0;
+    for (final e in appState.rpg.xpEvents) {
+      final t = DateTime.tryParse(e['t'] as String? ?? '');
+      if (t == null) continue;
+      final d = DateTime(t.year, t.month, t.day);
+      if (!d.isBefore(start) && !d.isAfter(end)) {
+        sum += (e['xp'] as num?)?.toInt() ?? 0;
+      }
+    }
+    return sum;
+  }
+
+  int _weekXpDelta(AppState appState) =>
+      _weekXpTotal(appState) - _prevWeekXpTotal(appState);
+
   Widget _buildWeeklyChart(BuildContext context, AppState appState) {
     final perDay = _weekXp(appState);
     final now = DateTime.now();
@@ -242,16 +290,20 @@ class AnalyticsScreen extends StatelessWidget {
                     padding: const EdgeInsets.only(top: 8),
                     child: Text(
                       labels[dayDates[idx].weekday - 1],
-                      style: GoogleFonts.inter(
-                          fontSize: 12, color: AppThemeColors.textTertiary(context)),
+                      style: GoogleFonts.manrope(
+                          fontSize: 12,
+                          color: AppThemeColors.textTertiary(context)),
                     ),
                   );
                 },
               ),
             ),
-            leftTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-            rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-            topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+            leftTitles:
+                const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+            rightTitles:
+                const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+            topTitles:
+                const AxisTitles(sideTitles: SideTitles(showTitles: false)),
           ),
           borderData: FlBorderData(show: false),
           gridData: FlGridData(
@@ -269,19 +321,11 @@ class AnalyticsScreen extends StatelessWidget {
               x: index,
               barRods: [
                 BarChartRodData(
-                  toY: maxY,
-                  width: 20,
-                  // Pin the base rod color to the track token; otherwise
-                  // fl_chart's default cyan rod shows through the stack.
-                  color: AppThemeColors.border(context),
-                  borderRadius: const BorderRadius.vertical(
-                      top: Radius.circular(4)),
-                  rodStackItems: [
-                    BarChartRodStackItem(
-                        0, v, AppColors.electricIndigo),
-                    BarChartRodStackItem(
-                        v, maxY, AppThemeColors.border(context)),
-                  ],
+                  toY: v,
+                  width: 14,
+                  color: AppColors.electricIndigo,
+                  borderRadius:
+                      const BorderRadius.vertical(top: Radius.circular(4)),
                 ),
               ],
             );
@@ -296,25 +340,20 @@ class AnalyticsScreen extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppThemeColors.card(context),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.center,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(value,
-              style: GoogleFonts.poppins(
-                  fontSize: 24,
-                  fontWeight: FontWeight.w800,
-                  height: 1,
-                  color: AppThemeColors.text(context))),
+          Text(value, style: AppType.h1(context)),
           const SizedBox(height: 8),
-          Text(label.toUpperCase(),
-              style: GoogleFonts.poppins(
+          Text(label,
+              style: GoogleFonts.manrope(
                   fontSize: 10,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.2,
+                  fontWeight: FontWeight.w500,
+                  letterSpacing: 1.0,
                   color: AppThemeColors.textTertiary(context))),
         ],
       ),
@@ -382,15 +421,14 @@ class AnalyticsScreen extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: AppThemeColors.card(context),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppThemeColors.border(context), width: 1),
       ),
       child: entries.isEmpty
           ? Text('No XP earned this week yet.',
               softWrap: true,
-              style: GoogleFonts.poppins(
-                  fontSize: 13,
-                  color: AppThemeColors.textSecondary(context)))
+              style: GoogleFonts.manrope(
+                  fontSize: 13, color: AppThemeColors.textSecondary(context)))
           : Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -434,7 +472,7 @@ class AnalyticsScreen extends StatelessWidget {
                           const SizedBox(width: 6),
                           Text(
                             '${en.key[0].toUpperCase()}${en.key.substring(1)} • ${en.value} XP',
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.manrope(
                                 fontSize: 12.5,
                                 color: AppThemeColors.textSecondary(context)),
                           ),
@@ -469,7 +507,8 @@ class AnalyticsScreen extends StatelessWidget {
                       value: ((1 - appState.habitCompletionRate) * 100)
                           .clamp(0, 100)
                           .toDouble(),
-                      color: AppThemeColors.border(context).withValues(alpha: 0.5),
+                      color:
+                          AppThemeColors.border(context).withValues(alpha: 0.5),
                       radius: 26,
                       showTitle: false,
                     ),
@@ -480,9 +519,9 @@ class AnalyticsScreen extends StatelessWidget {
               ),
               Text(
                 '${(appState.habitCompletionRate * 100).toStringAsFixed(0)}%',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                     fontSize: 28,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     color: AppThemeColors.text(context)),
               ),
             ],
@@ -507,11 +546,13 @@ class AnalyticsScreen extends StatelessWidget {
         Container(
           width: 12,
           height: 12,
-          decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(3)),
+          decoration: BoxDecoration(
+              color: color, borderRadius: BorderRadius.circular(3)),
         ),
         const SizedBox(width: 6),
         Text(label,
-            style: GoogleFonts.poppins(fontSize: 12, color: AppThemeColors.textSecondary(context))),
+            style: GoogleFonts.manrope(
+                fontSize: 12, color: AppThemeColors.textSecondary(context))),
       ],
     );
   }

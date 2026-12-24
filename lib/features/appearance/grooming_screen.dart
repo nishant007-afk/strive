@@ -56,8 +56,7 @@ class _GroomingScreenState extends State<GroomingScreen> {
     ('g_scent', 'Deodorant and light fragrance'),
   ];
 
-  Map<String, dynamic> get _log =>
-      context.read<AppState>().rpg.groomingLog;
+  Map<String, dynamic> get _log => context.read<AppState>().rpg.groomingLog;
 
   bool _isDoneToday(String taskId) {
     final iso = _log[taskId] as String?;
@@ -101,10 +100,8 @@ class _GroomingScreenState extends State<GroomingScreen> {
   }
 
   Widget _hero(BuildContext context) {
-    final doneCount =
-        _tasks.where((t) => _isDoneToday(t.$1)).length;
+    final doneCount = _tasks.where((t) => _isDoneToday(t.$1)).length;
     return AppSurface(
-      showShadow: true,
       borderRadius: 24,
       padding: const EdgeInsets.all(20),
       child: Row(
@@ -115,14 +112,14 @@ class _GroomingScreenState extends State<GroomingScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('${_streak()}',
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 36,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         height: 1,
                         color: AppThemeColors.text(context))),
                 const SizedBox(height: 8),
                 Text('Day streak',
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 1.2,
@@ -134,16 +131,16 @@ class _GroomingScreenState extends State<GroomingScreen> {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text('$doneCount/${_tasks.length}',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                       fontSize: 20,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       height: 1,
                       color: doneCount == _tasks.length
                           ? AppColors.success
                           : AppThemeColors.text(context))),
               const SizedBox(height: 8),
               Text('Today',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 1.2,
@@ -164,9 +161,9 @@ class _GroomingScreenState extends State<GroomingScreen> {
           SizedBox(
             width: 26,
             child: Text(number.toString().padLeft(2, '0'),
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                     fontSize: 12,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     letterSpacing: 0.5,
                     height: 1.7,
                     color: AppThemeColors.textTertiary(context))),
@@ -177,7 +174,7 @@ class _GroomingScreenState extends State<GroomingScreen> {
               padding: const EdgeInsets.symmetric(vertical: 10),
               child: Text(text,
                   softWrap: true,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                       fontSize: 13,
                       height: 1.45,
                       color: AppThemeColors.textSecondary(context))),
@@ -214,13 +211,6 @@ class _GroomingScreenState extends State<GroomingScreen> {
               shape: BoxShape.circle,
               border:
                   Border.all(color: AppThemeColors.border(context), width: 1),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.05),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ],
             ),
             child: IconButton(
               onPressed: () => Navigator.pop(context),
@@ -231,12 +221,7 @@ class _GroomingScreenState extends State<GroomingScreen> {
             ),
           ),
         ),
-        title: Text('Grooming',
-            style: GoogleFonts.poppins(
-                fontSize: 24,
-                fontWeight: FontWeight.w800,
-                letterSpacing: -0.5,
-                color: AppThemeColors.text(context))),
+        title: Text('Grooming', style: AppType.h1(context)),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -253,8 +238,7 @@ class _GroomingScreenState extends State<GroomingScreen> {
                 children: [
                   for (var i = 0; i < _tasks.length; i++)
                     AppSurface(
-                      showShadow: true,
-                      borderRadius: 20,
+                      borderRadius: AppRadius.lg,
                       padding: const EdgeInsets.all(16),
                       margin: const EdgeInsets.only(bottom: 12),
                       onTap: () => _toggle(_tasks[i].$1),
@@ -285,7 +269,7 @@ class _GroomingScreenState extends State<GroomingScreen> {
                           Expanded(
                             child: Text(_tasks[i].$2,
                                 softWrap: true,
-                                style: GoogleFonts.poppins(
+                                style: GoogleFonts.manrope(
                                     fontSize: 15,
                                     fontWeight: FontWeight.w700,
                                     decoration: _isDoneToday(_tasks[i].$1)
@@ -319,7 +303,7 @@ class _Eyebrow extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Text(title,
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.manrope(
               fontSize: 19,
               fontWeight: FontWeight.w700,
               letterSpacing: -0.4,

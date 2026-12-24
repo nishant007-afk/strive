@@ -46,7 +46,7 @@ class XpBarWidget extends StatelessWidget {
                           const SizedBox(width: 4),
                           Text(
                             league.name,
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.manrope(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
                               color: Colors.white,
@@ -59,7 +59,7 @@ class XpBarWidget extends StatelessWidget {
                   const SizedBox(width: 8),
                   Text(
                     '$currentXp / $xpForNext XP',
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                       fontSize: 13,
                       color: AppThemeColors.textSecondary(context),
                     ),
@@ -68,7 +68,7 @@ class XpBarWidget extends StatelessWidget {
               ),
               Text(
                 '${(xpProgress * 100).toStringAsFixed(0)}%',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                   color: AppColors.primary,
@@ -92,7 +92,7 @@ class XpBarWidget extends StatelessWidget {
             nextLeague != null
                 ? 'Level $level · ${(leagueProgress(level) * 100).round()}% to ${nextLeague.name}'
                 : 'Level $level · Top tier reached',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.manrope(
               fontSize: 13,
               color: AppThemeColors.textTertiary(context),
             ),
@@ -102,4 +102,3 @@ class XpBarWidget extends StatelessWidget {
     );
   }
 }
-

@@ -14,8 +14,18 @@ class SkincareScreen extends StatefulWidget {
 }
 
 class _SkincareScreenState extends State<SkincareScreen> {
-  static const List<String> _skinTypes = ['Oily', 'Dry', 'Combination', 'Sensitive'];
-  static const List<String> _concerns = ['Acne', 'Dryness', 'Oiliness', 'Dullness'];
+  static const List<String> _skinTypes = [
+    'Oily',
+    'Dry',
+    'Combination',
+    'Sensitive'
+  ];
+  static const List<String> _concerns = [
+    'Acne',
+    'Dryness',
+    'Oiliness',
+    'Dullness'
+  ];
   static const List<String> _budgets = ['Low', 'Medium'];
   static const List<String> _environments = ['Humid', 'Dry', 'Cold'];
 
@@ -25,8 +35,7 @@ class _SkincareScreenState extends State<SkincareScreen> {
   String? _environment;
   bool _saving = false;
 
-  Map<String, dynamic> get _profile =>
-      context.read<AppState>().rpg.skinProfile;
+  Map<String, dynamic> get _profile => context.read<AppState>().rpg.skinProfile;
 
   bool get _quizReady =>
       _skinType != null && _budget != null && _environment != null;
@@ -60,31 +69,116 @@ class _SkincareScreenState extends State<SkincareScreen> {
 
   static const Map<String, List<Map<String, String>>> _productDb = {
     'cleanser': [
-      {'brand': 'Cetaphil', 'product': 'Gentle Skin Cleanser', 'tier': 'low', 'tags': 'dry sensitive'},
-      {'brand': 'CeraVe', 'product': 'Foaming Facial Cleanser', 'tier': 'low', 'tags': 'oily'},
-      {'brand': 'Himalaya', 'product': 'Neem Face Wash', 'tier': 'low', 'tags': 'acne'},
-      {'brand': 'Foxtale', 'product': 'Hydrating Cleanser', 'tier': 'med', 'tags': 'dry'},
+      {
+        'brand': 'Cetaphil',
+        'product': 'Gentle Skin Cleanser',
+        'tier': 'low',
+        'tags': 'dry sensitive'
+      },
+      {
+        'brand': 'CeraVe',
+        'product': 'Foaming Facial Cleanser',
+        'tier': 'low',
+        'tags': 'oily'
+      },
+      {
+        'brand': 'Himalaya',
+        'product': 'Neem Face Wash',
+        'tier': 'low',
+        'tags': 'acne'
+      },
+      {
+        'brand': 'Foxtale',
+        'product': 'Hydrating Cleanser',
+        'tier': 'med',
+        'tags': 'dry'
+      },
     ],
     'moisturizer': [
-      {'brand': 'Cetaphil', 'product': 'Moisturising Lotion', 'tier': 'low', 'tags': 'dry'},
-      {'brand': 'CeraVe', 'product': 'PM Facial Moisturizing Lotion', 'tier': 'med', 'tags': ''},
-      {'brand': 'Neutrogena', 'product': 'Hydro Boost Water Gel', 'tier': 'med', 'tags': 'oily'},
-      {'brand': 'Emolene', 'product': 'Cream', 'tier': 'med', 'tags': 'dry sensitive'},
+      {
+        'brand': 'Cetaphil',
+        'product': 'Moisturising Lotion',
+        'tier': 'low',
+        'tags': 'dry'
+      },
+      {
+        'brand': 'CeraVe',
+        'product': 'PM Facial Moisturizing Lotion',
+        'tier': 'med',
+        'tags': ''
+      },
+      {
+        'brand': 'Neutrogena',
+        'product': 'Hydro Boost Water Gel',
+        'tier': 'med',
+        'tags': 'oily'
+      },
+      {
+        'brand': 'Emolene',
+        'product': 'Cream',
+        'tier': 'med',
+        'tags': 'dry sensitive'
+      },
     ],
     'sunscreen': [
-      {'brand': 'La Shield', 'product': 'SPF 40 PA+++', 'tier': 'med', 'tags': ''},
-      {'brand': 'Minimalist', 'product': 'SPF 50 PA++++', 'tier': 'low', 'tags': 'oily'},
-      {'brand': 'Neutrogena', 'product': 'Ultra Sheer SPF 50+', 'tier': 'med', 'tags': ''},
-      {'brand': 'Aqualogica', 'product': 'Glow+ Sunscreen SPF 50', 'tier': 'low', 'tags': ''},
+      {
+        'brand': 'La Shield',
+        'product': 'SPF 40 PA+++',
+        'tier': 'med',
+        'tags': ''
+      },
+      {
+        'brand': 'Minimalist',
+        'product': 'SPF 50 PA++++',
+        'tier': 'low',
+        'tags': 'oily'
+      },
+      {
+        'brand': 'Neutrogena',
+        'product': 'Ultra Sheer SPF 50+',
+        'tier': 'med',
+        'tags': ''
+      },
+      {
+        'brand': 'Aqualogica',
+        'product': 'Glow+ Sunscreen SPF 50',
+        'tier': 'low',
+        'tags': ''
+      },
     ],
     'acne': [
-      {'brand': 'Benzac', 'product': 'Benzoyl Peroxide 2.5% Gel', 'tier': 'low', 'tags': 'acne night'},
-      {'brand': 'Minimalist', 'product': 'Salicylic Acid 2% Serum', 'tier': 'low', 'tags': 'acne oily night'},
-      {'brand': 'Differin', 'product': 'Adapalene 0.1% Gel', 'tier': 'med', 'tags': 'acne night'},
+      {
+        'brand': 'Benzac',
+        'product': 'Benzoyl Peroxide 2.5% Gel',
+        'tier': 'low',
+        'tags': 'acne night'
+      },
+      {
+        'brand': 'Minimalist',
+        'product': 'Salicylic Acid 2% Serum',
+        'tier': 'low',
+        'tags': 'acne oily night'
+      },
+      {
+        'brand': 'Differin',
+        'product': 'Adapalene 0.1% Gel',
+        'tier': 'med',
+        'tags': 'acne night'
+      },
     ],
     'exfoliation': [
-      {'brand': 'Minimalist', 'product': 'AHA 10% Exfoliant', 'tier': 'low', 'tags': 'dull dry'},
-      {'brand': 'Cosrx', 'product': 'BHA Blackhead Power Liquid', 'tier': 'med', 'tags': 'oily dull'},
+      {
+        'brand': 'Minimalist',
+        'product': 'AHA 10% Exfoliant',
+        'tier': 'low',
+        'tags': 'dull dry'
+      },
+      {
+        'brand': 'Cosrx',
+        'product': 'BHA Blackhead Power Liquid',
+        'tier': 'med',
+        'tags': 'oily dull'
+      },
     ],
   };
 
@@ -93,7 +187,10 @@ class _SkincareScreenState extends State<SkincareScreen> {
     if (s.contains('cleanse')) return 'cleanser';
     if (s.contains('moisturiz')) return 'moisturizer';
     if (s.contains('sunscreen')) return 'sunscreen';
-    if (s.contains('acne') || s.contains('salicylic') || s.contains('benzoyl') || s.contains('adapalene')) {
+    if (s.contains('acne') ||
+        s.contains('salicylic') ||
+        s.contains('benzoyl') ||
+        s.contains('adapalene')) {
       return 'acne';
     }
     if (s.contains('exfoli')) return 'exfoliation';
@@ -107,10 +204,12 @@ class _SkincareScreenState extends State<SkincareScreen> {
     if (pool == null || pool.isEmpty) return null;
     final budget = (_profile['budget'] ?? 'Low').toString();
     final type = (_profile['skinType'] ?? '').toString();
-    final concerns =
-        ((_profile['concerns'] as List?) ?? []).map((e) => e.toString()).toList();
+    final concerns = ((_profile['concerns'] as List?) ?? [])
+        .map((e) => e.toString())
+        .toList();
     final oily = type == 'Oily' || concerns.contains('Oiliness');
-    final dryish = type == 'Dry' || type == 'Sensitive' || concerns.contains('Dryness');
+    final dryish =
+        type == 'Dry' || type == 'Sensitive' || concerns.contains('Dryness');
     int score(Map<String, String> e) {
       var s = 0;
       final tags = e['tags'] ?? '';
@@ -148,28 +247,25 @@ class _SkincareScreenState extends State<SkincareScreen> {
   }) {
     const c = AppColors.primary;
     return AppSurface(
-      showShadow: true,
-      borderRadius: 20,
+      borderRadius: AppRadius.lg,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       margin: const EdgeInsets.only(bottom: 10),
       color: selected ? c.withValues(alpha: 0.07) : null,
       onTap: onTap,
       child: Row(
-          children: [
-            _optionIndicator(selected: selected, multi: multi),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(label,
-                  softWrap: true,
-                  style: GoogleFonts.poppins(
-                      fontSize: 14,
-                      fontWeight:
-                          selected ? FontWeight.w600 : FontWeight.w400,
-                      color: selected
-                          ? c
-                          : AppThemeColors.textSecondary(context))),
-            ),
-          ],
+        children: [
+          _optionIndicator(selected: selected, multi: multi),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(label,
+                softWrap: true,
+                style: GoogleFonts.manrope(
+                    fontSize: 14,
+                    fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+                    color:
+                        selected ? c : AppThemeColors.textSecondary(context))),
+          ),
+        ],
       ),
     );
   }
@@ -183,7 +279,8 @@ class _SkincareScreenState extends State<SkincareScreen> {
         decoration: BoxDecoration(
           color: selected ? c : Colors.transparent,
           borderRadius: BorderRadius.circular(4),
-          border: Border.all(color: selected ? c : AppThemeColors.border(context), width: 1.4),
+          border: Border.all(
+              color: selected ? c : AppThemeColors.border(context), width: 1.4),
         ),
         child: selected
             ? const Icon(Icons.check_rounded, size: 14, color: Colors.white)
@@ -196,10 +293,14 @@ class _SkincareScreenState extends State<SkincareScreen> {
       alignment: Alignment.center,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        border: Border.all(color: selected ? c : AppThemeColors.border(context), width: 1.4),
+        border: Border.all(
+            color: selected ? c : AppThemeColors.border(context), width: 1.4),
       ),
       child: selected
-          ? Container(width: 10, height: 10, decoration: const BoxDecoration(shape: BoxShape.circle, color: c))
+          ? Container(
+              width: 10,
+              height: 10,
+              decoration: const BoxDecoration(shape: BoxShape.circle, color: c))
           : null,
     );
   }
@@ -228,7 +329,6 @@ class _SkincareScreenState extends State<SkincareScreen> {
     final skinType = (_profile['skinType'] ?? '').toString();
     final hasRoutine = steps > 0;
     return AppSurface(
-      showShadow: true,
       borderRadius: 24,
       padding: const EdgeInsets.all(20),
       child: Column(
@@ -238,16 +338,16 @@ class _SkincareScreenState extends State<SkincareScreen> {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text('$steps',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                       fontSize: 36,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       height: 1,
                       color: AppThemeColors.text(context))),
               const SizedBox(width: 12),
               Padding(
                 padding: const EdgeInsets.only(bottom: 4),
                 child: Text('Routine steps',
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 1.2,
@@ -261,7 +361,7 @@ class _SkincareScreenState extends State<SkincareScreen> {
                 ? '$skinType skin \u00B7 ${_profile['budget']} budget. Run it daily, no skips.'
                 : 'Answer four questions. Leave with a routine.',
             softWrap: true,
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.manrope(
                 fontSize: 12,
                 height: 1.4,
                 color: AppThemeColors.textTertiary(context)),
@@ -274,8 +374,7 @@ class _SkincareScreenState extends State<SkincareScreen> {
   Widget _numberedRow(int index, String text, {Map<String, String>? product}) {
     final rec = product;
     return AppSurface(
-      showShadow: true,
-      borderRadius: 20,
+      borderRadius: AppRadius.lg,
       padding: const EdgeInsets.all(16),
       margin: const EdgeInsets.only(bottom: 10),
       child: Row(
@@ -284,9 +383,9 @@ class _SkincareScreenState extends State<SkincareScreen> {
           SizedBox(
             width: 30,
             child: Text(index.toString().padLeft(2, '0'),
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                     fontSize: 13,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     letterSpacing: 0.5,
                     height: 1.5,
                     color: AppThemeColors.textTertiary(context))),
@@ -297,7 +396,7 @@ class _SkincareScreenState extends State<SkincareScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(text,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                         color: AppThemeColors.text(context),
@@ -305,7 +404,7 @@ class _SkincareScreenState extends State<SkincareScreen> {
                 if (rec != null) ...[
                   const SizedBox(height: 2),
                   Text('Try: ${rec['brand']} ${rec['product']}',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.manrope(
                           fontSize: 12,
                           color: AppThemeColors.textSecondary(context),
                           height: 1.35)),
@@ -330,8 +429,8 @@ class _SkincareScreenState extends State<SkincareScreen> {
         _Eyebrow(titleKey == 'amRoutine' ? 'Morning Routine' : 'Night Routine'),
         ...List.generate(
             steps.length,
-            (i) => _numberedRow(i + 1, steps[i],
-                product: _recommend(steps[i]))),
+            (i) =>
+                _numberedRow(i + 1, steps[i], product: _recommend(steps[i]))),
       ],
     );
   }
@@ -356,13 +455,6 @@ class _SkincareScreenState extends State<SkincareScreen> {
               shape: BoxShape.circle,
               border:
                   Border.all(color: AppThemeColors.border(context), width: 1),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.05),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ],
             ),
             child: IconButton(
               onPressed: () => Navigator.pop(context),
@@ -373,12 +465,7 @@ class _SkincareScreenState extends State<SkincareScreen> {
             ),
           ),
         ),
-        title: Text('Skincare',
-            style: GoogleFonts.poppins(
-                fontSize: 24,
-                fontWeight: FontWeight.w800,
-                letterSpacing: -0.5,
-                color: AppThemeColors.text(context))),
+        title: Text('Skincare', style: AppType.h1(context)),
       ),
       body: SafeArea(
         child: !hasProfile
@@ -432,14 +519,14 @@ class _SkincareScreenState extends State<SkincareScreen> {
                           backgroundColor: AppColors.primary,
                           foregroundColor: Colors.white,
                           disabledBackgroundColor:
-                              AppThemeColors.border(context).withValues(alpha: 0.4),
+                              AppThemeColors.border(context)
+                                  .withValues(alpha: 0.4),
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(999)),
                         ),
                         child: Text('Build my routine',
-                            style: GoogleFonts.poppins(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600)),
+                            style: GoogleFonts.manrope(
+                                fontSize: 14, fontWeight: FontWeight.w600)),
                       ),
                     ),
                     const SizedBox(height: AppLayout.xl),
@@ -458,7 +545,7 @@ class _SkincareScreenState extends State<SkincareScreen> {
                         Expanded(
                           child: Text(
                             '${_profile['skinType']} skin · ${_profile['budget']} budget · ${_profile['environment']} climate',
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.manrope(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
                                 color: AppThemeColors.text(context)),
@@ -468,11 +555,10 @@ class _SkincareScreenState extends State<SkincareScreen> {
                           onPressed: _retake,
                           style: TextButton.styleFrom(
                             minimumSize: const Size(0, 44),
-                            padding:
-                                const EdgeInsets.symmetric(horizontal: 8),
+                            padding: const EdgeInsets.symmetric(horizontal: 8),
                           ),
                           child: Text('Retake quiz',
-                              style: GoogleFonts.poppins(
+                              style: GoogleFonts.manrope(
                                   fontSize: 13,
                                   fontWeight: FontWeight.w600,
                                   color: AppColors.primary)),
@@ -486,7 +572,7 @@ class _SkincareScreenState extends State<SkincareScreen> {
                     const SizedBox(height: 28),
                     Text(
                       'For persistent or painful skin issues see a dermatologist.',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.manrope(
                           fontSize: 12,
                           height: 1.4,
                           color: AppThemeColors.textTertiary(context)),
@@ -510,7 +596,7 @@ class _Eyebrow extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Text(title,
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.manrope(
               fontSize: 19,
               fontWeight: FontWeight.w700,
               letterSpacing: -0.4,

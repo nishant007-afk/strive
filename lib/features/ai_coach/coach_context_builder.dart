@@ -41,9 +41,8 @@ class CoachContextBuilder {
     final history = prior.length > 1
         ? prior.sublist(0, prior.length - 1)
         : <Map<String, String>>[];
-    final tail = history.length > 6
-        ? history.sublist(history.length - 6)
-        : history;
+    final tail =
+        history.length > 6 ? history.sublist(history.length - 6) : history;
     return <Map<String, dynamic>>[
       {'role': 'system', 'content': systemPrompt},
       for (final m in tail)

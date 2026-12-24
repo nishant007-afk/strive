@@ -1,16 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_theme_colors.dart';
+
 /// Shared building blocks for the onboarding step widgets.
-/// Warm-ink styling: charcoal surfaces, hairline borders, one steel accent.
-const Color kOnboardingBg = Color(0xFF141210);
-const Color kOnboardingCard = Color(0xFF211E1A);
-const Color kOnboardingBorder = Color(0xFF38332B);
-const Color kOnboardingBorderBright = Color(0xFF4A4438);
-const Color kOnboardingText = Color(0xFFF5F0E6);
-const Color kOnboardingSub = Color(0xFFB9B0A0);
-const Color kOnboardingAccent = Color(0xFF145C8A);
-const Color kOnboardingAccentBright = Color(0xFF4A90C2);
+/// Styling comes from the theme tokens: warm paper surfaces, hairline
+/// borders, one steel accent.
 
 final List<Map<String, String>> kSuggestedInterests = [
   {'title': 'Poetry', 'area': 'Personal Growth'},
@@ -105,18 +101,18 @@ class OnboardingEyebrow extends StatelessWidget {
           width: 18,
           height: 2,
           decoration: BoxDecoration(
-            color: kOnboardingAccentBright,
+            color: AppColors.primary,
             borderRadius: BorderRadius.circular(2),
           ),
         ),
         const SizedBox(width: 8),
         Text(
           text.toUpperCase(),
-          style: GoogleFonts.poppins(
-            fontSize: 10.5,
-            fontWeight: FontWeight.w700,
-            letterSpacing: 1.6,
-            color: kOnboardingSub,
+          style: GoogleFonts.manrope(
+            fontSize: 11,
+            fontWeight: FontWeight.w600,
+            letterSpacing: 0.8,
+            color: AppThemeColors.textSecondary(context),
           ),
         ),
       ],
@@ -136,12 +132,12 @@ class OnboardingHeadline extends StatelessWidget {
       text,
       maxLines: 3,
       softWrap: true,
-      style: GoogleFonts.poppins(
+      style: GoogleFonts.manrope(
         fontSize: size,
         height: 1.08,
-        fontWeight: FontWeight.w800,
+        fontWeight: FontWeight.w700,
         letterSpacing: -1.1,
-        color: kOnboardingText,
+        color: AppThemeColors.text(context),
       ),
     );
   }
@@ -155,12 +151,11 @@ class OnboardingLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Text(
-      text.toUpperCase(),
-      style: GoogleFonts.poppins(
-        fontSize: 11,
-        fontWeight: FontWeight.w700,
-        letterSpacing: 1.2,
-        color: kOnboardingSub,
+      text,
+      style: GoogleFonts.manrope(
+        fontSize: 13,
+        fontWeight: FontWeight.w600,
+        color: AppThemeColors.textSecondary(context),
       ),
     );
   }
@@ -177,10 +172,10 @@ class OnboardingHelper extends StatelessWidget {
       text,
       maxLines: 3,
       softWrap: true,
-      style: GoogleFonts.poppins(
+      style: GoogleFonts.manrope(
         fontSize: 14,
         height: 1.5,
-        color: kOnboardingSub,
+        color: AppThemeColors.textSecondary(context),
       ),
     );
   }
@@ -230,45 +225,45 @@ class OnboardingField extends StatelessWidget {
         keyboardType: keyboardType,
         textAlign: TextAlign.left,
         textInputAction: action,
-        cursorColor: kOnboardingAccentBright,
-        style: GoogleFonts.poppins(
+        cursorColor: AppColors.primary,
+        style: GoogleFonts.manrope(
           fontSize: 15,
           fontWeight: FontWeight.w600,
-          color: kOnboardingText,
+          color: AppThemeColors.text(context),
         ),
         decoration: InputDecoration(
           hintText: hint,
-          hintStyle: GoogleFonts.poppins(
+          hintStyle: GoogleFonts.manrope(
             fontSize: 14.5,
             fontWeight: FontWeight.w400,
-            color: kOnboardingSub.withValues(alpha: 0.8),
+            color: AppThemeColors.textSecondary(context).withValues(alpha: 0.8),
           ),
           filled: true,
-          fillColor: kOnboardingCard,
+          fillColor: AppThemeColors.card(context),
           prefixIcon: icon == null
               ? null
               : Align(
                   widthFactor: 1,
                   child: Padding(
                     padding: const EdgeInsets.only(left: 16, right: 12),
-                    child: Icon(icon, size: 20, color: kOnboardingSub),
+                    child: Icon(icon,
+                        size: 20, color: AppThemeColors.textSecondary(context)),
                   ),
                 ),
           prefixIconConstraints:
               const BoxConstraints(minWidth: 48, minHeight: 24),
           contentPadding: const EdgeInsets.symmetric(horizontal: 16),
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(18),
-            borderSide: const BorderSide(color: kOnboardingBorder),
+            borderRadius: BorderRadius.circular(16),
+            borderSide: BorderSide(color: AppThemeColors.border(context)),
           ),
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(18),
-            borderSide: const BorderSide(color: kOnboardingBorder),
+            borderRadius: BorderRadius.circular(16),
+            borderSide: BorderSide(color: AppThemeColors.border(context)),
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(18),
-            borderSide:
-                const BorderSide(color: kOnboardingAccentBright, width: 1.4),
+            borderRadius: BorderRadius.circular(16),
+            borderSide: const BorderSide(color: AppColors.primary, width: 1.4),
           ),
         ),
       ),
@@ -332,9 +327,9 @@ class OnboardingPanel extends StatelessWidget {
       width: double.infinity,
       padding: padding,
       decoration: BoxDecoration(
-        color: kOnboardingCard,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: kOnboardingBorder),
+        color: AppThemeColors.card(context),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppThemeColors.border(context)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -362,10 +357,10 @@ class OnboardingSectionTitle extends StatelessWidget {
           width: 30,
           height: 30,
           decoration: BoxDecoration(
-            color: kOnboardingAccent.withValues(alpha: 0.18),
+            color: AppColors.primary.withValues(alpha: 0.18),
             borderRadius: BorderRadius.circular(9),
           ),
-          child: Icon(icon, size: 16, color: kOnboardingAccentBright),
+          child: Icon(icon, size: 16, color: AppColors.primary),
         ),
         const SizedBox(width: 10),
         Expanded(
@@ -374,10 +369,10 @@ class OnboardingSectionTitle extends StatelessWidget {
             maxLines: 1,
             softWrap: false,
             overflow: TextOverflow.ellipsis,
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.manrope(
               fontSize: 14,
               fontWeight: FontWeight.w700,
-              color: kOnboardingText,
+              color: AppThemeColors.text(context),
             ),
           ),
         ),
@@ -456,10 +451,11 @@ class _FlowChipState extends State<FlowChip>
           constraints: const BoxConstraints(minHeight: 44),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           decoration: BoxDecoration(
-            color: selected ? kOnboardingAccent : kOnboardingCard,
+            color: selected ? AppColors.primary : AppThemeColors.card(context),
             borderRadius: BorderRadius.circular(999),
             border: Border.all(
-              color: selected ? kOnboardingAccentBright : kOnboardingBorder,
+              color:
+                  selected ? AppColors.primary : AppThemeColors.border(context),
               width: selected ? 1.2 : 1,
             ),
           ),
@@ -467,8 +463,7 @@ class _FlowChipState extends State<FlowChip>
             mainAxisSize: MainAxisSize.min,
             children: [
               if (selected) ...[
-                const Icon(Icons.check_rounded,
-                    size: 13, color: Colors.white),
+                const Icon(Icons.check_rounded, size: 13, color: Colors.white),
                 const SizedBox(width: 5),
               ],
               Flexible(
@@ -477,10 +472,11 @@ class _FlowChipState extends State<FlowChip>
                   maxLines: 1,
                   softWrap: false,
                   overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                     fontSize: 13,
                     height: 1.1,
-                    color: selected ? Colors.white : kOnboardingText,
+                    color:
+                        selected ? Colors.white : AppThemeColors.text(context),
                     fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                   ),
                 ),
@@ -520,21 +516,14 @@ class OnboardingChoiceTile extends StatelessWidget {
         curve: Curves.easeOut,
         padding: const EdgeInsets.all(13),
         decoration: BoxDecoration(
-          color: selected ? kOnboardingAccent : kOnboardingCard,
-          borderRadius: BorderRadius.circular(18),
+          color: selected ? AppColors.primary : AppThemeColors.card(context),
+          borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: selected ? kOnboardingAccentBright : kOnboardingBorder,
+            color:
+                selected ? AppColors.primary : AppThemeColors.border(context),
             width: selected ? 1.2 : 1,
           ),
-          boxShadow: selected
-              ? [
-                  BoxShadow(
-                    color: kOnboardingAccent.withValues(alpha: 0.28),
-                    blurRadius: 18,
-                    offset: const Offset(0, 8),
-                  ),
-                ]
-              : null,
+
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -548,24 +537,26 @@ class OnboardingChoiceTile extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: selected
                         ? Colors.white.withValues(alpha: 0.16)
-                        : kOnboardingBorder.withValues(alpha: 0.35),
+                        : AppThemeColors.border(context)
+                            .withValues(alpha: 0.35),
                     borderRadius: BorderRadius.circular(11),
                   ),
                   child: Icon(
                     icon,
                     size: 18,
-                    color: selected ? Colors.white : kOnboardingSub,
+                    color: selected
+                        ? Colors.white
+                        : AppThemeColors.textSecondary(context),
                   ),
                 ),
                 const Spacer(),
                 Icon(
-                  selected
-                      ? Icons.check_circle_rounded
-                      : Icons.add_rounded,
+                  selected ? Icons.check_circle_rounded : Icons.add_rounded,
                   size: 16,
                   color: selected
                       ? Colors.white
-                      : kOnboardingSub.withValues(alpha: 0.7),
+                      : AppThemeColors.textSecondary(context)
+                          .withValues(alpha: 0.7),
                 ),
               ],
             ),
@@ -574,11 +565,11 @@ class OnboardingChoiceTile extends StatelessWidget {
               label,
               maxLines: 2,
               softWrap: true,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.manrope(
                 fontSize: 13.5,
                 height: 1.2,
                 fontWeight: FontWeight.w600,
-                color: selected ? Colors.white : kOnboardingText,
+                color: selected ? Colors.white : AppThemeColors.text(context),
               ),
             ),
             if (caption != null) ...[
@@ -588,11 +579,11 @@ class OnboardingChoiceTile extends StatelessWidget {
                 maxLines: 1,
                 softWrap: false,
                 overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                   fontSize: 11,
                   color: selected
                       ? Colors.white.withValues(alpha: 0.75)
-                      : kOnboardingSub,
+                      : AppThemeColors.textSecondary(context),
                 ),
               ),
             ],
@@ -623,14 +614,14 @@ class OnboardingIconBadge extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         color: filled
-            ? kOnboardingAccent
-            : kOnboardingAccent.withValues(alpha: 0.16),
+            ? AppColors.primary
+            : AppColors.primary.withValues(alpha: 0.16),
         borderRadius: BorderRadius.circular(size * 0.3),
       ),
       child: Icon(
         icon,
         size: size * 0.5,
-        color: filled ? Colors.white : kOnboardingAccentBright,
+        color: filled ? Colors.white : AppColors.primary,
       ),
     );
   }

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:google_fonts/google_fonts.dart';
+
+import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme_colors.dart';
 import '../../data/providers/app_state.dart';
@@ -21,35 +23,12 @@ class _Eyebrow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        if (index.isNotEmpty) ...[
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(
-              color: AppColors.primary.withValues(alpha: 0.10),
-              borderRadius: BorderRadius.circular(999),
-            ),
-            child: Text(index,
-                style: GoogleFonts.poppins(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.primary)),
-          ),
-          const SizedBox(width: 10),
-        ],
-        Expanded(
-          child: Text(text,
-              softWrap: false,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.poppins(
-                  fontSize: 19,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: -0.4,
-                  color: AppThemeColors.text(context))),
-        ),
-      ],
+    return Text(
+      text,
+      softWrap: false,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: AppType.title(context),
     );
   }
 }
@@ -82,13 +61,6 @@ class SettingsScreen extends StatelessWidget {
                       shape: BoxShape.circle,
                       border: Border.all(
                           color: AppThemeColors.border(context), width: 1),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.05),
-                          blurRadius: 14,
-                          offset: const Offset(0, 5),
-                        ),
-                      ],
                     ),
                     child: IconButton(
                       onPressed: () => Navigator.pop(context),
@@ -101,28 +73,20 @@ class SettingsScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 16),
-                Text('Settings',
-                    style: GoogleFonts.poppins(
-                        fontSize: 28,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: -0.8,
-                        color: AppThemeColors.text(context))),
+                Text('Settings', style: AppType.h1(context)),
                 const SizedBox(height: 28),
-
                 _Eyebrow('Account', index: '01'),
                 const SizedBox(height: 12),
                 AppSurface(
-                  showShadow: true,
                   borderRadius: 24,
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                   child: _buildAccountRow(context, appState),
                 ),
                 const SizedBox(height: 28),
-
                 _Eyebrow('Preferences', index: '02'),
                 const SizedBox(height: 12),
                 AppSurface(
-                  showShadow: true,
                   borderRadius: 24,
                   padding: const EdgeInsets.all(16),
                   child: Column(
@@ -130,8 +94,10 @@ class SettingsScreen extends StatelessWidget {
                       _buildThemeSelector(context, appState),
                       const SizedBox(height: 8),
                       _buildSwitchRow(
-                          'Push Notifications', appState.pushNotifications,
-                          (v) => appState.setPushNotifications(v), context),
+                          'Push Notifications',
+                          appState.pushNotifications,
+                          (v) => appState.setPushNotifications(v),
+                          context),
                       _hairline(context),
                       _buildSwitchRow(
                           'Habit Reminders',
@@ -151,25 +117,24 @@ class SettingsScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 28),
-
                 _Eyebrow('Data', index: '03'),
                 const SizedBox(height: 12),
                 AppSurface(
-                  showShadow: true,
                   borderRadius: 24,
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                   child: Column(
                     children: [
                       _buildNavRow('Export backup', context,
                           () => BackupService.export(context, appState),
                           icon: Icons.ios_share_rounded),
                       _hairline(context),
-                      _buildNavRow('Import backup',
-                          context, () => BackupService.import(context, appState),
+                      _buildNavRow('Import backup', context,
+                          () => BackupService.import(context, appState),
                           icon: Icons.file_download_outlined),
                       _hairline(context),
-                      _buildNavRow('Clear All Data',
-                          context, () => _confirmClearAllData(context),
+                      _buildNavRow('Clear All Data', context,
+                          () => _confirmClearAllData(context),
                           color: AppColors.danger,
                           icon: Icons.delete_outline_rounded),
                       _hairline(context),
@@ -181,13 +146,12 @@ class SettingsScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 28),
-
                 _Eyebrow('Support', index: '04'),
                 const SizedBox(height: 12),
                 AppSurface(
-                  showShadow: true,
                   borderRadius: 24,
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                   child: Column(
                     children: [
                       _buildNavRow('Help & Tutorials', context,
@@ -217,10 +181,10 @@ class SettingsScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 32),
-
                 Center(
-                  child: Text('Strive \u00B7 Version 1.0.58',
-                      style: GoogleFonts.poppins(
+                  child: Text(
+                      'Strive \u00B7 Version ${AppConstants.appVersion}',
+                      style: GoogleFonts.manrope(
                           fontSize: 11,
                           letterSpacing: 0.3,
                           color: AppThemeColors.textTertiary(context))),
@@ -228,7 +192,7 @@ class SettingsScreen extends StatelessWidget {
                 const SizedBox(height: 4),
                 Center(
                   child: Text('Copyright 2026 Nishant Dahal',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.manrope(
                           fontSize: 11,
                           letterSpacing: 0.3,
                           color: AppThemeColors.textTertiary(context))),
@@ -262,9 +226,9 @@ class SettingsScreen extends StatelessWidget {
               color: AppColors.primary.withValues(alpha: 0.12),
             ),
             child: Text(initial,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                     fontSize: 16,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     color: AppColors.primary)),
           ),
           const SizedBox(width: 14),
@@ -274,7 +238,7 @@ class SettingsScreen extends StatelessWidget {
               maxLines: 1,
               softWrap: true,
               overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.manrope(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: AppThemeColors.text(context)),
@@ -287,7 +251,7 @@ class SettingsScreen extends StatelessWidget {
                 minimumSize: const Size(48, 48),
                 tapTargetSize: MaterialTapTargetSize.padded),
             child: Text('Sign out',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
                     color: AppColors.danger)),
@@ -339,7 +303,7 @@ class SettingsScreen extends StatelessWidget {
                       maxLines: 1,
                       softWrap: false,
                       overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.manrope(
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
                           color: selected
@@ -369,8 +333,8 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildSwitchRow(String label, bool value,
-      ValueChanged<bool> onChanged, BuildContext context) {
+  Widget _buildSwitchRow(String label, bool value, ValueChanged<bool> onChanged,
+      BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 48),
       child: Row(
@@ -378,7 +342,7 @@ class SettingsScreen extends StatelessWidget {
           Expanded(
             child: Text(label,
                 softWrap: true,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: AppThemeColors.text(context))),
@@ -389,8 +353,7 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildNavRow(String label, BuildContext context,
-      VoidCallback onTap,
+  Widget _buildNavRow(String label, BuildContext context, VoidCallback onTap,
       {Color? color, IconData? icon}) {
     final tint = color ?? AppColors.primary;
     return Material(
@@ -416,7 +379,7 @@ class SettingsScreen extends StatelessWidget {
               Expanded(
                 child: Text(label,
                     softWrap: true,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 14.5,
                         fontWeight: FontWeight.w600,
                         color: color ?? AppThemeColors.text(context))),
@@ -436,14 +399,28 @@ class SettingsScreen extends StatelessWidget {
       builder: (dialogContext) => AlertDialog(
         backgroundColor: AppThemeColors.card(dialogContext),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Text('Clear All Data?', style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w600, color: AppColors.danger)),
-        content: Text('This permanently deletes your profile, tasks, habits, programs, and settings on this device. This cannot be undone.',
-            style: GoogleFonts.poppins(fontSize: 14, color: AppThemeColors.textSecondary(dialogContext), height: 1.5)),
+        title: Text('Clear All Data?',
+            style: GoogleFonts.manrope(
+                fontSize: 18,
+                fontWeight: FontWeight.w600,
+                color: AppColors.danger)),
+        content: Text(
+            'This permanently deletes your profile, tasks, habits, programs, and settings on this device. This cannot be undone.',
+            style: GoogleFonts.manrope(
+                fontSize: 14,
+                color: AppThemeColors.textSecondary(dialogContext),
+                height: 1.5)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: Text('Cancel', style: GoogleFonts.poppins(color: AppThemeColors.textSecondary(dialogContext)))),
+          TextButton(
+              onPressed: () => Navigator.pop(dialogContext, false),
+              child: Text('Cancel',
+                  style: GoogleFonts.manrope(
+                      color: AppThemeColors.textSecondary(dialogContext)))),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: Text('Delete Everything', style: GoogleFonts.poppins(color: AppColors.danger, fontWeight: FontWeight.w600)),
+            child: Text('Delete Everything',
+                style: GoogleFonts.manrope(
+                    color: AppColors.danger, fontWeight: FontWeight.w600)),
           ),
         ],
       ),
@@ -467,13 +444,13 @@ class SettingsScreen extends StatelessWidget {
         backgroundColor: AppThemeColors.card(dialogContext),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text('Delete Account?',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.manrope(
                 fontSize: 18,
                 fontWeight: FontWeight.w600,
                 color: AppColors.danger)),
         content: Text(
             'Deletes cloud account and sync copy. Local data stays until Clear All Data.',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.manrope(
                 fontSize: 14,
                 color: AppThemeColors.textSecondary(dialogContext),
                 height: 1.5)),
@@ -481,15 +458,13 @@ class SettingsScreen extends StatelessWidget {
           TextButton(
               onPressed: () => Navigator.pop(dialogContext, false),
               child: Text('Cancel',
-                  style: GoogleFonts.poppins(
-                      color:
-                          AppThemeColors.textSecondary(dialogContext)))),
+                  style: GoogleFonts.manrope(
+                      color: AppThemeColors.textSecondary(dialogContext)))),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, true),
             child: Text('Delete Account',
-                style: GoogleFonts.poppins(
-                    color: AppColors.danger,
-                    fontWeight: FontWeight.w600)),
+                style: GoogleFonts.manrope(
+                    color: AppColors.danger, fontWeight: FontWeight.w600)),
           ),
         ],
       ),
@@ -535,13 +510,6 @@ class _CloseablePage extends StatelessWidget {
               shape: BoxShape.circle,
               border:
                   Border.all(color: AppThemeColors.border(context), width: 1),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.05),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ],
             ),
             child: IconButton(
               onPressed: () => Navigator.pop(context),
@@ -552,12 +520,7 @@ class _CloseablePage extends StatelessWidget {
             ),
           ),
         ),
-        title: Text(title,
-            style: GoogleFonts.poppins(
-                fontSize: 24,
-                fontWeight: FontWeight.w800,
-                letterSpacing: -0.5,
-                color: AppThemeColors.text(context))),
+        title: Text(title, style: AppType.h1(context)),
       ),
       body: child,
     );
@@ -573,15 +536,26 @@ class _AboutPage extends StatelessWidget {
       child: ListView(
         padding: AppLayout.pagePadding,
         children: [
-          const Center(child: StriveLogo(size: 80, borderRadius: 18, showGlow: false)),
+          const Center(
+              child: StriveLogo(size: 80, borderRadius: 18, showGlow: false)),
           const SizedBox(height: 16),
-          Center(child: Text('Strive', style: GoogleFonts.poppins(fontSize: 24, fontWeight: FontWeight.w700, color: AppThemeColors.text(context)))),
+          Center(child: Text('Strive', style: AppType.h1(context))),
           const SizedBox(height: 4),
-          Center(child: Text('Version 1.0.0', style: GoogleFonts.poppins(fontSize: 14, color: AppThemeColors.textSecondary(context)))),
+          Center(
+              child: Text('Version ${AppConstants.appVersion}',
+                  style: GoogleFonts.manrope(
+                      fontSize: 14,
+                      color: AppThemeColors.textSecondary(context)))),
           const SizedBox(height: 28),
-          _section('Description', 'Strive is a personal development RPG for students. Choose focus areas, run programs, complete quests and grow your attributes.', context),
+          _section(
+              'Description',
+              'Strive is a personal development RPG for students. Choose focus areas, run programs, complete quests and grow your attributes.',
+              context),
           _featuresSection(context),
-          _section('Credits', 'Developed by Nishant Dahal\n\nCopyright 2026 Nishant Dahal. All rights reserved.', context),
+          _section(
+              'Credits',
+              'Developed by Nishant Dahal\n\nCopyright 2026 Nishant Dahal. All rights reserved.',
+              context),
         ],
       ),
     );
@@ -619,7 +593,7 @@ class _AboutPage extends StatelessWidget {
               Expanded(
                 child: Text(features[i],
                     softWrap: true,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 14,
                         color: AppThemeColors.textSecondary(context),
                         height: 1.6)),
@@ -637,7 +611,13 @@ class _AboutPage extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         _Eyebrow(title),
         const SizedBox(height: 12),
-        Text(text, softWrap: true, style: GoogleFonts.poppins(fontSize: 14, color: AppThemeColors.textSecondary(context), height: 1.6), textAlign: TextAlign.start),
+        Text(text,
+            softWrap: true,
+            style: GoogleFonts.manrope(
+                fontSize: 14,
+                color: AppThemeColors.textSecondary(context),
+                height: 1.6),
+            textAlign: TextAlign.start),
       ]),
     );
   }
@@ -652,20 +632,32 @@ class _ContactPage extends StatelessWidget {
       child: ListView(
         padding: AppLayout.pagePadding,
         children: [
-          Text('Have questions, feedback, or need support? We would love to hear from you.',
+          Text(
+              'Have questions, feedback, or need support? We would love to hear from you.',
               softWrap: true,
-              style: GoogleFonts.poppins(fontSize: 15, color: AppThemeColors.textSecondary(context), height: 1.6)),
+              style: GoogleFonts.manrope(
+                  fontSize: 15,
+                  color: AppThemeColors.textSecondary(context),
+                  height: 1.6)),
           const SizedBox(height: 12),
           _contactRow(context, Icons.email_outlined, AppColors.primary, 'Email',
               'nishantdahal18@gmail.com'),
           _hairline(context),
-          _contactRow(context, Icons.schedule_outlined, AppColors.warning, 'Response Time',
-              'Within 48 hours on business days'),
+          _contactRow(context, Icons.schedule_outlined, AppColors.warning,
+              'Response Time', 'Within 48 hours on business days'),
           _hairline(context),
-          _contactRow(context, Icons.bug_report_outlined, AppColors.danger, 'Bug Reports',
+          _contactRow(
+              context,
+              Icons.bug_report_outlined,
+              AppColors.danger,
+              'Bug Reports',
               'Include device model, steps to reproduce, and screenshots'),
           _hairline(context),
-          _contactRow(context, Icons.lightbulb_outlined, AppColors.accent, 'Feature Requests',
+          _contactRow(
+              context,
+              Icons.lightbulb_outlined,
+              AppColors.accent,
+              'Feature Requests',
               'Send us your ideas, we review every request'),
         ],
       ),
@@ -689,14 +681,14 @@ class _ContactPage extends StatelessWidget {
                 children: [
                   Text(title,
                       softWrap: true,
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.manrope(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
                           color: AppThemeColors.text(context))),
                   const SizedBox(height: 2),
                   Text(subtitle,
                       softWrap: true,
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.manrope(
                           fontSize: 12,
                           color: AppThemeColors.textTertiary(context),
                           height: 1.4)),
@@ -719,24 +711,39 @@ class _SuggestionsPage extends StatelessWidget {
       child: ListView(
         padding: AppLayout.pagePadding,
         children: [
-          Text('We value your feedback!', style: GoogleFonts.poppins(fontSize: 16, color: AppThemeColors.text(context), fontWeight: FontWeight.w600)),
+          Text('We value your feedback!',
+              style: GoogleFonts.manrope(
+                  fontSize: 16,
+                  color: AppThemeColors.text(context),
+                  fontWeight: FontWeight.w600)),
           const SizedBox(height: 8),
-          Text('Tell us what features you would like to see or what can be improved.',
+          Text(
+              'Tell us what features you would like to see or what can be improved.',
               softWrap: true,
-              style: GoogleFonts.poppins(fontSize: 14, color: AppThemeColors.textSecondary(context), height: 1.5)),
+              style: GoogleFonts.manrope(
+                  fontSize: 14,
+                  color: AppThemeColors.textSecondary(context),
+                  height: 1.5)),
           const SizedBox(height: 20),
           TextField(
             maxLines: 8,
-            style: GoogleFonts.poppins(color: AppThemeColors.text(context)),
+            style: GoogleFonts.manrope(color: AppThemeColors.text(context)),
             decoration: InputDecoration(
               hintText: 'Your suggestion...',
               filled: true,
               fillColor: AppThemeColors.card(context),
               contentPadding: const EdgeInsets.all(16),
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
-              enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
-              focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
-              hintStyle: GoogleFonts.poppins(color: AppThemeColors.textTertiary(context)),
+              border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  borderSide: BorderSide.none),
+              enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  borderSide: BorderSide.none),
+              focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  borderSide: BorderSide.none),
+              hintStyle: GoogleFonts.manrope(
+                  color: AppThemeColors.textTertiary(context)),
             ),
           ),
           const SizedBox(height: 20),
@@ -745,7 +752,9 @@ class _SuggestionsPage extends StatelessWidget {
             onPressed: () {
               Navigator.pop(context);
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Thank you for your suggestion!'), backgroundColor: AppColors.success),
+                const SnackBar(
+                    content: Text('Thank you for your suggestion!'),
+                    backgroundColor: AppColors.success),
               );
             },
           ),
@@ -764,29 +773,61 @@ class _PrivacyPolicyPage extends StatelessWidget {
       child: ListView(
         padding: AppLayout.pagePadding,
         children: [
-          Text('Last updated: August 2026', style: GoogleFonts.poppins(fontSize: 12, color: AppThemeColors.textTertiary(context))),
+          Text('Last updated: August 2026',
+              style: GoogleFonts.manrope(
+                  fontSize: 12, color: AppThemeColors.textTertiary(context))),
           const SizedBox(height: 16),
-          _s('Overview', 'Strive is local-first: your profile, tasks, habits, programs, progress, and settings are stored on your device by default. Nothing leaves your device unless you turn on cloud sync.', context),
-          _s('Cloud Sync', 'Sync is optional. When enabled, your profile, quests, habits, programs, and progress are synced securely to your own private space on our servers. All traffic is encrypted in transit.', context),
-          _s('Passwords', 'Your password is never stored in a readable form, and we never share it with anyone.', context),
-          _s('Account Email', 'Your account email is used solely for authentication. We do not use it for marketing, analytics, or any other purpose, and we do not share it with third parties.', context),
-          _s('AI Coach and Outfit Check', 'Messages and photos you send to AI Coach or Outfit Check go through our relay server to a model provider that generates a response for you. They are not used for advertising or model training, and conversations are not stored on our servers beyond the request itself.', context),
-          _s('Screen Time Stats', 'If you enable digital control features, screen-time statistics are read on-device using Android usage access. This data stays local unless cloud sync is enabled, in which case it syncs like your other content.', context),
-          _s('Your Rights', 'You can export or clear all local data at any time from Settings. "Delete account" permanently removes your cloud account and its synced copy. Local data remains until you use "Clear All Data".', context),
-          _s('Contact', 'Questions about this policy? Contact: nishantdahal18@gmail.com', context),
+          _s(
+              'Overview',
+              'Strive is local-first: your profile, tasks, habits, programs, progress, and settings are stored on your device by default. Nothing leaves your device unless you turn on cloud sync.',
+              context),
+          _s(
+              'Cloud Sync',
+              'Sync is optional. When enabled, your profile, quests, habits, programs, and progress are synced securely to your own private space on our servers. All traffic is encrypted in transit.',
+              context),
+          _s(
+              'Passwords',
+              'Your password is never stored in a readable form, and we never share it with anyone.',
+              context),
+          _s(
+              'Account Email',
+              'Your account email is used solely for authentication. We do not use it for marketing, analytics, or any other purpose, and we do not share it with third parties.',
+              context),
+          _s(
+              'AI Coach and Outfit Check',
+              'Messages and photos you send to AI Coach or Outfit Check go through our relay server to a model provider that generates a response for you. They are not used for advertising or model training, and conversations are not stored on our servers beyond the request itself.',
+              context),
+          _s(
+              'Screen Time Stats',
+              'If you enable digital control features, screen-time statistics are read on-device using Android usage access. This data stays local unless cloud sync is enabled, in which case it syncs like your other content.',
+              context),
+          _s(
+              'Your Rights',
+              'You can export or clear all local data at any time from Settings. "Delete account" permanently removes your cloud account and its synced copy. Local data remains until you use "Clear All Data".',
+              context),
+          _s(
+              'Contact',
+              'Questions about this policy? Contact: nishantdahal18@gmail.com',
+              context),
         ],
       ),
     );
   }
 
   Widget _s(String t, String c, BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 16),
-    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      _Eyebrow(t),
-      const SizedBox(height: 12),
-      Text(c, softWrap: true, style: GoogleFonts.poppins(fontSize: 13, color: AppThemeColors.textSecondary(context), height: 1.6), textAlign: TextAlign.start),
-    ]),
-  );
+        padding: const EdgeInsets.only(bottom: 16),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          _Eyebrow(t),
+          const SizedBox(height: 12),
+          Text(c,
+              softWrap: true,
+              style: GoogleFonts.manrope(
+                  fontSize: 13,
+                  color: AppThemeColors.textSecondary(context),
+                  height: 1.6),
+              textAlign: TextAlign.start),
+        ]),
+      );
 }
 
 class _TermsPage extends StatelessWidget {
@@ -798,27 +839,59 @@ class _TermsPage extends StatelessWidget {
       child: ListView(
         padding: AppLayout.pagePadding,
         children: [
-          Text('Last updated: August 2026', style: GoogleFonts.poppins(fontSize: 12, color: AppThemeColors.textTertiary(context))),
+          Text('Last updated: August 2026',
+              style: GoogleFonts.manrope(
+                  fontSize: 12, color: AppThemeColors.textTertiary(context))),
           const SizedBox(height: 16),
-          _s('Acceptance', 'By using Strive you agree to these Terms of Service. If you do not agree, please do not use the app.', context),
-          _s('Eligibility', 'You must be at least 13 years old to create an account and use cloud sync.', context),
-          _s('Acceptable Use', 'Do not use Strive to break the law, abuse our servers, attempt unauthorized access, or send harmful or abusive content to the AI features.', context),
-          _s('Your Content', 'You own everything you enter into the app. We claim no ownership of your content; we only store and transmit it as needed to provide the features you use.', context),
-          _s('No Warranty', 'Strive is provided "as is" without warranties of any kind. Suggestions from AI Coach or Outfit Check are informational only and not professional advice. We are not liable for decisions made based on them.', context),
-          _s('Termination', 'You can end this agreement at any time by using "Delete account", which permanently removes your cloud account and synced copy. We may suspend accounts that violate these terms.', context),
-          _s('Changes', 'We may update these terms. Changes take effect when posted here, and continued use means acceptance of the updated terms.', context),
-          _s('Contact', 'Questions about these terms? Contact: nishantdahal18@gmail.com', context),
+          _s(
+              'Acceptance',
+              'By using Strive you agree to these Terms of Service. If you do not agree, please do not use the app.',
+              context),
+          _s(
+              'Eligibility',
+              'You must be at least 13 years old to create an account and use cloud sync.',
+              context),
+          _s(
+              'Acceptable Use',
+              'Do not use Strive to break the law, abuse our servers, attempt unauthorized access, or send harmful or abusive content to the AI features.',
+              context),
+          _s(
+              'Your Content',
+              'You own everything you enter into the app. We claim no ownership of your content; we only store and transmit it as needed to provide the features you use.',
+              context),
+          _s(
+              'No Warranty',
+              'Strive is provided "as is" without warranties of any kind. Suggestions from AI Coach or Outfit Check are informational only and not professional advice. We are not liable for decisions made based on them.',
+              context),
+          _s(
+              'Termination',
+              'You can end this agreement at any time by using "Delete account", which permanently removes your cloud account and synced copy. We may suspend accounts that violate these terms.',
+              context),
+          _s(
+              'Changes',
+              'We may update these terms. Changes take effect when posted here, and continued use means acceptance of the updated terms.',
+              context),
+          _s(
+              'Contact',
+              'Questions about these terms? Contact: nishantdahal18@gmail.com',
+              context),
         ],
       ),
     );
   }
 
   Widget _s(String t, String c, BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 16),
-    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      _Eyebrow(t),
-      const SizedBox(height: 12),
-      Text(c, softWrap: true, style: GoogleFonts.poppins(fontSize: 13, color: AppThemeColors.textSecondary(context), height: 1.6), textAlign: TextAlign.start),
-    ]),
-  );
+        padding: const EdgeInsets.only(bottom: 16),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          _Eyebrow(t),
+          const SizedBox(height: 12),
+          Text(c,
+              softWrap: true,
+              style: GoogleFonts.manrope(
+                  fontSize: 13,
+                  color: AppThemeColors.textSecondary(context),
+                  height: 1.6),
+              textAlign: TextAlign.start),
+        ]),
+      );
 }

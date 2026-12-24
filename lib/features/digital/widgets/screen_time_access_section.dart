@@ -32,9 +32,8 @@ class ScreenTimeAccessSection extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           Text('Checking access...',
-              style: GoogleFonts.poppins(
-                  fontSize: 13,
-                  color: AppThemeColors.textSecondary(context))),
+              style: GoogleFonts.manrope(
+                  fontSize: 13, color: AppThemeColors.textSecondary(context))),
         ],
       );
     }
@@ -44,7 +43,7 @@ class ScreenTimeAccessSection extends StatelessWidget {
         children: [
           Text('Share app usage',
               softWrap: true,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.manrope(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: AppThemeColors.text(context))),
@@ -52,7 +51,7 @@ class ScreenTimeAccessSection extends StatelessWidget {
           Text(
               'Used to track your screen time automatically. Stays on this device.',
               softWrap: true,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.manrope(
                   fontSize: 12,
                   height: 1.45,
                   color: AppThemeColors.textSecondary(context))),
@@ -70,7 +69,7 @@ class ScreenTimeAccessSection extends StatelessWidget {
                     borderRadius: BorderRadius.circular(999)),
               ),
               child: Text('Allow access',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                       fontSize: 14, fontWeight: FontWeight.w600)),
             ),
           ),
@@ -85,7 +84,7 @@ class ScreenTimeAccessSection extends StatelessWidget {
         Expanded(
           child: Text('Screen time connected',
               softWrap: true,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.manrope(
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
                   color: AppThemeColors.text(context))),
@@ -97,7 +96,7 @@ class ScreenTimeAccessSection extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
           ),
           child: Text('Sync today',
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.manrope(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                   color: AppColors.primary)),

@@ -37,13 +37,6 @@ class _CalendarScreenState extends State<CalendarScreen> {
               shape: BoxShape.circle,
               border:
                   Border.all(color: AppThemeColors.border(context), width: 1),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.05),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ],
             ),
             child: IconButton(
               onPressed: () => Navigator.pop(context),
@@ -56,12 +49,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
         ),
         title: Text(
           'Calendar',
-          style: GoogleFonts.poppins(
-            fontSize: 24,
-            fontWeight: FontWeight.w800,
-            letterSpacing: -0.5,
-            color: AppThemeColors.text(context),
-          ),
+          style: AppType.h1(context),
         ),
       ),
       body: Consumer<AppState>(
@@ -73,7 +61,6 @@ class _CalendarScreenState extends State<CalendarScreen> {
               children: [
                 _head('01', 'This Month'),
                 AppSurface(
-                  showShadow: true,
                   borderRadius: 24,
                   padding: const EdgeInsets.all(16),
                   child: TableCalendar(
@@ -81,8 +68,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                     lastDay: DateTime.utc(2030, 12, 31),
                     focusedDay: _focusedDay,
                     calendarFormat: _calendarFormat,
-                    selectedDayPredicate: (day) =>
-                        isSameDay(_selectedDay, day),
+                    selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
                     onDaySelected: (selectedDay, focusedDay) {
                       setState(() {
                         _selectedDay = selectedDay;
@@ -95,9 +81,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
                     headerStyle: HeaderStyle(
                       formatButtonVisible: false,
                       titleCentered: true,
-                      headerPadding:
-                          const EdgeInsets.only(bottom: 8),
-                      titleTextStyle: GoogleFonts.poppins(
+                      headerPadding: const EdgeInsets.only(bottom: 8),
+                      titleTextStyle: GoogleFonts.manrope(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
                         color: AppThemeColors.text(context),
@@ -111,16 +96,16 @@ class _CalendarScreenState extends State<CalendarScreen> {
                     ),
                     calendarStyle: CalendarStyle(
                       cellMargin: const EdgeInsets.all(4),
-                      defaultTextStyle: GoogleFonts.poppins(
+                      defaultTextStyle: GoogleFonts.manrope(
                           color: AppThemeColors.text(context), fontSize: 13),
-                      weekendTextStyle: GoogleFonts.poppins(
+                      weekendTextStyle: GoogleFonts.manrope(
                           color: AppThemeColors.textSecondary(context),
                           fontSize: 13),
                       todayDecoration: const BoxDecoration(
                         color: AppColors.primary,
                         shape: BoxShape.circle,
                       ),
-                      todayTextStyle: GoogleFonts.poppins(
+                      todayTextStyle: GoogleFonts.manrope(
                           fontSize: 13,
                           color: Colors.white,
                           fontWeight: FontWeight.w700),
@@ -130,19 +115,19 @@ class _CalendarScreenState extends State<CalendarScreen> {
                         border:
                             Border.all(color: AppColors.primary, width: 1.5),
                       ),
-                      selectedTextStyle: GoogleFonts.poppins(
+                      selectedTextStyle: GoogleFonts.manrope(
                           fontSize: 13,
                           color: AppColors.primary,
                           fontWeight: FontWeight.w700),
                       outsideDaysVisible: false,
                     ),
                     daysOfWeekStyle: DaysOfWeekStyle(
-                      weekdayStyle: GoogleFonts.poppins(
+                      weekdayStyle: GoogleFonts.manrope(
                           fontSize: 10.5,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 1,
                           color: AppThemeColors.textTertiary(context)),
-                      weekendStyle: GoogleFonts.poppins(
+                      weekendStyle: GoogleFonts.manrope(
                           fontSize: 10.5,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 1,
@@ -160,9 +145,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
                 // Selected day agenda
                 _head('02', 'Agenda'),
                 if (_selectedDay == null)
-                  Text('Pick a day. See what is coming for it.',
+                  Text('Tap a day to see its agenda.',
                       softWrap: true,
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.manrope(
                           fontSize: 13,
                           height: 1.45,
                           color: AppThemeColors.textSecondary(context)))
@@ -170,14 +155,12 @@ class _CalendarScreenState extends State<CalendarScreen> {
                   Padding(
                     padding: const EdgeInsets.only(bottom: AppLayout.sm),
                     child: Text(
-                        'EVENTS FOR ${_formatDate(_selectedDay!).toUpperCase()}',
+                        'Events for ${_formatDate(_selectedDay!)}',
                         softWrap: true,
-                        style: GoogleFonts.poppins(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 1.6,
-                            color:
-                                AppThemeColors.textTertiary(context))),
+                        style: GoogleFonts.manrope(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: AppThemeColors.textTertiary(context))),
                   ),
                   ..._getEventsForDay(context, _selectedDay!, appState),
                 ],
@@ -192,32 +175,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
 
   Widget _head(String index, String title) => Padding(
         padding: const EdgeInsets.only(bottom: AppLayout.md),
-        child: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              decoration: BoxDecoration(
-                color: AppColors.primary.withValues(alpha: 0.10),
-                borderRadius: BorderRadius.circular(999),
-              ),
-              child: Text(index,
-                  style: GoogleFonts.poppins(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.primary)),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(title,
-                  softWrap: true,
-                  style: GoogleFonts.poppins(
-                      fontSize: 19,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: -0.4,
-                      color: AppThemeColors.text(context))),
-            ),
-          ],
-        ),
+        child: Text(title, style: AppType.title(context)),
       );
 
   String _weekdayShort(DateTime date) {
@@ -233,8 +191,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
   }) {
     final day = _selectedDay!;
     return AppSurface(
-      showShadow: true,
-      borderRadius: 20,
+      borderRadius: AppRadius.lg,
       padding: const EdgeInsets.all(14),
       margin: const EdgeInsets.only(bottom: 10),
       child: Row(
@@ -248,15 +205,15 @@ class _CalendarScreenState extends State<CalendarScreen> {
               children: [
                 Text('${day.day}',
                     softWrap: true,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 22,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         letterSpacing: -0.5,
                         height: 1.0,
                         color: AppThemeColors.text(context))),
                 const SizedBox(height: 2),
                 Text(_weekdayShort(day),
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 9,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 1.2,
@@ -272,7 +229,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
               children: [
                 Text(title,
                     softWrap: true,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                         height: 1.3,
@@ -281,7 +238,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                   const SizedBox(height: 2),
                   Text(subtitle,
                       softWrap: true,
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.manrope(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
                           letterSpacing: 0.8,
@@ -301,18 +258,32 @@ class _CalendarScreenState extends State<CalendarScreen> {
 
   String _formatDate(DateTime date) {
     final months = [
-      '', 'January', 'February', 'March', 'April', 'May', 'June',
-      'July', 'August', 'September', 'October', 'November', 'December'
+      '',
+      'January',
+      'February',
+      'March',
+      'April',
+      'May',
+      'June',
+      'July',
+      'August',
+      'September',
+      'October',
+      'November',
+      'December'
     ];
     return '${months[date.month]} ${date.day}';
   }
 
-  List<Widget> _getEventsForDay(BuildContext context, DateTime day, AppState appState) {
-    final tasks = appState.tasks.where((t) =>
-        t.deadline != null &&
-        t.deadline!.year == day.year &&
-        t.deadline!.month == day.month &&
-        t.deadline!.day == day.day).toList();
+  List<Widget> _getEventsForDay(
+      BuildContext context, DateTime day, AppState appState) {
+    final tasks = appState.tasks
+        .where((t) =>
+            t.deadline != null &&
+            t.deadline!.year == day.year &&
+            t.deadline!.month == day.month &&
+            t.deadline!.day == day.day)
+        .toList();
 
     final acad = appState.rpg.academics;
     final exams = ((acad['exams'] as List?) ?? [])
@@ -327,9 +298,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
 
     if (tasks.isEmpty && appState.habits.isEmpty && exams.isEmpty) {
       return [
-        Text('Nothing on this day. Breathe.',
+        Text('Nothing on this day.',
             softWrap: true,
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.manrope(
                 fontSize: 15,
                 fontWeight: FontWeight.w700,
                 color: AppThemeColors.text(context))),
@@ -351,7 +322,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
       out.add(_agendaRow(
         index: row++,
         title: task.title,
-        subtitle: task.category.toUpperCase(),
+        subtitle: task.category,
         trailing: Icon(
           task.isCompleted ? Icons.check_rounded : Icons.chevron_right_rounded,
           size: 22,
@@ -369,8 +340,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
         index: row++,
         title: exams[i]['name']?.toString() ?? '',
         subtitle: 'EXAM \u00B7 ${exams[i]['subject']?.toString() ?? ''}',
-        trailing: const Icon(Icons.event_rounded,
-            size: 20, color: AppColors.danger),
+        trailing:
+            const Icon(Icons.event_rounded, size: 20, color: AppColors.danger),
       ));
     }
 
@@ -382,8 +353,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
         title:
             '${appState.habits.where((h) => h.isActive).length} habits to complete',
         subtitle: 'ROUTINE',
-        trailing: const Icon(Icons.loop_rounded,
-            size: 20, color: AppColors.warning),
+        trailing:
+            const Icon(Icons.loop_rounded, size: 20, color: AppColors.warning),
       ));
     }
 

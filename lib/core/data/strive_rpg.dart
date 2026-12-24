@@ -90,7 +90,12 @@ const Map<String, List<String>> kStrugglesByArea = {
     "Don't know what to wear",
     'Limited wardrobe',
   ],
-  'Grooming': ['Unsure basics', 'Inconsistent routine', 'Hair care confusion', 'Beard trouble'],
+  'Grooming': [
+    'Unsure basics',
+    'Inconsistent routine',
+    'Hair care confusion',
+    'Beard trouble'
+  ],
   'Skincare': ["Don't know my skin type", 'Breakouts', 'Dryness', 'No routine'],
   'Digital Control': [
     'Too much social media',
@@ -100,16 +105,39 @@ const Map<String, List<String>> kStrugglesByArea = {
     "Can't focus without checking phone",
   ],
   'Fitness': ['No routine', 'Low energy', "Gym anxiety", 'Inconsistent'],
-  'Sleep': ['Late nights', 'Phone in bed', 'Hard to wake up', 'Irregular schedule'],
-  'Discipline': ['Procrastination', 'No consistency', 'Give up early', 'Poor routines'],
-  'Productivity': ['Distractions', 'Bad planning', 'Task overload', 'Slow starts'],
+  'Sleep': [
+    'Late nights',
+    'Phone in bed',
+    'Hard to wake up',
+    'Irregular schedule'
+  ],
+  'Discipline': [
+    'Procrastination',
+    'No consistency',
+    'Give up early',
+    'Poor routines'
+  ],
+  'Productivity': [
+    'Distractions',
+    'Bad planning',
+    'Task overload',
+    'Slow starts'
+  ],
   'Money': ['Impulse spending', 'No savings', 'No tracking'],
   'Knowledge': ['Not reading enough', 'Passive scrolling', 'No learning plan'],
-  'Personal Growth': ['Unclear direction', 'Overthinking', 'Low self-awareness'],
+  'Personal Growth': [
+    'Unclear direction',
+    'Overthinking',
+    'Low self-awareness'
+  ],
 };
 
 const Map<String, List<String>> kGoalsByArea = {
-  'Academics': ['Improve grades', 'Stop procrastinating', 'Better study methods'],
+  'Academics': [
+    'Improve grades',
+    'Stop procrastinating',
+    'Better study methods'
+  ],
   'Discipline': ['Become more disciplined', 'Build consistency'],
   'Digital Control': ['Reduce phone usage', 'Cut social media time'],
   'Fitness': ['Get fitter', 'Build strength'],
@@ -206,14 +234,16 @@ class _Prog {
   final String attr;
   final String difficulty;
   final List<Map<String, dynamic>> missions;
-  const _Prog(this.id, this.title, this.area, this.days, this.attr, this.difficulty, this.missions);
+  const _Prog(this.id, this.title, this.area, this.days, this.attr,
+      this.difficulty, this.missions);
 }
 
 Map<String, dynamic> _m(String title, int xp, {String diff = 'Medium'}) =>
     {'title': title, 'xp': xp, 'difficulty': diff};
 
 final List<_Prog> kCatalog = [
-  _Prog('academic_comeback', 'Academic Comeback', 'Academics', 42, 'academics', 'Hard', [
+  _Prog('academic_comeback', 'Academic Comeback', 'Academics', 42, 'academics',
+      'Hard', [
     _m('List every subject and rate it honestly', 20, diff: 'Easy'),
     _m('Pick your weakest subject and write why', 15, diff: 'Easy'),
     _m('Study 45 min with phone in another room', 30),
@@ -232,7 +262,8 @@ final List<_Prog> kCatalog = [
     _m('Full mock exam under exam conditions', 50, diff: 'Hard'),
     _m('Final light review and early sleep', 25),
   ]),
-  _Prog('study_methods', 'Better Study Methods', 'Academics', 21, 'academics', 'Medium', [
+  _Prog('study_methods', 'Better Study Methods', 'Academics', 21, 'academics',
+      'Medium', [
     _m('Learn active recall, try it for 20 min', 20, diff: 'Easy'),
     _m('Try spaced repetition on one topic', 25),
     _m('Study 25 min, break 5, repeat four times', 30),
@@ -240,7 +271,8 @@ final List<_Prog> kCatalog = [
     _m('Explain a topic in five sentences', 25),
     _m('Rate which method actually worked', 15, diff: 'Easy'),
   ]),
-  _Prog('fix_procrastination', 'Fix Procrastination', 'Academics', 21, 'productivity', 'Medium', [
+  _Prog('fix_procrastination', 'Fix Procrastination', 'Academics', 21,
+      'productivity', 'Medium', [
     _m('Write the single most avoided task', 15, diff: 'Easy'),
     _m('Do it for just five minutes', 20, diff: 'Easy'),
     _m('Finish one small avoided task fully', 30),
@@ -248,7 +280,8 @@ final List<_Prog> kCatalog = [
     _m('Work 50 min with zero tabs besides work', 35),
     _m('Plan tomorrow tonight in three lines', 20, diff: 'Easy'),
   ]),
-  _Prog('confidence_builder', 'Confidence Builder', 'Confidence', 30, 'confidence', 'Medium', [
+  _Prog('confidence_builder', 'Confidence Builder', 'Confidence', 30,
+      'confidence', 'Medium', [
     _m('Fix posture for one full hour', 15, diff: 'Easy'),
     _m('Hold eye contact in three conversations', 20),
     _m('Say hello to someone first', 20),
@@ -259,7 +292,8 @@ final List<_Prog> kCatalog = [
     _m('Record yourself speaking for one minute', 30),
     _m('Write what you handled well this month', 15, diff: 'Easy'),
   ]),
-  _Prog('stop_overthinking', 'Stop Overthinking', 'Confidence', 21, 'confidence', 'Medium', [
+  _Prog('stop_overthinking', 'Stop Overthinking', 'Confidence', 21,
+      'confidence', 'Medium', [
     _m('Name the worry in one sentence', 15, diff: 'Easy'),
     _m('Set a ten minute worry window, then stop', 20),
     _m('Send the message you keep drafting', 30),
@@ -267,7 +301,8 @@ final List<_Prog> kCatalog = [
     _m('Do ten minutes of movement when spiraling', 20),
     _m('Write one line: what actually happened vs fear', 15, diff: 'Easy'),
   ]),
-  _Prog('public_speaking', 'Public Speaking', 'Confidence', 28, 'confidence', 'Hard', [
+  _Prog('public_speaking', 'Public Speaking', 'Confidence', 28, 'confidence',
+      'Hard', [
     _m('Read one paragraph aloud daily', 15, diff: 'Easy'),
     _m('Record a two minute talk on any topic', 30),
     _m('Watch your recording, note two fixes', 20),
@@ -275,7 +310,8 @@ final List<_Prog> kCatalog = [
     _m('Give a three minute talk to a friend', 40),
     _m('Volunteer for one class presentation', 50, diff: 'Hard'),
   ]),
-  _Prog('digital_reset', 'Digital Reset', 'Digital Control', 21, 'digital', 'Medium', [
+  _Prog('digital_reset', 'Digital Reset', 'Digital Control', 21, 'digital',
+      'Medium', [
     _m('Check today screen time number, write it down', 15, diff: 'Easy'),
     _m('Delete or move one addictive app off home screen', 20),
     _m('Set app timers for your top two apps', 25),
@@ -286,7 +322,8 @@ final List<_Prog> kCatalog = [
     _m('Phone outside room for entire study block', 35),
     _m('Weekly review: compare screen time to day one', 20),
   ]),
-  _Prog('focus_recovery', 'Focus Recovery', 'Digital Control', 14, 'digital', 'Medium', [
+  _Prog('focus_recovery', 'Focus Recovery', 'Digital Control', 14, 'digital',
+      'Medium', [
     _m('One 25 min focus block, phone away', 25),
     _m('Two focus blocks in one day', 30),
     _m('Silence non essential notifications', 20, diff: 'Easy'),
@@ -302,7 +339,8 @@ final List<_Prog> kCatalog = [
     _m('Wear it and note reactions and comfort', 20),
     _m('Run one Outfit Check and apply one tip', 30),
   ]),
-  _Prog('better_grooming', 'Better Grooming', 'Grooming', 21, 'grooming', 'Easy', [
+  _Prog('better_grooming', 'Better Grooming', 'Grooming', 21, 'grooming',
+      'Easy', [
     _m('Set fixed shower and oral care times', 15, diff: 'Easy'),
     _m('Trim nails, clean up eyebrows', 20),
     _m('Sort hair: wash schedule and style', 25),
@@ -310,7 +348,8 @@ final List<_Prog> kCatalog = [
     _m('Pick one subtle daily fragrance', 25),
     _m('Seven day grooming streak without missing', 40),
   ]),
-  _Prog('skincare_basics', 'Skincare Basics', 'Skincare', 21, 'skincare', 'Easy', [
+  _Prog('skincare_basics', 'Skincare Basics', 'Skincare', 21, 'skincare',
+      'Easy', [
     _m('Figure out your skin type, oily dry or mixed', 15, diff: 'Easy'),
     _m('Buy a gentle cleanser and moisturizer', 20),
     _m('Morning: cleanse and moisturize', 15, diff: 'Easy'),
@@ -318,7 +357,8 @@ final List<_Prog> kCatalog = [
     _m('Add sunscreen every morning this week', 30),
     _m('Fourteen days of consistent routine', 45),
   ]),
-  _Prog('beginner_fitness', 'Beginner Fitness', 'Fitness', 28, 'fitness', 'Medium', [
+  _Prog('beginner_fitness', 'Beginner Fitness', 'Fitness', 28, 'fitness',
+      'Medium', [
     _m('Twenty minute walk today', 15, diff: 'Easy'),
     _m('Learn five basic bodyweight moves', 20),
     _m('First full home workout', 30),
@@ -342,7 +382,8 @@ final List<_Prog> kCatalog = [
     _m('Two minute stretch and water routine', 20, diff: 'Easy'),
     _m('Leave bed made and desk clear', 20),
   ]),
-  _Prog('social_confidence', 'Social Confidence', 'Social Skills', 30, 'social', 'Medium', [
+  _Prog('social_confidence', 'Social Confidence', 'Social Skills', 30, 'social',
+      'Medium', [
     _m('Say hello to someone new', 10, diff: 'Easy'),
     _m('Ask someone a genuine question', 15),
     _m('Start one conversation', 20),
@@ -352,7 +393,8 @@ final List<_Prog> kCatalog = [
     _m('Invite someone to something', 30),
     _m('Reflect: which felt easiest, do that again', 15, diff: 'Easy'),
   ]),
-  _Prog('discipline_core', 'Discipline Core', 'Discipline', 30, 'discipline', 'Medium', [
+  _Prog('discipline_core', 'Discipline Core', 'Discipline', 30, 'discipline',
+      'Medium', [
     _m('Pick three non negotiables for tomorrow', 15, diff: 'Easy'),
     _m('Complete all three, nothing extra', 25),
     _m('Zero snooze morning', 25),
@@ -360,7 +402,8 @@ final List<_Prog> kCatalog = [
     _m('Say no to one distraction out loud', 20),
     _m('Full week: plans made nightly, kept daily', 50, diff: 'Hard'),
   ]),
-  _Prog('productivity_system', 'Productivity System', 'Productivity', 21, 'productivity', 'Medium', [
+  _Prog('productivity_system', 'Productivity System', 'Productivity', 21,
+      'productivity', 'Medium', [
     _m('Brain dump everything onto one list', 15, diff: 'Easy'),
     _m('Mark top three for today only', 20, diff: 'Easy'),
     _m('Timebox the top one on calendar', 25),
@@ -382,7 +425,8 @@ final List<_Prog> kCatalog = [
     _m('Finish one chapter, write two takeaway lines', 25),
     _m('Five reading days this week', 40),
   ]),
-  _Prog('know_yourself', 'Know Yourself', 'Personal Growth', 28, 'growth', 'Easy', [
+  _Prog('know_yourself', 'Know Yourself', 'Personal Growth', 28, 'growth',
+      'Easy', [
     _m('Write your current top three priorities', 15, diff: 'Easy'),
     _m('Journal one honest page about this month', 25),
     _m('Ask one trusted person for real feedback', 30),
@@ -441,7 +485,8 @@ class StriveRpg {
     _data.putIfAbsent('xpEvents', () => <dynamic>[]);
     _data.putIfAbsent('digitalLogs', () => <String, dynamic>{});
     _data.putIfAbsent('digitalPlan', () => <String, dynamic>{});
-    _data.putIfAbsent('academics', () => <String, dynamic>{'subjects': [], 'exams': []});
+    _data.putIfAbsent(
+        'academics', () => <String, dynamic>{'subjects': [], 'exams': []});
     _data.putIfAbsent('wardrobe', () => <dynamic>[]);
     _data.putIfAbsent('skinProfile', () => <String, dynamic>{});
     _data.putIfAbsent('groomingLog', () => <String, dynamic>{});
@@ -526,8 +571,11 @@ class StriveRpg {
     _data['baselines'] = baselines;
     _data['goals'] = goals;
     _data['studentStatus'] = studentStatus;
-    final strugglesFlat = <String>[for (final list in struggles.values) ...list];
-    _data['programs'] = generateInitialPath(areas, goals, strugglesFlat, baselines);
+    final strugglesFlat = <String>[
+      for (final list in struggles.values) ...list
+    ];
+    _data['programs'] =
+        generateInitialPath(areas, goals, strugglesFlat, baselines);
     _data['onboardV2'] = true;
     await save();
   }
@@ -684,7 +732,8 @@ class StriveRpg {
     return null;
   }
 
-  static Map<String, dynamic> instantiate(_Prog p, {String why = '', String? focusNote}) {
+  static Map<String, dynamic> instantiate(_Prog p,
+      {String why = '', String? focusNote}) {
     return {
       'id': p.id,
       'title': p.title,
@@ -702,7 +751,8 @@ class StriveRpg {
     };
   }
 
-  static Map<String, dynamic> instantiateAi(Map<String, dynamic> normalizedRaw) {
+  static Map<String, dynamic> instantiateAi(
+      Map<String, dynamic> normalizedRaw) {
     return {
       'id': normalizedRaw['id'],
       'title': normalizedRaw['title'],
@@ -711,7 +761,8 @@ class StriveRpg {
       'difficulty': normalizedRaw['difficulty'],
       'days': normalizedRaw['days'],
       'why': normalizedRaw['why'] ?? '',
-      if (normalizedRaw['focusNote'] != null) 'focusNote': normalizedRaw['focusNote'],
+      if (normalizedRaw['focusNote'] != null)
+        'focusNote': normalizedRaw['focusNote'],
       'missions': [
         for (final m in (normalizedRaw['missions'] as List))
           Map<String, dynamic>.from(m as Map)
@@ -737,14 +788,14 @@ class StriveRpg {
   }
 
   List<Map<String, dynamic>> get interests =>
-      ((_data['interests'] as List?) ?? <dynamic>[]).map((e) => Map<String, dynamic>.from(e as Map)).toList();
+      ((_data['interests'] as List?) ?? <dynamic>[])
+          .map((e) => Map<String, dynamic>.from(e as Map))
+          .toList();
 
   Future<void> addInterest(String title, [String area = '']) async {
     final rawList = (_data['interests'] as List?) ?? <dynamic>[];
     final exists = rawList.any((e) =>
-        e is Map &&
-        e['title'] == title &&
-        (area.isEmpty || e['area'] == area));
+        e is Map && e['title'] == title && (area.isEmpty || e['area'] == area));
     if (exists) return;
     rawList.add({'title': title, 'area': area});
     _data['interests'] = rawList;
@@ -804,7 +855,9 @@ class StriveRpg {
     final last = DateTime.parse(program['lastCompletedDate'] as String);
     final today = DateTime.now();
     return today.difference(last).inDays >= 1 ||
-        today.day != last.day || today.month != last.month || today.year != last.year;
+        today.day != last.day ||
+        today.month != last.month ||
+        today.year != last.year;
   }
 
   Future<Map<String, dynamic>?> completeMission(String programId) async {
@@ -894,7 +947,6 @@ class StriveRpg {
     await save();
   }
 
-
   Future<void> addProgram(String catalogId) async {
     _Prog? p;
     for (final c in kCatalog) {
@@ -930,7 +982,12 @@ class StriveRpg {
 
   Future<void> addXpEvent(int xp, String source, String attr) async {
     final events = List<dynamic>.from(_data['xpEvents'] as List);
-    events.add({'t': DateTime.now().toIso8601String(), 'xp': xp, 'source': source, 'attr': attr});
+    events.add({
+      't': DateTime.now().toIso8601String(),
+      'xp': xp,
+      'source': source,
+      'attr': attr
+    });
     while (events.length > 800) {
       events.removeAt(0);
     }
@@ -938,8 +995,9 @@ class StriveRpg {
     await save();
   }
 
-  List<Map<String, dynamic>> get xpEvents =>
-      (_data['xpEvents'] as List).map((e) => Map<String, dynamic>.from(e as Map)).toList();
+  List<Map<String, dynamic>> get xpEvents => (_data['xpEvents'] as List)
+      .map((e) => Map<String, dynamic>.from(e as Map))
+      .toList();
 
   int weekXp() {
     final now = DateTime.now();
@@ -959,7 +1017,8 @@ class StriveRpg {
     var sum = 0;
     for (final e in xpEvents) {
       final t = DateTime.tryParse(e['t'] as String? ?? '');
-      if (t != null && t.isAfter(start) && t.isBefore(end)) sum += (e['xp'] as num).toInt();
+      if (t != null && t.isAfter(start) && t.isBefore(end))
+        sum += (e['xp'] as num).toInt();
     }
     return sum;
   }
@@ -1041,8 +1100,17 @@ class StriveRpg {
 
   static String rankLabel(int level) {
     const names = [
-      'Bronze', 'Silver', 'Gold', 'Platinum', 'Diamond', 'Master',
-      'Grandmaster', 'Epic', 'Legend', 'Mythic', 'Eternal',
+      'Bronze',
+      'Silver',
+      'Gold',
+      'Platinum',
+      'Diamond',
+      'Master',
+      'Grandmaster',
+      'Epic',
+      'Legend',
+      'Mythic',
+      'Eternal',
     ];
     if (level >= 50) return 'Eternal';
     final idx = (level ~/ 5).clamp(0, names.length - 2);
@@ -1064,9 +1132,11 @@ class StriveRpg {
     return v == null ? null : Map<String, dynamic>.from(v);
   }
 
-  Map<String, dynamic> get academics => Map<String, dynamic>.from(_data['academics'] as Map);
+  Map<String, dynamic> get academics =>
+      Map<String, dynamic>.from(_data['academics'] as Map);
 
-  Map get challengeLog => Map<String, dynamic>.from(_data['challengeLog'] as Map);
+  Map get challengeLog =>
+      Map<String, dynamic>.from(_data['challengeLog'] as Map);
 
   Future<void> setChallengeDone(String id) async {
     final log = Map<String, dynamic>.from(_data['challengeLog'] as Map);
@@ -1087,15 +1157,17 @@ class StriveRpg {
     await save();
   }
 
-  List<Map<String, dynamic>> get wardrobe =>
-      (_data['wardrobe'] as List).map((e) => Map<String, dynamic>.from(e as Map)).toList();
+  List<Map<String, dynamic>> get wardrobe => (_data['wardrobe'] as List)
+      .map((e) => Map<String, dynamic>.from(e as Map))
+      .toList();
 
   Future<void> setWardrobe(List<Map<String, dynamic>> items) async {
     _data['wardrobe'] = items;
     await save();
   }
 
-  Map<String, dynamic> get skinProfile => Map<String, dynamic>.from(_data['skinProfile'] as Map);
+  Map<String, dynamic> get skinProfile =>
+      Map<String, dynamic>.from(_data['skinProfile'] as Map);
 
   Future<void> setSkinProfile(Map<String, dynamic> value) async {
     _data['skinProfile'] = value;
@@ -1105,10 +1177,9 @@ class StriveRpg {
   Map<String, dynamic> get groomingLog =>
       Map<String, dynamic>.from(_data['groomingLog'] as Map);
 
-  List<Map<String, dynamic>> get checks =>
-      (_data['outfitChecks'] as List)
-          .map((e) => Map<String, dynamic>.from(e as Map))
-          .toList();
+  List<Map<String, dynamic>> get checks => (_data['outfitChecks'] as List)
+      .map((e) => Map<String, dynamic>.from(e as Map))
+      .toList();
 
   Future<void> addOutfitCheck(Map<String, dynamic> entry) async {
     final list = List<dynamic>.from(_data['outfitChecks'] as List);

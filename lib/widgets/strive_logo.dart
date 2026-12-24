@@ -105,7 +105,12 @@ class _StriveSPainter extends CustomPainter {
     // Negative-space arrow cut (clears the glyph band in this layer).
     final clear = Paint()..blendMode = BlendMode.clear;
     canvas.drawPath(
-      _polyPath(size, const [(0.234, 0.708), (0.622, 0.446), (0.583, 0.387), (0.195, 0.649)]),
+      _polyPath(size, const [
+        (0.234, 0.708),
+        (0.622, 0.446),
+        (0.583, 0.387),
+        (0.195, 0.649)
+      ]),
       clear,
     );
     canvas.drawPath(

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_theme_colors.dart';
 
 import '../onboarding_widgets.dart';
 
@@ -121,9 +123,9 @@ class _BaselineCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
       decoration: BoxDecoration(
-        color: kOnboardingCard,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: kOnboardingBorder),
+        color: AppThemeColors.card(context),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppThemeColors.border(context)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -138,26 +140,25 @@ class _BaselineCard extends StatelessWidget {
                   maxLines: 1,
                   softWrap: false,
                   overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                     fontSize: 13.5,
                     fontWeight: FontWeight.w600,
-                    color: kOnboardingText,
+                    color: AppThemeColors.text(context),
                   ),
                 ),
               ),
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
                 decoration: BoxDecoration(
-                  color: kOnboardingAccent.withValues(alpha: 0.18),
+                  color: AppColors.primary.withValues(alpha: 0.18),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
                   '${value.round()}',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                     fontSize: 12.5,
-                    fontWeight: FontWeight.w800,
-                    color: kOnboardingAccentBright,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.primary,
                   ),
                 ),
               ),
@@ -166,10 +167,10 @@ class _BaselineCard extends StatelessWidget {
           SliderTheme(
             data: SliderTheme.of(context).copyWith(
               trackHeight: 4,
-              activeTrackColor: kOnboardingAccentBright,
-              inactiveTrackColor: kOnboardingBorder,
-              thumbColor: kOnboardingAccentBright,
-              overlayColor: kOnboardingAccent.withValues(alpha: 0.14),
+              activeTrackColor: AppColors.primary,
+              inactiveTrackColor: AppThemeColors.border(context),
+              thumbColor: AppColors.primary,
+              overlayColor: AppColors.primary.withValues(alpha: 0.14),
               thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 7),
               overlayShape: const RoundSliderOverlayShape(overlayRadius: 14),
             ),

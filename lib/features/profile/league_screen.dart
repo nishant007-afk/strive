@@ -16,7 +16,7 @@ class _Eyebrow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Text(text,
-        style: GoogleFonts.poppins(
+        style: GoogleFonts.manrope(
             fontSize: 19,
             fontWeight: FontWeight.w700,
             letterSpacing: -0.4,
@@ -45,7 +45,10 @@ class LeagueScreen extends StatelessWidget {
           unlocked: unlocked,
           isCurrent: isCurrent,
           index: i,
-        ).animate().fadeIn(duration: (500 + i * 50).ms).slideY(begin: 0.1, end: 0),
+        )
+            .animate()
+            .fadeIn(duration: (500 + i * 50).ms)
+            .slideY(begin: 0.1, end: 0),
       );
     }
 
@@ -64,13 +67,6 @@ class LeagueScreen extends StatelessWidget {
               shape: BoxShape.circle,
               border:
                   Border.all(color: AppThemeColors.border(context), width: 1),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.05),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ],
             ),
             child: IconButton(
               onPressed: () => Navigator.pop(context),
@@ -81,12 +77,7 @@ class LeagueScreen extends StatelessWidget {
             ),
           ),
         ),
-        title: Text('Leagues',
-            style: GoogleFonts.poppins(
-                fontSize: 24,
-                fontWeight: FontWeight.w800,
-                letterSpacing: -0.5,
-                color: AppThemeColors.text(context))),
+        title: Text('Leagues', style: AppType.h1(context)),
       ),
       body: ListView(
         padding: const EdgeInsets.only(
@@ -102,12 +93,9 @@ class LeagueScreen extends StatelessWidget {
             level: level,
             next: next,
           ).animate().fadeIn(duration: 400.ms).slideY(begin: -0.1, end: 0),
-
           const SizedBox(height: 28),
-
           const _Eyebrow('All Ranks'),
           const SizedBox(height: 12),
-
           ...rows,
         ],
       ),
@@ -131,93 +119,92 @@ class _CurrentLeagueSection extends StatelessWidget {
     final progress = leagueProgress(level).clamp(0.0, 1.0);
     final end = current.endLevel;
     final start = current.startLevel;
-    final levelInLeague = (level - start + 1).clamp(1, (end ?? start) - start + 1);
+    final levelInLeague =
+        (level - start + 1).clamp(1, (end ?? start) - start + 1);
     final maxLevelsInLeague = (end ?? start) - start + 1;
 
     return AppSurface(
-      showShadow: true,
       borderRadius: 24,
       padding: const EdgeInsets.all(20),
       child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Container(
-              width: 54,
-              height: 54,
-              decoration: BoxDecoration(
-                color: current.color.withValues(alpha: 0.14),
-                shape: BoxShape.circle,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 54,
+                height: 54,
+                decoration: BoxDecoration(
+                  color: current.color.withValues(alpha: 0.14),
+                  shape: BoxShape.circle,
+                ),
+                child:
+                    Icon(Icons.shield_rounded, size: 27, color: current.color),
               ),
-              child: Icon(Icons.shield_rounded, size: 27, color: current.color),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(current.name,
-                      softWrap: true,
-                      style: GoogleFonts.poppins(
-                          fontSize: 26,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: -0.5,
-                          height: 1.05,
-                          color: current.color)),
-                  const SizedBox(height: 4),
-                  Text(
-                      '${StriveRpg.rankLabel(level)} · Level $level',
-                      softWrap: true,
-                      style: GoogleFonts.poppins(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                          color: AppThemeColors.textSecondary(context))),
-                ],
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 20),
-
-        // Progress rail to next league
-        ClipRRect(
-          borderRadius: BorderRadius.circular(999),
-          child: LinearProgressIndicator(
-            value: progress,
-            minHeight: 7,
-            backgroundColor: AppThemeColors.border(context),
-            valueColor: AlwaysStoppedAnimation<Color>(current.color),
-          ),
-        ),
-        const SizedBox(height: 10),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text('Level $levelInLeague of $maxLevelsInLeague',
-                style: GoogleFonts.poppins(
-                    fontSize: 12,
-                    color: AppThemeColors.textTertiary(context))),
-            if (next != null)
+              const SizedBox(width: 14),
               Expanded(
-                child: Text(
-                    '${(progress * 100).round()}% to ${next!.name}. Close the gap.',
-                    textAlign: TextAlign.right,
-                    softWrap: true,
-                    style: GoogleFonts.poppins(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(current.name,
+                        softWrap: true,
+                        style: GoogleFonts.manrope(
+                            fontSize: 26,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: -0.5,
+                            height: 1.05,
+                            color: current.color)),
+                    const SizedBox(height: 4),
+                    Text('${StriveRpg.rankLabel(level)} · Level $level',
+                        softWrap: true,
+                        style: GoogleFonts.manrope(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: AppThemeColors.textSecondary(context))),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
+
+          // Progress rail to next league
+          ClipRRect(
+            borderRadius: BorderRadius.circular(999),
+            child: LinearProgressIndicator(
+              value: progress,
+              minHeight: 7,
+              backgroundColor: AppThemeColors.border(context),
+              valueColor: AlwaysStoppedAnimation<Color>(current.color),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text('Level $levelInLeague of $maxLevelsInLeague',
+                  style: GoogleFonts.manrope(
+                      fontSize: 12,
+                      color: AppThemeColors.textTertiary(context))),
+              if (next != null)
+                Expanded(
+                  child: Text('${(progress * 100).round()}% to ${next!.name}',
+                      textAlign: TextAlign.right,
+                      softWrap: true,
+                      style: GoogleFonts.manrope(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: AppThemeColors.textSecondary(context))),
+                )
+              else
+                Text('Top tier reached.',
+                    style: GoogleFonts.manrope(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
-                        color: AppThemeColors.textSecondary(context))),
-              )
-            else
-              Text('Top tier reached.',
-                  style: GoogleFonts.poppins(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: current.color)),
-          ],
-        ),
-      ],
+                        color: current.color)),
+            ],
+          ),
+        ],
       ),
     );
   }
@@ -249,8 +236,7 @@ class _LeagueRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final tint = league.color;
     return AppSurface(
-      showShadow: true,
-      borderRadius: 20,
+      borderRadius: AppRadius.lg,
       padding: const EdgeInsets.all(16),
       margin: const EdgeInsets.only(bottom: 12),
       color: isCurrent ? tint.withValues(alpha: 0.07) : null,
@@ -268,9 +254,7 @@ class _LeagueRow extends StatelessWidget {
             child: Icon(
               unlocked ? Icons.shield_rounded : Icons.lock_rounded,
               size: 22,
-              color: unlocked
-                  ? tint
-                  : AppThemeColors.textTertiary(context),
+              color: unlocked ? tint : AppThemeColors.textTertiary(context),
             ),
           ),
           const SizedBox(width: 14),
@@ -280,7 +264,7 @@ class _LeagueRow extends StatelessWidget {
               children: [
                 Text(league.name,
                     softWrap: true,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
                         color: unlocked
@@ -294,7 +278,7 @@ class _LeagueRow extends StatelessWidget {
                           : 'Levels ${league.startLevel}–${league.endLevel}')
                       : 'Unlocks at level ${league.startLevel}',
                   softWrap: true,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                       fontSize: 12.5,
                       color: AppThemeColors.textTertiary(context)),
                 ),
@@ -305,8 +289,7 @@ class _LeagueRow extends StatelessWidget {
                     child: LinearProgressIndicator(
                       value: _leagueFill(league, level),
                       backgroundColor: AppThemeColors.border(context),
-                      valueColor:
-                          AlwaysStoppedAnimation<Color>(league.color),
+                      valueColor: AlwaysStoppedAnimation<Color>(league.color),
                       minHeight: 5,
                     ),
                   ),
@@ -323,15 +306,15 @@ class _LeagueRow extends StatelessWidget {
                 borderRadius: BorderRadius.circular(999),
               ),
               child: Text('CURRENT',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                       fontSize: 10.5,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       letterSpacing: 0.8,
                       color: AppColors.success)),
             )
           else if (unlocked)
             Text('${index + 1}'.padLeft(2, '0'),
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
                     color: AppThemeColors.textTertiary(context))),

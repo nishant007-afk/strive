@@ -27,13 +27,6 @@ class AttributesPage extends StatelessWidget {
               shape: BoxShape.circle,
               border:
                   Border.all(color: AppThemeColors.border(context), width: 1),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.05),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ],
             ),
             child: IconButton(
               onPressed: () => Navigator.pop(context),
@@ -44,12 +37,7 @@ class AttributesPage extends StatelessWidget {
             ),
           ),
         ),
-        title: Text('Attributes',
-            style: GoogleFonts.poppins(
-                fontSize: 24,
-                fontWeight: FontWeight.w800,
-                letterSpacing: -0.5,
-                color: AppThemeColors.text(context))),
+        title: Text('Attributes', style: AppType.h1(context)),
       ),
       body: Consumer<AppState>(
         builder: (context, appState, _) {
@@ -83,7 +71,7 @@ class AttributesPage extends StatelessWidget {
                       const SizedBox(height: 16),
                       Text('No attribute data yet.',
                           textAlign: TextAlign.center,
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.manrope(
                               fontSize: 15,
                               fontWeight: FontWeight.w600,
                               color: AppThemeColors.text(context))),
@@ -106,14 +94,13 @@ class AttributesPage extends StatelessWidget {
           }
           final strongestMeta = kAttributes.firstWhere(
               (a) => a.key == (strongest['key'] as String),
-              orElse: () => AttrMeta(strongest['key'] as String,
-                  strongest['key'] as String));
+              orElse: () => AttrMeta(
+                  strongest['key'] as String, strongest['key'] as String));
 
           return ListView(
             padding: AppLayout.pagePadding,
             children: [
               AppSurface(
-                showShadow: true,
                 borderRadius: 24,
                 padding: const EdgeInsets.all(20),
                 child: Row(
@@ -134,7 +121,7 @@ class AttributesPage extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text('STRONGEST ATTRIBUTE',
-                              style: GoogleFonts.poppins(
+                              style: GoogleFonts.manrope(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w700,
                                   letterSpacing: 1.2,
@@ -142,17 +129,18 @@ class AttributesPage extends StatelessWidget {
                           const SizedBox(height: 3),
                           Text(strongestMeta.label,
                               softWrap: true,
-                              style: GoogleFonts.poppins(
+                              style: GoogleFonts.manrope(
                                   fontSize: 20,
-                                  fontWeight: FontWeight.w800,
+                                  fontWeight: FontWeight.w700,
                                   letterSpacing: -0.3,
                                   color: AppThemeColors.text(context))),
                           const SizedBox(height: 2),
                           Text('Keep feeding it.',
                               softWrap: true,
-                              style: GoogleFonts.poppins(
+                              style: GoogleFonts.manrope(
                                   fontSize: 13,
-                                  color: AppThemeColors.textSecondary(context))),
+                                  color:
+                                      AppThemeColors.textSecondary(context))),
                         ],
                       ),
                     ),
@@ -189,7 +177,6 @@ class AttributesPage extends StatelessWidget {
     }
 
     return AppSurface(
-      showShadow: true,
       borderRadius: 22,
       padding: const EdgeInsets.all(16),
       margin: const EdgeInsets.only(bottom: 12),
@@ -205,9 +192,9 @@ class AttributesPage extends StatelessWidget {
               shape: BoxShape.circle,
             ),
             child: Text('$level',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                     fontSize: 18,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     color: AppColors.primary)),
           ),
           const SizedBox(width: 14),
@@ -217,13 +204,13 @@ class AttributesPage extends StatelessWidget {
               children: [
                 Text(meta.label,
                     softWrap: true,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
                         color: AppThemeColors.text(context))),
                 const SizedBox(height: 2),
                 Text('$xp XP',
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w600,
                         color: AppThemeColors.textTertiary(context))),
@@ -231,7 +218,7 @@ class AttributesPage extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(hint,
                       softWrap: true,
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.manrope(
                           fontSize: 12,
                           height: 1.4,
                           color: AppThemeColors.textTertiary(context))),
@@ -248,7 +235,7 @@ class AttributesPage extends StatelessWidget {
             ),
             child: Text('${delta >= 0 ? '+' : ''}$delta%',
                 softWrap: false,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
                     color: deltaColor)),

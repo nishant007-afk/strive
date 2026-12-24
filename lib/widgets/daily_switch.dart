@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../core/theme/app_colors.dart';
+import '../core/theme/app_layout.dart';
 import '../core/theme/app_theme_colors.dart';
 
 /// DailyFlutterUI-style toggle: pill track (indigo when on, soft grey
@@ -37,7 +38,7 @@ class DailySwitch extends StatelessWidget {
                     : AppThemeColors.isDark(context)
                         ? const Color(0xFF2A2A35)
                         : const Color(0xFFE3E3EA),
-                borderRadius: BorderRadius.circular(999),
+                borderRadius: BorderRadius.circular(AppRadius.pill),
               ),
               child: Container(
                 width: 26,
@@ -45,13 +46,6 @@ class DailySwitch extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.18),
-                      blurRadius: 6,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
                 ),
               ),
             ),

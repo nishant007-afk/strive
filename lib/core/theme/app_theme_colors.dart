@@ -71,26 +71,30 @@ class AppThemeColors {
       {bool elevated = false, double borderOpacity = 0.08}) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return BoxDecoration(
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(16),
       gradient: isDark
-          ? (elevated ? AppColors.darkGlassGradient : LinearGradient(
-              colors: [
-                Colors.white.withValues(alpha: 0.06),
-                Colors.white.withValues(alpha: 0.06),
-                Colors.white.withValues(alpha: 0.06),
-              ],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ))
-          : (elevated ? AppColors.lightGlassGradient : LinearGradient(
-              colors: [
-                Colors.white.withValues(alpha: 0.85),
-                Colors.white.withValues(alpha: 0.85),
-                Colors.white.withValues(alpha: 0.85),
-              ],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            )),
+          ? (elevated
+              ? AppColors.darkGlassGradient
+              : LinearGradient(
+                  colors: [
+                    Colors.white.withValues(alpha: 0.06),
+                    Colors.white.withValues(alpha: 0.06),
+                    Colors.white.withValues(alpha: 0.06),
+                  ],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ))
+          : (elevated
+              ? AppColors.lightGlassGradient
+              : LinearGradient(
+                  colors: [
+                    Colors.white.withValues(alpha: 0.85),
+                    Colors.white.withValues(alpha: 0.85),
+                    Colors.white.withValues(alpha: 0.85),
+                  ],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                )),
       border: Border.all(
         color: isDark
             ? Colors.white.withValues(alpha: borderOpacity)

@@ -27,7 +27,7 @@ class _FormShell extends StatelessWidget {
         backgroundColor: Colors.transparent,
         elevation: 0,
         title: Text(title,
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.manrope(
                 fontSize: 20,
                 fontWeight: FontWeight.w700,
                 color: AppThemeColors.text(context))),
@@ -59,7 +59,7 @@ class _FormShell extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12)),
               ),
               child: Text(saveLabel,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                       fontSize: 15, fontWeight: FontWeight.w600)),
             ),
           ),
@@ -72,25 +72,23 @@ class _FormShell extends StatelessWidget {
 InputDecoration _fieldDecoration(String hint, BuildContext context) =>
     InputDecoration(
       hintText: hint,
-      hintStyle: GoogleFonts.poppins(
+      hintStyle: GoogleFonts.manrope(
           fontSize: 14, color: AppThemeColors.textTertiary(context)),
       filled: true,
       fillColor: AppThemeColors.card(context),
-      contentPadding:
-          const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(color: AppThemeColors.border(context))),
       focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide:
-              const BorderSide(color: AppColors.primary, width: 1.4)),
+          borderSide: const BorderSide(color: AppColors.primary, width: 1.4)),
     );
 
 Widget _fieldLabel(BuildContext context, String label) => Padding(
       padding: const EdgeInsets.only(bottom: AppLayout.sm),
       child: Text(label,
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.manrope(
               fontSize: 13,
               fontWeight: FontWeight.w500,
               color: AppThemeColors.textSecondary(context))),
@@ -152,7 +150,7 @@ class _ExamFormPageState extends State<ExamFormPage> {
           controller: _nameController,
           autofocus: true,
           onChanged: (_) => setState(() {}),
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.manrope(
               fontSize: 14, color: AppThemeColors.text(context)),
           decoration: _fieldDecoration('Exam name', context),
         ),
@@ -161,7 +159,7 @@ class _ExamFormPageState extends State<ExamFormPage> {
         TextField(
           controller: _subjectController,
           onChanged: (_) => setState(() {}),
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.manrope(
               fontSize: 14, color: AppThemeColors.text(context)),
           decoration: _fieldDecoration('Subject', context),
         ),
@@ -172,20 +170,19 @@ class _ExamFormPageState extends State<ExamFormPage> {
           borderRadius: BorderRadius.circular(12),
           child: Container(
             constraints: const BoxConstraints(minHeight: 48),
-            padding:
-                const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             decoration: BoxDecoration(
               color: AppThemeColors.card(context),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                  color: AppThemeColors.border(context), width: 0.5),
+              border:
+                  Border.all(color: AppThemeColors.border(context), width: 0.5),
             ),
             alignment: Alignment.centerLeft,
             child: Text(
               _date == null
                   ? 'Pick date'
                   : '${_date!.day}/${_date!.month}/${_date!.year}',
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.manrope(
                   fontSize: 14,
                   color: _date == null
                       ? AppThemeColors.textTertiary(context)
@@ -217,8 +214,7 @@ class _SubjectFormPageState extends State<SubjectFormPage> {
     super.dispose();
   }
 
-  bool get _ready =>
-      _nameController.text.trim().isNotEmpty && _grade != null;
+  bool get _ready => _nameController.text.trim().isNotEmpty && _grade != null;
 
   Color _gradeColor(String g) {
     switch (g) {
@@ -256,7 +252,7 @@ class _SubjectFormPageState extends State<SubjectFormPage> {
           controller: _nameController,
           autofocus: true,
           onChanged: (_) => setState(() {}),
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.manrope(
               fontSize: 14, color: AppThemeColors.text(context)),
           decoration: _fieldDecoration('e.g. Mathematics', context),
         ),
@@ -278,7 +274,7 @@ class _SubjectFormPageState extends State<SubjectFormPage> {
                     color: _grade == g
                         ? _gradeColor(g).withValues(alpha: 0.15)
                         : AppThemeColors.card(context),
-                    borderRadius: BorderRadius.circular(22),
+                    borderRadius: BorderRadius.circular(16),
                     border: Border.all(
                       color: _grade == g
                           ? _gradeColor(g)
@@ -287,11 +283,10 @@ class _SubjectFormPageState extends State<SubjectFormPage> {
                     ),
                   ),
                   child: Text(g,
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.manrope(
                           fontSize: 13,
-                          fontWeight: _grade == g
-                              ? FontWeight.w700
-                              : FontWeight.w400,
+                          fontWeight:
+                              _grade == g ? FontWeight.w700 : FontWeight.w400,
                           color: _grade == g
                               ? _gradeColor(g)
                               : AppThemeColors.textSecondary(context))),
@@ -346,7 +341,7 @@ class _AddStudyQuestPageState extends State<AddStudyQuestPage> {
           controller: _titleController,
           autofocus: true,
           onChanged: (_) => setState(() {}),
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.manrope(
               fontSize: 14, color: AppThemeColors.text(context)),
           decoration: _fieldDecoration('What will you study?', context),
         ),
@@ -368,7 +363,7 @@ class _AddStudyQuestPageState extends State<AddStudyQuestPage> {
                     color: _difficulty == d
                         ? AppColors.study.withValues(alpha: 0.15)
                         : Colors.transparent,
-                    borderRadius: BorderRadius.circular(22),
+                    borderRadius: BorderRadius.circular(16),
                     border: Border.all(
                       color: _difficulty == d
                           ? AppColors.study
@@ -380,7 +375,7 @@ class _AddStudyQuestPageState extends State<AddStudyQuestPage> {
                       maxLines: 1,
                       softWrap: false,
                       overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.manrope(
                           fontSize: 13,
                           fontWeight: _difficulty == d
                               ? FontWeight.w600

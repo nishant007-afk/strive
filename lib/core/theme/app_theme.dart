@@ -5,7 +5,8 @@ import 'app_colors.dart';
 class AppTheme {
   // Surfaces: background vs slightly-lifted card only. Borders are reserved
   // exclusively for input outlines and hairline dividers.
-  static WidgetStateProperty<IconThemeData> _navIcons(Color selected, Color unselected) {
+  static WidgetStateProperty<IconThemeData> _navIcons(
+      Color selected, Color unselected) {
     return WidgetStateProperty.resolveWith((states) {
       final color =
           states.contains(WidgetState.selected) ? selected : unselected;
@@ -13,7 +14,8 @@ class AppTheme {
     });
   }
 
-  static WidgetStateProperty<TextStyle> _navLabels(Color selected, Color unselected, TextStyle base) {
+  static WidgetStateProperty<TextStyle> _navLabels(
+      Color selected, Color unselected, TextStyle base) {
     return WidgetStateProperty.resolveWith((states) {
       final color =
           states.contains(WidgetState.selected) ? selected : unselected;
@@ -33,7 +35,7 @@ class AppTheme {
       backgroundColor: background,
       indicatorColor: selected.withValues(alpha: .12),
       indicatorShape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(999),
       ),
       iconTheme: _navIcons(selected, unselected),
       labelTextStyle: _navLabels(selected, unselected, txt.labelMedium!),
@@ -46,7 +48,7 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
-      scaffoldBackgroundColor: AppColors.darkSurface,
+      scaffoldBackgroundColor: AppColors.darkBackground,
       primaryColor: AppColors.primary,
       colorScheme: const ColorScheme.dark(
         primary: AppColors.primary,
@@ -68,7 +70,7 @@ class AppTheme {
         shadowColor: Colors.black.withValues(alpha: 0.4),
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(24),
           side: const BorderSide(
             color: Color(0x1AFFFFFF), // subtle transparent hairline
             width: 0.5,
@@ -79,9 +81,9 @@ class AppTheme {
         backgroundColor: AppColors.darkBackground,
         elevation: 0,
         centerTitle: false,
-        titleTextStyle: GoogleFonts.plusJakartaSans(
+        titleTextStyle: GoogleFonts.manrope(
           fontSize: 24,
-          fontWeight: FontWeight.w700,
+          fontWeight: FontWeight.w600,
           color: AppColors.darkText,
         ),
         iconTheme: const IconThemeData(color: AppColors.darkText),
@@ -101,51 +103,53 @@ class AppTheme {
         hoverElevation: 0,
         highlightElevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(999),
           side: const BorderSide(
             color: Color(0x1AFFFFFF),
             width: 0.5,
           ),
         ),
-        extendedPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+        extendedPadding:
+            const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
         extendedTextStyle: txt.labelLarge?.copyWith(letterSpacing: 0.2),
         extendedIconLabelSpacing: 12,
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.darkCard.withValues(alpha: 0.8),
+        fillColor: AppColors.darkCard,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(24),
           borderSide: BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(24),
           borderSide: const BorderSide(
             color: Color(0x1AFFFFFF),
             width: 0.5,
           ),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(24),
           borderSide: const BorderSide(
             color: AppColors.primary,
             width: 2,
           ),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(24),
           borderSide: const BorderSide(
             color: AppColors.danger,
             width: 1.5,
           ),
         ),
-        hintStyle: GoogleFonts.inter(color: AppColors.darkTextTertiary),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
-        labelStyle: GoogleFonts.inter(
+        hintStyle: GoogleFonts.manrope(color: AppColors.darkTextTertiary),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+        labelStyle: GoogleFonts.manrope(
           color: AppColors.darkTextSecondary,
           fontSize: 14,
         ),
-        floatingLabelStyle: GoogleFonts.inter(
+        floatingLabelStyle: GoogleFonts.manrope(
           color: AppColors.primary,
           fontSize: 12.5,
           fontWeight: FontWeight.w600,
@@ -182,7 +186,7 @@ class AppTheme {
           minimumSize: WidgetStateProperty.all(const Size(72, 56)),
           shape: WidgetStateProperty.all(
             RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(999),
               side: const BorderSide(
                 color: Color(0x1AFFFFFF),
                 width: 0.5,
@@ -193,7 +197,8 @@ class AppTheme {
             txt.labelLarge?.copyWith(letterSpacing: 0.2),
           ),
           shadowColor: WidgetStateProperty.resolveWith((states) {
-            if (states.contains(WidgetState.hovered) || states.contains(WidgetState.focused)) {
+            if (states.contains(WidgetState.hovered) ||
+                states.contains(WidgetState.focused)) {
               return AppColors.electricIndigoGlowColor;
             }
             return Colors.transparent;
@@ -219,7 +224,7 @@ class AppTheme {
           ),
           minimumSize: WidgetStateProperty.all(const Size(64, 52)),
           shape: WidgetStateProperty.all(
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
           ),
           overlayColor:
               WidgetStateProperty.all(AppColors.primary.withValues(alpha: .08)),
@@ -251,7 +256,7 @@ class AppTheme {
           minimumSize: WidgetStateProperty.all(const Size(72, 56)),
           shape: WidgetStateProperty.all(
             RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(999),
               side: const BorderSide(
                 color: Color(0x1AFFFFFF),
                 width: 0.5,
@@ -284,7 +289,7 @@ class AppTheme {
         shadowColor: Colors.black.withValues(alpha: 0.5),
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(28),
+          borderRadius: BorderRadius.circular(24),
           side: const BorderSide(
             color: Color(0x1AFFFFFF), // subtle transparent hairline
             width: 0.5,
@@ -318,11 +323,12 @@ class AppTheme {
       ),
       tabBarTheme: TabBarThemeData(
         labelStyle: txt.labelLarge,
-        unselectedLabelStyle: txt.labelLarge?.copyWith(fontWeight: FontWeight.w400),
+        unselectedLabelStyle:
+            txt.labelLarge?.copyWith(fontWeight: FontWeight.w400),
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: AppColors.darkCardElevated,
-        contentTextStyle: GoogleFonts.inter(color: Colors.white),
+        contentTextStyle: GoogleFonts.manrope(color: Colors.white),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         behavior: SnackBarBehavior.floating,
         elevation: 4,
@@ -336,7 +342,7 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
-      scaffoldBackgroundColor: AppColors.lightSurface,
+      scaffoldBackgroundColor: AppColors.lightBackground,
       primaryColor: AppColors.primary,
       colorScheme: const ColorScheme.light(
         primary: AppColors.primary,
@@ -358,7 +364,7 @@ class AppTheme {
         shadowColor: Colors.black.withValues(alpha: 0.08),
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(24),
           side: BorderSide(
             color: AppColors.lightBorder.withValues(alpha: 0.4),
             width: 0.5,
@@ -369,9 +375,9 @@ class AppTheme {
         backgroundColor: AppColors.lightBackground,
         elevation: 0,
         centerTitle: false,
-        titleTextStyle: GoogleFonts.plusJakartaSans(
+        titleTextStyle: GoogleFonts.manrope(
           fontSize: 24,
-          fontWeight: FontWeight.w700,
+          fontWeight: FontWeight.w600,
           color: AppColors.lightText,
         ),
         iconTheme: const IconThemeData(color: AppColors.lightText),
@@ -385,39 +391,40 @@ class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.lightCardElevated.withValues(alpha: 0.8),
+        fillColor: AppColors.lightSurfaceElevated,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(24),
           borderSide: BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(24),
           borderSide: BorderSide(
             color: AppColors.lightBorder.withValues(alpha: 0.5),
             width: 0.5,
           ),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(24),
           borderSide: const BorderSide(
             color: AppColors.primary,
             width: 2,
           ),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(24),
           borderSide: const BorderSide(
             color: AppColors.danger,
             width: 1.5,
           ),
         ),
-        hintStyle: GoogleFonts.inter(color: AppColors.lightTextTertiary),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
-        labelStyle: GoogleFonts.inter(
+        hintStyle: GoogleFonts.manrope(color: AppColors.lightTextTertiary),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+        labelStyle: GoogleFonts.manrope(
           color: AppColors.lightTextSecondary,
           fontSize: 14,
         ),
-        floatingLabelStyle: GoogleFonts.inter(
+        floatingLabelStyle: GoogleFonts.manrope(
           color: AppColors.primary,
           fontSize: 12.5,
           fontWeight: FontWeight.w600,
@@ -454,7 +461,7 @@ class AppTheme {
           minimumSize: WidgetStateProperty.all(const Size(72, 56)),
           shape: WidgetStateProperty.all(
             RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(24),
               side: BorderSide(
                 color: AppColors.lightBorder.withValues(alpha: 0.3),
                 width: 0.5,
@@ -465,7 +472,8 @@ class AppTheme {
             txt.labelLarge?.copyWith(letterSpacing: 0.2),
           ),
           shadowColor: WidgetStateProperty.resolveWith((states) {
-            if (states.contains(WidgetState.hovered) || states.contains(WidgetState.focused)) {
+            if (states.contains(WidgetState.hovered) ||
+                states.contains(WidgetState.focused)) {
               return AppColors.electricIndigo.withValues(alpha: 0.3);
             }
             return Colors.transparent;
@@ -534,7 +542,7 @@ class AppTheme {
         shadowColor: Colors.black.withValues(alpha: 0.1),
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(28),
+          borderRadius: BorderRadius.circular(24),
           side: BorderSide(
             color: AppColors.lightBorder.withValues(alpha: 0.5),
             width: 0.5,
@@ -568,11 +576,12 @@ class AppTheme {
       ),
       tabBarTheme: TabBarThemeData(
         labelStyle: txt.labelLarge,
-        unselectedLabelStyle: txt.labelLarge?.copyWith(fontWeight: FontWeight.w400),
+        unselectedLabelStyle:
+            txt.labelLarge?.copyWith(fontWeight: FontWeight.w400),
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: AppColors.lightCardElevated,
-        contentTextStyle: GoogleFonts.inter(color: AppColors.lightText),
+        contentTextStyle: GoogleFonts.manrope(color: AppColors.lightText),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         behavior: SnackBarBehavior.floating,
         elevation: 4,
@@ -600,7 +609,7 @@ class AppTheme {
       inputDecorationTheme: dark.inputDecorationTheme.copyWith(
         fillColor: AppColors.amoledCard,
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(24),
           borderSide: const BorderSide(color: AppColors.amoledBorder),
         ),
       ),
@@ -609,49 +618,74 @@ class AppTheme {
 
   static TextTheme _darkTextTheme() {
     return TextTheme(
-      displayLarge: GoogleFonts.plusJakartaSans(
-        fontSize: 40, fontWeight: FontWeight.w800, letterSpacing: -1.5,
+      displayLarge: GoogleFonts.manrope(
+        fontSize: 40,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -1.5,
         color: AppColors.darkText,
       ),
-      displayMedium: GoogleFonts.plusJakartaSans(
-        fontSize: 32, fontWeight: FontWeight.w800, letterSpacing: -1.0, color: AppColors.darkText,
-      ),
-      headlineLarge: GoogleFonts.plusJakartaSans(
-        fontSize: 24, fontWeight: FontWeight.w600, color: AppColors.darkText,
-      ),
-      headlineMedium: GoogleFonts.plusJakartaSans(
-        fontSize: 20, fontWeight: FontWeight.w600, color: AppColors.darkText,
-      ),
-      titleLarge: GoogleFonts.plusJakartaSans(
-        fontSize: 21, fontWeight: FontWeight.w700, color: AppColors.darkText,
-      ),
-      titleMedium: GoogleFonts.plusJakartaSans(
-        fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.darkText,
-      ),
-      titleSmall: GoogleFonts.plusJakartaSans(
-        fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.darkText,
-      ),
-      bodyLarge: GoogleFonts.inter(
-        fontSize: 15, fontWeight: FontWeight.w400, height: 1.5,
+      displayMedium: GoogleFonts.manrope(
+        fontSize: 32,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -1.0,
         color: AppColors.darkText,
       ),
-      bodyMedium: GoogleFonts.inter(
-        fontSize: 14, fontWeight: FontWeight.w400, height: 1.5,
+      headlineLarge: GoogleFonts.manrope(
+        fontSize: 24,
+        fontWeight: FontWeight.w600,
+        color: AppColors.darkText,
+      ),
+      headlineMedium: GoogleFonts.manrope(
+        fontSize: 20,
+        fontWeight: FontWeight.w600,
+        color: AppColors.darkText,
+      ),
+      titleLarge: GoogleFonts.manrope(
+        fontSize: 21,
+        fontWeight: FontWeight.w600,
+        color: AppColors.darkText,
+      ),
+      titleMedium: GoogleFonts.manrope(
+        fontSize: 16,
+        fontWeight: FontWeight.w600,
+        color: AppColors.darkText,
+      ),
+      titleSmall: GoogleFonts.manrope(
+        fontSize: 14,
+        fontWeight: FontWeight.w600,
+        color: AppColors.darkText,
+      ),
+      bodyLarge: GoogleFonts.manrope(
+        fontSize: 15,
+        fontWeight: FontWeight.w400,
+        height: 1.5,
+        color: AppColors.darkText,
+      ),
+      bodyMedium: GoogleFonts.manrope(
+        fontSize: 14,
+        fontWeight: FontWeight.w400,
+        height: 1.5,
         color: AppColors.darkTextSecondary,
       ),
-      bodySmall: GoogleFonts.inter(
-        fontSize: 12.5, fontWeight: FontWeight.w400,
+      bodySmall: GoogleFonts.manrope(
+        fontSize: 12.5,
+        fontWeight: FontWeight.w400,
         color: AppColors.darkTextTertiary,
       ),
-      labelLarge: GoogleFonts.plusJakartaSans(
-        fontSize: 13.5, fontWeight: FontWeight.w600, color: AppColors.darkText,
+      labelLarge: GoogleFonts.manrope(
+        fontSize: 13.5,
+        fontWeight: FontWeight.w600,
+        color: AppColors.darkText,
       ),
-      labelMedium: GoogleFonts.plusJakartaSans(
-        fontSize: 12, fontWeight: FontWeight.w600,
+      labelMedium: GoogleFonts.manrope(
+        fontSize: 12,
+        fontWeight: FontWeight.w600,
         color: AppColors.darkTextSecondary,
       ),
-      labelSmall: GoogleFonts.plusJakartaSans(
-        fontSize: 11, fontWeight: FontWeight.w600, letterSpacing: 0.6,
+      labelSmall: GoogleFonts.manrope(
+        fontSize: 11,
+        fontWeight: FontWeight.w600,
+        letterSpacing: 0.6,
         color: AppColors.darkTextTertiary,
       ),
     );
@@ -659,49 +693,74 @@ class AppTheme {
 
   static TextTheme _lightTextTheme() {
     return TextTheme(
-      displayLarge: GoogleFonts.plusJakartaSans(
-        fontSize: 40, fontWeight: FontWeight.w800, letterSpacing: -1.5,
+      displayLarge: GoogleFonts.manrope(
+        fontSize: 40,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -1.5,
         color: AppColors.lightText,
       ),
-      displayMedium: GoogleFonts.plusJakartaSans(
-        fontSize: 32, fontWeight: FontWeight.w800, letterSpacing: -1.0, color: AppColors.lightText,
-      ),
-      headlineLarge: GoogleFonts.plusJakartaSans(
-        fontSize: 24, fontWeight: FontWeight.w600, color: AppColors.lightText,
-      ),
-      headlineMedium: GoogleFonts.plusJakartaSans(
-        fontSize: 20, fontWeight: FontWeight.w600, color: AppColors.lightText,
-      ),
-      titleLarge: GoogleFonts.plusJakartaSans(
-        fontSize: 21, fontWeight: FontWeight.w700, color: AppColors.lightText,
-      ),
-      titleMedium: GoogleFonts.plusJakartaSans(
-        fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.lightText,
-      ),
-      titleSmall: GoogleFonts.plusJakartaSans(
-        fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.lightText,
-      ),
-      bodyLarge: GoogleFonts.inter(
-        fontSize: 15, fontWeight: FontWeight.w400, height: 1.5,
+      displayMedium: GoogleFonts.manrope(
+        fontSize: 32,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -1.0,
         color: AppColors.lightText,
       ),
-      bodyMedium: GoogleFonts.inter(
-        fontSize: 14, fontWeight: FontWeight.w400, height: 1.5,
+      headlineLarge: GoogleFonts.manrope(
+        fontSize: 24,
+        fontWeight: FontWeight.w600,
+        color: AppColors.lightText,
+      ),
+      headlineMedium: GoogleFonts.manrope(
+        fontSize: 20,
+        fontWeight: FontWeight.w600,
+        color: AppColors.lightText,
+      ),
+      titleLarge: GoogleFonts.manrope(
+        fontSize: 21,
+        fontWeight: FontWeight.w600,
+        color: AppColors.lightText,
+      ),
+      titleMedium: GoogleFonts.manrope(
+        fontSize: 16,
+        fontWeight: FontWeight.w600,
+        color: AppColors.lightText,
+      ),
+      titleSmall: GoogleFonts.manrope(
+        fontSize: 14,
+        fontWeight: FontWeight.w600,
+        color: AppColors.lightText,
+      ),
+      bodyLarge: GoogleFonts.manrope(
+        fontSize: 15,
+        fontWeight: FontWeight.w400,
+        height: 1.5,
+        color: AppColors.lightText,
+      ),
+      bodyMedium: GoogleFonts.manrope(
+        fontSize: 14,
+        fontWeight: FontWeight.w400,
+        height: 1.5,
         color: AppColors.lightTextSecondary,
       ),
-      bodySmall: GoogleFonts.inter(
-        fontSize: 12.5, fontWeight: FontWeight.w400,
+      bodySmall: GoogleFonts.manrope(
+        fontSize: 12.5,
+        fontWeight: FontWeight.w400,
         color: AppColors.lightTextTertiary,
       ),
-      labelLarge: GoogleFonts.plusJakartaSans(
-        fontSize: 13.5, fontWeight: FontWeight.w600, color: AppColors.lightText,
+      labelLarge: GoogleFonts.manrope(
+        fontSize: 13.5,
+        fontWeight: FontWeight.w600,
+        color: AppColors.lightText,
       ),
-      labelMedium: GoogleFonts.plusJakartaSans(
-        fontSize: 12, fontWeight: FontWeight.w600,
+      labelMedium: GoogleFonts.manrope(
+        fontSize: 12,
+        fontWeight: FontWeight.w600,
         color: AppColors.lightTextSecondary,
       ),
-      labelSmall: GoogleFonts.plusJakartaSans(
-        fontSize: 11, fontWeight: FontWeight.w600, letterSpacing: 0.6,
+      labelSmall: GoogleFonts.manrope(
+        fontSize: 11,
+        fontWeight: FontWeight.w600,
+        letterSpacing: 0.6,
         color: AppColors.lightTextTertiary,
       ),
     );

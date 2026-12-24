@@ -22,7 +22,12 @@ class _AddWardrobeItemPageState extends State<AddWardrobeItemPage> {
   bool _saving = false;
 
   static const List<String> _categories = [
-    'T-shirts', 'Shirts', 'Pants', 'Jackets', 'Shoes', 'Accessories',
+    'T-shirts',
+    'Shirts',
+    'Pants',
+    'Jackets',
+    'Shoes',
+    'Accessories',
   ];
   static const Map<String, Color> _categoryColors = {
     'T-shirts': AppColors.primary,
@@ -32,14 +37,18 @@ class _AddWardrobeItemPageState extends State<AddWardrobeItemPage> {
     'Shoes': AppColors.success,
     'Accessories': AppColors.danger,
   };
-  static const List<String> _formalities = ['Casual', 'Smart', 'Formal', 'Sport'];
+  static const List<String> _formalities = [
+    'Casual',
+    'Smart',
+    'Formal',
+    'Sport'
+  ];
 
   bool get _ready => _category != null && _formality != null;
 
   Future<void> _pick(ImageSource source) async {
     try {
-      final x = await ImagePicker()
-          .pickImage(source: source, imageQuality: 70);
+      final x = await ImagePicker().pickImage(source: source, imageQuality: 70);
       if (!mounted || x == null) return;
       setState(() => _photo = x);
     } catch (_) {
@@ -47,7 +56,7 @@ class _AddWardrobeItemPageState extends State<AddWardrobeItemPage> {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         behavior: SnackBarBehavior.floating,
         content: Text('Photo unavailable. You can still save without one.',
-            style: GoogleFonts.poppins(fontSize: 13)),
+            style: GoogleFonts.manrope(fontSize: 13)),
       ));
     }
   }
@@ -106,17 +115,16 @@ class _AddWardrobeItemPageState extends State<AddWardrobeItemPage> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Icon(Icons.add_a_photo_outlined,
-                    size: 32,
-                    color: AppThemeColors.textSecondary(context)),
+                    size: 32, color: AppThemeColors.textSecondary(context)),
                 const SizedBox(height: 10),
                 Text('Add photo',
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 14,
                         fontWeight: FontWeight.w500,
                         color: AppThemeColors.text(context))),
                 const SizedBox(height: 4),
                 Text('Camera or gallery',
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 13,
                         color: AppThemeColors.textTertiary(context))),
               ],
@@ -142,9 +150,7 @@ class _AddWardrobeItemPageState extends State<AddWardrobeItemPage> {
               : AppThemeColors.card(context),
           borderRadius: BorderRadius.circular(999),
           border: Border.all(
-            color: active
-                ? activeColor
-                : AppThemeColors.border(context),
+            color: active ? activeColor : AppThemeColors.border(context),
             width: active ? 1.2 : 0.5,
           ),
         ),
@@ -152,10 +158,9 @@ class _AddWardrobeItemPageState extends State<AddWardrobeItemPage> {
             maxLines: 1,
             softWrap: false,
             overflow: TextOverflow.ellipsis,
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.manrope(
                 fontSize: 13,
-                fontWeight:
-                    active ? FontWeight.w600 : FontWeight.w400,
+                fontWeight: active ? FontWeight.w600 : FontWeight.w400,
                 color: active
                     ? activeColor
                     : AppThemeColors.textSecondary(context))),
@@ -207,13 +212,6 @@ class _AddWardrobeItemPageState extends State<AddWardrobeItemPage> {
               shape: BoxShape.circle,
               border:
                   Border.all(color: AppThemeColors.border(context), width: 1),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.05),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ],
             ),
             child: IconButton(
               onPressed: () => Navigator.pop(context),
@@ -224,12 +222,7 @@ class _AddWardrobeItemPageState extends State<AddWardrobeItemPage> {
             ),
           ),
         ),
-        title: Text('Add item',
-            style: GoogleFonts.poppins(
-                fontSize: 24,
-                fontWeight: FontWeight.w800,
-                letterSpacing: -0.5,
-                color: AppThemeColors.text(context))),
+        title: Text('Add item', style: AppType.h1(context)),
       ),
       body: SafeArea(
         child: Column(
@@ -247,17 +240,15 @@ class _AddWardrobeItemPageState extends State<AddWardrobeItemPage> {
                         Expanded(
                           child: TextButton.icon(
                             onPressed: () => _pick(ImageSource.camera),
-                            icon: const Icon(Icons.camera_alt_rounded,
-                                size: 16),
+                            icon:
+                                const Icon(Icons.camera_alt_rounded, size: 16),
                             label: Text('Camera',
-                                style: GoogleFonts.poppins(
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w500)),
+                                style: GoogleFonts.manrope(
+                                    fontSize: 13, fontWeight: FontWeight.w500)),
                             style: TextButton.styleFrom(
                               foregroundColor: AppColors.primary,
                               minimumSize: const Size(0, 40),
-                              padding:
-                                  const EdgeInsets.symmetric(vertical: 8),
+                              padding: const EdgeInsets.symmetric(vertical: 8),
                             ),
                           ),
                         ),
@@ -268,14 +259,12 @@ class _AddWardrobeItemPageState extends State<AddWardrobeItemPage> {
                             icon: const Icon(Icons.photo_library_rounded,
                                 size: 16),
                             label: Text('Gallery',
-                                style: GoogleFonts.poppins(
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w500)),
+                                style: GoogleFonts.manrope(
+                                    fontSize: 13, fontWeight: FontWeight.w500)),
                             style: TextButton.styleFrom(
                               foregroundColor: AppColors.primary,
                               minimumSize: const Size(0, 40),
-                              padding:
-                                  const EdgeInsets.symmetric(vertical: 8),
+                              padding: const EdgeInsets.symmetric(vertical: 8),
                             ),
                           ),
                         ),
@@ -286,8 +275,7 @@ class _AddWardrobeItemPageState extends State<AddWardrobeItemPage> {
                     _chipRow(
                       items: _categories,
                       selected: _category,
-                      colorOf: (c) =>
-                          _categoryColors[c] ?? AppColors.primary,
+                      colorOf: (c) => _categoryColors[c] ?? AppColors.primary,
                       onSelect: (c) => setState(() => _category = c),
                     ),
                     const SizedBox(height: AppLayout.sectionGap),
@@ -323,7 +311,7 @@ class _AddWardrobeItemPageState extends State<AddWardrobeItemPage> {
                     borderRadius: BorderRadius.circular(999)),
               ),
               child: Text('Save item',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                       fontSize: 15, fontWeight: FontWeight.w600)),
             ),
           ),
@@ -332,4 +320,3 @@ class _AddWardrobeItemPageState extends State<AddWardrobeItemPage> {
     );
   }
 }
-

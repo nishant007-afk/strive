@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../core/theme/app_theme_colors.dart';
 
 import '../../../widgets/strive_logo.dart';
 import '../onboarding_widgets.dart';
@@ -39,11 +40,11 @@ class BasicsStep extends StatelessWidget {
           const SizedBox(width: 10),
           Text(
             'STRIVE',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.manrope(
               fontSize: 11,
               fontWeight: FontWeight.w700,
               letterSpacing: 3.2,
-              color: kOnboardingSub,
+              color: AppThemeColors.textSecondary(context),
             ),
           ),
         ],

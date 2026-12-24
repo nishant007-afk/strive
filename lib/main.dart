@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/app_colors.dart';
@@ -26,7 +27,8 @@ Future<void> main() async {
     Hive.registerAdapter(TaskModelAdapter());
     Hive.registerAdapter(HabitModelAdapter());
     Hive.registerAdapter(UserModelAdapter());
-    await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
+    await SystemChrome.setPreferredOrientations(
+        [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
     SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
       statusBarIconBrightness: Brightness.light,
@@ -71,11 +73,15 @@ class StriveApp extends StatelessWidget {
               if (builder != null) {
                 return PageRouteBuilder(
                   settings: settings,
-                  pageBuilder: (context, animation, secondaryAnimation) => builder(context),
-                  transitionsBuilder: (context, animation, secondaryAnimation, child) {
-                    final tween = Tween(begin: const Offset(1, 0), end: Offset.zero)
-                        .chain(CurveTween(curve: Curves.easeOutCubic));
-                    return SlideTransition(position: animation.drive(tween), child: child);
+                  pageBuilder: (context, animation, secondaryAnimation) =>
+                      builder(context),
+                  transitionsBuilder:
+                      (context, animation, secondaryAnimation, child) {
+                    final tween =
+                        Tween(begin: const Offset(1, 0), end: Offset.zero)
+                            .chain(CurveTween(curve: Curves.easeOutCubic));
+                    return SlideTransition(
+                        position: animation.drive(tween), child: child);
                   },
                   transitionDuration: const Duration(milliseconds: 300),
                   opaque: true,
@@ -115,13 +121,19 @@ class _SplashViewState extends State<SplashView> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    _logoController = AnimationController(vsync: this, duration: const Duration(milliseconds: 700));
-    _textController = AnimationController(vsync: this, duration: const Duration(milliseconds: 600));
+    _logoController = AnimationController(
+        vsync: this, duration: const Duration(milliseconds: 700));
+    _textController = AnimationController(
+        vsync: this, duration: const Duration(milliseconds: 600));
 
-    _logoScale = Tween<double>(begin: 0.6, end: 1.0).animate(CurvedAnimation(parent: _logoController, curve: Curves.easeOutBack));
-    _logoOpacity = Tween<double>(begin: 0.0, end: 1.0).animate(CurvedAnimation(parent: _logoController, curve: const Interval(0.0, 0.6)));
-    _textOpacity = Tween<double>(begin: 0.0, end: 1.0).animate(CurvedAnimation(parent: _textController, curve: Curves.easeIn));
-    _textSlide = Tween<double>(begin: 12.0, end: 0.0).animate(CurvedAnimation(parent: _textController, curve: Curves.easeOut));
+    _logoScale = Tween<double>(begin: 0.6, end: 1.0).animate(
+        CurvedAnimation(parent: _logoController, curve: Curves.easeOutBack));
+    _logoOpacity = Tween<double>(begin: 0.0, end: 1.0).animate(CurvedAnimation(
+        parent: _logoController, curve: const Interval(0.0, 0.6)));
+    _textOpacity = Tween<double>(begin: 0.0, end: 1.0).animate(
+        CurvedAnimation(parent: _textController, curve: Curves.easeIn));
+    _textSlide = Tween<double>(begin: 12.0, end: 0.0).animate(
+        CurvedAnimation(parent: _textController, curve: Curves.easeOut));
 
     _logoController.forward();
     Future.delayed(const Duration(milliseconds: 250), () {
@@ -151,7 +163,8 @@ class _SplashViewState extends State<SplashView> with TickerProviderStateMixin {
                   opacity: _logoOpacity.value,
                   child: Transform.scale(
                     scale: _logoScale.value,
-                    child: const StriveLogo(size: 104, borderRadius: 24, showGlow: false),
+                    child: const StriveLogo(
+                        size: 104, borderRadius: 24, showGlow: false),
                   ),
                 );
               },
@@ -164,23 +177,14 @@ class _SplashViewState extends State<SplashView> with TickerProviderStateMixin {
                   opacity: _textOpacity.value,
                   child: Transform.translate(
                     offset: Offset(0, _textSlide.value),
-                    child: const Text(
+                    child: Text(
                       'Strive',
-                      style: TextStyle(fontSize: 34, fontWeight: FontWeight.w800, color: Colors.white, letterSpacing: -0.5),
+                      style: GoogleFonts.manrope(
+                          fontSize: 34,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white,
+                          letterSpacing: -0.7),
                     ),
-                  ),
-                );
-              },
-            ),
-            const SizedBox(height: 8),
-            AnimatedBuilder(
-              animation: _textController,
-              builder: (context, child) {
-                return Opacity(
-                  opacity: _textOpacity.value,
-                  child: const Text(
-                    'Build better habits, every day',
-                    style: TextStyle(fontSize: 14, color: Colors.white70),
                   ),
                 );
               },

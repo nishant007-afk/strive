@@ -33,28 +33,39 @@ class _ProofOfCompletionSheetState extends State<ProofOfCompletionSheet> {
         children: [
           Container(
             margin: const EdgeInsets.only(top: 12),
-            width: 40, height: 4,
-            decoration: BoxDecoration(color: AppThemeColors.border(context), borderRadius: BorderRadius.circular(999)),
+            width: 40,
+            height: 4,
+            decoration: BoxDecoration(
+                color: AppThemeColors.border(context),
+                borderRadius: BorderRadius.circular(999)),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Proof of completion', style: GoogleFonts.poppins(fontSize: 20, fontWeight: FontWeight.w800, letterSpacing: -0.4, color: AppThemeColors.text(context))),
+                Text('Proof of completion',
+                    style: GoogleFonts.manrope(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: -0.4,
+                        color: AppThemeColors.text(context))),
                 Container(
                   width: 36,
                   height: 36,
                   decoration: BoxDecoration(
                     color: AppThemeColors.card(context),
                     shape: BoxShape.circle,
-                    border: Border.all(color: AppThemeColors.border(context), width: 1),
+                    border: Border.all(
+                        color: AppThemeColors.border(context), width: 1),
                   ),
                   child: IconButton(
                     onPressed: () => Navigator.pop(context),
                     padding: EdgeInsets.zero,
-                    constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-                    icon: Icon(Icons.close_rounded, size: 18, color: AppThemeColors.textSecondary(context)),
+                    constraints:
+                        const BoxConstraints(minWidth: 36, minHeight: 36),
+                    icon: Icon(Icons.close_rounded,
+                        size: 18, color: AppThemeColors.textSecondary(context)),
                   ),
                 ),
               ],
@@ -66,21 +77,29 @@ class _ProofOfCompletionSheetState extends State<ProofOfCompletionSheet> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(widget.taskTitle, style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w700, color: AppThemeColors.text(context))),
+                  Text(widget.taskTitle,
+                      style: GoogleFonts.manrope(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                          color: AppThemeColors.text(context))),
                   const SizedBox(height: 20),
-
                   Row(
                     children: [
-                      Text('Reflection', style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w700, color: AppThemeColors.textSecondary(context))),
+                      Text('Reflection',
+                          style: GoogleFonts.manrope(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              color: AppThemeColors.textSecondary(context))),
                       const SizedBox(width: 8),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 3),
                         decoration: BoxDecoration(
                           color: AppColors.primary.withValues(alpha: 0.10),
                           borderRadius: BorderRadius.circular(999),
                         ),
                         child: Text('Optional',
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.manrope(
                                 fontSize: 10.5,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.primary)),
@@ -91,40 +110,68 @@ class _ProofOfCompletionSheetState extends State<ProofOfCompletionSheet> {
                   TextField(
                     controller: _reflectionController,
                     maxLines: 4,
-                    style: GoogleFonts.poppins(color: AppThemeColors.text(context)),
+                    style: GoogleFonts.manrope(
+                        color: AppThemeColors.text(context)),
                     decoration: InputDecoration(
                       hintText: 'What did you learn? How did it go?',
-                      hintStyle: GoogleFonts.poppins(color: AppThemeColors.textTertiary(context)),
+                      hintStyle: GoogleFonts.manrope(
+                          color: AppThemeColors.textTertiary(context)),
                       filled: true,
                       fillColor: AppThemeColors.card(context),
                       contentPadding: const EdgeInsets.all(16),
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(20), borderSide: BorderSide(color: AppThemeColors.border(context))),
-                      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(20), borderSide: BorderSide(color: AppThemeColors.border(context))),
-                      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(20), borderSide: const BorderSide(color: AppColors.primary, width: 1.5)),
+                      border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(16),
+                          borderSide: BorderSide(
+                              color: AppThemeColors.border(context))),
+                      enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(16),
+                          borderSide: BorderSide(
+                              color: AppThemeColors.border(context))),
+                      focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(16),
+                          borderSide: const BorderSide(
+                              color: AppColors.primary, width: 1.5)),
                     ),
                   ),
                   const SizedBox(height: 22),
-
-                  Text('Energy level', style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w700, color: AppThemeColors.textSecondary(context))),
+                  Text('Energy level',
+                      style: GoogleFonts.manrope(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: AppThemeColors.textSecondary(context))),
                   const SizedBox(height: 10),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: List.generate(10, (i) => GestureDetector(
-                      onTap: () => setState(() => _energyLevel = i + 1),
-                      child: Container(
-                        width: 32, height: 32,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: i < _energyLevel ? AppColors.primary : AppThemeColors.card(context),
-                          shape: BoxShape.circle,
-                          border: Border.all(color: i < _energyLevel ? AppColors.primary : AppThemeColors.border(context)),
-                        ),
-                        child: Text('${i + 1}', style: GoogleFonts.poppins(fontSize: 11, fontWeight: FontWeight.w700, color: i < _energyLevel ? Colors.white : AppThemeColors.textSecondary(context))),
-                      ),
-                    )),
+                    children: List.generate(
+                        10,
+                        (i) => GestureDetector(
+                              onTap: () => setState(() => _energyLevel = i + 1),
+                              child: Container(
+                                width: 32,
+                                height: 32,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  color: i < _energyLevel
+                                      ? AppColors.primary
+                                      : AppThemeColors.card(context),
+                                  shape: BoxShape.circle,
+                                  border: Border.all(
+                                      color: i < _energyLevel
+                                          ? AppColors.primary
+                                          : AppThemeColors.border(context)),
+                                ),
+                                child: Text('${i + 1}',
+                                    style: GoogleFonts.manrope(
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w700,
+                                        color: i < _energyLevel
+                                            ? Colors.white
+                                            : AppThemeColors.textSecondary(
+                                                context))),
+                              ),
+                            )),
                   ),
                   const SizedBox(height: 26),
-
                   SizedBox(
                     width: double.infinity,
                     height: 54,
@@ -143,7 +190,7 @@ class _ProofOfCompletionSheetState extends State<ProofOfCompletionSheet> {
                             borderRadius: BorderRadius.circular(999)),
                       ),
                       child: Text('Save proof',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.manrope(
                               fontSize: 15.5, fontWeight: FontWeight.w700)),
                     ),
                   ),

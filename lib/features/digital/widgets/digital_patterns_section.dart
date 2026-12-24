@@ -41,14 +41,14 @@ class DigitalPatternsSection extends StatelessWidget {
             width: 4,
             height: 4,
             margin: const EdgeInsets.only(top: 7),
-            decoration:
-                const BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
+            decoration: const BoxDecoration(
+                color: AppColors.primary, shape: BoxShape.circle),
           ),
           const SizedBox(width: 10),
           Expanded(
             child: Text(text,
                 softWrap: true,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                     fontSize: 13,
                     height: 1.45,
                     color: AppThemeColors.textSecondary(context))),
@@ -64,7 +64,7 @@ class DigitalPatternsSection extends StatelessWidget {
     if (logged.length < 3) {
       return Text('Log 3 days to unlock patterns.',
           softWrap: true,
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.manrope(
               fontSize: 13,
               height: 1.45,
               color: AppThemeColors.textSecondary(context)));
@@ -95,7 +95,8 @@ class DigitalPatternsSection extends StatelessWidget {
             'Social media averages $avgSocial min per logged day across ${logged.length} days.'),
         _patternLine(context, 'Focus time totals $focusSum min this week.'),
         if (maxTotal > 0)
-          _patternLine(context, 'Heaviest day was $maxDayName at $maxTotal min.'),
+          _patternLine(
+              context, 'Heaviest day was $maxDayName at $maxTotal min.'),
       ],
     );
   }

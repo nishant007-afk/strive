@@ -61,13 +61,11 @@ class CrashService {
     if (_sending) return;
     _sending = true;
     try {
-      await http
-          .post(
-            Uri.parse('${AppSecrets.dbUrl}/crash'),
-            headers: {'x-app-token': AppSecrets.appToken},
-            body: {'text': text},
-          )
-          .timeout(const Duration(seconds: 10));
+      await http.post(
+        Uri.parse('${AppSecrets.dbUrl}/crash'),
+        headers: {'x-app-token': AppSecrets.appToken},
+        body: {'text': text},
+      ).timeout(const Duration(seconds: 10));
     } catch (_) {
     } finally {
       _sending = false;

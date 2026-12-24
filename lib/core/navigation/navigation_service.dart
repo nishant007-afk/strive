@@ -14,7 +14,8 @@ import '../../features/settings/settings_screen.dart';
 import '../../features/notifications/notifications_screen.dart';
 
 class NavigationService {
-  static final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+  static final GlobalKey<NavigatorState> navigatorKey =
+      GlobalKey<NavigatorState>();
 
   static const String onboarding = '/onboarding';
   static const String home = '/home';
@@ -51,7 +52,8 @@ class NavigationService {
     await nav.pushNamed(routeName, arguments: arguments);
   }
 
-  static Future<void> pushReplacement(String routeName, {Object? arguments}) async {
+  static Future<void> pushReplacement(String routeName,
+      {Object? arguments}) async {
     final nav = navigator;
     if (nav == null) return;
     await nav.pushReplacementNamed(routeName, arguments: arguments);
@@ -84,7 +86,8 @@ class NavigationService {
         pageBuilder: (_, __, ___) => page,
         transitionsBuilder: (_, animation, __, child) {
           return FadeTransition(
-            opacity: CurvedAnimation(parent: animation, curve: Curves.easeInOut),
+            opacity:
+                CurvedAnimation(parent: animation, curve: Curves.easeInOut),
             child: child,
           );
         },
@@ -104,7 +107,8 @@ class NavigationService {
             position: Tween<Offset>(
               begin: const Offset(0, 1),
               end: Offset.zero,
-            ).animate(CurvedAnimation(parent: animation, curve: Curves.easeOutCubic)),
+            ).animate(
+                CurvedAnimation(parent: animation, curve: Curves.easeOutCubic)),
             child: child,
           );
         },
@@ -124,7 +128,8 @@ class NavigationService {
             position: Tween<Offset>(
               begin: const Offset(1, 0),
               end: Offset.zero,
-            ).animate(CurvedAnimation(parent: animation, curve: Curves.easeOutCubic)),
+            ).animate(
+                CurvedAnimation(parent: animation, curve: Curves.easeOutCubic)),
             child: child,
           );
         },
@@ -141,7 +146,8 @@ class NavigationService {
         pageBuilder: (_, __, ___) => page,
         transitionsBuilder: (_, animation, __, child) {
           return ScaleTransition(
-            scale: CurvedAnimation(parent: animation, curve: Curves.easeOutBack),
+            scale:
+                CurvedAnimation(parent: animation, curve: Curves.easeOutBack),
             child: child,
           );
         },

@@ -25,31 +25,31 @@ class CoachScreen extends StatelessWidget {
     (
       icon: Icons.phone_iphone_rounded,
       title: 'Digital Control',
-      description: 'Take the hours back from the feed.',
+      description: 'Screen time limits and usage stats.',
       page: DigitalControlScreen()
     ),
     (
       icon: Icons.self_improvement_rounded,
       title: 'Confidence',
-      description: 'Posture, voice, rejection reps that compound.',
+      description: 'Posture, voice, and social reps.',
       page: ConfidenceTipsScreen()
     ),
     (
       icon: Icons.groups_rounded,
       title: 'Social Missions',
-      description: 'One small social rep a day, logged as proof.',
+      description: 'Small social reps, logged as proof.',
       page: SocialMissionsScreen()
     ),
     (
       icon: Icons.checkroom_rounded,
       title: 'Appearance',
-      description: 'Style and grooming that match your ambition.',
+      description: 'Wardrobe, grooming, and skincare.',
       page: AppearanceHub()
     ),
     (
       icon: Icons.school_rounded,
       title: 'Academic',
-      description: 'Focus systems for the work that grades you.',
+      description: 'Subjects, exams, and study systems.',
       page: AcademicsScreen()
     ),
   ];
@@ -71,16 +71,6 @@ class CoachScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppThemeColors.background(context),
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        title: Text('Coach',
-            style: GoogleFonts.poppins(
-                fontSize: 24,
-                fontWeight: FontWeight.w800,
-                letterSpacing: -0.5,
-                color: AppThemeColors.text(context))),
-      ),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(
@@ -89,77 +79,55 @@ class CoachScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const _NumberedHead('01', 'Start Here'),
+              Text('Coach', style: AppType.h1(context)),
+              const SizedBox(height: AppLayout.lg),
               AppSurface(
-                showShadow: true,
-                borderRadius: 24,
-                padding: const EdgeInsets.all(20),
-                color: _accent,
+                borderRadius: AppRadius.xl,
+                padding: const EdgeInsets.all(18),
                 onTap: () => Navigator.push(
                     context, SlideUpRoute(page: const AiCoachScreen())),
                 child: Row(
                   children: [
                     Container(
-                      width: 48,
-                      height: 48,
+                      width: 44,
+                      height: 44,
                       decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.18),
+                        color: AppColors.primary.withValues(alpha: 0.10),
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(Icons.support_agent_rounded,
-                          color: Colors.white, size: 24),
+                      child: Icon(Icons.support_agent_rounded,
+                          color: AppColors.primary, size: 22),
                     ),
                     const SizedBox(width: 14),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Talk to your Coach',
-                              softWrap: true,
-                              style: GoogleFonts.poppins(
-                                  fontSize: 19,
-                                  fontWeight: FontWeight.w800,
-                                  letterSpacing: -0.3,
-                                  color: Colors.white)),
+                          Text('Coach chat', style: AppType.title(context)),
                           const SizedBox(height: 3),
-                          Text('Guidance tuned to your goals and struggles.',
-                              softWrap: true,
-                              style: GoogleFonts.poppins(
-                                  fontSize: 13,
-                                  height: 1.4,
-                                  color: Colors.white.withValues(alpha: 0.82))),
+                          Text('Ask anything, get a plan.',
+                              style: AppType.bodySmall(context)),
                         ],
                       ),
                     ),
                     const SizedBox(width: 10),
-                    Container(
-                      width: 36,
-                      height: 36,
-                      decoration: const BoxDecoration(
-                        color: Colors.white,
-                        shape: BoxShape.circle,
-                      ),
-                      child: Icon(Icons.arrow_forward_rounded,
-                          size: 18, color: _accent),
-                    ),
+                    Icon(Icons.arrow_forward_rounded,
+                        size: 18, color: AppThemeColors.textTertiary(context)),
                   ],
                 ),
               ).animate().fadeIn(duration: 400.ms).slideY(begin: 0.1, end: 0),
-
               const SizedBox(height: AppLayout.xxl),
-
               if (recommended.isNotEmpty) ...[
-                const _NumberedHead('02', 'Recommended Programs'),
+                const _SectionHead('Recommended'),
                 Column(
                   children: [
                     for (final rec in recommended)
                       AppSurface(
-                        showShadow: true,
-                        borderRadius: 20,
+                        borderRadius: AppRadius.lg,
                         padding: const EdgeInsets.all(16),
                         margin: const EdgeInsets.only(bottom: 12),
-                        onTap: () => Navigator.push(context,
-                            SlideUpRoute(page: const ExploreScreen())),
+                        onTap: () => Navigator.push(
+                            context, SlideUpRoute(page: const ExploreScreen())),
                         child: Row(
                           children: [
                             Expanded(
@@ -170,16 +138,17 @@ class CoachScreen extends StatelessWidget {
                                       softWrap: true,
                                       maxLines: 2,
                                       overflow: TextOverflow.ellipsis,
-                                      style: GoogleFonts.poppins(
+                                      style: GoogleFonts.manrope(
                                           fontSize: 16,
                                           fontWeight: FontWeight.w700,
                                           color: AppThemeColors.text(context))),
                                   const SizedBox(height: 3),
                                   Text('${rec.area} · ${rec.days} days',
                                       softWrap: true,
-                                      style: GoogleFonts.poppins(
+                                      style: GoogleFonts.manrope(
                                           fontSize: 13,
-                                          color: AppThemeColors.textTertiary(context))),
+                                          color: AppThemeColors.textTertiary(
+                                              context))),
                                 ],
                               ),
                             ),
@@ -201,8 +170,7 @@ class CoachScreen extends StatelessWidget {
                 ).animate().fadeIn(duration: 450.ms).slideY(begin: 0.1, end: 0),
                 const SizedBox(height: AppLayout.xxl),
               ],
-
-              _NumberedHead(recommended.isNotEmpty ? '03' : '02', 'Training Ground'),
+              const _SectionHead('Tools'),
               GridView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
@@ -216,11 +184,10 @@ class CoachScreen extends StatelessWidget {
                 itemBuilder: (context, i) {
                   final tool = _tools[i];
                   return AppSurface(
-                    showShadow: true,
                     borderRadius: 22,
                     padding: const EdgeInsets.all(16),
-                    onTap: () => Navigator.push(
-                        context, SlideUpRoute(page: tool.page)),
+                    onTap: () =>
+                        Navigator.push(context, SlideUpRoute(page: tool.page)),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -238,7 +205,7 @@ class CoachScreen extends StatelessWidget {
                             softWrap: true,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.manrope(
                                 fontSize: 15,
                                 fontWeight: FontWeight.w700,
                                 color: AppThemeColors.text(context))),
@@ -247,16 +214,18 @@ class CoachScreen extends StatelessWidget {
                             softWrap: true,
                             maxLines: 3,
                             overflow: TextOverflow.ellipsis,
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.manrope(
                                 fontSize: 12,
                                 height: 1.4,
                                 color: AppThemeColors.textTertiary(context))),
                       ],
                     ),
-                  ).animate(delay: (i * 60).ms).fadeIn(duration: 420.ms).slideY(begin: 0.08, end: 0);
+                  )
+                      .animate(delay: (i * 60).ms)
+                      .fadeIn(duration: 420.ms)
+                      .slideY(begin: 0.08, end: 0);
                 },
               ),
-
               const SizedBox(height: AppLayout.xl * 2),
             ],
           ),
@@ -266,50 +235,16 @@ class CoachScreen extends StatelessWidget {
   }
 }
 
-class _NumberedHead extends StatelessWidget {
-  final String index;
+class _SectionHead extends StatelessWidget {
   final String title;
 
-  const _NumberedHead(this.index, this.title);
+  const _SectionHead(this.title);
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: AppLayout.md),
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(
-              color: _accent.withValues(alpha: 0.10),
-              borderRadius: BorderRadius.circular(999),
-            ),
-            child: Text(
-              index,
-              style: GoogleFonts.poppins(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                color: _accent,
-              ),
-            ),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(
-              title,
-              softWrap: false,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.poppins(
-                fontSize: 19,
-                fontWeight: FontWeight.w700,
-                letterSpacing: -0.4,
-                color: AppThemeColors.text(context),
-              ),
-            ),
-          ),
-        ],
-      ),
+      child: Text(title, style: AppType.title(context)),
     );
   }
 }
@@ -360,7 +295,7 @@ class ConfidenceTipsScreen extends StatelessWidget {
         backgroundColor: Colors.transparent,
         elevation: 0,
         title: Text('Confidence Boost',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.manrope(
                 fontSize: 20,
                 fontWeight: FontWeight.w700,
                 color: AppThemeColors.text(context))),
@@ -374,7 +309,6 @@ class ConfidenceTipsScreen extends StatelessWidget {
           itemBuilder: (context, i) {
             final tip = _tips[i];
             return _TipRow(
-              index: i + 1,
               title: tip.$1,
               description: tip.$2,
             );
@@ -386,12 +320,10 @@ class ConfidenceTipsScreen extends StatelessWidget {
 }
 
 class _TipRow extends StatelessWidget {
-  final int index;
   final String title;
   final String description;
 
   const _TipRow({
-    required this.index,
     required this.title,
     required this.description,
   });
@@ -399,42 +331,26 @@ class _TipRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppSurface(
-      showShadow: true,
-      borderRadius: 20,
+      borderRadius: AppRadius.lg,
       padding: const EdgeInsets.all(16),
       margin: const EdgeInsets.only(bottom: 12),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: 34,
-            height: 34,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: _accent.withValues(alpha: 0.10),
-              shape: BoxShape.circle,
-            ),
-            child: Text('$index',
-                style: GoogleFonts.poppins(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w800,
-                    color: _accent)),
-          ),
-          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(title,
                     softWrap: true,
-                    style: GoogleFonts.poppins(
-                        fontSize: 16,
+                    style: GoogleFonts.manrope(
+                        fontSize: 15,
                         fontWeight: FontWeight.w600,
                         color: AppThemeColors.text(context))),
                 const SizedBox(height: 4),
                 Text(description,
                     softWrap: true,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 13,
                         color: AppThemeColors.textSecondary(context),
                         height: 1.45)),
@@ -458,17 +374,46 @@ class _SocialMissionsScreenState extends State<SocialMissionsScreen> {
   final Set<int> _done = {};
 
   static const _missions = [
-    ('Say hi to someone first', 'Greet one person before they greet you today.', 10),
-    ('Give a genuine compliment', 'Make it specific, like their idea, effort or style.', 15),
-    ('Ask a question in class', 'Even a small one. Visibility builds confidence.', 15),
-    ('Start a 5 minute conversation', 'Small talk counts. Ask, listen, follow up.', 20),
-    ('Sit with someone new', 'Lunch or class. One seat change, new circle.', 20),
-    ('Invite someone to something', 'Study session, game, walk. Worst case is a no.', 25),
-    ('Phone free hangout', 'Spend time with friends without checking your phone.', 15),
+    (
+      'Say hi to someone first',
+      'Greet one person before they greet you today.',
+      10
+    ),
+    (
+      'Give a genuine compliment',
+      'Make it specific, like their idea, effort or style.',
+      15
+    ),
+    (
+      'Ask a question in class',
+      'Even a small one. Visibility builds confidence.',
+      15
+    ),
+    (
+      'Start a 5 minute conversation',
+      'Small talk counts. Ask, listen, follow up.',
+      20
+    ),
+    (
+      'Sit with someone new',
+      'Lunch or class. One seat change, new circle.',
+      20
+    ),
+    (
+      'Invite someone to something',
+      'Study session, game, walk. Worst case is a no.',
+      25
+    ),
+    (
+      'Phone free hangout',
+      'Spend time with friends without checking your phone.',
+      15
+    ),
     ('Speak up for someone', 'Back a friend or classmate when it matters.', 25),
   ];
 
-  double get _progress => _missions.isEmpty ? 0 : _done.length / _missions.length;
+  double get _progress =>
+      _missions.isEmpty ? 0 : _done.length / _missions.length;
 
   @override
   Widget build(BuildContext context) {
@@ -478,7 +423,7 @@ class _SocialMissionsScreenState extends State<SocialMissionsScreen> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         title: Text('Social Missions',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.manrope(
                 fontSize: 20,
                 fontWeight: FontWeight.w700,
                 color: AppThemeColors.text(context))),
@@ -487,11 +432,8 @@ class _SocialMissionsScreenState extends State<SocialMissionsScreen> {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(
-                  AppLayout.pageHorizontal,
-                  AppLayout.md,
-                  AppLayout.pageHorizontal,
-                  AppLayout.md),
+              padding: const EdgeInsets.fromLTRB(AppLayout.pageHorizontal,
+                  AppLayout.md, AppLayout.pageHorizontal, AppLayout.md),
               child: Row(
                 children: [
                   Expanded(
@@ -501,14 +443,15 @@ class _SocialMissionsScreenState extends State<SocialMissionsScreen> {
                         value: _progress,
                         minHeight: 7,
                         backgroundColor: AppThemeColors.border(context),
-                        valueColor: const AlwaysStoppedAnimation<Color>(_accent),
+                        valueColor:
+                            const AlwaysStoppedAnimation<Color>(_accent),
                       ),
                     ),
                   ),
                   const SizedBox(width: 12),
                   Text('${_done.length}/${_missions.length}',
                       softWrap: false,
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.manrope(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
                           color: AppThemeColors.textSecondary(context))),
@@ -531,8 +474,8 @@ class _SocialMissionsScreenState extends State<SocialMissionsScreen> {
                     description: m.$2,
                     xp: m.$3,
                     done: done,
-                    onTap: () => setState(() =>
-                        done ? _done.remove(i ~/ 2) : _done.add(i ~/ 2)),
+                    onTap: () => setState(
+                        () => done ? _done.remove(i ~/ 2) : _done.add(i ~/ 2)),
                   );
                 },
               ),
@@ -562,8 +505,7 @@ class _MissionRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppSurface(
-      showShadow: true,
-      borderRadius: 20,
+      borderRadius: AppRadius.lg,
       padding: const EdgeInsets.all(16),
       margin: const EdgeInsets.only(bottom: 12),
       onTap: () {
@@ -576,9 +518,7 @@ class _MissionRow extends StatelessWidget {
             width: 34,
             height: 34,
             decoration: BoxDecoration(
-              color: done
-                  ? AppColors.success
-                  : Colors.transparent,
+              color: done ? AppColors.success : Colors.transparent,
               shape: BoxShape.circle,
               border: Border.all(
                 color: done
@@ -589,8 +529,7 @@ class _MissionRow extends StatelessWidget {
               ),
             ),
             child: done
-                ? const Icon(Icons.check_rounded,
-                    size: 18, color: Colors.white)
+                ? const Icon(Icons.check_rounded, size: 18, color: Colors.white)
                 : null,
           ),
           const SizedBox(width: 14),
@@ -600,7 +539,7 @@ class _MissionRow extends StatelessWidget {
               children: [
                 Text(title,
                     softWrap: true,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 15.5,
                         fontWeight: FontWeight.w700,
                         decoration: done ? TextDecoration.lineThrough : null,
@@ -610,7 +549,7 @@ class _MissionRow extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(description,
                     softWrap: true,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 12.5,
                         color: AppThemeColors.textSecondary(context),
                         height: 1.4)),
@@ -621,13 +560,13 @@ class _MissionRow extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(
-              color: (done ? AppColors.success : _accent)
-                  .withValues(alpha: 0.12),
+              color:
+                  (done ? AppColors.success : _accent).withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(999),
             ),
             child: Text('+$xp XP',
                 softWrap: false,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
                     color: done ? AppColors.success : _accent)),

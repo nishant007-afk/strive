@@ -50,12 +50,13 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         elevation: 0,
         leading: IconButton(
           onPressed: () => Navigator.pop(context),
-          icon: Icon(Icons.arrow_back_ios_new_rounded, color: AppThemeColors.text(context)),
+          icon: Icon(Icons.arrow_back_ios_new_rounded,
+              color: AppThemeColors.text(context)),
         ),
         title: Text('Notifications',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.manrope(
                 fontSize: 22,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
                 letterSpacing: -0.5,
                 color: AppThemeColors.text(context))),
         actions: [
@@ -79,7 +80,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   appState.notifyListeners();
                 },
                 child: Text('Clear all',
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: _accent)),
@@ -92,7 +93,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           return ListView(
             padding: AppLayout.pagePadding,
             children: [
-              const _NumberedHead('01', 'Today'),
+              const _SectionHead('Today'),
               if (_notifications.isEmpty)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 28),
@@ -113,16 +114,16 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       Text("You're all caught up",
                           textAlign: TextAlign.center,
                           softWrap: true,
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.manrope(
                               fontSize: 19,
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w700,
                               letterSpacing: -0.3,
                               color: AppThemeColors.text(context))),
                       const SizedBox(height: 6),
-                      Text('Nothing needs you right now. Go build something.',
+                      Text('Nothing needs you right now.',
                           textAlign: TextAlign.center,
                           softWrap: true,
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.manrope(
                               fontSize: 13,
                               height: 1.5,
                               color: AppThemeColors.textTertiary(context))),
@@ -132,12 +133,11 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               else
                 ..._buildNotificationItems(),
               const SizedBox(height: AppLayout.xxl),
-
-              const _NumberedHead('02', 'Preferences'),
+              const _SectionHead('Preferences'),
               AppSurface(
-                showShadow: true,
                 borderRadius: 24,
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                 child: Column(
                   children: [
                     _ToggleRow(
@@ -146,21 +146,30 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       value: appState.pushNotifications,
                       onChanged: (v) => appState.setPushNotifications(v),
                     ),
-                    Divider(height: 1, thickness: 1, color: AppThemeColors.border(context)),
+                    Divider(
+                        height: 1,
+                        thickness: 1,
+                        color: AppThemeColors.border(context)),
                     _ToggleRow(
                       title: 'Habit Reminders',
                       subtitle: 'Your routines, nudged at the right moment.',
                       value: appState.habitReminders,
                       onChanged: (v) => appState.setHabitReminders(v),
                     ),
-                    Divider(height: 1, thickness: 1, color: AppThemeColors.border(context)),
+                    Divider(
+                        height: 1,
+                        thickness: 1,
+                        color: AppThemeColors.border(context)),
                     _ToggleRow(
                       title: 'Daily Motivation',
-                      subtitle: 'A short push when momentum dips.',
+                      subtitle: 'One reminder a day, at most.',
                       value: appState.dailyMotivation,
                       onChanged: (v) => appState.setDailyMotivation(v),
                     ),
-                    Divider(height: 1, thickness: 1, color: AppThemeColors.border(context)),
+                    Divider(
+                        height: 1,
+                        thickness: 1,
+                        color: AppThemeColors.border(context)),
                     _ToggleRow(
                       title: 'Insights',
                       subtitle: 'Patterns your Coach spots in your week.',
@@ -196,7 +205,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       final mi = rpg.currentMissionIndex(p);
       if (mi >= 0) {
         final m = StriveRpg.missionsOf(p['id'] as String)[mi];
-        full = '$title is $pct% done.\n\nNext mission: ${m['title']} (+${m['xp']} XP).';
+        full =
+            '$title is $pct% done.\n\nNext mission: ${m['title']} (+${m['xp']} XP).';
       }
       items.add({
         'icon': Icons.emoji_events_rounded,
@@ -308,8 +318,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     final color = item['color'] as Color? ?? _accent;
     final icon = item['icon'] as IconData? ?? Icons.notifications_outlined;
     return AppSurface(
-      showShadow: true,
-      borderRadius: 20,
+      borderRadius: AppRadius.lg,
       padding: const EdgeInsets.all(16),
       margin: const EdgeInsets.only(bottom: 12),
       onTap: () => Navigator.push(
@@ -336,7 +345,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                     Expanded(
                       child: Text(item['title'],
                           softWrap: true,
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.manrope(
                               fontSize: 15,
                               fontWeight: FontWeight.w700,
                               color: AppThemeColors.text(context))),
@@ -355,14 +364,14 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 const SizedBox(height: 3),
                 Text(item['summary'],
                     softWrap: true,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 12.5,
                         color: AppThemeColors.textSecondary(context),
                         height: 1.4)),
                 const SizedBox(height: 6),
                 Text(item['time'],
                     softWrap: false,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
                         letterSpacing: 0.8,
@@ -379,50 +388,16 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   }
 }
 
-class _NumberedHead extends StatelessWidget {
-  final String index;
+class _SectionHead extends StatelessWidget {
   final String title;
 
-  const _NumberedHead(this.index, this.title);
+  const _SectionHead(this.title);
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: AppLayout.md),
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(
-              color: _accent.withValues(alpha: 0.10),
-              borderRadius: BorderRadius.circular(999),
-            ),
-            child: Text(
-              index,
-              style: GoogleFonts.poppins(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                color: _accent,
-              ),
-            ),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(
-              title,
-              softWrap: false,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.poppins(
-                fontSize: 19,
-                fontWeight: FontWeight.w700,
-                letterSpacing: -0.4,
-                color: AppThemeColors.text(context),
-              ),
-            ),
-          ),
-        ],
-      ),
+      child: Text(title, style: AppType.title(context)),
     );
   }
 }
@@ -454,14 +429,14 @@ class _ToggleRow extends StatelessWidget {
               children: [
                 Text(title,
                     softWrap: true,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 15,
                         fontWeight: FontWeight.w600,
                         color: AppThemeColors.text(context))),
                 const SizedBox(height: 2),
                 Text(subtitle,
                     softWrap: true,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 12.5,
                         height: 1.4,
                         color: AppThemeColors.textTertiary(context))),

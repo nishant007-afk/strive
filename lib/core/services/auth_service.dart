@@ -118,8 +118,8 @@ class AuthService {
   /// error codes: 'exists', 'verification_required', 'network', 'server'.
   /// New accounts are not signed in until the emailed code is verified.
   static Future<String?> signUp(String email, String password) async {
-    final (status, res) =
-        await _postDetailed('/auth/signup', {'email': email.trim(), 'password': password});
+    final (status, res) = await _postDetailed(
+        '/auth/signup', {'email': email.trim(), 'password': password});
     if (status == -1) return 'network';
     if (status != 200) return status == 409 ? 'exists' : 'server';
     if (res?['verification_required'] == true) return 'verification_required';
@@ -129,8 +129,8 @@ class AuthService {
 
   /// error codes: 'invalid', 'verification_required', 'network', 'server'
   static Future<String?> signIn(String email, String password) async {
-    final (status, res) =
-        await _postDetailed('/auth/login', {'email': email.trim(), 'password': password});
+    final (status, res) = await _postDetailed(
+        '/auth/login', {'email': email.trim(), 'password': password});
     if (status == -1) return 'network';
     if (status == 403) return 'verification_required';
     if (status != 200) return status == 401 ? 'invalid' : 'server';

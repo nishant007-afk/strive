@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_theme_colors.dart';
 
 import '../onboarding_widgets.dart';
 
@@ -34,33 +36,32 @@ class PreviewStep extends StatelessWidget {
     return parts.take(2).map((p) => p[0].toUpperCase()).join();
   }
 
-  Widget _stat(String value, String label) {
+  Widget _stat(BuildContext context, String value, String label) {
     return Expanded(
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 14),
         decoration: BoxDecoration(
-          color: kOnboardingCard,
+          color: AppThemeColors.card(context),
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: kOnboardingBorder),
+          border: Border.all(color: AppThemeColors.border(context)),
         ),
         child: Column(
           children: [
             Text(
               value,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.manrope(
                 fontSize: 20,
-                fontWeight: FontWeight.w800,
-                color: kOnboardingText,
+                fontWeight: FontWeight.w700,
+                color: AppThemeColors.text(context),
               ),
             ),
             const SizedBox(height: 2),
             Text(
-              label.toUpperCase(),
-              style: GoogleFonts.poppins(
-                fontSize: 9.5,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 1,
-                color: kOnboardingSub,
+              label,
+              style: GoogleFonts.manrope(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: AppThemeColors.textSecondary(context),
               ),
             ),
           ],
@@ -79,11 +80,12 @@ class PreviewStep extends StatelessWidget {
     );
   }
 
-  Widget _chipList(List<String> values, String empty) {
+  Widget _chipList(BuildContext context, List<String> values, String empty) {
     if (values.isEmpty) {
       return Text(
         empty,
-        style: GoogleFonts.poppins(fontSize: 12.5, color: kOnboardingSub),
+        style: GoogleFonts.manrope(
+            fontSize: 12.5, color: AppThemeColors.textSecondary(context)),
       );
     }
     return OnboardingChipGrid(
@@ -92,15 +94,15 @@ class PreviewStep extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
             decoration: BoxDecoration(
-              color: kOnboardingBorder.withValues(alpha: 0.35),
+              color: AppThemeColors.border(context).withValues(alpha: 0.35),
               borderRadius: BorderRadius.circular(999),
             ),
             child: Text(
               value,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.manrope(
                 fontSize: 12,
                 fontWeight: FontWeight.w500,
-                color: kOnboardingText,
+                color: AppThemeColors.text(context),
               ),
             ),
           ),
@@ -125,9 +127,9 @@ class PreviewStep extends StatelessWidget {
       Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: kOnboardingCard,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: kOnboardingBorder),
+          color: AppThemeColors.card(context),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppThemeColors.border(context)),
         ),
         child: Row(
           children: [
@@ -136,14 +138,14 @@ class PreviewStep extends StatelessWidget {
               height: 52,
               alignment: Alignment.center,
               decoration: const BoxDecoration(
-                color: kOnboardingAccent,
+                color: AppColors.primary,
                 shape: BoxShape.circle,
               ),
               child: Text(
                 _initials,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                   fontSize: 18,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   color: Colors.white,
                 ),
               ),
@@ -158,10 +160,10 @@ class PreviewStep extends StatelessWidget {
                     maxLines: 1,
                     softWrap: false,
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                       fontSize: 17,
                       fontWeight: FontWeight.w700,
-                      color: kOnboardingText,
+                      color: AppThemeColors.text(context),
                     ),
                   ),
                   const SizedBox(height: 2),
@@ -170,9 +172,9 @@ class PreviewStep extends StatelessWidget {
                     maxLines: 1,
                     softWrap: false,
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                       fontSize: 12.5,
-                      color: kOnboardingSub,
+                      color: AppThemeColors.textSecondary(context),
                     ),
                   ),
                 ],
@@ -185,18 +187,18 @@ class PreviewStep extends StatelessWidget {
       const SizedBox(height: 12),
       Row(
         children: [
-          _stat('${focusAreas.length}', 'Focus'),
+          _stat(context, '${focusAreas.length}', 'Focus'),
           const SizedBox(width: 10),
-          _stat('${interests.length}', 'Interests'),
+          _stat(context, '${interests.length}', 'Interests'),
           const SizedBox(width: 10),
-          _stat('${goals.length}', 'Goals'),
+          _stat(context, '${goals.length}', 'Goals'),
         ],
       ).animate().fadeIn(delay: 140.ms),
       const SizedBox(height: 12),
       _section(
         'Focus areas',
         Icons.track_changes_rounded,
-        _chipList(focusAreas, 'None picked'),
+        _chipList(context, focusAreas, 'None picked'),
       ),
       const SizedBox(height: 12),
       _section(
@@ -206,20 +208,21 @@ class PreviewStep extends StatelessWidget {
           strugglesCount == 1
               ? '1 challenge picked to work on'
               : '$strugglesCount challenges picked to work on',
-          style: GoogleFonts.poppins(fontSize: 12.5, color: kOnboardingText),
+          style: GoogleFonts.manrope(
+              fontSize: 12.5, color: AppThemeColors.text(context)),
         ),
       ),
       const SizedBox(height: 12),
       _section(
         'Interests',
         Icons.auto_awesome_rounded,
-        _chipList(interestTitles, 'None picked'),
+        _chipList(context, interestTitles, 'None picked'),
       ),
       const SizedBox(height: 12),
       _section(
         'Goals',
         Icons.flag_rounded,
-        _chipList(goals, 'None picked'),
+        _chipList(context, goals, 'None picked'),
       ),
       const SizedBox(height: 12),
       _section(
@@ -238,9 +241,9 @@ class PreviewStep extends StatelessWidget {
                         maxLines: 1,
                         softWrap: false,
                         overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.manrope(
                           fontSize: 12.5,
-                          color: kOnboardingSub,
+                          color: AppThemeColors.textSecondary(context),
                         ),
                       ),
                     ),
@@ -248,15 +251,15 @@ class PreviewStep extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 9, vertical: 3),
                       decoration: BoxDecoration(
-                        color: kOnboardingAccent.withValues(alpha: 0.16),
-                        borderRadius: BorderRadius.circular(7),
+                        color: AppColors.primary.withValues(alpha: 0.16),
+                        borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
                         '${entry.value}',
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.manrope(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
-                          color: kOnboardingAccentBright,
+                          color: AppColors.primary,
                         ),
                       ),
                     ),

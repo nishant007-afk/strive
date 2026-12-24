@@ -83,8 +83,7 @@ class HabitModel extends HiveObject {
 
   double get consistencyRate {
     if (completionHistory.isEmpty || totalCompletions == 0) return 0.0;
-    final daysSinceCreation =
-        DateTime.now().difference(createdAt).inDays + 1;
+    final daysSinceCreation = DateTime.now().difference(createdAt).inDays + 1;
     return (totalCompletions / daysSinceCreation).clamp(0.0, 1.0);
   }
 
@@ -126,8 +125,7 @@ class HabitModel extends HiveObject {
       failurePenalty: failurePenalty ?? this.failurePenalty,
       currentStreak: currentStreak ?? this.currentStreak,
       longestStreak: longestStreak ?? this.longestStreak,
-      completionHistory:
-          completionHistory ?? List.from(this.completionHistory),
+      completionHistory: completionHistory ?? List.from(this.completionHistory),
       reminderTimes: reminderTimes ?? List.from(this.reminderTimes),
       createdAt: createdAt,
       isActive: isActive ?? this.isActive,

@@ -11,13 +11,14 @@ class SlideUpRoute<T> extends PageRouteBuilder<T> {
           transitionDuration: const Duration(milliseconds: 320),
           reverseTransitionDuration: const Duration(milliseconds: 260),
           transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            final inSlide = Tween(begin: const Offset(0.10, 0), end: Offset.zero)
-                .chain(CurveTween(curve: Curves.easeOutCubic));
+            final inSlide =
+                Tween(begin: const Offset(0.10, 0), end: Offset.zero)
+                    .chain(CurveTween(curve: Curves.easeOutCubic));
             final outSlide =
                 Tween(begin: Offset.zero, end: const Offset(-0.06, 0))
                     .chain(CurveTween(curve: Curves.easeOutCubic));
-            final fade =
-                Tween(begin: 0.0, end: 1.0).chain(CurveTween(curve: Curves.easeOut));
+            final fade = Tween(begin: 0.0, end: 1.0)
+                .chain(CurveTween(curve: Curves.easeOut));
             return SlideTransition(
               position: secondaryAnimation.drive(outSlide),
               child: FadeTransition(
@@ -39,8 +40,8 @@ class FadeRoute<T> extends PageRouteBuilder<T> {
           pageBuilder: (context, animation, secondaryAnimation) =>
               _MaterialPage(child: page),
           transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            final fade =
-                Tween(begin: 0.0, end: 1.0).chain(CurveTween(curve: Curves.easeOut));
+            final fade = Tween(begin: 0.0, end: 1.0)
+                .chain(CurveTween(curve: Curves.easeOut));
             return FadeTransition(opacity: animation.drive(fade), child: child);
           },
           transitionDuration: const Duration(milliseconds: 240),
@@ -59,11 +60,12 @@ class ScaleRoute<T> extends PageRouteBuilder<T> {
           transitionsBuilder: (context, animation, secondaryAnimation, child) {
             final scale = Tween(begin: 0.98, end: 1.0)
                 .chain(CurveTween(curve: Curves.easeOutCubic));
-            final fade =
-                Tween(begin: 0.0, end: 1.0).chain(CurveTween(curve: Curves.easeOut));
+            final fade = Tween(begin: 0.0, end: 1.0)
+                .chain(CurveTween(curve: Curves.easeOut));
             return ScaleTransition(
               scale: animation.drive(scale),
-              child: FadeTransition(opacity: animation.drive(fade), child: child),
+              child:
+                  FadeTransition(opacity: animation.drive(fade), child: child),
             );
           },
         );

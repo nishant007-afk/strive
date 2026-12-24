@@ -32,7 +32,104 @@ class AppLayout {
   const AppLayout._();
 }
 
-/// Small, muted, uppercase heading that introduces a group of content.
+/// The complete corner-radius vocabulary. Anything not in here is a bug:
+/// five tokens cover every surface in the app.
+class AppRadius {
+  static const double sm = 8; // chips, badges, inner bits
+  static const double md = 12; // small controls, list rows
+  static const double lg = 16; // inputs, cards
+  static const double xl = 24; // sheets, dialogs, hero surfaces
+  static const double pill = 999; // buttons, docks, filter pills
+
+  const AppRadius._();
+}
+
+/// The complete type scale. One family (Manrope) carrying everything, with
+/// weight doing the hierarchy: heavy only for the hero statement, regular
+/// for prose. Sizes are fixed steps; do not invent in-between values.
+class AppType {
+  static TextStyle display(BuildContext context) => GoogleFonts.manrope(
+        fontSize: 34,
+        height: 1.08,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -1.2,
+        color: AppThemeColors.text(context),
+      );
+
+  static TextStyle h1(BuildContext context) => GoogleFonts.manrope(
+        fontSize: 26,
+        height: 1.14,
+        fontWeight: FontWeight.w600,
+        letterSpacing: -0.7,
+        color: AppThemeColors.text(context),
+      );
+
+  static TextStyle h2(BuildContext context) => GoogleFonts.manrope(
+        fontSize: 20,
+        height: 1.2,
+        fontWeight: FontWeight.w600,
+        letterSpacing: -0.4,
+        color: AppThemeColors.text(context),
+      );
+
+  static TextStyle title(BuildContext context) => GoogleFonts.manrope(
+        fontSize: 16,
+        height: 1.25,
+        fontWeight: FontWeight.w600,
+        letterSpacing: -0.2,
+        color: AppThemeColors.text(context),
+      );
+
+  static TextStyle body(BuildContext context) => GoogleFonts.manrope(
+        fontSize: 14,
+        height: 1.5,
+        fontWeight: FontWeight.w400,
+        color: AppThemeColors.text(context),
+      );
+
+  static TextStyle bodySmall(BuildContext context) => GoogleFonts.manrope(
+        fontSize: 12,
+        height: 1.45,
+        fontWeight: FontWeight.w400,
+        color: AppThemeColors.textSecondary(context),
+      );
+
+  static TextStyle label(BuildContext context) => GoogleFonts.manrope(
+        fontSize: 12,
+        fontWeight: FontWeight.w500,
+        letterSpacing: 0.2,
+        color: AppThemeColors.text(context),
+      );
+
+  static TextStyle caption(BuildContext context) => GoogleFonts.manrope(
+        fontSize: 11,
+        fontWeight: FontWeight.w400,
+        letterSpacing: 0.3,
+        color: AppThemeColors.textTertiary(context),
+      );
+
+  /// Rare eyebrow. The only uppercase style in the system.
+  static TextStyle micro(BuildContext context) => GoogleFonts.manrope(
+        fontSize: 10,
+        fontWeight: FontWeight.w500,
+        letterSpacing: 1.0,
+        color: AppThemeColors.textTertiary(context),
+      );
+
+  /// Big standalone numeral (XP, scores, counters).
+  static TextStyle number(BuildContext context, {double size = 28}) =>
+      GoogleFonts.manrope(
+        fontSize: size,
+        height: 1.0,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.5,
+        color: AppThemeColors.text(context),
+      );
+
+  const AppType._();
+}
+
+/// Small, muted heading that introduces a group of content.
 /// Renders with the standard page horizontal margin so titles align with content.
 class SectionTitle extends StatelessWidget {
   final String title;
@@ -54,11 +151,10 @@ class SectionTitle extends StatelessWidget {
         children: [
           Expanded(
             child: Text(
-              title.toUpperCase(),
-              style: GoogleFonts.poppins(
+              title,
+              style: GoogleFonts.manrope(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                letterSpacing: 0.8,
                 color: AppThemeColors.textTertiary(context),
               ),
             ),
@@ -86,7 +182,7 @@ class AppSurface extends StatelessWidget {
     required this.child,
     this.padding = const EdgeInsets.all(16),
     this.margin,
-    this.borderRadius = 20,
+    this.borderRadius = 24,
     this.color,
     this.onTap,
     this.showShadow = false,
@@ -114,7 +210,9 @@ class AppSurface extends StatelessWidget {
       child: child,
     );
     if (onTap == null) {
-      return margin == null ? surface : Container(margin: margin, child: surface);
+      return margin == null
+          ? surface
+          : Container(margin: margin, child: surface);
     }
     return Container(
       margin: margin,
@@ -158,4 +256,3 @@ class AppDivider extends StatelessWidget {
     );
   }
 }
-

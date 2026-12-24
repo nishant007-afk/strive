@@ -30,13 +30,6 @@ class WeeklyReviewScreen extends StatelessWidget {
               shape: BoxShape.circle,
               border:
                   Border.all(color: AppThemeColors.border(context), width: 1),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.05),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ],
             ),
             child: IconButton(
               onPressed: () => Navigator.pop(context),
@@ -47,12 +40,7 @@ class WeeklyReviewScreen extends StatelessWidget {
             ),
           ),
         ),
-        title: Text('Weekly Review',
-            style: GoogleFonts.poppins(
-                fontSize: 24,
-                fontWeight: FontWeight.w800,
-                letterSpacing: -0.5,
-                color: AppThemeColors.text(context))),
+        title: Text('Weekly Review', style: AppType.h1(context)),
       ),
       body: Consumer<AppState>(
         builder: (context, appState, _) {
@@ -103,8 +91,7 @@ class WeeklyReviewScreen extends StatelessWidget {
 
           final overdueCount =
               appState.pendingTasks.where((t) => t.isOverdue).length;
-          final activeHabits =
-              appState.habits.where((h) => h.isActive).length;
+          final activeHabits = appState.habits.where((h) => h.isActive).length;
           final habitPct = (appState.habitCompletionRate * 100).round();
 
           bool examSoon() {
@@ -123,8 +110,13 @@ class WeeklyReviewScreen extends StatelessWidget {
           String? bestWeekday() {
             final monthAgo = now.subtract(const Duration(days: 30));
             const dayNames = [
-              'Monday', 'Tuesday', 'Wednesday', 'Thursday',
-              'Friday', 'Saturday', 'Sunday',
+              'Monday',
+              'Tuesday',
+              'Wednesday',
+              'Thursday',
+              'Friday',
+              'Saturday',
+              'Sunday',
             ];
             final counts = List<int>.filled(7, 0);
             for (final e in events) {
@@ -167,7 +159,8 @@ class WeeklyReviewScreen extends StatelessWidget {
             for (final s in active) {
               final key = s['key'] as String;
               final meta = kAttributes.firstWhere((a) => a.key == key);
-              if (!covered.contains(meta.label)) return 'Add a ${meta.label} program.';
+              if (!covered.contains(meta.label))
+                return 'Add a ${meta.label} program.';
             }
             if (overdueCount > 0) return 'Clear overdue quests first.';
             return null;
@@ -190,8 +183,7 @@ class WeeklyReviewScreen extends StatelessWidget {
           final socialAvg = digitalSocialAvg();
           final patterns = <String>[
             if (weekday != null) 'Most active on $weekday.',
-            if (socialAvg != null)
-              'Social media averaged ${socialAvg}m daily.',
+            if (socialAvg != null) 'Social media averaged ${socialAvg}m daily.',
           ];
           final opp = opportunity();
           final nextFocus = topLabel != null
@@ -203,10 +195,9 @@ class WeeklyReviewScreen extends StatelessWidget {
           for (final e in events) {
             final t = DateTime.tryParse(e['t'] as String? ?? '');
             if (t == null) continue;
-            final diff =
-                DateTime(now.year, now.month, now.day)
-                    .difference(DateTime(t.year, t.month, t.day))
-                    .inDays;
+            final diff = DateTime(now.year, now.month, now.day)
+                .difference(DateTime(t.year, t.month, t.day))
+                .inDays;
             if (diff >= 0 && diff < 7) {
               dayXp[6 - diff] += (e['xp'] as num).toInt();
             }
@@ -214,46 +205,27 @@ class WeeklyReviewScreen extends StatelessWidget {
           final maxDayXp =
               dayXp.reduce((a, b) => a > b ? a : b).clamp(1, 1 << 31);
 
-          var sectionIndex = 1;
-          String nextIdx() => (sectionIndex++).toString().padLeft(2, '0');
-
-          Widget insightRow(int i, String text) => Padding(
+          Widget insightRow(String text) => Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Container(
-                      width: 28,
-                      height: 28,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: _accent.withValues(alpha: 0.10),
-                        shape: BoxShape.circle,
-                      ),
-                      child: Text(i.toString(),
-                          style: GoogleFonts.poppins(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w800,
-                              color: _accent)),
-                    ),
-                    const SizedBox(width: 12),
                     Expanded(
                       child: Text(text,
                           softWrap: true,
-                          style: GoogleFonts.poppins(
-                              fontSize: 14.5,
+                          style: GoogleFonts.manrope(
+                              fontSize: 14,
                               height: 1.5,
-                              color:
-                                  AppThemeColors.textSecondary(context))),
+                              color: AppThemeColors.textSecondary(context))),
                     ),
                   ],
                 ),
               );
 
           Widget insightSection(List<String> items) => AppSurface(
-                showShadow: true,
-                borderRadius: 22,
-                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+                borderRadius: AppRadius.lg,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -263,7 +235,7 @@ class WeeklyReviewScreen extends StatelessWidget {
                             height: 1,
                             thickness: 1,
                             color: AppThemeColors.border(context)),
-                      insightRow(i + 1, items[i]),
+                      insightRow(items[i]),
                     ],
                   ],
                 ),
@@ -275,7 +247,6 @@ class WeeklyReviewScreen extends StatelessWidget {
               const SizedBox(height: 12),
               // Hero: total XP numeral + delta on an indigo card.
               AppSurface(
-                showShadow: true,
                 borderRadius: 24,
                 padding: const EdgeInsets.all(22),
                 color: _accent,
@@ -287,16 +258,16 @@ class WeeklyReviewScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text('XP THIS WEEK',
-                              style: GoogleFonts.poppins(
+                              style: GoogleFonts.manrope(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w700,
                                   letterSpacing: 1.6,
                                   color: Colors.white.withValues(alpha: 0.75))),
                           const SizedBox(height: 8),
                           Text('$weekXp',
-                              style: GoogleFonts.poppins(
+                              style: GoogleFonts.manrope(
                                   fontSize: 44,
-                                  fontWeight: FontWeight.w800,
+                                  fontWeight: FontWeight.w700,
                                   height: 1,
                                   letterSpacing: -1.5,
                                   color: Colors.white)),
@@ -304,7 +275,7 @@ class WeeklyReviewScreen extends StatelessWidget {
                           if (prev > 0)
                             Text(
                               '${weekXp >= prev ? 'Up' : 'Down'} ${(((weekXp - prev) / prev) * 100).abs().round()}% from last week',
-                              style: GoogleFonts.poppins(
+                              style: GoogleFonts.manrope(
                                   fontSize: 13,
                                   fontWeight: FontWeight.w600,
                                   color: Colors.white.withValues(alpha: 0.88)),
@@ -312,14 +283,16 @@ class WeeklyReviewScreen extends StatelessWidget {
                           else
                             Text('Your first tracked week. Baseline set.',
                                 softWrap: true,
-                                style: GoogleFonts.poppins(
+                                style: GoogleFonts.manrope(
                                     fontSize: 13,
                                     fontWeight: FontWeight.w500,
-                                    color: Colors.white.withValues(alpha: 0.85))),
+                                    color:
+                                        Colors.white.withValues(alpha: 0.85))),
                           const SizedBox(height: 6),
-                          Text('$questsDone quests \u00B7 $missionsDone missions',
+                          Text(
+                              '$questsDone quests \u00B7 $missionsDone missions',
                               softWrap: true,
-                              style: GoogleFonts.poppins(
+                              style: GoogleFonts.manrope(
                                   fontSize: 13,
                                   color: Colors.white.withValues(alpha: 0.75))),
                         ],
@@ -337,95 +310,75 @@ class WeeklyReviewScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-              )
-                  .animate()
-                  .fadeIn(duration: 400.ms)
-                  .slideY(begin: 0.1, end: 0),
+              ).animate().fadeIn(duration: 400.ms).slideY(begin: 0.1, end: 0),
               const SizedBox(height: AppLayout.xl),
 
-                      // Week rhythm block: 7 pill day bars on a white card.
-                      AppSurface(
-                        showShadow: true,
-                        borderRadius: 24,
-                        padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.end,
+              // Week rhythm block: 7 pill day bars on a white card.
+              AppSurface(
+                borderRadius: 24,
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    for (var d = 0; d < 7; d++)
+                      Expanded(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.end,
                           children: [
-                            for (var d = 0; d < 7; d++)
-                              Expanded(
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.end,
-                                  children: [
-                                    Container(
-                                      width: 10,
-                                      height: (8 +
-                                              (dayXp[d] / maxDayXp * 64)
-                                                  .round())
-                                          .toDouble(),
-                                      decoration: BoxDecoration(
-                                        color: d == 6
-                                            ? _accent
-                                            : dayXp[d] == 0
-                                                ? AppThemeColors.border(context)
-                                                : _accent
-                                                    .withValues(alpha: 0.35),
-                                        borderRadius:
-                                            BorderRadius.circular(999),
-                                      ),
-                                    ),
-                                    const SizedBox(height: 10),
-                                    Text(_dayLetters[d],
-                                        style: GoogleFonts.poppins(
-                                            fontSize: 11,
-                                            fontWeight: d == 6
-                                                ? FontWeight.w700
-                                                : FontWeight.w500,
-                                            color: d == 6
-                                                ? _accent
-                                                : AppThemeColors.textTertiary(
-                                                    context))),
-                                  ],
-                                ),
+                            Container(
+                              width: 10,
+                              height: (8 + (dayXp[d] / maxDayXp * 64).round())
+                                  .toDouble(),
+                              decoration: BoxDecoration(
+                                color: d == 6
+                                    ? _accent
+                                    : dayXp[d] == 0
+                                        ? AppThemeColors.border(context)
+                                        : _accent.withValues(alpha: 0.35),
+                                borderRadius: BorderRadius.circular(999),
                               ),
+                            ),
+                            const SizedBox(height: 10),
+                            Text(_dayLetters[d],
+                                style: GoogleFonts.manrope(
+                                    fontSize: 11,
+                                    fontWeight: d == 6
+                                        ? FontWeight.w700
+                                        : FontWeight.w500,
+                                    color: d == 6
+                                        ? _accent
+                                        : AppThemeColors.textTertiary(
+                                            context))),
                           ],
                         ),
-                      )
-                          .animate()
-                          .fadeIn(duration: 450.ms)
-                          .slideY(begin: 0.1, end: 0),
+                      ),
+                  ],
+                ),
+              ).animate().fadeIn(duration: 450.ms).slideY(begin: 0.1, end: 0),
 
               if (wentWell.isNotEmpty) ...[
                 const SizedBox(height: AppLayout.xxl),
-                _NumberedHead(nextIdx(), 'Went Well'),
+                const _SectionHead('Went Well'),
                 insightSection(wentWell),
               ],
               if (wentWrong.isNotEmpty) ...[
                 const SizedBox(height: AppLayout.xxl),
-                _NumberedHead(nextIdx(), 'Went Wrong'),
+                const _SectionHead('Went Wrong'),
                 insightSection(wentWrong),
               ],
               if (patterns.isNotEmpty) ...[
                 const SizedBox(height: AppLayout.xxl),
-                _NumberedHead(nextIdx(), 'Patterns'),
+                const _SectionHead('Patterns'),
                 insightSection(patterns),
               ],
               if (opp != null) ...[
                 const SizedBox(height: AppLayout.xxl),
-                _NumberedHead(nextIdx(), 'Biggest Opportunity'),
+                const _SectionHead('Biggest Opportunity'),
                 insightSection([opp]),
               ],
               const SizedBox(height: AppLayout.xxl),
-              _NumberedHead(nextIdx(), 'Next Focus'),
+              const _SectionHead('Next Focus'),
               insightSection([nextFocus]),
-              const SizedBox(height: AppLayout.xl),
-              Text(
-                'Coach: one honest week teaches more than a perfect plan.',
-                textAlign: TextAlign.center,
-                softWrap: true,
-                style: GoogleFonts.poppins(
-                    fontSize: 13,
-                    height: 1.5,
-                    color: AppThemeColors.textTertiary(context))),
               const SizedBox(height: AppLayout.xl),
             ],
           );
@@ -435,50 +388,16 @@ class WeeklyReviewScreen extends StatelessWidget {
   }
 }
 
-class _NumberedHead extends StatelessWidget {
-  final String index;
+class _SectionHead extends StatelessWidget {
   final String title;
 
-  const _NumberedHead(this.index, this.title);
+  const _SectionHead(this.title);
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: AppLayout.md),
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(
-              color: _accent.withValues(alpha: 0.10),
-              borderRadius: BorderRadius.circular(999),
-            ),
-            child: Text(
-              index,
-              style: GoogleFonts.poppins(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                color: _accent,
-              ),
-            ),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(
-              title,
-              softWrap: false,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.poppins(
-                fontSize: 19,
-                fontWeight: FontWeight.w700,
-                letterSpacing: -0.4,
-                color: AppThemeColors.text(context),
-              ),
-            ),
-          ),
-        ],
-      ),
+      child: Text(title, style: AppType.title(context)),
     );
   }
 }

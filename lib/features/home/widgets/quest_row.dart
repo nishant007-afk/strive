@@ -29,7 +29,8 @@ class _QuestRowState extends State<QuestRow> {
 
   bool _celebrating = false;
 
-  bool get _isMission => (widget.quest['kind'] as String? ?? 'task') == 'mission';
+  bool get _isMission =>
+      (widget.quest['kind'] as String? ?? 'task') == 'mission';
 
   void _handleCheck() {
     if (_celebrating) return;
@@ -50,132 +51,94 @@ class _QuestRowState extends State<QuestRow> {
   @override
   Widget build(BuildContext context) {
     final quest = widget.quest;
-    final kind = quest['kind'] as String? ?? 'task';
     final subtitle = quest['subtitle'] as String?;
     final xp = (quest['xp'] as num).toInt();
 
-    Color checkColor;
-    switch (kind) {
-      case 'mission':
-        checkColor = AppColors.primary;
-        break;
-      case 'habit':
-        checkColor = AppColors.success;
-        break;
-      default:
-        checkColor = AppThemeColors.textTertiary(context);
-    }
+    Color checkColor = AppColors.primary;
 
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      decoration: BoxDecoration(
-        color: AppThemeColors.card(context),
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: AppThemeColors.border(context), width: 1),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(
-                alpha: AppThemeColors.isDark(context) ? 0.22 : 0.045),
-            blurRadius: 18,
-            offset: const Offset(0, 7),
-          ),
-        ],
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 2),
       child: ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 52),
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () => _openSheet(context),
-        child: Row(
-          children: [
-            GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: _handleCheck,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 8),
-                child: AnimatedScale(
-                  scale: !_celebrating ? 1.0 : 1.15,
-                  duration: Duration(milliseconds: _celebrating ? 120 : 130),
-                  curve: Curves.easeOut,
-                  child: Container(
-                    width: 30,
-                    height: 30,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: _celebrating
-                          ? checkColor
-                          : kind == 'habit'
-                              ? AppColors.success.withValues(alpha: 0.12)
-                              : Colors.transparent,
-                      border: Border.all(
-                          color: checkColor.withValues(
-                              alpha: _celebrating ? 1.0 : 0.75),
-                          width: 1.8),
+        constraints: const BoxConstraints(minHeight: 56),
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => _openSheet(context),
+          child: Row(
+            children: [
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: _handleCheck,
+                child: SizedBox(
+                  width: 52,
+                  height: 56,
+                  child: Center(
+                    child: AnimatedScale(
+                      scale: !_celebrating ? 1.0 : 1.15,
+                      duration:
+                          Duration(milliseconds: _celebrating ? 120 : 130),
+                      curve: Curves.easeOut,
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 140),
+                        curve: Curves.easeOut,
+                        width: 30,
+                        height: 30,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: _celebrating
+                              ? checkColor
+                              : checkColor.withValues(alpha: 0.08),
+                          border: Border.all(
+                            color: checkColor.withValues(
+                                alpha: _celebrating ? 1.0 : 0.55),
+                            width: 1.6,
+                          ),
+                        ),
+                        child: _celebrating
+                            ? const Icon(Icons.check_rounded,
+                                size: 17, color: Colors.white)
+                            : null,
+                      ),
                     ),
-                    child: _celebrating
-                        ? const Icon(Icons.check_rounded,
-                            size: 17, color: Colors.white)
-                        : null,
                   ),
                 ),
               ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      quest['title'] as String? ?? '',
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.poppins(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                        color: AppThemeColors.text(context),
-                      ),
-                    ),
-                    if (subtitle != null && subtitle.isNotEmpty) ...[
-                      const SizedBox(height: 2),
+              const SizedBox(width: 4),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
                       Text(
-                        subtitle,
-                        maxLines: 1,
+                        quest['title'] as String? ?? '',
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.poppins(
-                          fontSize: 13,
-                          color: AppThemeColors.textTertiary(context),
-                        ),
+                        style: AppType.title(context).copyWith(fontSize: 15),
                       ),
+                      if (subtitle != null && subtitle.isNotEmpty) ...[
+                        const SizedBox(height: 2),
+                        Text(
+                          subtitle,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppType.bodySmall(context),
+                        ),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(width: 10),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-              decoration: BoxDecoration(
-                color: checkColor.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(999),
-              ),
-              child: Text(
+              const SizedBox(width: 10),
+              Text(
                 '+$xp XP',
-                style: GoogleFonts.poppins(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: checkColor == AppThemeColors.textTertiary(context)
-                      ? AppThemeColors.textSecondary(context)
-                      : checkColor,
+                style: AppType.label(context).copyWith(
+                  color: AppColors.accent,
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
-      ),
       ),
     );
   }
@@ -220,7 +183,7 @@ class _QuestRowState extends State<QuestRow> {
                     Text(
                       title,
                       softWrap: true,
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.manrope(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
                         color: AppThemeColors.text(sheetContext),
@@ -232,7 +195,7 @@ class _QuestRowState extends State<QuestRow> {
                         subtitle,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.manrope(
                           fontSize: 12,
                           color: AppThemeColors.textTertiary(sheetContext),
                         ),
@@ -241,7 +204,7 @@ class _QuestRowState extends State<QuestRow> {
                     const SizedBox(height: 8),
                     Text(
                       '+$xp XP',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.manrope(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: AppColors.accent,
@@ -261,7 +224,7 @@ class _QuestRowState extends State<QuestRow> {
                           widget.onComplete();
                         },
                         child: Text('Mark done',
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.manrope(
                                 fontSize: 14, fontWeight: FontWeight.w600)),
                       ),
                     ),
@@ -275,7 +238,7 @@ class _QuestRowState extends State<QuestRow> {
                                 SlideUpRoute(page: const JourneyScreen()));
                           },
                           child: Text('View program',
-                              style: GoogleFonts.poppins(fontSize: 13)),
+                              style: GoogleFonts.manrope(fontSize: 13)),
                         ),
                       ),
                     if (studyLike)
@@ -288,7 +251,7 @@ class _QuestRowState extends State<QuestRow> {
                                 SlideUpRoute(page: const FocusScreen()));
                           },
                           child: Text('Start Focus timer',
-                              style: GoogleFonts.poppins(fontSize: 13)),
+                              style: GoogleFonts.manrope(fontSize: 13)),
                         ),
                       ),
                   ],

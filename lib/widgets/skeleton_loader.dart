@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../core/theme/app_layout.dart';
 
 class ShimmerSkeleton extends StatefulWidget {
   final double width;
@@ -9,14 +10,18 @@ class ShimmerSkeleton extends StatefulWidget {
     super.key,
     this.width = double.infinity,
     required this.height,
-    this.borderRadius = 8,
+    this.borderRadius = AppRadius.sm,
   });
 
   @override
   State<ShimmerSkeleton> createState() => _ShimmerSkeletonState();
 
-  static Widget line({double width = double.infinity, double height = 14, double borderRadius = 6}) {
-    return ShimmerSkeleton(width: width, height: height, borderRadius: borderRadius);
+  static Widget line(
+      {double width = double.infinity,
+      double height = 14,
+      double borderRadius = AppRadius.sm}) {
+    return ShimmerSkeleton(
+        width: width, height: height, borderRadius: borderRadius);
   }
 
   static Widget circle({required double size}) {
@@ -24,19 +29,23 @@ class ShimmerSkeleton extends StatefulWidget {
   }
 
   static Widget card({double height = 80}) {
-    return ShimmerSkeleton(width: double.infinity, height: height, borderRadius: 16);
+    return ShimmerSkeleton(
+        width: double.infinity, height: height, borderRadius: AppRadius.lg);
   }
 }
 
-class _ShimmerSkeletonState extends State<ShimmerSkeleton> with SingleTickerProviderStateMixin {
+class _ShimmerSkeletonState extends State<ShimmerSkeleton>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _animation;
 
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 1500));
-    _animation = Tween<double>(begin: -2, end: 2).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+    _controller = AnimationController(
+        vsync: this, duration: const Duration(milliseconds: 1500));
+    _animation = Tween<double>(begin: -2, end: 2)
+        .animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
     _controller.repeat();
   }
 
@@ -59,9 +68,15 @@ class _ShimmerSkeletonState extends State<ShimmerSkeleton> with SingleTickerProv
             borderRadius: BorderRadius.circular(widget.borderRadius),
             gradient: LinearGradient(
               colors: [
-                isDark ? Colors.white.withValues(alpha: 0.06) : Colors.grey.withValues(alpha: 0.15),
-                isDark ? Colors.white.withValues(alpha: 0.12) : Colors.grey.withValues(alpha: 0.25),
-                isDark ? Colors.white.withValues(alpha: 0.06) : Colors.grey.withValues(alpha: 0.15),
+                isDark
+                    ? Colors.white.withValues(alpha: 0.06)
+                    : Colors.grey.withValues(alpha: 0.15),
+                isDark
+                    ? Colors.white.withValues(alpha: 0.12)
+                    : Colors.grey.withValues(alpha: 0.25),
+                isDark
+                    ? Colors.white.withValues(alpha: 0.06)
+                    : Colors.grey.withValues(alpha: 0.15),
               ],
               stops: [
                 (_animation.value - 1).clamp(0.0, 1.0),
@@ -101,15 +116,15 @@ class DashboardSkeleton extends StatelessWidget {
                 ),
                 Row(
                   children: [
-                    ShimmerSkeleton(width: 42, height: 42, borderRadius: 12),
+                    ShimmerSkeleton(width: 42, height: 42, borderRadius: AppRadius.md),
                     const SizedBox(width: 8),
-                    ShimmerSkeleton(width: 42, height: 42, borderRadius: 12),
+                    ShimmerSkeleton(width: 42, height: 42, borderRadius: AppRadius.md),
                   ],
                 ),
               ],
             ),
             const SizedBox(height: 24),
-            ShimmerSkeleton(height: 60, borderRadius: 14),
+            ShimmerSkeleton(height: 60, borderRadius: AppRadius.lg),
             const SizedBox(height: 16),
             ShimmerSkeleton(height: 100, borderRadius: 16),
             const SizedBox(height: 16),
@@ -121,7 +136,7 @@ class DashboardSkeleton extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 16),
-            ShimmerSkeleton(height: 120, borderRadius: 20),
+            ShimmerSkeleton(height: 120, borderRadius: 16),
             const SizedBox(height: 16),
             Row(
               children: [
@@ -154,7 +169,7 @@ class ListSkeleton extends StatelessWidget {
         padding: const EdgeInsets.only(bottom: 12),
         child: Row(
           children: [
-            ShimmerSkeleton(width: 44, height: 44, borderRadius: 12),
+            ShimmerSkeleton(width: 44, height: 44, borderRadius: AppRadius.md),
             const SizedBox(width: 14),
             Expanded(
               child: Column(
@@ -180,7 +195,8 @@ class AiThinkingAnimation extends StatefulWidget {
   State<AiThinkingAnimation> createState() => _AiThinkingAnimationState();
 }
 
-class _AiThinkingAnimationState extends State<AiThinkingAnimation> with TickerProviderStateMixin {
+class _AiThinkingAnimationState extends State<AiThinkingAnimation>
+    with TickerProviderStateMixin {
   late AnimationController _controller;
   int _stage = 0;
   final _stages = [
@@ -193,9 +209,12 @@ class _AiThinkingAnimationState extends State<AiThinkingAnimation> with TickerPr
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 3000));
+    _controller = AnimationController(
+        vsync: this, duration: const Duration(milliseconds: 3000));
     _controller.addListener(() {
-      final s = (_controller.value * _stages.length).floor().clamp(0, _stages.length - 1);
+      final s = (_controller.value * _stages.length)
+          .floor()
+          .clamp(0, _stages.length - 1);
       if (s != _stage) setState(() => _stage = s);
     });
     _controller.repeat();
@@ -220,7 +239,8 @@ class _AiThinkingAnimationState extends State<AiThinkingAnimation> with TickerPr
               animation: _controller,
               builder: (context, child) {
                 final offset = (i * 0.15);
-                final opacity = (((_controller.value + offset) % 1.0) - 0.5).abs() * 2;
+                final opacity =
+                    (((_controller.value + offset) % 1.0) - 0.5).abs() * 2;
                 return Padding(
                   padding: EdgeInsets.only(right: i < 2 ? 6 : 0),
                   child: Opacity(
@@ -246,7 +266,9 @@ class _AiThinkingAnimationState extends State<AiThinkingAnimation> with TickerPr
               key: ValueKey(_stage),
               style: TextStyle(
                 fontSize: 13,
-                color: isDark ? Colors.white.withValues(alpha: 0.5) : Colors.grey[600],
+                color: isDark
+                    ? Colors.white.withValues(alpha: 0.5)
+                    : Colors.grey[600],
                 fontStyle: FontStyle.italic,
               ),
             ),
@@ -282,14 +304,20 @@ class ErrorStateWidget extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, size: 64, color: isDark ? Colors.white24 : Colors.grey[300]),
+            Icon(icon,
+                size: 64, color: isDark ? Colors.white24 : Colors.grey[300]),
             const SizedBox(height: 20),
             Text(title,
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: isDark ? Colors.white : Colors.grey[800]),
+                style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                    color: isDark ? Colors.white : Colors.grey[800]),
                 textAlign: TextAlign.center),
             const SizedBox(height: 10),
             Text(message,
-                style: TextStyle(fontSize: 14, color: isDark ? Colors.white54 : Colors.grey[500]),
+                style: TextStyle(
+                    fontSize: 14,
+                    color: isDark ? Colors.white54 : Colors.grey[500]),
                 textAlign: TextAlign.center),
             if (actionText != null && onAction != null) ...[
               const SizedBox(height: 24),
@@ -330,14 +358,21 @@ class EmptyStateWidget extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, size: 56, color: const Color(0xFF145C8A).withValues(alpha: 0.3)),
+            Icon(icon,
+                size: 56,
+                color: const Color(0xFF145C8A).withValues(alpha: 0.3)),
             const SizedBox(height: 20),
             Text(title,
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: isDark ? Colors.white : Colors.grey[800]),
+                style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                    color: isDark ? Colors.white : Colors.grey[800]),
                 textAlign: TextAlign.center),
             const SizedBox(height: 8),
             Text(message,
-                style: TextStyle(fontSize: 14, color: isDark ? Colors.white54 : Colors.grey[500]),
+                style: TextStyle(
+                    fontSize: 14,
+                    color: isDark ? Colors.white54 : Colors.grey[500]),
                 textAlign: TextAlign.center),
             if (actionText != null && onAction != null) ...[
               const SizedBox(height: 24),
@@ -382,7 +417,8 @@ class _PageSkeletonWrapperState extends State<PageSkeletonWrapper> {
   }
 
   @override
-  Widget build(BuildContext context) => _loading ? widget.skeleton : widget.child;
+  Widget build(BuildContext context) =>
+      _loading ? widget.skeleton : widget.child;
 }
 
 class ProfileSkeleton extends StatelessWidget {
@@ -413,7 +449,7 @@ class ProfileSkeleton extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 16),
-            ShimmerSkeleton(height: 70, borderRadius: 14),
+            ShimmerSkeleton(height: 70, borderRadius: AppRadius.lg),
             const SizedBox(height: 16),
             Row(
               children: List.generate(
@@ -421,7 +457,7 @@ class ProfileSkeleton extends StatelessWidget {
                 (i) => Expanded(
                   child: Padding(
                     padding: const EdgeInsets.only(right: 8),
-                    child: ShimmerSkeleton(height: 44, borderRadius: 12),
+                    child: ShimmerSkeleton(height: 44, borderRadius: AppRadius.md),
                   ),
                 ),
               ),
@@ -431,7 +467,7 @@ class ProfileSkeleton extends StatelessWidget {
               3,
               (i) => Padding(
                 padding: const EdgeInsets.only(bottom: 12),
-                child: ShimmerSkeleton(height: 52, borderRadius: 14),
+                child: ShimmerSkeleton(height: 52, borderRadius: AppRadius.lg),
               ),
             ),
           ],
@@ -486,8 +522,9 @@ class AiCoachSkeleton extends StatelessWidget {
                 return Padding(
                   padding: const EdgeInsets.only(bottom: 16),
                   child: Row(
-                    mainAxisAlignment:
-                        isUser ? MainAxisAlignment.end : MainAxisAlignment.start,
+                    mainAxisAlignment: isUser
+                        ? MainAxisAlignment.end
+                        : MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       if (!isUser) ShimmerSkeleton.circle(size: 32),
@@ -496,7 +533,7 @@ class AiCoachSkeleton extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            ShimmerSkeleton(height: 60, borderRadius: 14),
+                            ShimmerSkeleton(height: 60, borderRadius: AppRadius.lg),
                             const SizedBox(height: 8),
                             ShimmerSkeleton.line(width: 120, height: 10),
                           ],
@@ -510,7 +547,7 @@ class AiCoachSkeleton extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.all(12),
-            child: ShimmerSkeleton(height: 52, borderRadius: 26),
+            child: ShimmerSkeleton(height: 52, borderRadius: AppRadius.xl),
           ),
         ],
       ),

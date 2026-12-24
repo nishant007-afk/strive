@@ -19,13 +19,15 @@ class StreakWidget extends StatelessWidget {
             children: [
               Icon(
                 Icons.local_fire_department_rounded,
-                color: streak > 0 ? AppColors.warning : AppThemeColors.textTertiary(context),
+                color: streak > 0
+                    ? AppColors.warning
+                    : AppThemeColors.textTertiary(context),
                 size: 18,
               ),
               const SizedBox(width: 6),
               Text(
                 'Streak',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                   fontSize: 12,
                   color: AppThemeColors.textSecondary(context),
                 ),
@@ -33,14 +35,16 @@ class StreakWidget extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8),
-            Text(
-              '$streak days',
-              style: GoogleFonts.poppins(
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
-                color: streak > 0 ? AppThemeColors.text(context) : AppThemeColors.textTertiary(context),
-              ),
+          Text(
+            '$streak days',
+            style: GoogleFonts.manrope(
+              fontSize: 18,
+              fontWeight: FontWeight.w700,
+              color: streak > 0
+                  ? AppThemeColors.text(context)
+                  : AppThemeColors.textTertiary(context),
             ),
+          ),
         ],
       ),
     );

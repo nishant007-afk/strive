@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_theme_colors.dart';
 
 import '../../../core/data/strive_rpg.dart';
 import '../onboarding_widgets.dart';
@@ -65,9 +67,9 @@ class GoalsStep extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               'What feels hardest right now?',
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.manrope(
                 fontSize: 12.5,
-                color: kOnboardingSub,
+                color: AppThemeColors.textSecondary(context),
               ),
             ),
             const SizedBox(height: 14),
@@ -110,31 +112,34 @@ class GoalsStep extends StatelessWidget {
                 controller: customController,
                 textInputAction: TextInputAction.done,
                 onSubmitted: (_) => onAddCustom(),
-                cursorColor: kOnboardingAccentBright,
-                style: GoogleFonts.poppins(
+                cursorColor: AppColors.primary,
+                style: GoogleFonts.manrope(
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
-                  color: kOnboardingText,
+                  color: AppThemeColors.text(context),
                 ),
                 decoration: InputDecoration(
                   hintText: 'Add your own',
-                  hintStyle: GoogleFonts.poppins(
-                      fontSize: 14, color: kOnboardingSub),
+                  hintStyle: GoogleFonts.manrope(
+                      fontSize: 14,
+                      color: AppThemeColors.textSecondary(context)),
                   filled: true,
-                  fillColor: kOnboardingCard,
+                  fillColor: AppThemeColors.card(context),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 16),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
-                    borderSide: const BorderSide(color: kOnboardingBorder),
+                    borderSide:
+                        BorderSide(color: AppThemeColors.border(context)),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
-                    borderSide: const BorderSide(color: kOnboardingBorder),
+                    borderSide:
+                        BorderSide(color: AppThemeColors.border(context)),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
                     borderSide:
-                        const BorderSide(color: kOnboardingAccentBright, width: 1.4),
+                        const BorderSide(color: AppColors.primary, width: 1.4),
                   ),
                 ),
               ),
@@ -149,11 +154,11 @@ class GoalsStep extends StatelessWidget {
               height: 52,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: kOnboardingAccent,
+                color: AppColors.primary,
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: const Icon(Icons.add_rounded,
-                  color: Colors.white, size: 22),
+              child:
+                  const Icon(Icons.add_rounded, color: Colors.white, size: 22),
             ),
           ),
         ],

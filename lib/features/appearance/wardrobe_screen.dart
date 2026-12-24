@@ -19,7 +19,11 @@ class WardrobeScreen extends StatefulWidget {
 
 class _WardrobeScreenState extends State<WardrobeScreen> {
   static const List<String> _occasions = [
-    'College', 'Casual', 'Date', 'Formal', 'Presentation',
+    'College',
+    'Casual',
+    'Date',
+    'Formal',
+    'Presentation',
   ];
   static const Map<String, List<String>> _occasionFormality = {
     'College': ['Casual', 'Smart'],
@@ -49,20 +53,21 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
       builder: (ctx) => AlertDialog(
         backgroundColor: AppThemeColors.surface(context),
         shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-            side: BorderSide(color: AppThemeColors.border(context), width: 0.5)),
+            borderRadius: BorderRadius.circular(16),
+            side:
+                BorderSide(color: AppThemeColors.border(context), width: 0.5)),
         title: Text('Remove item?',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.manrope(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
                 color: AppThemeColors.text(context))),
         content: Text('It will be removed from your wardrobe.',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.manrope(
                 fontSize: 13, color: AppThemeColors.textSecondary(context))),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text('Cancel', style: GoogleFonts.poppins(fontSize: 13)),
+            child: Text('Cancel', style: GoogleFonts.manrope(fontSize: 13)),
           ),
           TextButton(
             onPressed: () {
@@ -70,7 +75,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
               _removeItem(item['id'] as String);
             },
             child: Text('Remove',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                     color: AppColors.danger)),
@@ -122,7 +127,6 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
 
   Widget _hero(BuildContext context, int count, int categories) {
     return AppSurface(
-      showShadow: true,
       borderRadius: 24,
       padding: const EdgeInsets.all(20),
       child: Row(
@@ -133,14 +137,14 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('$count',
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 36,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         height: 1,
                         color: AppThemeColors.text(context))),
                 const SizedBox(height: 8),
                 Text('PIECES LOGGED',
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 1.2,
@@ -152,14 +156,14 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text('$categories',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                       fontSize: 20,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       height: 1,
                       color: AppThemeColors.text(context))),
               const SizedBox(height: 8),
               Text('CATEGORIES',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 1.2,
@@ -182,8 +186,8 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                  color: AppThemeColors.border(context), width: 0.5),
+              border:
+                  Border.all(color: AppThemeColors.border(context), width: 0.5),
             ),
             child: item != null
                 ? ((item['imagePath'] as String? ?? '').isEmpty
@@ -202,7 +206,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
               textAlign: TextAlign.center,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.manrope(
                   fontSize: 13, color: AppThemeColors.textSecondary(context)),
             ),
           ),
@@ -214,8 +218,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
   Widget _pieceRow(Map<String, dynamic> item) {
     final formality = (item['formality'] ?? '').toString();
     return AppSurface(
-      showShadow: true,
-      borderRadius: 20,
+      borderRadius: AppRadius.lg,
       padding: const EdgeInsets.all(14),
       margin: const EdgeInsets.only(bottom: 12),
       child: Row(
@@ -226,8 +229,8 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                  color: AppThemeColors.border(context), width: 0.5),
+              border:
+                  Border.all(color: AppThemeColors.border(context), width: 0.5),
             ),
             child: (item['imagePath'] as String? ?? '').isEmpty
                 ? Icon(Icons.checkroom_rounded,
@@ -245,14 +248,14 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                     softWrap: true,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                         color: AppThemeColors.text(context))),
                 if (formality.isNotEmpty) ...[
                   const SizedBox(height: 2),
                   Text(formality,
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.manrope(
                           fontSize: 12,
                           color: AppThemeColors.textTertiary(context))),
                 ],
@@ -294,13 +297,6 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
               shape: BoxShape.circle,
               border:
                   Border.all(color: AppThemeColors.border(context), width: 1),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.05),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ],
             ),
             child: IconButton(
               onPressed: () => Navigator.pop(context),
@@ -311,12 +307,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
             ),
           ),
         ),
-        title: Text('Wardrobe',
-            style: GoogleFonts.poppins(
-                fontSize: 24,
-                fontWeight: FontWeight.w800,
-                letterSpacing: -0.5,
-                color: AppThemeColors.text(context))),
+        title: Text('Wardrobe', style: AppType.h1(context)),
       ),
       body: SafeArea(
         child: items.isEmpty
@@ -325,7 +316,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text('Build your wardrobe',
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.manrope(
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
                             color: AppThemeColors.text(context))),
@@ -334,9 +325,8 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                       onPressed: _openAddPage,
                       icon: const Icon(Icons.add_rounded, size: 18),
                       label: Text('Add first item',
-                          style: GoogleFonts.poppins(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600)),
+                          style: GoogleFonts.manrope(
+                              fontSize: 14, fontWeight: FontWeight.w600)),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.primary,
                         foregroundColor: Colors.white,
@@ -364,10 +354,11 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                           color: AppColors.primary,
                           tooltip: 'Rebuild combo',
                           visualDensity: VisualDensity.compact,
-                          constraints: const BoxConstraints(
-                              minWidth: 48, minHeight: 48),
-                          onPressed:
-                              _occasion == null ? null : () => _buildCombo(_occasion!),
+                          constraints:
+                              const BoxConstraints(minWidth: 48, minHeight: 48),
+                          onPressed: _occasion == null
+                              ? null
+                              : () => _buildCombo(_occasion!),
                         )),
                     Wrap(
                       spacing: 10,
@@ -377,8 +368,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                         return GestureDetector(
                           onTap: () => _buildCombo(o),
                           child: Container(
-                            constraints:
-                                const BoxConstraints(minHeight: 44),
+                            constraints: const BoxConstraints(minHeight: 44),
                             alignment: Alignment.center,
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 16, vertical: 10),
@@ -395,15 +385,15 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                               ),
                             ),
                             child: Text(o,
-                                style: GoogleFonts.poppins(
+                                style: GoogleFonts.manrope(
                                     fontSize: 13,
                                     fontWeight: active
                                         ? FontWeight.w600
                                         : FontWeight.w400,
                                     color: active
                                         ? AppColors.primary
-                                        : AppThemeColors
-                                            .textSecondary(context))),
+                                        : AppThemeColors.textSecondary(
+                                            context))),
                           ),
                         );
                       }).toList(),
@@ -412,9 +402,10 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                     if (_combo != null) ...[
                       if (_missingPiece != null)
                         Padding(
-                          padding: const EdgeInsets.symmetric(vertical: AppLayout.sm),
+                          padding: const EdgeInsets.symmetric(
+                              vertical: AppLayout.sm),
                           child: Text(_missingPiece!,
-                              style: GoogleFonts.poppins(
+                              style: GoogleFonts.manrope(
                                   fontSize: 13,
                                   height: 1.4,
                                   color:
@@ -434,8 +425,8 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                               child: IconButton(
                                 tooltip: 'Regenerate',
                                 onPressed: () => _buildCombo(_occasion!),
-                                icon: const Icon(Icons.refresh_rounded,
-                                    size: 20),
+                                icon:
+                                    const Icon(Icons.refresh_rounded, size: 20),
                                 color: AppColors.primary,
                               ),
                             ),
@@ -453,7 +444,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                           minimumSize: const Size(0, 48),
                         ),
                         child: Text('+ Add piece',
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.manrope(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.primary)),
@@ -488,7 +479,7 @@ class _Eyebrow extends StatelessWidget {
         children: [
           Expanded(
             child: Text(title,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                     fontSize: 19,
                     fontWeight: FontWeight.w700,
                     letterSpacing: -0.4,

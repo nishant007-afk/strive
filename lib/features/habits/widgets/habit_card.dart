@@ -31,7 +31,6 @@ class HabitCard extends StatefulWidget {
 }
 
 class _HabitCardState extends State<HabitCard> {
-
   @override
   Widget build(BuildContext context) {
     final isCompleted = widget.habit.isCompletedToday;
@@ -46,21 +45,13 @@ class _HabitCardState extends State<HabitCard> {
           color: widget.isSelected
               ? AppColors.primary.withValues(alpha: 0.08)
               : AppThemeColors.card(context),
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: widget.isSelected
                 ? AppColors.primary.withValues(alpha: 0.4)
                 : AppThemeColors.border(context),
             width: 1,
           ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(
-                  alpha: AppThemeColors.isDark(context) ? 0.22 : 0.045),
-              blurRadius: 18,
-              offset: const Offset(0, 7),
-            ),
-          ],
         ),
         child: Row(
           children: [
@@ -95,7 +86,7 @@ class _HabitCardState extends State<HabitCard> {
                   color: isCompleted
                       ? AppColors.mintEmerald
                       : AppThemeColors.surface(context),
-                  borderRadius: BorderRadius.circular(18),
+                  borderRadius: BorderRadius.circular(16),
                   border: Border.all(
                     color: isCompleted
                         ? AppColors.mintEmerald.withValues(alpha: 0.4)
@@ -124,7 +115,7 @@ class _HabitCardState extends State<HabitCard> {
                     widget.habit.name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
                       color: isCompleted
@@ -153,7 +144,7 @@ class _HabitCardState extends State<HabitCard> {
                               const SizedBox(width: 4),
                               Text(
                                 '${widget.habit.currentStreak}d',
-                                style: GoogleFonts.poppins(
+                                style: GoogleFonts.manrope(
                                   fontSize: 11.5,
                                   color: AppColors.warning,
                                   fontWeight: FontWeight.w700,
@@ -166,7 +157,7 @@ class _HabitCardState extends State<HabitCard> {
                       ],
                       Text(
                         widget.habit.frequency,
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.manrope(
                           fontSize: 12,
                           fontWeight: FontWeight.w500,
                           color: AppThemeColors.textTertiary(context),
@@ -182,15 +173,14 @@ class _HabitCardState extends State<HabitCard> {
 
             // XP Badge
             Container(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               decoration: BoxDecoration(
                 color: AppColors.primary.withValues(alpha: 0.10),
                 borderRadius: BorderRadius.circular(999),
               ),
               child: Text(
                 '+${widget.habit.xpReward} XP',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
                   color: AppColors.primary,
@@ -215,8 +205,7 @@ class _HabitCardState extends State<HabitCard> {
                     ),
                   ),
                   child: Icon(Icons.edit_rounded,
-                      color: AppThemeColors.textSecondary(context),
-                      size: 18),
+                      color: AppThemeColors.textSecondary(context), size: 18),
                 ),
               ),
             const SizedBox(width: 8),
@@ -232,9 +221,8 @@ class _HabitCardState extends State<HabitCard> {
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: isCompleted
-                      ? AppColors.mintEmerald
-                      : Colors.transparent,
+                  color:
+                      isCompleted ? AppColors.mintEmerald : Colors.transparent,
                   shape: BoxShape.circle,
                   border: Border.all(
                     color: isCompleted
@@ -261,8 +249,8 @@ class _HabitCardState extends State<HabitCard> {
   Widget _weekStrip(BuildContext context) {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
-    bool doneOn(DateTime d) => widget.habit.completionHistory.any(
-        (e) => e.year == d.year && e.month == d.month && e.day == d.day);
+    bool doneOn(DateTime d) => widget.habit.completionHistory
+        .any((e) => e.year == d.year && e.month == d.month && e.day == d.day);
     return Row(
       children: [
         for (var i = 6; i >= 0; i--) ...[

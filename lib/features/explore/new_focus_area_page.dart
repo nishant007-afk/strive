@@ -52,7 +52,7 @@ class _NewFocusAreaPageState extends State<NewFocusAreaPage> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         title: Text('New focus area',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.manrope(
                 fontSize: 20,
                 fontWeight: FontWeight.w700,
                 color: AppThemeColors.text(context))),
@@ -64,7 +64,7 @@ class _NewFocusAreaPageState extends State<NewFocusAreaPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text('Name',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                       fontSize: 13,
                       fontWeight: FontWeight.w500,
                       color: AppThemeColors.textSecondary(context))),
@@ -72,21 +72,21 @@ class _NewFocusAreaPageState extends State<NewFocusAreaPage> {
               TextField(
                 controller: _controller,
                 autofocus: true,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                     fontSize: 14, color: AppThemeColors.text(context)),
                 decoration: InputDecoration(
                   hintText: 'e.g. Public speaking',
-                  hintStyle: GoogleFonts.poppins(
+                  hintStyle: GoogleFonts.manrope(
                       fontSize: 14,
                       color: AppThemeColors.textTertiary(context)),
                   filled: true,
                   fillColor: AppThemeColors.card(context),
-                  contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 14, vertical: 12),
+                  contentPadding:
+                      const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                   enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(
-                          color: AppThemeColors.border(context))),
+                      borderSide:
+                          BorderSide(color: AppThemeColors.border(context))),
                   focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide: const BorderSide(
@@ -120,7 +120,7 @@ class _NewFocusAreaPageState extends State<NewFocusAreaPage> {
                               maxLines: 1,
                               softWrap: false,
                               overflow: TextOverflow.ellipsis,
-                              style: GoogleFonts.poppins(
+                              style: GoogleFonts.manrope(
                                   fontSize: 12,
                                   color:
                                       AppThemeColors.textSecondary(context))),
@@ -151,7 +151,7 @@ class _NewFocusAreaPageState extends State<NewFocusAreaPage> {
                     borderRadius: BorderRadius.circular(12)),
               ),
               child: Text('Save',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                       fontSize: 15, fontWeight: FontWeight.w600)),
             ),
           ),

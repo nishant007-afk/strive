@@ -32,13 +32,6 @@ class NotificationDetailScreen extends StatelessWidget {
               shape: BoxShape.circle,
               border:
                   Border.all(color: AppThemeColors.border(context), width: 1),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.05),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ],
             ),
             child: IconButton(
               onPressed: () => Navigator.pop(context),
@@ -49,12 +42,7 @@ class NotificationDetailScreen extends StatelessWidget {
             ),
           ),
         ),
-        title: Text('Notification',
-            style: GoogleFonts.poppins(
-                fontSize: 24,
-                fontWeight: FontWeight.w800,
-                letterSpacing: -0.5,
-                color: AppThemeColors.text(context))),
+        title: Text('Notification', style: AppType.h1(context)),
       ),
       body: Padding(
         padding: AppLayout.pagePadding,
@@ -79,13 +67,13 @@ class NotificationDetailScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(title,
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.manrope(
                               fontSize: 20,
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w700,
                               letterSpacing: -0.3,
                               color: AppThemeColors.text(context))),
                       Text(time,
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.manrope(
                               fontSize: 12,
                               color: AppThemeColors.textTertiary(context))),
                     ],
@@ -96,13 +84,12 @@ class NotificationDetailScreen extends StatelessWidget {
             const SizedBox(height: 24),
             Expanded(
               child: AppSurface(
-                showShadow: true,
                 borderRadius: 24,
                 padding: const EdgeInsets.all(20),
                 child: SingleChildScrollView(
                   child: Text(full,
                       softWrap: true,
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.manrope(
                           fontSize: 14.5,
                           color: AppThemeColors.textSecondary(context),
                           height: 1.65)),
@@ -123,7 +110,7 @@ class NotificationDetailScreen extends StatelessWidget {
                   ),
                 ),
                 child: Text('Done',
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 15,
                         fontWeight: FontWeight.w600,
                         color: Colors.white)),

@@ -7,7 +7,6 @@ import '../coach/coach_screen.dart';
 import '../profile/profile_screen.dart';
 import 'today_screen.dart';
 import 'widgets/home_dock.dart';
-import 'widgets/home_sidebar.dart';
 import '../journey/journey_screen.dart';
 import '../explore/explore_screen.dart';
 
@@ -31,8 +30,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final journeyCount =
-        context.watch<AppState>().rpg.activePrograms.length;
+    final journeyCount = context.watch<AppState>().rpg.activePrograms.length;
     return Scaffold(
       body: Stack(
         children: [
@@ -60,7 +58,6 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
-      drawer: const HomeSidebar(),
     );
   }
 }

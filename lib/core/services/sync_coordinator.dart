@@ -100,7 +100,8 @@ class SyncCoordinator {
     String token, {
     required bool localIsBlank,
     required Future<void> Function(Map<String, dynamic> snap) restore,
-    required void Function(Map<String, dynamic> remote, int serverRev) onConflict,
+    required void Function(Map<String, dynamic> remote, int serverRev)
+        onConflict,
     required VoidCallback onDone,
   }) async {
     try {
@@ -125,8 +126,7 @@ class SyncCoordinator {
           case PullDecision.conflict:
             // Same content with rev drift (duplicate pushes) is not a
             // real conflict: silently adopt the server revision.
-            final remoteStr =
-                payload is String ? payload : jsonEncode(payload);
+            final remoteStr = payload is String ? payload : jsonEncode(payload);
             if (remoteStr == _snapshotBuilder()) {
               _onRevChanged(serverRev);
               break;

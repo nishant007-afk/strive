@@ -101,8 +101,9 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
     }
   }
 
-  Color _scoreColor(int v) =>
-      v >= 70 ? AppColors.success : (v >= 50 ? AppColors.warning : AppColors.danger);
+  Color _scoreColor(int v) => v >= 70
+      ? AppColors.success
+      : (v >= 50 ? AppColors.warning : AppColors.danger);
 
   Map<String, dynamic> _miniFacts(AppState appState) {
     final facts = CoachBrain.build(appState);
@@ -128,11 +129,11 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
 
   /// Rates the attached image via the built-in proxy. Any failure (network,
   /// timeout, bad payload) returns null so the caller can show a hint.
-  Future<Map<String, dynamic>?> _aiRate(String imageB64, AppState appState) async {
+  Future<Map<String, dynamic>?> _aiRate(
+      String imageB64, AppState appState) async {
     try {
       final now = DateTime.now();
-      final instruction =
-          'Today is ${DateFormat('MMMM d, yyyy').format(now)}. '
+      final instruction = 'Today is ${DateFormat('MMMM d, yyyy').format(now)}. '
           'You are a strict outfit rater. FIRST evaluate whether a person wearing '
           'an outfit is clearly visible in the photo. If not, reply with exactly '
           '{"error":"no_outfit"} and nothing else. If yes, look at the outfit '
@@ -198,7 +199,7 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
               .where((e) => e.isNotEmpty)
               .take(limit)
               .toList() ??
-              <String>[];
+          <String>[];
       return {
         'overall': score('overall'),
         'fit': score('fit'),
@@ -370,13 +371,6 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
               shape: BoxShape.circle,
               border:
                   Border.all(color: AppThemeColors.border(context), width: 1),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.05),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ],
             ),
             child: IconButton(
               onPressed: () => Navigator.pop(context),
@@ -387,12 +381,7 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
             ),
           ),
         ),
-        title: Text('Outfit Check',
-            style: GoogleFonts.poppins(
-                fontSize: 24,
-                fontWeight: FontWeight.w800,
-                letterSpacing: -0.5,
-                color: AppThemeColors.text(context))),
+        title: Text('Outfit Check', style: AppType.h1(context)),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -409,7 +398,7 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
                 Padding(
                   padding: const EdgeInsets.only(top: AppLayout.sm),
                   child: Text(_hint!,
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.manrope(
                           fontSize: 12, color: AppColors.warning)),
                 ),
               const SizedBox(height: AppLayout.md),
@@ -437,14 +426,6 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
         color: AppThemeColors.card(context),
         borderRadius: BorderRadius.circular(24),
         border: Border.all(color: AppThemeColors.border(context), width: 1),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(
-                alpha: AppThemeColors.isDark(context) ? 0.22 : 0.045),
-            blurRadius: 18,
-            offset: const Offset(0, 7),
-          ),
-        ],
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -454,16 +435,16 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(lastOverall != null ? '$lastOverall' : '--',
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 36,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         height: 1,
                         color: lastOverall != null
                             ? AppThemeColors.text(context)
                             : AppThemeColors.textTertiary(context))),
                 const SizedBox(height: 8),
                 Text('Last fit score',
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 1.2,
@@ -475,14 +456,14 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text('${checks.length}',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                       fontSize: 20,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       height: 1,
                       color: AppThemeColors.text(context))),
               const SizedBox(height: 8),
               Text('Checks',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 1.2,
@@ -515,12 +496,9 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
     return Stack(
       fit: StackFit.expand,
       children: [
-        Positioned(
-            top: 10, left: 10, child: corner(top: true, left: true)),
-        Positioned(
-            top: 10, right: 10, child: corner(top: true, left: false)),
-        Positioned(
-            bottom: 10, left: 10, child: corner(top: false, left: true)),
+        Positioned(top: 10, left: 10, child: corner(top: true, left: true)),
+        Positioned(top: 10, right: 10, child: corner(top: true, left: false)),
+        Positioned(bottom: 10, left: 10, child: corner(top: false, left: true)),
         Positioned(
             bottom: 10, right: 10, child: corner(top: false, left: false)),
       ],
@@ -532,43 +510,42 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
       return Stack(
         children: [
           Container(
-        width: double.infinity,
-        constraints: const BoxConstraints(minHeight: 180),
-        padding: const EdgeInsets.symmetric(
-            horizontal: AppLayout.lg, vertical: AppLayout.xl),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(24),
-          border:
-              Border.all(color: AppThemeColors.border(context), width: 1),
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.add_a_photo_outlined,
-                size: 36, color: AppThemeColors.textTertiary(context)),
-            const SizedBox(height: AppLayout.sm),
-            Text('Add a photo',
-                style: GoogleFonts.poppins(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w500,
-                    color: AppThemeColors.textSecondary(context))),
-            const SizedBox(height: AppLayout.md),
-            Row(
+            width: double.infinity,
+            constraints: const BoxConstraints(minHeight: 180),
+            padding: const EdgeInsets.symmetric(
+                horizontal: AppLayout.lg, vertical: AppLayout.xl),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(24),
+              border:
+                  Border.all(color: AppThemeColors.border(context), width: 1),
+            ),
+            child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                _sourceButton(
-                    'Camera', Icons.photo_camera_outlined, ImageSource.camera),
-                const SizedBox(width: AppLayout.sm),
-                _sourceButton('Gallery', Icons.photo_library_outlined,
-                    ImageSource.gallery),
+                Icon(Icons.add_a_photo_outlined,
+                    size: 36, color: AppThemeColors.textTertiary(context)),
+                const SizedBox(height: AppLayout.sm),
+                Text('Add a photo',
+                    style: GoogleFonts.manrope(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w500,
+                        color: AppThemeColors.textSecondary(context))),
+                const SizedBox(height: AppLayout.md),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    _sourceButton('Camera', Icons.photo_camera_outlined,
+                        ImageSource.camera),
+                    const SizedBox(width: AppLayout.sm),
+                    _sourceButton('Gallery', Icons.photo_library_outlined,
+                        ImageSource.gallery),
+                  ],
+                ),
               ],
             ),
-          ],
-        ),
           ),
           Positioned.fill(
-            child: _scanCorners(
-                AppColors.primary.withValues(alpha: 0.55)),
+            child: _scanCorners(AppColors.primary.withValues(alpha: 0.55)),
           ),
         ],
       );
@@ -620,8 +597,8 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 8),
       ),
       child: Text(label,
-          style: GoogleFonts.poppins(
-              fontSize: 13, fontWeight: FontWeight.w600)),
+          style:
+              GoogleFonts.manrope(fontSize: 13, fontWeight: FontWeight.w600)),
     );
   }
 
@@ -653,12 +630,12 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
                           strokeWidth: 2, color: Colors.white)),
                   const SizedBox(width: 10),
                   Text('Reviewing your look...',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.manrope(
                           fontSize: 15, fontWeight: FontWeight.w600)),
                 ],
               )
             : Text('Analyze look',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                     fontSize: 15, fontWeight: FontWeight.w600)),
       ),
     );
@@ -674,16 +651,15 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
           const SizedBox(height: AppLayout.md),
           Text('No outfit detected in this photo.',
               textAlign: TextAlign.center,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.manrope(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: AppThemeColors.text(context))),
           const SizedBox(height: AppLayout.sm),
           Text('Try a mirror shot with your full look in frame.',
               textAlign: TextAlign.center,
-              style: GoogleFonts.poppins(
-                  fontSize: 13,
-                  color: AppThemeColors.textTertiary(context))),
+              style: GoogleFonts.manrope(
+                  fontSize: 13, color: AppThemeColors.textTertiary(context))),
         ],
       ),
     );
@@ -712,12 +688,12 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text('$s',
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 40,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         color: AppThemeColors.text(context))),
                 Text('Overall',
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
                         color: AppThemeColors.textSecondary(context))),
@@ -733,7 +709,7 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
             padding: const EdgeInsets.symmetric(horizontal: AppLayout.sm),
             child: Text(_summary,
                 textAlign: TextAlign.center,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: AppThemeColors.text(context),
@@ -744,7 +720,7 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
         const SizedBox(height: AppLayout.sm),
         Center(
           child: Text('Occasion: $_occasion',
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.manrope(
                   fontSize: 13,
                   fontWeight: FontWeight.w500,
                   color: AppThemeColors.textSecondary(context))),
@@ -781,7 +757,7 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(t,
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.manrope(
                             fontSize: 13,
                             color: AppThemeColors.textSecondary(context),
                             height: 1.45)),
@@ -795,7 +771,7 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
           padding: const EdgeInsets.only(top: AppLayout.xs),
           child: Center(
             child: Text(_trendLine(s),
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
                     color: AppThemeColors.textTertiary(context))),
@@ -822,7 +798,7 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
             width: 0.5),
       ),
       child: Text(label,
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.manrope(
               fontSize: 12, color: AppThemeColors.textSecondary(context))),
     );
   }
@@ -837,12 +813,12 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(label,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
                       color: AppThemeColors.text(context))),
               Text('$v',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
                       color: _scoreColor(v))),
@@ -854,7 +830,8 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
             child: LinearProgressIndicator(
               value: v / 100,
               minHeight: 4,
-              backgroundColor: AppThemeColors.border(context).withValues(alpha: 0.5),
+              backgroundColor:
+                  AppThemeColors.border(context).withValues(alpha: 0.5),
               valueColor: AlwaysStoppedAnimation(_scoreColor(v)),
             ),
           ),
@@ -897,7 +874,7 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
         controller: _followController,
         minLines: 1,
         maxLines: 4,
-        style: GoogleFonts.poppins(
+        style: GoogleFonts.manrope(
             fontSize: 13, color: AppThemeColors.text(context)),
         decoration: InputDecoration(
           isDense: true,
@@ -905,7 +882,7 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
           filled: true,
           fillColor: AppThemeColors.card(context),
           hintText: 'Ask about this look',
-          hintStyle: GoogleFonts.poppins(
+          hintStyle: GoogleFonts.manrope(
               fontSize: 13, color: AppThemeColors.textTertiary(context)),
           contentPadding:
               const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
@@ -938,8 +915,8 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
         child: const SizedBox(
           width: 48,
           height: 48,
-          child: Icon(Icons.arrow_upward_rounded,
-              color: Colors.white, size: 22),
+          child:
+              Icon(Icons.arrow_upward_rounded, color: Colors.white, size: 22),
         ),
       ),
     );
@@ -1038,7 +1015,7 @@ class _Eyebrow extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Text(title,
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.manrope(
               fontSize: 19,
               fontWeight: FontWeight.w700,
               letterSpacing: -0.4,

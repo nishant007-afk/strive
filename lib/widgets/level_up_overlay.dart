@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../core/theme/app_colors.dart';
+import '../core/theme/app_layout.dart';
 
 class LevelUpOverlay extends StatelessWidget {
   final int newLevel;
@@ -41,21 +42,25 @@ class LevelUpOverlay extends StatelessWidget {
                   color: colors[random],
                   borderRadius: BorderRadius.circular(index % 2 == 0 ? 2 : 20),
                 ),
-              ).animate(
-                delay: Duration(milliseconds: index * 40),
-              ).slideY(
-                begin: 0,
-                end: 4 + (index % 6) * 0.5,
-                duration: Duration(milliseconds: 1000 + index * 60),
-                curve: Curves.easeOut,
-              ).rotate(
-                begin: 0,
-                end: (index % 2 == 0 ? 2 : -2).toDouble(),
-                duration: Duration(milliseconds: 1000 + index * 60),
-              ).fadeOut(
-                delay: Duration(milliseconds: 500 + index * 40),
-                duration: 500.ms,
-              ),
+              )
+                  .animate(
+                    delay: Duration(milliseconds: index * 40),
+                  )
+                  .slideY(
+                    begin: 0,
+                    end: 4 + (index % 6) * 0.5,
+                    duration: Duration(milliseconds: 1000 + index * 60),
+                    curve: Curves.easeOut,
+                  )
+                  .rotate(
+                    begin: 0,
+                    end: (index % 2 == 0 ? 2 : -2).toDouble(),
+                    duration: Duration(milliseconds: 1000 + index * 60),
+                  )
+                  .fadeOut(
+                    delay: Duration(milliseconds: 500 + index * 40),
+                    duration: 500.ms,
+                  ),
             );
           }),
 
@@ -80,7 +85,8 @@ class LevelUpOverlay extends StatelessWidget {
                     ],
                   ),
                   child: const Center(
-                    child: Icon(Icons.star_rounded, size: 50, color: Colors.amber),
+                    child:
+                        Icon(Icons.star_rounded, size: 50, color: Colors.amber),
                   ),
                 )
                     .animate()
@@ -98,9 +104,9 @@ class LevelUpOverlay extends StatelessWidget {
                 // LEVEL UP text
                 Text(
                   'LEVEL UP!',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                     fontSize: 36,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                     foreground: Paint()
                       ..shader = AppColors.xpGradient.createShader(
                         const Rect.fromLTWH(0, 0, 250, 50),
@@ -114,29 +120,27 @@ class LevelUpOverlay extends StatelessWidget {
                 // Level number
                 Text(
                   'Level $newLevel',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                     fontSize: 48,
                     fontWeight: FontWeight.w700,
                     color: Colors.white,
                   ),
-                )
-                    .animate()
-                    .fadeIn(delay: 500.ms)
-                    .scale(begin: const Offset(0.5, 0.5), curve: Curves.elasticOut),
+                ).animate().fadeIn(delay: 500.ms).scale(
+                    begin: const Offset(0.5, 0.5), curve: Curves.elasticOut),
 
                 const SizedBox(height: 20),
 
                 // New unlocks
                 Container(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 20, vertical: 10),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                   decoration: BoxDecoration(
                     color: Colors.white.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(AppRadius.lg),
                   ),
                   child: Text(
                     'New features unlocked! ',
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                       fontSize: 14,
                       color: Colors.white70,
                     ),

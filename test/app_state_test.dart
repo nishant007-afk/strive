@@ -270,11 +270,6 @@ void main() {
       expect(AppConstants.taskStates, contains('Archived'));
     });
 
-    test('should have quotes available', () {
-      expect(AppConstants.quotes.isNotEmpty, true);
-      expect(AppConstants.quotes.length, greaterThanOrEqualTo(5));
-    });
-
     test('should have streak bonuses defined', () {
       expect(AppConstants.streak7Bonus, 200);
       expect(AppConstants.streak30Bonus, 1000);

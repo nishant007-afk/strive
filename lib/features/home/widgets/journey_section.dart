@@ -26,7 +26,6 @@ class JourneySection extends StatelessWidget {
     final current = program;
     if (current == null) {
       return AppSurface(
-        showShadow: true,
         borderRadius: 24,
         padding: const EdgeInsets.all(20),
         onTap: onTap,
@@ -39,7 +38,7 @@ class JourneySection extends StatelessWidget {
                   Text(
                     'No active journey',
                     softWrap: true,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
                       color: AppThemeColors.text(context),
@@ -49,7 +48,7 @@ class JourneySection extends StatelessWidget {
                   Text(
                     'Start a program in Explore.',
                     softWrap: true,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                       fontSize: 13,
                       color: AppThemeColors.textSecondary(context),
                     ),
@@ -86,7 +85,6 @@ class JourneySection extends StatelessWidget {
     final doneMissions = (current['doneMissionIdx'] as List).length;
 
     return AppSurface(
-      showShadow: true,
       borderRadius: 24,
       padding: const EdgeInsets.all(20),
       onTap: onTap,
@@ -102,9 +100,9 @@ class JourneySection extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   softWrap: true,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                     fontSize: 17,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     letterSpacing: -0.3,
                     color: AppThemeColors.text(context),
                   ),
@@ -114,9 +112,9 @@ class JourneySection extends StatelessWidget {
               Text(
                 '$percent%',
                 softWrap: true,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                   fontSize: 26,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   letterSpacing: -0.8,
                   height: 1.0,
                   color: AppColors.primary,
@@ -139,12 +137,11 @@ class JourneySection extends StatelessWidget {
           Row(
             children: [
               Text(
-                phase.toUpperCase(),
+                phase,
                 softWrap: true,
-                style: GoogleFonts.poppins(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.0,
+                style: GoogleFonts.manrope(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
                   color: AppThemeColors.textTertiary(context),
                 ),
               ),
@@ -152,7 +149,7 @@ class JourneySection extends StatelessWidget {
               Text(
                 '$doneMissions/$totalMissions DONE',
                 softWrap: true,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,

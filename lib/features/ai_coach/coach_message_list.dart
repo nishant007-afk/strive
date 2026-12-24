@@ -33,9 +33,9 @@ class CoachMessageList extends StatelessWidget {
     final diff = DateTime(now.year, now.month, now.day)
         .difference(DateTime(d.year, d.month, d.day))
         .inDays;
-    if (diff <= 0) return 'TODAY';
-    if (diff == 1) return 'YESTERDAY';
-    return DateFormat('MMM d').format(d).toUpperCase();
+    if (diff <= 0) return 'Today';
+    if (diff == 1) return 'Yesterday';
+    return DateFormat('MMM d').format(d);
   }
 
   Widget? _daySeparatorAfter(BuildContext context, int index) {
@@ -54,10 +54,9 @@ class CoachMessageList extends StatelessWidget {
         ),
         child: Text(
           _dayLabel(curr),
-          style: GoogleFonts.poppins(
-            fontSize: 10,
-            fontWeight: FontWeight.w500,
-            letterSpacing: 0.8,
+          style: GoogleFonts.manrope(
+            fontSize: 11,
+            fontWeight: FontWeight.w600,
             color: AppThemeColors.textTertiary(context),
           ),
         ),
@@ -106,8 +105,7 @@ class CoachMessageList extends StatelessWidget {
         }
         final msg = messages[index];
         final isAssistant = msg['role'] == 'ai';
-        final afterAssistant =
-            index > 0 && messages[index - 1]['role'] == 'ai';
+        final afterAssistant = index > 0 && messages[index - 1]['role'] == 'ai';
         return isAssistant
             ? AssistantBlock(
                 text: msg['message'] ?? '',
@@ -154,8 +152,8 @@ class _ThinkingDotsState extends State<_ThinkingDots>
           animation: _controller,
           builder: (context, _) {
             final phase = _controller.value * 2 * math.pi - i * 0.9;
-            final opacity = (0.35 + 0.65 * (0.5 + 0.5 * math.sin(phase)))
-                .clamp(0.0, 1.0);
+            final opacity =
+                (0.35 + 0.65 * (0.5 + 0.5 * math.sin(phase))).clamp(0.0, 1.0);
             return Padding(
               padding: EdgeInsets.only(right: i < 2 ? 4 : 0),
               child: Opacity(

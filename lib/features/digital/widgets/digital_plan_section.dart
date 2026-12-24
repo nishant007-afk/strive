@@ -52,14 +52,14 @@ class DigitalPlanSection extends StatelessWidget {
             children: [
               Text(label,
                   softWrap: true,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
                       color: AppThemeColors.text(context))),
               Text(_plain('$actual m avg'),
-                  style: GoogleFonts.plusJakartaSans(
+                  style: GoogleFonts.manrope(
                       fontSize: 13,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       letterSpacing: -0.3,
                       color: AppThemeColors.textSecondary(context))),
             ],
@@ -68,9 +68,8 @@ class DigitalPlanSection extends StatelessWidget {
           _planBar(context, actual, target),
           const SizedBox(height: 4),
           Text(_plain('Target $target m/day'),
-              style: GoogleFonts.poppins(
-                  fontSize: 10,
-                  color: AppThemeColors.textTertiary(context))),
+              style: GoogleFonts.manrope(
+                  fontSize: 10, color: AppThemeColors.textTertiary(context))),
         ],
       ),
     );
@@ -134,7 +133,7 @@ class DigitalPlanSection extends StatelessWidget {
             SizedBox(
               width: 28,
               child: Text((i + 1).toString().padLeft(2, '0'),
-                  style: GoogleFonts.jetBrainsMono(
+                  style: GoogleFonts.manrope(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
                       letterSpacing: 1.5,
@@ -167,7 +166,7 @@ class DigitalPlanSection extends StatelessWidget {
             Expanded(
               child: Text(text,
                   softWrap: true,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                       fontSize: 13.5,
                       height: 1.4,
                       decoration: done
@@ -201,14 +200,14 @@ class DigitalPlanSection extends StatelessWidget {
             children: [
               Text('Build my screen time plan',
                   softWrap: true,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
                       color: AppThemeColors.text(context))),
               const SizedBox(height: 4),
               Text('Based on your real usage from this week.',
                   softWrap: true,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                       fontSize: 12,
                       height: 1.45,
                       color: AppThemeColors.textSecondary(context))),
@@ -228,7 +227,7 @@ class DigitalPlanSection extends StatelessWidget {
                         borderRadius: BorderRadius.circular(999)),
                   ),
                   child: Text('Create plan',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.manrope(
                           fontSize: 14, fontWeight: FontWeight.w600)),
                 ),
               ),
@@ -243,14 +242,14 @@ class DigitalPlanSection extends StatelessWidget {
         children: [
           Text('Build my screen time plan',
               softWrap: true,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.manrope(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: AppThemeColors.text(context))),
           const SizedBox(height: 4),
           Text('Based on your real usage from this week.',
               softWrap: true,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.manrope(
                   fontSize: 12,
                   height: 1.45,
                   color: AppThemeColors.textSecondary(context))),
@@ -264,7 +263,8 @@ class DigitalPlanSection extends StatelessWidget {
                 backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
                 elevation: 0,
-                disabledBackgroundColor: AppColors.primary.withValues(alpha: 0.6),
+                disabledBackgroundColor:
+                    AppColors.primary.withValues(alpha: 0.6),
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(999)),
               ),
@@ -275,15 +275,14 @@ class DigitalPlanSection extends StatelessWidget {
                       child: CircularProgressIndicator(
                           strokeWidth: 2, color: Colors.white))
                   : Text('Create plan',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.manrope(
                           fontSize: 14, fontWeight: FontWeight.w600)),
             ),
           ),
         ],
       );
     }
-    final targets =
-        Map<String, dynamic>.from((plan['targets'] as Map?) ?? {});
+    final targets = Map<String, dynamic>.from((plan['targets'] as Map?) ?? {});
     int tgt(String k) => ((targets[k] as num?) ?? 0).toInt();
     final steps = ((plan['steps'] as List?) ?? const <dynamic>[])
         .map((e) => _plain(e.toString()))
@@ -298,7 +297,7 @@ class DigitalPlanSection extends StatelessWidget {
       children: [
         Text(note,
             softWrap: true,
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.manrope(
                 fontSize: 13,
                 fontWeight: FontWeight.w500,
                 height: 1.45,
@@ -317,7 +316,7 @@ class DigitalPlanSection extends StatelessWidget {
           padding: const EdgeInsets.only(bottom: AppLayout.md),
           child: Text('THIS WEEK',
               softWrap: true,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.manrope(
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.6,
@@ -333,7 +332,7 @@ class DigitalPlanSection extends StatelessWidget {
                   : (planBusy ? null : onGeneratePlan),
               style: TextButton.styleFrom(minimumSize: const Size(0, 48)),
               child: Text('New plan',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: !hasAccess
@@ -345,7 +344,7 @@ class DigitalPlanSection extends StatelessWidget {
               onPressed: planBusy ? null : onClearPlan,
               style: TextButton.styleFrom(minimumSize: const Size(0, 48)),
               child: Text('Clear',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: AppColors.danger)),

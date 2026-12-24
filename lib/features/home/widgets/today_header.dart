@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../../../core/data/strive_rpg.dart';
 import '../../../core/services/xp_engine.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_layout.dart';
 import '../../../core/theme/app_theme_colors.dart';
-import '../../../core/utils/leagues.dart';
 import '../../../data/providers/app_state.dart';
 import '../../../widgets/daily_ring.dart';
 import '../../profile/league_screen.dart';
+import '../../focus/focus_screen.dart';
+import '../../calendar/calendar_screen.dart';
 import '../../../core/navigation/route_transitions.dart';
 
 String _greeting() {
@@ -21,38 +21,41 @@ String _greeting() {
 }
 
 String _dateLine() {
-  const weekdays = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
+  const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   const months = [
-    'JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN',
-    'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC',
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
   ];
   final n = DateTime.now();
-  return '${weekdays[n.weekday - 1]} ${n.day} ${months[n.month - 1]} ${n.year}';
+  return '${weekdays[n.weekday - 1]} ${n.day} ${months[n.month - 1]}';
 }
 
-String _firstName(AppState appState) {
-  final name = (appState.currentUser?.name ?? '').trim();
-  if (name.isNotEmpty) return name.split(' ').first;
-  return 'Champion';
-}
-
-/// Daily progress header in the DailyFlutterUI style: one white,
-/// soft-shadow rounded card holding the daily ring, league chip,
-/// XP progress, and streak pill.
+/// Flat Today header: a compact top bar, then the daily ring as the visual
+/// anchor beside the greeting, rank and streak, with the XP rail underneath.
 class TodayHeader extends StatelessWidget {
   final AppState appState;
-  final League league;
   final int questsLeft;
   final int doneCount;
   final int xpToday;
+  final VoidCallback? onNotifications;
 
   const TodayHeader({
     super.key,
     required this.appState,
-    required this.league,
     required this.questsLeft,
     required this.doneCount,
     required this.xpToday,
+    this.onNotifications,
   });
 
   @override
@@ -61,139 +64,130 @@ class TodayHeader extends StatelessWidget {
     final level = user?.level ?? 1;
     final streak = user?.currentStreak ?? 0;
     final total = questsLeft + doneCount;
-    final ringPct =
-        (1 - questsLeft / (total > 0 ? total : 1)).clamp(0.0, 1.0);
+    final ringPct = (1 - questsLeft / (total > 0 ? total : 1)).clamp(0.0, 1.0);
+    final xpProgress = XpEngine.progress(level, user?.currentXp ?? 0);
+    final firstName = (user?.name ?? '').trim().split(' ').first;
 
-    return AppSurface(
-      showShadow: true,
-      borderRadius: 24,
-      padding: const EdgeInsets.all(20),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          DailyRing(
-            pct: ringPct,
-            xpToday: xpToday,
-            size: 92,
-            showGlow: false,
-          ),
-          const SizedBox(width: 18),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  '${_greeting()}, ${_firstName(appState)}',
-                  softWrap: true,
-                  style: GoogleFonts.poppins(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: -0.3,
-                    color: AppThemeColors.text(context),
-                  ),
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  _dateLine(),
-                  softWrap: true,
-                  style: GoogleFonts.poppins(
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 1.6,
-                    color: AppThemeColors.textTertiary(context),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => Navigator.push(context,
-                      SlideUpRoute(page: const LeagueScreen())),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 10, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: league.color.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(999),
-                    ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            IconButton(
+              onPressed: () => Navigator.push(
+                  context, SlideUpRoute(page: const FocusScreen())),
+              tooltip: 'Focus timer',
+              icon: const Icon(Icons.timer_outlined, size: 22),
+              color: AppThemeColors.text(context),
+              padding: EdgeInsets.zero,
+              alignment: Alignment.centerLeft,
+              constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+            ),
+            const Spacer(),
+            IconButton(
+              onPressed: onNotifications,
+              icon: const Icon(Icons.notifications_outlined, size: 22),
+              color: AppThemeColors.text(context),
+              padding: EdgeInsets.zero,
+              alignment: Alignment.centerRight,
+              constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+            ),
+          ],
+        ),
+        const SizedBox(height: AppLayout.sm),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => Navigator.push(
+                        context, SlideUpRoute(page: const CalendarScreen())),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.shield_outlined,
-                            size: 14, color: league.color),
-                        const SizedBox(width: 6),
-                        Flexible(
-                          child: Text(
-                            StriveRpg.rankLabel(level),
-                            softWrap: true,
-                            overflow: TextOverflow.ellipsis,
-                            style: GoogleFonts.poppins(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 0.4,
-                              color: league.color,
-                            ),
-                          ),
-                        ),
+                        Icon(Icons.calendar_today_outlined,
+                            size: 11,
+                            color: AppThemeColors.textTertiary(context)),
+                        const SizedBox(width: 5),
+                        Text(_dateLine(), style: AppType.caption(context)),
                       ],
                     ),
                   ),
-                ),
-                const SizedBox(height: 12),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(999),
-                  child: LinearProgressIndicator(
-                    value: XpEngine.progress(
-                        level, user?.currentXp ?? 0),
-                    backgroundColor: AppThemeColors.border(context),
-                    valueColor:
-                        const AlwaysStoppedAnimation<Color>(AppColors.primary),
-                    minHeight: 6,
+                  const SizedBox(height: 4),
+                  Text(
+                    firstName.isEmpty
+                        ? _greeting()
+                        : '${_greeting()}, $firstName',
+                    style: AppType.h1(context).copyWith(fontSize: 27),
                   ),
-                ),
-                const SizedBox(height: 7),
-                Text(
-                  '${user?.currentXp ?? 0} / ${XpEngine.xpForLevel(level)} XP TO LEVEL ${level + 1}',
-                  softWrap: true,
-                  style: GoogleFonts.poppins(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w500,
-                    color: AppThemeColors.textTertiary(context),
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Row(
-                  children: [
-                    Container(
-                      width: 26,
-                      height: 26,
-                      decoration: BoxDecoration(
-                        color: AppColors.accent.withValues(alpha: 0.14),
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(Icons.local_fire_department_rounded,
-                          size: 15, color: AppColors.accent),
-                    ),
-                    const SizedBox(width: 8),
-                    Flexible(
-                      child: Text(
-                        streak > 0
-                            ? '$streak day streak'
-                            : 'Start a streak today',
-                        softWrap: true,
-                        style: GoogleFonts.poppins(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                          color: AppThemeColors.textSecondary(context),
+                  const SizedBox(height: 10),
+                  Row(
+                    children: [
+                      GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => Navigator.push(
+                            context, SlideUpRoute(page: const LeagueScreen())),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(Icons.shield_outlined,
+                                size: 13,
+                                color: AppThemeColors.textTertiary(context)),
+                            const SizedBox(width: 5),
+                            Text(
+                              StriveRpg.rankLabel(level),
+                              style: AppType.bodySmall(context),
+                            ),
+                          ],
                         ),
                       ),
-                    ),
-                  ],
-                ),
-              ],
+                      if (streak > 0) ...[
+                        const SizedBox(width: 12),
+                        const Icon(Icons.local_fire_department_rounded,
+                            size: 15, color: AppColors.accent),
+                        const SizedBox(width: 4),
+                        Text(
+                          '$streak',
+                          style: AppType.bodySmall(context),
+                        ),
+                      ],
+                    ],
+                  ),
+                ],
+              ),
             ),
+            const SizedBox(width: 16),
+            DailyRing(
+              pct: ringPct,
+              xpToday: xpToday,
+              size: 112,
+              showGlow: false,
+              centerText: total > 0 ? '$doneCount/$total' : '0',
+              centerLabel: 'Quests',
+            ),
+          ],
+        ),
+        const SizedBox(height: 16),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(AppRadius.pill),
+          child: LinearProgressIndicator(
+            value: xpProgress,
+            backgroundColor: AppThemeColors.border(context),
+            valueColor: const AlwaysStoppedAnimation<Color>(AppColors.primary),
+            minHeight: 5,
           ),
-        ],
-      ),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          'Level $level · ${user?.currentXp ?? 0}/${XpEngine.xpForLevel(level)} XP'
+          '${xpToday > 0 ? ' · +$xpToday today' : ''}',
+          style: AppType.caption(context),
+        ),
+      ],
     ).animate().fadeIn(duration: 400.ms).slideY(
           begin: 0.08,
           end: 0,

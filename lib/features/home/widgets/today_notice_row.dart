@@ -35,7 +35,7 @@ class TodayNoticeRow extends StatelessWidget {
               '$title \u00B7 $body',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.manrope(
                 fontSize: 13,
                 fontWeight: FontWeight.w500,
                 color: AppThemeColors.textSecondary(context),

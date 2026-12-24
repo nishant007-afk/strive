@@ -44,7 +44,8 @@ class TaskModel extends HiveObject {
   List<String> labels;
 
   @HiveField(13)
-  String state; // Not Started, In Progress, Completed, Skipped, Missed, Archived
+  String
+      state; // Not Started, In Progress, Completed, Skipped, Missed, Archived
 
   @HiveField(14)
   double progress; // 0.0 to 1.0

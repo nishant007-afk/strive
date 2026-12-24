@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../core/theme/app_colors.dart';
+import '../core/theme/app_layout.dart';
 import '../core/theme/app_theme_colors.dart';
 
 class AnimatedCounter extends StatefulWidget {
@@ -35,7 +36,8 @@ class _AnimatedCounterState extends State<AnimatedCounter> {
   @override
   Widget build(BuildContext context) {
     return TweenAnimationBuilder<double>(
-      tween: Tween<double>(begin: _displayed.toDouble(), end: widget.value.toDouble()),
+      tween: Tween<double>(
+          begin: _displayed.toDouble(), end: widget.value.toDouble()),
       duration: const Duration(milliseconds: 600),
       curve: Curves.easeOutCubic,
       onEnd: () => _displayed = widget.value,
@@ -56,6 +58,12 @@ class DailyRing extends StatelessWidget {
   final int? level;
   final bool showGlow;
 
+  /// Optional centre overrides. When [centerText] is set it replaces the XP
+  /// counter, so a caller can show a fraction (e.g. quests done / total)
+  /// matching the arc instead of mixing two metrics in one ring.
+  final String? centerText;
+  final String? centerLabel;
+
   const DailyRing({
     super.key,
     required this.pct,
@@ -63,6 +71,8 @@ class DailyRing extends StatelessWidget {
     this.size = 148,
     this.level,
     this.showGlow = true,
+    this.centerText,
+    this.centerLabel,
   });
 
   @override
@@ -93,7 +103,8 @@ class DailyRing extends StatelessWidget {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color: AppThemeColors.border(context).withValues(alpha: 0.3),
+                          color: AppThemeColors.border(context)
+                              .withValues(alpha: 0.3),
                           width: 8,
                         ),
                       ),
@@ -123,31 +134,44 @@ class DailyRing extends StatelessWidget {
           Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              // XP counter with subtle scale animation
-              AnimatedCounter(
-                value: xpToday,
-                style: GoogleFonts.plusJakartaSans(
-                  fontSize: size >= 170 ? 40 : 28,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -0.5,
-                  color: AppThemeColors.text(context),
-                ),
-              ).animate().fadeIn(duration: 400.ms),
+              if (centerText != null)
+                Text(
+                  centerText!,
+                  style: GoogleFonts.manrope(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: -0.4,
+                    color: AppThemeColors.text(context),
+                  ),
+                )
+              else
+                AnimatedCounter(
+                  value: xpToday,
+                  style: GoogleFonts.manrope(
+                    fontSize: size >= 170 ? 40 : 22,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: -0.4,
+                    color: AppThemeColors.text(context),
+                  ),
+                ).animate().fadeIn(duration: 400.ms),
               if (level != null) ...[
                 const SizedBox(height: 4),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
-                    color: AppThemeColors.border(context).withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(12),
+                    color:
+                        AppThemeColors.border(context).withValues(alpha: 0.15),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                     border: Border.all(
-                      color: AppThemeColors.border(context).withValues(alpha: 0.1),
+                      color:
+                          AppThemeColors.border(context).withValues(alpha: 0.1),
                       width: 0.5,
                     ),
                   ),
                   child: Text(
                     'LV $level',
-                    style: GoogleFonts.plusJakartaSans(
+                    style: GoogleFonts.manrope(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 1.2,
@@ -156,13 +180,13 @@ class DailyRing extends StatelessWidget {
                   ),
                 ),
               ],
-              const SizedBox(height: 3),
+              const SizedBox(height: 1),
               Text(
-                'XP TODAY',
-                style: GoogleFonts.plusJakartaSans(
-                  fontSize: 10,
+                centerLabel ?? 'XP today',
+                style: GoogleFonts.manrope(
+                  fontSize: 8,
                   fontWeight: FontWeight.w600,
-                  letterSpacing: 1.2,
+                  letterSpacing: 0.3,
                   color: AppThemeColors.textTertiary(context),
                 ),
               ),

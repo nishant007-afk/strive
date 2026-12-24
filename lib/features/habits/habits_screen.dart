@@ -21,7 +21,8 @@ class HabitsScreen extends StatefulWidget {
   State<HabitsScreen> createState() => _HabitsScreenState();
 }
 
-class _HabitsScreenState extends State<HabitsScreen> with SingleTickerProviderStateMixin {
+class _HabitsScreenState extends State<HabitsScreen>
+    with SingleTickerProviderStateMixin {
   late TabController _tabController;
   bool _isSelectionMode = false;
   bool _isLoading = false;
@@ -73,10 +74,14 @@ class _HabitsScreenState extends State<HabitsScreen> with SingleTickerProviderSt
       builder: (context, appState, _) {
         final habits = appState.habits;
         final activeHabits = habits.where((h) => h.isActive).toList();
-        final dailyHabits = activeHabits.where((h) => h.frequency == 'Daily').toList();
-        final weeklyHabits = activeHabits.where((h) => h.frequency == 'Weekly').toList();
-        final monthlyHabits = activeHabits.where((h) => h.frequency == 'Monthly').toList();
-        final completedToday = activeHabits.where((h) => h.isCompletedToday).length;
+        final dailyHabits =
+            activeHabits.where((h) => h.frequency == 'Daily').toList();
+        final weeklyHabits =
+            activeHabits.where((h) => h.frequency == 'Weekly').toList();
+        final monthlyHabits =
+            activeHabits.where((h) => h.frequency == 'Monthly').toList();
+        final completedToday =
+            activeHabits.where((h) => h.isCompletedToday).length;
 
         return SafeArea(
           child: Column(
@@ -87,13 +92,7 @@ class _HabitsScreenState extends State<HabitsScreen> with SingleTickerProviderSt
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Habits',
-                        softWrap: true,
-                        style: GoogleFonts.poppins(
-                            fontSize: 28,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: -0.8,
-                            color: AppThemeColors.text(context))),
+                    Text('Habits', style: AppType.h1(context)),
                     Row(
                       children: [
                         if (_isSelectionMode) ...[
@@ -109,7 +108,8 @@ class _HabitsScreenState extends State<HabitsScreen> with SingleTickerProviderSt
                                 color: AppColors.danger,
                                 shape: BoxShape.circle,
                               ),
-                              child: const Icon(Icons.delete_outline_rounded, color: Colors.white, size: 20),
+                              child: const Icon(Icons.delete_outline_rounded,
+                                  color: Colors.white, size: 20),
                             ),
                           ),
                           const SizedBox(width: 8),
@@ -126,21 +126,16 @@ class _HabitsScreenState extends State<HabitsScreen> with SingleTickerProviderSt
                           child: Container(
                             width: 44,
                             height: 44,
-                            decoration: BoxDecoration(
+                            decoration: const BoxDecoration(
                               color: AppColors.primary,
                               shape: BoxShape.circle,
-                              boxShadow: [
-                                BoxShadow(
-                                  color:
-                                      AppColors.primary.withValues(alpha: 0.35),
-                                  blurRadius: 12,
-                                  offset: const Offset(0, 5),
-                                ),
-                              ],
                             ),
                             child: Icon(
-                              _isSelectionMode ? Icons.close_rounded : Icons.add_rounded,
-                              color: Colors.white, size: 22,
+                              _isSelectionMode
+                                  ? Icons.close_rounded
+                                  : Icons.add_rounded,
+                              color: Colors.white,
+                              size: 22,
                             ),
                           ),
                         ),
@@ -156,8 +151,12 @@ class _HabitsScreenState extends State<HabitsScreen> with SingleTickerProviderSt
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Row(
                   children: [
-                    _buildHabitStat(context, Icons.local_fire_department_rounded,
-                        '${activeHabits.length}', 'Active', AppColors.warning),
+                    _buildHabitStat(
+                        context,
+                        Icons.local_fire_department_rounded,
+                        '${activeHabits.length}',
+                        'Active',
+                        AppColors.warning),
                     const SizedBox(width: 12),
                     _buildHabitStat(context, Icons.check_circle_outline_rounded,
                         '$completedToday', 'Done Today', AppColors.success),
@@ -179,19 +178,12 @@ class _HabitsScreenState extends State<HabitsScreen> with SingleTickerProviderSt
                 child: Container(
                   padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(999),
+                    borderRadius: BorderRadius.circular(AppRadius.pill),
                     color: AppThemeColors.card(context),
                     border: Border.all(
                       color: AppThemeColors.border(context),
                       width: 1,
                     ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.04),
-                        blurRadius: 14,
-                        offset: const Offset(0, 5),
-                      ),
-                    ],
                   ),
                   child: TabBar(
                     controller: _tabController,
@@ -202,12 +194,14 @@ class _HabitsScreenState extends State<HabitsScreen> with SingleTickerProviderSt
                     indicatorSize: TabBarIndicatorSize.tab,
                     labelColor: Colors.white,
                     unselectedLabelColor: AppThemeColors.textTertiary(context),
-                    labelStyle: GoogleFonts.poppins(fontSize: 13, fontWeight: FontWeight.w700),
+                    labelStyle: GoogleFonts.manrope(
+                        fontSize: 12, fontWeight: FontWeight.w700),
+                    labelPadding: const EdgeInsets.symmetric(horizontal: 4),
                     dividerColor: Colors.transparent,
                     tabs: [
-                      Tab(text: 'Daily (${dailyHabits.length})'),
-                      Tab(text: 'Weekly (${weeklyHabits.length})'),
-                      Tab(text: 'Monthly (${monthlyHabits.length})'),
+                      Tab(text: 'Daily ${dailyHabits.length}'),
+                      Tab(text: 'Weekly ${weeklyHabits.length}'),
+                      Tab(text: 'Monthly ${monthlyHabits.length}'),
                     ],
                   ),
                 ),
@@ -232,40 +226,20 @@ class _HabitsScreenState extends State<HabitsScreen> with SingleTickerProviderSt
     );
   }
 
-  Widget _buildHabitStat(
-      BuildContext context, IconData icon, String value, String label, Color color) {
-
+  Widget _buildHabitStat(BuildContext context, IconData icon, String value,
+      String label, Color color) {
     return Expanded(
       child: AppSurface(
-        showShadow: true,
-        borderRadius: 20,
-        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
+        borderRadius: AppRadius.lg,
+        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: color.withValues(alpha: 0.12),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(icon, size: 20, color: color),
-            ),
+            Icon(icon, size: 20, color: color),
             const SizedBox(height: 8),
             Text(value,
-                softWrap: true,
-                style: GoogleFonts.poppins(
-                    fontSize: 19,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: -0.3,
-                    color: AppThemeColors.text(context))),
-            Text(label,
-                softWrap: true,
-                style: GoogleFonts.poppins(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w600,
-                    color: AppThemeColors.textTertiary(context))),
+                softWrap: true, style: AppType.number(context, size: 20)),
+            Text(label, softWrap: true, style: AppType.caption(context)),
           ],
         ),
       ),
@@ -292,9 +266,9 @@ class _HabitsScreenState extends State<HabitsScreen> with SingleTickerProviderSt
             Text('Your routine starts with one habit',
                 softWrap: true,
                 textAlign: TextAlign.center,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                     fontSize: 18,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     letterSpacing: -0.3,
                     color: AppThemeColors.text(context))),
             const SizedBox(height: 6),
@@ -302,8 +276,9 @@ class _HabitsScreenState extends State<HabitsScreen> with SingleTickerProviderSt
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
-                style: GoogleFonts.poppins(
-                    fontSize: 14, color: AppThemeColors.textSecondary(context))),
+                style: GoogleFonts.manrope(
+                    fontSize: 14,
+                    color: AppThemeColors.textSecondary(context))),
             const SizedBox(height: 22),
             ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 220),
@@ -319,18 +294,13 @@ class _HabitsScreenState extends State<HabitsScreen> with SingleTickerProviderSt
                     decoration: BoxDecoration(
                       color: AppColors.primary,
                       borderRadius: BorderRadius.circular(999),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.primary.withValues(alpha: 0.30),
-                          blurRadius: 16,
-                          offset: const Offset(0, 7),
-                        ),
-                      ],
                     ),
                     child: Center(
                       child: Text('+ Add Habit',
-                          style: GoogleFonts.poppins(
-                              fontSize: 15, fontWeight: FontWeight.w700, color: Colors.white)),
+                          style: GoogleFonts.manrope(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white)),
                     ),
                   ),
                 ),
@@ -351,37 +321,34 @@ class _HabitsScreenState extends State<HabitsScreen> with SingleTickerProviderSt
         return Column(
           children: [
             HabitCard(
-                habit: habit,
-                isSelected: isSelected,
-                isSelectionMode: _isSelectionMode,
-                onToggle: () {
-                  HapticFeedback.lightImpact();
-                  appState.toggleHabit(habit.id);
-                  if (!wasCompleted) {
-                    showXpOverlay(context, habit.xpReward);
-                  }
-                },
-            onTap: () {
-              if (_isSelectionMode) {
-                _toggleHabitSelection(habit.id);
-              }
-            },
-            onEdit: () => _showEditHabit(context, appState, habit),
-            onLongPress: () {
-              HapticFeedback.mediumImpact();
-              if (!_isSelectionMode) {
-                setState(() {
-                  _isSelectionMode = true;
-                  _selectedHabitIds.add(habit.id);
-                });
-              } else {
-                _toggleHabitSelection(habit.id);
-              }
-            },
-          )
-              .animate()
-              .fadeIn(delay: (index * 50).ms)
-              .slideX(begin: 0.05),
+              habit: habit,
+              isSelected: isSelected,
+              isSelectionMode: _isSelectionMode,
+              onToggle: () {
+                HapticFeedback.lightImpact();
+                appState.toggleHabit(habit.id);
+                if (!wasCompleted) {
+                  showXpOverlay(context, habit.xpReward);
+                }
+              },
+              onTap: () {
+                if (_isSelectionMode) {
+                  _toggleHabitSelection(habit.id);
+                }
+              },
+              onEdit: () => _showEditHabit(context, appState, habit),
+              onLongPress: () {
+                HapticFeedback.mediumImpact();
+                if (!_isSelectionMode) {
+                  setState(() {
+                    _isSelectionMode = true;
+                    _selectedHabitIds.add(habit.id);
+                  });
+                } else {
+                  _toggleHabitSelection(habit.id);
+                }
+              },
+            ).animate().fadeIn(delay: (index * 50).ms).slideX(begin: 0.05),
           ],
         );
       },
@@ -392,9 +359,9 @@ class _HabitsScreenState extends State<HabitsScreen> with SingleTickerProviderSt
     Navigator.push(context, SlideUpRoute(page: const AddHabitSheet()));
   }
 
-  void _showEditHabit(BuildContext context, AppState appState, HabitModel habit) {
-    Navigator.push(context, SlideUpRoute(page: AddHabitSheet(editHabit: habit)));
+  void _showEditHabit(
+      BuildContext context, AppState appState, HabitModel habit) {
+    Navigator.push(
+        context, SlideUpRoute(page: AddHabitSheet(editHabit: habit)));
   }
 }
-
-

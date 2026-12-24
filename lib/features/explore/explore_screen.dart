@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme_colors.dart';
@@ -12,6 +11,7 @@ import '../../core/data/strive_rpg.dart';
 import '../../core/services/ai_program_service.dart';
 import '../../core/services/content_guard.dart';
 import '../../widgets/animated_overlay.dart';
+import '../daily_challenges/daily_challenges_screen.dart';
 import 'new_focus_area_page.dart';
 
 const Color _accent = Color(0xFF145C8A);
@@ -43,7 +43,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
     return !rpg.hasProgram(c.id as String);
   }
 
-  Future<void> _addProgram(AppState appState, String catalogId, String title) async {
+  Future<void> _addProgram(
+      AppState appState, String catalogId, String title) async {
     await appState.addProgramFromCatalog(catalogId);
     if (!mounted) return;
     AnimatedOverlay.showSuccess(context, 'Added $title');
@@ -92,10 +93,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
             maxLines: 1,
             softWrap: false,
             overflow: TextOverflow.ellipsis,
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.manrope(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: active ? Colors.white : AppThemeColors.textSecondary(context),
+              color:
+                  active ? Colors.white : AppThemeColors.textSecondary(context),
             ),
           ),
         ),
@@ -128,15 +130,14 @@ class _ExploreScreenState extends State<ExploreScreen> {
       }
       if (_query.isNotEmpty) {
         templates = templates
-            .where((c) =>
-                (c.title as String).toLowerCase().contains(_query.toLowerCase()))
+            .where((c) => (c.title as String)
+                .toLowerCase()
+                .contains(_query.toLowerCase()))
             .toList();
       }
       if (templates.isEmpty) continue;
-      final forYou =
-          templates.where((c) => _isForYou(appState, c)).toList();
-      final rest =
-          templates.where((c) => !_isForYou(appState, c)).toList();
+      final forYou = templates.where((c) => _isForYou(appState, c)).toList();
+      final rest = templates.where((c) => !_isForYou(appState, c)).toList();
       if (forYou.isEmpty && rest.isEmpty) continue;
       shownAreas.add(area);
       shownTemplates[area] = [...forYou, ...rest];
@@ -159,41 +160,25 @@ class _ExploreScreenState extends State<ExploreScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              'Explore',
-              softWrap: true,
-              style: GoogleFonts.poppins(
-                fontSize: 28,
-                fontWeight: FontWeight.w800,
-                letterSpacing: -0.8,
-                color: AppThemeColors.text(context),
-              ),
-            ).animate().fadeIn(duration: 400.ms).slideY(begin: -0.1, end: 0),
-            const SizedBox(height: AppLayout.md),
-
+            Text('Explore', style: AppType.h1(context)),
+            const SizedBox(height: AppLayout.lg),
             Container(
               decoration: BoxDecoration(
                 color: AppThemeColors.card(context),
                 borderRadius: BorderRadius.circular(999),
                 border:
                     Border.all(color: AppThemeColors.border(context), width: 1),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.045),
-                    blurRadius: 16,
-                    offset: const Offset(0, 6),
-                  ),
-                ],
               ),
               child: TextField(
                 controller: _searchCtrl,
                 onChanged: (v) => setState(() => _query = v.trim()),
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                     fontSize: 14.5, color: AppThemeColors.text(context)),
                 decoration: InputDecoration(
                   hintText: 'Search programs',
-                  hintStyle: GoogleFonts.poppins(
-                      fontSize: 14.5, color: AppThemeColors.textTertiary(context)),
+                  hintStyle: GoogleFonts.manrope(
+                      fontSize: 14.5,
+                      color: AppThemeColors.textTertiary(context)),
                   prefixIcon: Padding(
                     padding: const EdgeInsets.only(left: 16, right: 4),
                     child: Icon(Icons.search_rounded,
@@ -211,7 +196,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
               ),
             ),
             const SizedBox(height: AppLayout.md),
-
             Container(
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
@@ -227,72 +211,82 @@ class _ExploreScreenState extends State<ExploreScreen> {
               ),
             ),
             const SizedBox(height: AppLayout.xxl),
-
-            _NumberedHead('01', 'Start Here'),
             AppSurface(
-              showShadow: true,
-              borderRadius: 24,
-              padding: const EdgeInsets.all(20),
-              color: _accent,
+              borderRadius: AppRadius.xl,
+              padding: const EdgeInsets.all(18),
               onTap: () => _openCustomBuilder(appState),
               child: Row(
                 children: [
                   Container(
-                    width: 48,
-                    height: 48,
+                    width: 44,
+                    height: 44,
                     decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.18),
+                      color: AppColors.primary.withValues(alpha: 0.10),
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(Icons.auto_awesome_rounded,
-                        color: Colors.white, size: 24),
+                    child: Icon(Icons.auto_awesome_rounded,
+                        color: AppColors.primary, size: 22),
                   ),
                   const SizedBox(width: 14),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          'Build a custom program',
-                          softWrap: true,
-                          style: GoogleFonts.poppins(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: -0.3,
-                            color: Colors.white,
-                          ),
-                        ),
+                        Text('Custom program', style: AppType.title(context)),
                         const SizedBox(height: 3),
                         Text(
-                          'Type any skill. The Coach builds the roadmap.',
-                          softWrap: true,
-                          style: GoogleFonts.poppins(
-                            fontSize: 13,
-                            height: 1.4,
-                            color: Colors.white.withValues(alpha: 0.82),
-                          ),
+                          'Any skill. The Coach builds the roadmap.',
+                          style: AppType.bodySmall(context),
                         ),
                       ],
                     ),
                   ),
                   const SizedBox(width: 10),
-                  Container(
-                    width: 36,
-                    height: 36,
-                    decoration: const BoxDecoration(
-                      color: Colors.white,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(Icons.arrow_forward_rounded,
-                        size: 18, color: _accent),
-                  ),
+                  Icon(Icons.arrow_forward_rounded,
+                      size: 18, color: AppThemeColors.textTertiary(context)),
                 ],
               ),
             ),
-
+            const SizedBox(height: 12),
+            AppSurface(
+              borderRadius: AppRadius.xl,
+              padding: const EdgeInsets.all(18),
+              onTap: () => Navigator.push(
+                  context, SlideUpRoute(page: const DailyChallengesScreen())),
+              child: Row(
+                children: [
+                  Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      color: AppColors.primary.withValues(alpha: 0.10),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(Icons.bolt_rounded,
+                        color: AppColors.primary, size: 22),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Daily challenges', style: AppType.title(context)),
+                        const SizedBox(height: 3),
+                        Text(
+                          'Extra XP on top of your quests.',
+                          style: AppType.bodySmall(context),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Icon(Icons.arrow_forward_rounded,
+                      size: 18, color: AppThemeColors.textTertiary(context)),
+                ],
+              ),
+            ),
             const SizedBox(height: AppLayout.xl),
-
-            _NumberedHead('02', 'All Programs'),
+            _SectionHead('Programs'),
             if (shownAreas.isEmpty)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 12),
@@ -301,8 +295,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       ? 'Nothing here yet.'
                       : 'No programs match that search.',
                   softWrap: true,
-                  style: GoogleFonts.poppins(
-                      fontSize: 14, color: AppThemeColors.textTertiary(context)),
+                  style: GoogleFonts.manrope(
+                      fontSize: 14,
+                      color: AppThemeColors.textTertiary(context)),
                 ),
               )
             else
@@ -313,10 +308,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         context, appState, area, shownTemplates[area]!),
                 ],
               ),
-
             const SizedBox(height: AppLayout.xxl),
-
-            _NumberedHead('03', 'Focus Areas'),
+            _SectionHead('Focus areas'),
             Wrap(
               spacing: 8,
               runSpacing: 8,
@@ -332,7 +325,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     child: Text(
                       area,
                       softWrap: true,
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.manrope(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                         color: _accent,
@@ -366,7 +359,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         maxLines: 1,
                         softWrap: false,
                         overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.manrope(
                           fontSize: 12,
                           fontWeight: FontWeight.w500,
                           color: AppThemeColors.textTertiary(context),
@@ -376,7 +369,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   ),
               ],
             ),
-
             const SizedBox(height: AppLayout.xl),
           ],
         ),
@@ -384,251 +376,201 @@ class _ExploreScreenState extends State<ExploreScreen> {
     );
   }
 
-  Widget _areaTick(String area) {
-    return Container(
-      width: 3,
-      height: 34,
-      decoration: BoxDecoration(
-        color: AppColors.getCategoryColor(area),
-        borderRadius: BorderRadius.circular(2),
-      ),
-    );
-  }
-
-  Widget _areaSection(BuildContext context, AppState appState, String area, List<dynamic> templates) {
+  Widget _areaSection(BuildContext context, AppState appState, String area,
+      List<dynamic> templates) {
     final rpg = appState.rpg;
     final expanded = _expandedAreas.contains(area);
 
     return AppSurface(
-      showShadow: true,
-      borderRadius: 22,
+      borderRadius: AppRadius.lg,
       padding: const EdgeInsets.all(16),
       margin: const EdgeInsets.only(bottom: 12),
       child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        GestureDetector(
-          onTap: () => _toggleArea(area),
-          child: Row(
-            children: [
-              _areaTick(area),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  area,
-                  softWrap: true,
-                  style: GoogleFonts.poppins(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: -0.3,
-                    color: AppThemeColors.text(context),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          GestureDetector(
+            onTap: () => _toggleArea(area),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    area,
+                    softWrap: true,
+                    style: AppType.title(context),
                   ),
                 ),
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-                decoration: BoxDecoration(
-                  color: _accent.withValues(alpha: 0.10),
-                  borderRadius: BorderRadius.circular(999),
-                ),
-                child: Text(
-                  '${templates.length}',
-                  style: GoogleFonts.poppins(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: _accent,
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: _accent.withValues(alpha: 0.10),
+                    borderRadius: BorderRadius.circular(999),
                   ),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Container(
-                width: 32,
-                height: 32,
-                decoration: BoxDecoration(
-                  color: _accent.withValues(alpha: 0.10),
-                  shape: BoxShape.circle,
-                ),
-                child: AnimatedRotation(
-                  turns: expanded ? 0.5 : 0.0,
-                  duration: const Duration(milliseconds: 250),
-                  curve: Curves.easeOut,
-                  child: Icon(Icons.expand_more_rounded,
-                      size: 18, color: _accent),
-                ),
-              ),
-            ],
-          ),
-        ),
-        AnimatedCrossFade(
-          duration: const Duration(milliseconds: 250),
-          sizeCurve: Curves.easeOut,
-          crossFadeState:
-              expanded ? CrossFadeState.showSecond : CrossFadeState.showFirst,
-          firstChild: const SizedBox(width: double.infinity, height: 0),
-          secondChild: Column(
-            children: [
-              const SizedBox(height: 10),
-              for (final c in templates)
-                _PressScale(
-                  child: InkWell(
-                  onTap: rpg.hasProgram(c.id as String)
-                      ? null
-                      : () => _addProgram(
-                          appState, c.id as String, c.title as String),
-                  borderRadius: BorderRadius.circular(12),
-                  child: Container(
-                    width: double.infinity,
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 4, vertical: 12),
-                    constraints: const BoxConstraints(minHeight: 56),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        _areaTick(c.area as String),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: Text(
-                                      c.title as String,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      softWrap: false,
-                                      style: GoogleFonts.poppins(
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w500,
-                                        color: AppThemeColors.text(context),
-                                      ),
-                                    ),
-                                  ),
-                                  if (_isForYou(appState, c)) ...[
-                                    const SizedBox(width: 8),
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 8, vertical: 3),
-                                      decoration: BoxDecoration(
-                                        color: _accent.withValues(alpha: 0.10),
-                                        borderRadius:
-                                            BorderRadius.circular(999),
-                                      ),
-                                      child: Text(
-                                        'FOR YOU',
-                                        softWrap: false,
-                                        maxLines: 1,
-                                        style: GoogleFonts.poppins(
-                                          fontSize: 9.5,
-                                          fontWeight: FontWeight.w700,
-                                          letterSpacing: 0.8,
-                                          color: _accent,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ],
-                              ),
-                              const SizedBox(height: 2),
-                              Text(
-                                '${c.days} days · ${c.difficulty}',
-                                softWrap: true,
-                                style: GoogleFonts.poppins(
-                                  fontSize: 12,
-                                  color: AppThemeColors.textTertiary(context),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        ElevatedButton(
-                          onPressed: rpg.hasProgram(c.id as String)
-                              ? null
-                              : () => _addProgram(
-                                  appState, c.id as String, c.title as String),
-                          style: ElevatedButton.styleFrom(
-                            minimumSize: const Size(56, 40),
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 16),
-                            elevation: 0,
-                            backgroundColor: _accent,
-                            disabledBackgroundColor:
-                                AppThemeColors.border(context),
-                            shape: const StadiumBorder(),
-                          ),
-                          child: Text(
-                            rpg.hasProgram(c.id as String) ? 'Added' : 'Add',
-                            style: GoogleFonts.poppins(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: rpg.hasProgram(c.id as String)
-                                  ? AppThemeColors.textTertiary(context)
-                                  : Colors.white,
-                            ),
-                          ),
-                        ),
-                      ],
+                  child: Text(
+                    '${templates.length}',
+                    style: GoogleFonts.manrope(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: _accent,
                     ),
                   ),
                 ),
+                const SizedBox(width: 8),
+                Container(
+                  width: 32,
+                  height: 32,
+                  decoration: BoxDecoration(
+                    color: _accent.withValues(alpha: 0.10),
+                    shape: BoxShape.circle,
+                  ),
+                  child: AnimatedRotation(
+                    turns: expanded ? 0.5 : 0.0,
+                    duration: const Duration(milliseconds: 250),
+                    curve: Curves.easeOut,
+                    child: Icon(Icons.expand_more_rounded,
+                        size: 18, color: _accent),
+                  ),
                 ),
-            ],
+              ],
+            ),
           ),
-        ),
-      ],
+          AnimatedCrossFade(
+            duration: const Duration(milliseconds: 250),
+            sizeCurve: Curves.easeOut,
+            crossFadeState:
+                expanded ? CrossFadeState.showSecond : CrossFadeState.showFirst,
+            firstChild: const SizedBox(width: double.infinity, height: 0),
+            secondChild: Column(
+              children: [
+                const SizedBox(height: 10),
+                for (final c in templates)
+                  _PressScale(
+                    child: InkWell(
+                      onTap: rpg.hasProgram(c.id as String)
+                          ? null
+                          : () => _addProgram(
+                              appState, c.id as String, c.title as String),
+                      borderRadius: BorderRadius.circular(12),
+                      child: Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 4, vertical: 12),
+                        constraints: const BoxConstraints(minHeight: 56),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Expanded(
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: Text(
+                                          c.title as String,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          softWrap: false,
+                                          style: GoogleFonts.manrope(
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w500,
+                                            color: AppThemeColors.text(context),
+                                          ),
+                                        ),
+                                      ),
+                                      if (_isForYou(appState, c)) ...[
+                                        const SizedBox(width: 8),
+                                        Container(
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 8, vertical: 3),
+                                          decoration: BoxDecoration(
+                                            color:
+                                                _accent.withValues(alpha: 0.10),
+                                            borderRadius:
+                                                BorderRadius.circular(999),
+                                          ),
+                                          child: Text(
+                                            'FOR YOU',
+                                            softWrap: false,
+                                            maxLines: 1,
+                                            style: GoogleFonts.manrope(
+                                              fontSize: 9.5,
+                                              fontWeight: FontWeight.w700,
+                                              letterSpacing: 0.8,
+                                              color: _accent,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ],
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    '${c.days} days · ${c.difficulty}',
+                                    softWrap: true,
+                                    style: GoogleFonts.manrope(
+                                      fontSize: 12,
+                                      color:
+                                          AppThemeColors.textTertiary(context),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            ElevatedButton(
+                              onPressed: rpg.hasProgram(c.id as String)
+                                  ? null
+                                  : () => _addProgram(appState, c.id as String,
+                                      c.title as String),
+                              style: ElevatedButton.styleFrom(
+                                minimumSize: const Size(56, 40),
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 16),
+                                elevation: 0,
+                                backgroundColor: _accent,
+                                disabledBackgroundColor:
+                                    AppThemeColors.border(context),
+                                shape: const StadiumBorder(),
+                              ),
+                              child: Text(
+                                rpg.hasProgram(c.id as String)
+                                    ? 'Added'
+                                    : 'Add',
+                                style: GoogleFonts.manrope(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  color: rpg.hasProgram(c.id as String)
+                                      ? AppThemeColors.textTertiary(context)
+                                      : Colors.white,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
-
 }
 
-class _NumberedHead extends StatelessWidget {
-  final String index;
+class _SectionHead extends StatelessWidget {
   final String title;
 
-  const _NumberedHead(this.index, this.title);
+  const _SectionHead(this.title);
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: AppLayout.md),
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(
-              color: _accent.withValues(alpha: 0.10),
-              borderRadius: BorderRadius.circular(999),
-            ),
-            child: Text(
-              index,
-              style: GoogleFonts.poppins(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                color: _accent,
-              ),
-            ),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(
-              title,
-              softWrap: false,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.poppins(
-                fontSize: 19,
-                fontWeight: FontWeight.w700,
-                letterSpacing: -0.4,
-                color: AppThemeColors.text(context),
-              ),
-            ),
-          ),
-        ],
-      ),
+      child: Text(title, style: AppType.title(context)),
     );
   }
 }
@@ -675,7 +617,8 @@ class _CustomProgramSheet extends StatefulWidget {
   final AppState appState;
   final VoidCallback onGenerated;
 
-  const _CustomProgramSheet({required this.appState, required this.onGenerated});
+  const _CustomProgramSheet(
+      {required this.appState, required this.onGenerated});
 
   @override
   State<_CustomProgramSheet> createState() => _CustomProgramSheetState();
@@ -733,25 +676,26 @@ class _CustomProgramSheetState extends State<_CustomProgramSheet> {
     setState(() => _busy = false);
     AnimatedOverlay.showError(
       context,
-      res.rejected ? 'That one we cannot support.' : 'Network issue. Try again.',
+      res.rejected
+          ? 'That one we cannot support.'
+          : 'Network issue. Try again.',
     );
   }
 
   InputDecoration _decoration(BuildContext context, String hint) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: GoogleFonts.poppins(
+      hintStyle: GoogleFonts.manrope(
           fontSize: 13, color: AppThemeColors.textTertiary(context)),
       filled: true,
       fillColor: AppThemeColors.card(context),
-      contentPadding:
-          const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         borderSide: BorderSide.none,
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         borderSide: const BorderSide(color: _accent),
       ),
     );
@@ -786,7 +730,7 @@ class _CustomProgramSheetState extends State<_CustomProgramSheet> {
             Text(
               'Build a custom program',
               softWrap: true,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.manrope(
                 fontSize: 17,
                 fontWeight: FontWeight.w700,
                 color: AppThemeColors.text(context),
@@ -796,7 +740,7 @@ class _CustomProgramSheetState extends State<_CustomProgramSheet> {
             Text(
               'The Coach turns any skill into a step-by-step roadmap.',
               softWrap: true,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.manrope(
                 fontSize: 12,
                 color: AppThemeColors.textSecondary(context),
               ),
@@ -806,7 +750,7 @@ class _CustomProgramSheetState extends State<_CustomProgramSheet> {
               controller: _titleCtrl,
               textInputAction: TextInputAction.next,
               textCapitalization: TextCapitalization.sentences,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.manrope(
                   fontSize: 14, color: AppThemeColors.text(context)),
               decoration: _decoration(context, 'e.g. Learn poetry writing'),
             ),
@@ -816,7 +760,7 @@ class _CustomProgramSheetState extends State<_CustomProgramSheet> {
               minLines: 2,
               maxLines: 3,
               textCapitalization: TextCapitalization.sentences,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.manrope(
                   fontSize: 14, color: AppThemeColors.text(context)),
               decoration: _decoration(
                   context, 'Notes (optional): your level, time per day...'),
@@ -846,7 +790,7 @@ class _CustomProgramSheetState extends State<_CustomProgramSheet> {
                       )
                     : Text(
                         'Generate program',
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.manrope(
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
                           color: Colors.white,

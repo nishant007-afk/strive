@@ -13,12 +13,10 @@ class SyncService {
 
   static Future<Map<String, dynamic>?> pull(String token) async {
     try {
-      final res = await http
-          .get(
-            Uri.parse('$base/state'),
-            headers: {'Authorization': 'Bearer $token'},
-          )
-          .timeout(const Duration(seconds: 20));
+      final res = await http.get(
+        Uri.parse('$base/state'),
+        headers: {'Authorization': 'Bearer $token'},
+      ).timeout(const Duration(seconds: 20));
       if (res.statusCode != 200) return null;
       final decoded = jsonDecode(res.body);
       if (decoded is Map) return Map<String, dynamic>.from(decoded);
@@ -56,12 +54,10 @@ class SyncService {
   /// Returns true when the server confirms with {ok:true}.
   static Future<bool> deleteAccount(String token) async {
     try {
-      final res = await http
-          .delete(
-            Uri.parse('$base/auth/account'),
-            headers: {'Authorization': 'Bearer $token'},
-          )
-          .timeout(const Duration(seconds: 20));
+      final res = await http.delete(
+        Uri.parse('$base/auth/account'),
+        headers: {'Authorization': 'Bearer $token'},
+      ).timeout(const Duration(seconds: 20));
       if (res.statusCode != 200) return false;
       final decoded = jsonDecode(res.body);
       return decoded is Map && decoded['ok'] == true;
@@ -270,8 +266,7 @@ class SyncService {
     return TaskModel(
       id: id,
       title: title,
-      description:
-          m['description'] is String ? m['description'] as String : '',
+      description: m['description'] is String ? m['description'] as String : '',
       priority: m['priority'] is String ? m['priority'] as String : 'Medium',
       category: m['category'] is String ? m['category'] as String : 'Custom',
       difficulty:
@@ -288,8 +283,7 @@ class SyncService {
       subtasks: strList('subtasks', <String>[]),
       labels: strList('labels', <String>[]),
       state: m['state'] is String ? m['state'] as String : 'Not Started',
-      progress:
-          m['progress'] is num ? (m['progress'] as num).toDouble() : 0.0,
+      progress: m['progress'] is num ? (m['progress'] as num).toDouble() : 0.0,
       createdAt: date('createdAt') ?? DateTime.now(),
       completedAt: date('completedAt'),
       updatedAt: date('updatedAt') ?? DateTime.now(),
@@ -335,16 +329,15 @@ class SyncService {
           m['longestStreak'] is num ? (m['longestStreak'] as num).toInt() : 0,
       completionHistory: completionHistory,
       reminderTimes: strList('reminderTimes', <String>[]),
-      createdAt: DateTime.tryParse(m['createdAt']?.toString() ?? '') ??
-          DateTime.now(),
+      createdAt:
+          DateTime.tryParse(m['createdAt']?.toString() ?? '') ?? DateTime.now(),
       isActive: m['isActive'] is bool ? m['isActive'] as bool : true,
       totalCompletions: m['totalCompletions'] is num
           ? (m['totalCompletions'] as num).toInt()
           : 0,
       targetPerDay:
           m['targetPerDay'] is num ? (m['targetPerDay'] as num).toInt() : 1,
-      todayCount:
-          m['todayCount'] is num ? (m['todayCount'] as num).toInt() : 0,
+      todayCount: m['todayCount'] is num ? (m['todayCount'] as num).toInt() : 0,
     );
   }
 }

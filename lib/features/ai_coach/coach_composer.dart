@@ -57,7 +57,7 @@ class CoachComposer extends StatelessWidget {
                 ),
                 child: Text(
                   chip,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
                     color: AppThemeColors.textTertiary(context),
@@ -80,7 +80,7 @@ class CoachComposer extends StatelessWidget {
         constraints: const BoxConstraints(minHeight: 60),
         decoration: BoxDecoration(
           color: AppThemeColors.surface(context),
-          borderRadius: BorderRadius.circular(28),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
           border: Border.all(color: AppThemeColors.border(context), width: 1),
         ),
         child: Row(
@@ -91,12 +91,12 @@ class CoachComposer extends StatelessWidget {
                 controller: controller,
                 minLines: 1,
                 maxLines: 5,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                     color: AppThemeColors.text(context), fontSize: 14),
                 onSubmitted: (_) => onSend(),
                 decoration: InputDecoration(
                   hintText: 'Ask your coach',
-                  hintStyle: GoogleFonts.poppins(
+                  hintStyle: GoogleFonts.manrope(
                       color: AppThemeColors.textTertiary(context)),
                   filled: false,
                   border: InputBorder.none,

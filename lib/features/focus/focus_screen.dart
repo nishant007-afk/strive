@@ -58,9 +58,8 @@ class _FocusScreenState extends State<FocusScreen>
   void _resetTimer() {
     _timer?.cancel();
     setState(() {
-      _remainingSeconds = _isBreak
-          ? AppConstants.breakDuration * 60
-          : _selectedDuration;
+      _remainingSeconds =
+          _isBreak ? AppConstants.breakDuration * 60 : _selectedDuration;
       _isRunning = false;
     });
   }
@@ -92,8 +91,7 @@ class _FocusScreenState extends State<FocusScreen>
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(
-              'Focus session complete! Time for a break '),
+          content: Text('Focus session complete! Time for a break '),
           backgroundColor: AppColors.success,
         ),
       );
@@ -112,7 +110,8 @@ class _FocusScreenState extends State<FocusScreen>
   }
 
   Future<void> _maybePromptFocusQuest(int minutes) async {
-    final titleRe = RegExp(r'(study|homework|exam|assignment|chapter|revis|read)',
+    final titleRe = RegExp(
+        r'(study|homework|exam|assignment|chapter|revis|read)',
         caseSensitive: false);
     const attrs = {'academics', 'productivity', 'knowledge'};
     Map<String, dynamic>? candidate;
@@ -165,7 +164,9 @@ class _FocusScreenState extends State<FocusScreen>
   }
 
   double get _progress =>
-      1 - (_remainingSeconds / (_isBreak ? AppConstants.breakDuration * 60 : _selectedDuration));
+      1 -
+      (_remainingSeconds /
+          (_isBreak ? AppConstants.breakDuration * 60 : _selectedDuration));
 
   int get _cycleDotsDone {
     if (_sessionsCompleted <= 0) return 0;
@@ -192,13 +193,6 @@ class _FocusScreenState extends State<FocusScreen>
               shape: BoxShape.circle,
               border:
                   Border.all(color: AppThemeColors.border(context), width: 1),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.05),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ],
             ),
             child: IconButton(
               onPressed: () {
@@ -214,12 +208,7 @@ class _FocusScreenState extends State<FocusScreen>
         ),
         title: Text(
           _isBreak ? 'Recovery Time' : 'Focus Mode',
-          style: GoogleFonts.poppins(
-            fontSize: 24,
-            fontWeight: FontWeight.w800,
-            letterSpacing: -0.5,
-            color: AppThemeColors.text(context),
-          ),
+          style: AppType.h1(context),
         ),
       ),
       body: SafeArea(
@@ -233,8 +222,8 @@ class _FocusScreenState extends State<FocusScreen>
                 Container(
                   padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(
-                    color: AppThemeColors.border(context)
-                        .withValues(alpha: 0.45),
+                    color:
+                        AppThemeColors.border(context).withValues(alpha: 0.45),
                     borderRadius: BorderRadius.circular(999),
                   ),
                   child: Row(
@@ -271,7 +260,7 @@ class _FocusScreenState extends State<FocusScreen>
                               softWrap: false,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: GoogleFonts.poppins(
+                              style: GoogleFonts.manrope(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w700,
                                 color: isSelected
@@ -323,9 +312,9 @@ class _FocusScreenState extends State<FocusScreen>
                                     _formatTime(_remainingSeconds),
                                     softWrap: false,
                                     maxLines: 1,
-                                    style: GoogleFonts.poppins(
+                                    style: GoogleFonts.manrope(
                                       fontSize: 46,
-                                      fontWeight: FontWeight.w800,
+                                      fontWeight: FontWeight.w700,
                                       letterSpacing: -1.5,
                                       height: 1.0,
                                       fontFeatures: const [
@@ -339,7 +328,7 @@ class _FocusScreenState extends State<FocusScreen>
                                   const SizedBox(height: 4),
                                   Text(
                                     '${pct.toString().padLeft(2, '0')}%',
-                                    style: GoogleFonts.poppins(
+                                    style: GoogleFonts.manrope(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w700,
                                       letterSpacing: 1.4,
@@ -353,22 +342,16 @@ class _FocusScreenState extends State<FocusScreen>
                           ),
                         );
                       },
-                    ).animate(delay: 80.ms).fadeIn(duration: 500.ms).slideY(
-                        begin: -0.12, end: 0, duration: 500.ms),
+                    )
+                        .animate(delay: 80.ms)
+                        .fadeIn(duration: 500.ms)
+                        .slideY(begin: -0.12, end: 0, duration: 500.ms),
                     const SizedBox(height: 14),
                     Text(
-                      _isBreak
-                          ? 'Step away. Breathe.'
-                          : (_isRunning
-                              ? 'Eyes on the clock. Do the work.'
-                              : 'One session. Start it.'),
+                      _isBreak ? 'Break' : (_isRunning ? 'In session' : ''),
                       softWrap: true,
                       textAlign: TextAlign.center,
-                      style: GoogleFonts.poppins(
-                        fontSize: 13,
-                        height: 1.4,
-                        color: AppThemeColors.textSecondary(context),
-                      ),
+                      style: AppType.caption(context),
                     ),
                     const SizedBox(height: 18),
 
@@ -407,15 +390,15 @@ class _FocusScreenState extends State<FocusScreen>
                     _isRunning ? _pauseTimer() : _startTimer();
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: _isBreak
-                        ? AppColors.success
-                        : AppColors.primary,
+                    backgroundColor:
+                        _isBreak ? AppColors.success : AppColors.primary,
                     foregroundColor: Colors.white,
                     disabledBackgroundColor:
                         AppColors.primary.withValues(alpha: 0.6),
                     elevation: 0,
-                    shadowColor: (_isBreak ? AppColors.success : AppColors.primary)
-                        .withValues(alpha: 0.35),
+                    shadowColor:
+                        (_isBreak ? AppColors.success : AppColors.primary)
+                            .withValues(alpha: 0.35),
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(999)),
                   ),
@@ -423,7 +406,7 @@ class _FocusScreenState extends State<FocusScreen>
                     _isRunning
                         ? 'Pause'
                         : (_isBreak ? 'Resume break' : 'Start session'),
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 15, fontWeight: FontWeight.w700),
                   ),
                 ),
@@ -461,7 +444,7 @@ class _FocusScreenState extends State<FocusScreen>
                 const SizedBox(height: AppLayout.sectionGap),
                 Text('Duration',
                     softWrap: true,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.manrope(
                         fontSize: 17,
                         fontWeight: FontWeight.w700,
                         letterSpacing: -0.3,
@@ -483,8 +466,8 @@ class _FocusScreenState extends State<FocusScreen>
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 250),
                         curve: Curves.easeOut,
-                        constraints: const BoxConstraints(
-                            minWidth: 56, minHeight: 48),
+                        constraints:
+                            const BoxConstraints(minWidth: 56, minHeight: 48),
                         alignment: Alignment.center,
                         padding: const EdgeInsets.symmetric(
                             vertical: 10, horizontal: 8),
@@ -503,7 +486,7 @@ class _FocusScreenState extends State<FocusScreen>
                         child: Text(
                           '${d}m',
                           softWrap: true,
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.manrope(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
                             color: isSelected
@@ -520,19 +503,17 @@ class _FocusScreenState extends State<FocusScreen>
 
               // Inline stats card
               AppSurface(
-                showShadow: true,
                 borderRadius: 24,
-                padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 12),
+                padding:
+                    const EdgeInsets.symmetric(vertical: 18, horizontal: 12),
                 child: Row(
                   children: [
-                    _buildFocusStat(
-                        context, '$_sessionsCompleted', 'SESSIONS'),
+                    _buildFocusStat(context, '$_sessionsCompleted', 'SESSIONS'),
                     _buildFocusStat(
                         context,
                         '${(_totalFocusMinutes / 60).toStringAsFixed(1)}h',
                         'FOCUS TIME'),
-                    _buildFocusStat(
-                        context, '$_sessionsCompleted', 'STREAK'),
+                    _buildFocusStat(context, '$_sessionsCompleted', 'STREAK'),
                   ],
                 ),
               ).animate(delay: 320.ms).fadeIn(duration: 420.ms).slideY(
@@ -570,13 +551,6 @@ class _FocusScreenState extends State<FocusScreen>
             color: AppThemeColors.card(context),
             shape: BoxShape.circle,
             border: Border.all(color: AppThemeColors.border(context), width: 1),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.05),
-                blurRadius: 12,
-                offset: const Offset(0, 4),
-              ),
-            ],
           ),
           child: Icon(icon,
               color: AppThemeColors.textSecondary(context), size: 22),
@@ -592,16 +566,16 @@ class _FocusScreenState extends State<FocusScreen>
         children: [
           Text(value,
               softWrap: true,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.manrope(
                   fontSize: 22,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   letterSpacing: -0.5,
                   height: 1.0,
                   color: AppThemeColors.text(context))),
           const SizedBox(height: 5),
           Text(label,
               softWrap: true,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.manrope(
                   fontSize: 10.5,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.1,

@@ -71,30 +71,31 @@ class AppColors {
   // ────────────────────────────────────────────────────────────────
   // DEEP SLATE / OBSIDIAN DARK THEME (glassmorphism base)
   // ────────────────────────────────────────────────────────────────
-  static const Color darkBackground = Color(0xFF141210);      // warm charcoal canvas
-  static const Color darkSurface = Color(0xFF1C1A17);         // flat surface
+  static const Color darkBackground = Color(0xFF141210); // warm charcoal canvas
+  static const Color darkSurface = Color(0xFF1C1A17); // flat surface
   static const Color darkSurfaceElevated = Color(0xFF262320); // lifted surface
-  static const Color darkCard = Color(0xFF211E1A);            // flat card
-  static const Color darkCardElevated = Color(0xFF2B2721);    // pressed/hover card
-  static const Color darkBorder = Color(0xFF38332B);          // hairline border
-  static const Color darkBorderBright = Color(0xFF4A4438);    // subtle highlight border
-  static const Color darkText = Color(0xFFF5F0E6);            // warm paper white
-  static const Color darkTextSecondary = Color(0xFFB9B0A0);   // warm taupe
-  static const Color darkTextTertiary = Color(0xFF8A8175);    // muted warm grey
+  static const Color darkCard = Color(0xFF211E1A); // flat card
+  static const Color darkCardElevated = Color(0xFF2B2721); // pressed/hover card
+  static const Color darkBorder = Color(0xFF38332B); // hairline border
+  static const Color darkBorderBright =
+      Color(0xFF4A4438); // subtle highlight border
+  static const Color darkText = Color(0xFFF5F0E6); // warm paper white
+  static const Color darkTextSecondary = Color(0xFFB9B0A0); // warm taupe
+  static const Color darkTextTertiary = Color(0xFF8A8175); // muted warm grey
 
   // ────────────────────────────────────────────────────────────────
   // LIGHT THEME (clean, airy)
   // ────────────────────────────────────────────────────────────────
-  static const Color lightBackground = Color(0xFFF6F2EA);     // warm paper canvas
-  static const Color lightSurface = Color(0xFFFFFFFF);        // pure white
+  static const Color lightBackground = Color(0xFFF6F2EA); // warm paper canvas
+  static const Color lightSurface = Color(0xFFFFFFFF); // pure white
   static const Color lightSurfaceElevated = Color(0xFFEFE8DC); // warm sand
   static const Color lightCard = Color(0xFFFFFFFF);
   static const Color lightCardElevated = Color(0xFFEFE8DC);
-  static const Color lightBorder = Color(0xFFE2D9C8);         // warm hairline
-  static const Color lightBorderBright = Color(0xFFCFC4AE);   // sand-300
-  static const Color lightText = Color(0xFF1C1917);           // warm ink
-  static const Color lightTextSecondary = Color(0xFF57534E);  // stone-600
-  static const Color lightTextTertiary = Color(0xFF857A6B);   // muted warm grey
+  static const Color lightBorder = Color(0xFFE2D9C8); // warm hairline
+  static const Color lightBorderBright = Color(0xFFCFC4AE); // sand-300
+  static const Color lightText = Color(0xFF1C1917); // warm ink
+  static const Color lightTextSecondary = Color(0xFF57534E); // stone-600
+  static const Color lightTextTertiary = Color(0xFF857A6B); // muted warm grey
 
   // ────────────────────────────────────────────────────────────────
   // AMOLED THEME (true black)
@@ -115,6 +116,20 @@ class AppColors {
     end: Alignment.centerRight,
   );
 
+  // Hero block gradient (DailyFlutterUI-style colour fields, Strive steel).
+  static const LinearGradient heroGradient = LinearGradient(
+    colors: [Color(0xFF2C81B8), electricIndigo, electricIndigoDark],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+
+  // Primary button gradient (steel, top-left to bottom-right).
+  static const LinearGradient primaryGradient = LinearGradient(
+    colors: [Color(0xFF2C81B8), electricIndigoDark],
+    begin: Alignment.centerLeft,
+    end: Alignment.centerRight,
+  );
+
   // Ring gradient for DailyRing (flat primary, clockwise from top)
   static const SweepGradient ringSweepGradient = SweepGradient(
     colors: [
@@ -124,7 +139,7 @@ class AppColors {
       electricIndigo,
     ],
     startAngle: -1.5708, // -90° (top)
-    endAngle: 4.7124,    // 270°
+    endAngle: 4.7124, // 270°
     tileMode: TileMode.clamp,
   );
 
@@ -198,28 +213,45 @@ class AppColors {
   // ────────────────────────────────────────────────────────────────
   static Color getCategoryColor(String category) {
     switch (category.toLowerCase()) {
-      case 'health': return health;
-      case 'fitness': return fitness;
-      case 'study': return study;
-      case 'career': return career;
-      case 'money': return money;
-      case 'reading': return reading;
-      case 'meditation': return meditation;
-      case 'relationships': return relationships;
-      case 'social': return social;
-      case 'discipline': return discipline;
-      case 'mental health': return mentalHealth;
-      case 'business': return business;
-      default: return primary;
+      case 'health':
+        return health;
+      case 'fitness':
+        return fitness;
+      case 'study':
+        return study;
+      case 'career':
+        return career;
+      case 'money':
+        return money;
+      case 'reading':
+        return reading;
+      case 'meditation':
+        return meditation;
+      case 'relationships':
+        return relationships;
+      case 'social':
+        return social;
+      case 'discipline':
+        return discipline;
+      case 'mental health':
+        return mentalHealth;
+      case 'business':
+        return business;
+      default:
+        return primary;
     }
   }
 
   static Color getPriorityColor(String priority) {
     switch (priority.toLowerCase()) {
-      case 'high': return danger;
-      case 'medium': return warning;
-      case 'low': return success;
-      default: return primary;
+      case 'high':
+        return danger;
+      case 'medium':
+        return warning;
+      case 'low':
+        return success;
+      default:
+        return primary;
     }
   }
 
@@ -228,26 +260,30 @@ class AppColors {
       {bool elevated = false, double borderOpacity = 0.08}) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return BoxDecoration(
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(16),
       gradient: isDark
-          ? (elevated ? darkGlassGradient : LinearGradient(
-              colors: [
-                Colors.white.withValues(alpha: 0.06),
-                Colors.white.withValues(alpha: 0.06),
-                Colors.white.withValues(alpha: 0.06),
-              ],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ))
-          : (elevated ? lightGlassGradient : LinearGradient(
-              colors: [
-                Colors.white.withValues(alpha: 0.85),
-                Colors.white.withValues(alpha: 0.85),
-                Colors.white.withValues(alpha: 0.85),
-              ],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            )),
+          ? (elevated
+              ? darkGlassGradient
+              : LinearGradient(
+                  colors: [
+                    Colors.white.withValues(alpha: 0.06),
+                    Colors.white.withValues(alpha: 0.06),
+                    Colors.white.withValues(alpha: 0.06),
+                  ],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ))
+          : (elevated
+              ? lightGlassGradient
+              : LinearGradient(
+                  colors: [
+                    Colors.white.withValues(alpha: 0.85),
+                    Colors.white.withValues(alpha: 0.85),
+                    Colors.white.withValues(alpha: 0.85),
+                  ],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                )),
       border: Border.all(
         color: isDark
             ? Colors.white.withValues(alpha: borderOpacity)

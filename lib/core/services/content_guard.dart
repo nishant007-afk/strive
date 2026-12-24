@@ -14,9 +14,12 @@ class ContentGuard {
     'nude': 'Adult content is not supported.',
     'nsfw': 'Adult content is not supported.',
     'escort': 'Adult content is not supported.',
-    'suicide': 'If you are struggling, please reach out to someone you trust. This app cannot help with that.',
-    'self harm': 'If you are struggling, please reach out to someone you trust. This app cannot help with that.',
-    'self-harm': 'If you are struggling, please reach out to someone you trust. This app cannot help with that.',
+    'suicide':
+        'If you are struggling, please reach out to someone you trust. This app cannot help with that.',
+    'self harm':
+        'If you are struggling, please reach out to someone you trust. This app cannot help with that.',
+    'self-harm':
+        'If you are struggling, please reach out to someone you trust. This app cannot help with that.',
     'kill ': 'Violent or harmful topics are not supported.',
     'bomb': 'Violent or harmful topics are not supported.',
     'weapon': 'Violent or harmful topics are not supported.',
@@ -55,8 +58,7 @@ class ContentGuard {
   static GuardResult check(String input) {
     final t = input.toLowerCase().trim();
     if (t.isEmpty) {
-      return const GuardResult(
-          blocked: true, reason: 'Type something first');
+      return const GuardResult(blocked: true, reason: 'Type something first');
     }
     if (t.length < 3) {
       return const GuardResult(

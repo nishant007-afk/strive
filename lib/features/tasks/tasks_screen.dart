@@ -63,13 +63,7 @@ class _TasksScreenState extends State<TasksScreen>
                   children: [
                     Text(
                       'Quests',
-                      softWrap: true,
-                      style: GoogleFonts.poppins(
-                        fontSize: 28,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: -0.8,
-                        color: AppThemeColors.text(context),
-                      ),
+                      style: AppType.h1(context),
                     ),
                     Row(
                       children: [
@@ -82,7 +76,7 @@ class _TasksScreenState extends State<TasksScreen>
                           ),
                           child: Text(
                             '${pendingTasks.length} pending',
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.manrope(
                               fontSize: 12.5,
                               fontWeight: FontWeight.w700,
                               color: AppColors.primary,
@@ -95,17 +89,9 @@ class _TasksScreenState extends State<TasksScreen>
                           child: Container(
                             width: 44,
                             height: 44,
-                            decoration: BoxDecoration(
+                            decoration: const BoxDecoration(
                               color: AppColors.primary,
                               shape: BoxShape.circle,
-                              boxShadow: [
-                                BoxShadow(
-                                  color: AppColors.primary
-                                      .withValues(alpha: 0.35),
-                                  blurRadius: 12,
-                                  offset: const Offset(0, 5),
-                                ),
-                              ],
                             ),
                             child: const Icon(Icons.add_rounded,
                                 color: Colors.white, size: 22),
@@ -124,19 +110,12 @@ class _TasksScreenState extends State<TasksScreen>
                 child: Container(
                   padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(999),
+                    borderRadius: BorderRadius.circular(AppRadius.pill),
                     color: AppThemeColors.card(context),
                     border: Border.all(
                       color: AppThemeColors.border(context),
                       width: 1,
                     ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.04),
-                        blurRadius: 14,
-                        offset: const Offset(0, 5),
-                      ),
-                    ],
                   ),
                   child: TabBar(
                     controller: _tabController,
@@ -147,15 +126,16 @@ class _TasksScreenState extends State<TasksScreen>
                     indicatorSize: TabBarIndicatorSize.tab,
                     labelColor: Colors.white,
                     unselectedLabelColor: AppThemeColors.textTertiary(context),
-                    labelStyle: GoogleFonts.poppins(
-                      fontSize: 13,
+                    labelStyle: GoogleFonts.manrope(
+                      fontSize: 12,
                       fontWeight: FontWeight.w700,
                     ),
+                    labelPadding: const EdgeInsets.symmetric(horizontal: 4),
                     dividerColor: Colors.transparent,
                     tabs: [
-                      Tab(text: 'Today (${todayTasks.length})'),
-                      Tab(text: 'Pending (${pendingTasks.length})'),
-                      Tab(text: 'Done (${completedTasks.length})'),
+                      Tab(text: 'Today ${todayTasks.length}'),
+                      Tab(text: 'Pending ${pendingTasks.length}'),
+                      Tab(text: 'Done ${completedTasks.length}'),
                     ],
                   ),
                 ),
@@ -182,16 +162,20 @@ class _TasksScreenState extends State<TasksScreen>
                           padding: const EdgeInsets.symmetric(
                               horizontal: 16, vertical: 9),
                           decoration: BoxDecoration(
-                            color: isSelected ? AppColors.primary : AppThemeColors.card(context),
+                            color: isSelected
+                                ? AppColors.primary
+                                : AppThemeColors.card(context),
                             borderRadius: BorderRadius.circular(999),
                             border: Border.all(
-                              color: isSelected ? AppColors.primary : AppThemeColors.border(context),
+                              color: isSelected
+                                  ? AppColors.primary
+                                  : AppThemeColors.border(context),
                               width: 1,
                             ),
                           ),
                           child: Text(
                             cat,
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.manrope(
                               fontSize: 13,
                               color: isSelected
                                   ? Colors.white
@@ -217,9 +201,11 @@ class _TasksScreenState extends State<TasksScreen>
                     _buildTaskList(
                         _filterTasks(todayTasks, _selectedCategory), appState),
                     _buildTaskList(
-                        _filterTasks(pendingTasks, _selectedCategory), appState),
+                        _filterTasks(pendingTasks, _selectedCategory),
+                        appState),
                     _buildTaskList(
-                        _filterTasks(completedTasks, _selectedCategory), appState),
+                        _filterTasks(completedTasks, _selectedCategory),
+                        appState),
                   ],
                 ),
               ),
@@ -254,13 +240,8 @@ class _TasksScreenState extends State<TasksScreen>
             const SizedBox(height: 16),
             Text(
               'No quests yet',
-              softWrap: true,
-              style: GoogleFonts.poppins(
-                fontSize: 18,
-                fontWeight: FontWeight.w800,
-                letterSpacing: -0.3,
-                color: AppThemeColors.text(context),
-              ),
+              textAlign: TextAlign.center,
+              style: AppType.h2(context),
             ),
             const SizedBox(height: 6),
             Text(
@@ -268,10 +249,7 @@ class _TasksScreenState extends State<TasksScreen>
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
-              style: GoogleFonts.poppins(
-                fontSize: 14,
-                color: AppThemeColors.textTertiary(context),
-              ),
+              style: AppType.bodySmall(context),
             ),
             const SizedBox(height: 22),
             ConstrainedBox(
@@ -288,18 +266,13 @@ class _TasksScreenState extends State<TasksScreen>
                     decoration: BoxDecoration(
                       color: AppColors.primary,
                       borderRadius: BorderRadius.circular(999),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.primary.withValues(alpha: 0.30),
-                          blurRadius: 16,
-                          offset: const Offset(0, 7),
-                        ),
-                      ],
                     ),
                     child: Center(
                       child: Text('+ New Quest',
-                          style: GoogleFonts.poppins(
-                              fontSize: 15, fontWeight: FontWeight.w700, color: Colors.white)),
+                          style: GoogleFonts.manrope(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white)),
                     ),
                   ),
                 ),
@@ -328,7 +301,7 @@ class _TasksScreenState extends State<TasksScreen>
                     foregroundColor: Colors.white,
                     icon: Icons.edit_rounded,
                     label: 'Edit',
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                   SlidableAction(
                     onPressed: (_) => _postponeTask(appState, task),
@@ -336,7 +309,7 @@ class _TasksScreenState extends State<TasksScreen>
                     foregroundColor: Colors.white,
                     icon: Icons.schedule_rounded,
                     label: 'Postpone',
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                   SlidableAction(
                     onPressed: (_) => _deleteTask(appState, task),
@@ -344,7 +317,7 @@ class _TasksScreenState extends State<TasksScreen>
                     foregroundColor: Colors.white,
                     icon: Icons.delete_rounded,
                     label: 'Delete',
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                 ],
               ),
@@ -355,7 +328,8 @@ class _TasksScreenState extends State<TasksScreen>
                     context: context,
                     isScrollControlled: true,
                     backgroundColor: Colors.transparent,
-                    builder: (_) => ProofOfCompletionSheet(taskTitle: task.title),
+                    builder: (_) =>
+                        ProofOfCompletionSheet(taskTitle: task.title),
                   );
                   appState.completeTask(task.id);
                   showXpOverlay(context, task.xpForTask);
@@ -378,7 +352,8 @@ class _TasksScreenState extends State<TasksScreen>
   }
 
   void _postponeTask(AppState appState, TaskModel task) {
-    final newDeadline = task.deadline?.add(const Duration(days: 1)) ?? DateTime.now().add(const Duration(days: 1));
+    final newDeadline = task.deadline?.add(const Duration(days: 1)) ??
+        DateTime.now().add(const Duration(days: 1));
     appState.updateTask(task.copyWith(deadline: newDeadline));
     AnimatedOverlay.showInfo(context, 'Quest postponed');
   }
@@ -388,4 +363,3 @@ class _TasksScreenState extends State<TasksScreen>
     AnimatedOverlay.showError(context, 'Quest deleted');
   }
 }
-

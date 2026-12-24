@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../core/theme/app_colors.dart';
+import '../core/theme/app_layout.dart';
 import '../core/theme/app_theme_colors.dart';
 
 class EmptyState extends StatelessWidget {
@@ -55,7 +56,7 @@ class EmptyState extends StatelessWidget {
             // Title
             Text(
               title,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.manrope(
                 fontSize: 20,
                 fontWeight: FontWeight.w600,
                 color: AppThemeColors.text(context),
@@ -68,7 +69,7 @@ class EmptyState extends StatelessWidget {
             // Subtitle
             Text(
               subtitle,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.manrope(
                 fontSize: 14,
                 color: AppThemeColors.textSecondary(context),
                 height: 1.5,
@@ -86,10 +87,10 @@ class EmptyState extends StatelessWidget {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 24, vertical: 14),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                   ),
                 ),
               ).animate().fadeIn(delay: 400.ms).slideY(begin: 0.1),

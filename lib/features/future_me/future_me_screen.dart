@@ -19,8 +19,18 @@ class FutureMeScreen extends StatefulWidget {
 class _FutureMeScreenState extends State<FutureMeScreen> {
   static const List<int> _horizons = [30, 90, 365];
   static const List<String> _months = [
-    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
   ];
 
   int _horizon = 30;
@@ -42,13 +52,6 @@ class _FutureMeScreenState extends State<FutureMeScreen> {
               shape: BoxShape.circle,
               border:
                   Border.all(color: AppThemeColors.border(context), width: 1),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.05),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ],
             ),
             child: IconButton(
               onPressed: () => Navigator.pop(context),
@@ -59,12 +62,7 @@ class _FutureMeScreenState extends State<FutureMeScreen> {
             ),
           ),
         ),
-        title: Text('Future Me',
-            style: GoogleFonts.poppins(
-                fontSize: 24,
-                fontWeight: FontWeight.w800,
-                letterSpacing: -0.5,
-                color: AppThemeColors.text(context))),
+        title: Text('Future Me', style: AppType.h1(context)),
       ),
       body: Consumer<AppState>(
         builder: (context, appState, _) {
@@ -135,35 +133,34 @@ class _FutureMeScreenState extends State<FutureMeScreen> {
           final target = now.add(Duration(days: _horizon));
           final dateStr = '${_months[target.month - 1]} ${target.day}';
 
-          Widget stat(String label, String numeral, String suffix) => AppSurface(
-                showShadow: true,
-                borderRadius: 20,
+          Widget stat(String label, String numeral, String suffix) =>
+              AppSurface(
+                borderRadius: AppRadius.lg,
                 padding: const EdgeInsets.all(16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(label.toUpperCase(),
+                    Text(label,
                         softWrap: true,
-                        style: GoogleFonts.poppins(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 1.1,
+                        style: GoogleFonts.manrope(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
                             color: AppThemeColors.textTertiary(context))),
                     const SizedBox(height: 8),
                     Text(numeral,
                         softWrap: false,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.manrope(
                             fontSize: 30,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w700,
                             height: 1,
                             letterSpacing: -0.8,
                             color: AppThemeColors.text(context))),
                     const SizedBox(height: 4),
                     Text(suffix,
                         softWrap: true,
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.manrope(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w500,
                             color: AppThemeColors.textSecondary(context))),
@@ -182,7 +179,6 @@ class _FutureMeScreenState extends State<FutureMeScreen> {
 
               // Projection hero + two stat cards.
               AppSurface(
-                showShadow: true,
                 borderRadius: 24,
                 padding: const EdgeInsets.all(22),
                 color: _accent,
@@ -190,7 +186,7 @@ class _FutureMeScreenState extends State<FutureMeScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text('IN $_horizon DAYS',
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.manrope(
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 1.6,
@@ -198,9 +194,9 @@ class _FutureMeScreenState extends State<FutureMeScreen> {
                     const SizedBox(height: 8),
                     Text('Level $projLevel',
                         softWrap: true,
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.manrope(
                             fontSize: 36,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w700,
                             letterSpacing: -1,
                             height: 1.05,
                             color: Colors.white)),
@@ -208,7 +204,7 @@ class _FutureMeScreenState extends State<FutureMeScreen> {
                     Text(
                         '+$projXp XP by $dateStr \u00B7 from Level ${user?.level ?? 1}',
                         softWrap: true,
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.manrope(
                             fontSize: 13.5,
                             fontWeight: FontWeight.w500,
                             color: Colors.white.withValues(alpha: 0.85))),
@@ -225,16 +221,18 @@ class _FutureMeScreenState extends State<FutureMeScreen> {
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: stat('Top attribute', '~Lv $attrLvl', topLabel),
+                    child: stat('Top attribute', topLabel, '~Lv $attrLvl'),
                   ),
                 ],
-              ).animate(delay: 80.ms).fadeIn(duration: 450.ms).slideY(begin: 0.1, end: 0),
+              )
+                  .animate(delay: 80.ms)
+                  .fadeIn(duration: 450.ms)
+                  .slideY(begin: 0.1, end: 0),
 
               const SizedBox(height: AppLayout.xxl),
 
               // Timeline: vertical line with dot milestones inside a card.
               AppSurface(
-                showShadow: true,
                 borderRadius: 24,
                 padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
                 child: Column(
@@ -258,7 +256,7 @@ class _FutureMeScreenState extends State<FutureMeScreen> {
               Text(
                 'Coach: estimates from your last 14 days. Not promises.',
                 softWrap: true,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.manrope(
                     fontSize: 13,
                     height: 1.5,
                     color: AppThemeColors.textTertiary(context)),
@@ -299,7 +297,7 @@ class _FutureMeScreenState extends State<FutureMeScreen> {
                 alignment: Alignment.center,
                 child: Text(
                   '$d days',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.manrope(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
                     color: selected
@@ -359,17 +357,16 @@ class _TimelineStep extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(label.toUpperCase(),
+                  Text(label,
                       softWrap: true,
-                      style: GoogleFonts.poppins(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 1.2,
+                      style: GoogleFonts.manrope(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
                           color: AppThemeColors.textTertiary(context))),
                   const SizedBox(height: 6),
                   Text(value,
                       softWrap: true,
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.manrope(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
                           height: 1.35,

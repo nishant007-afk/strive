@@ -40,7 +40,8 @@ class ContentGuard {
     final t = text.toLowerCase();
     for (final w in _blocklist) {
       if (t.contains(w)) {
-        return const GuardResult(allowed: false, reason: 'not allowed on Strive');
+        return const GuardResult(
+            allowed: false, reason: 'not allowed on Strive');
       }
     }
     return const GuardResult(allowed: true);

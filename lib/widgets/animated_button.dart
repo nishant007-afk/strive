@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../core/theme/app_colors.dart';
+import '../core/theme/app_layout.dart';
 
 class AnimatedButton extends StatefulWidget {
   final String label;
@@ -88,7 +89,8 @@ class _AnimatedButtonState extends State<AnimatedButton>
   Widget build(BuildContext context) {
     final bgColor = widget.color ?? AppColors.primary;
     final txtColor = widget.textColor ?? Colors.white;
-    final gradient = widget.useGradient ? AppColors.primaryButtonGradient : null;
+    final gradient =
+        widget.useGradient ? AppColors.primaryButtonGradient : null;
 
     return MouseRegion(
       onEnter: (_) => setState(() => _isHovered = true),
@@ -116,7 +118,7 @@ class _AnimatedButtonState extends State<AnimatedButton>
               color: _isPressed
                   ? AppColors.primaryDark
                   : (gradient == null ? bgColor : null),
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(AppRadius.lg),
               border: Border.all(
                 color: _isHovered
                     ? Colors.white.withValues(alpha: 0.15)
@@ -125,8 +127,8 @@ class _AnimatedButtonState extends State<AnimatedButton>
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withValues(
-                      alpha: _isPressed ? 0.08 : 0.14),
+                  color:
+                      Colors.black.withValues(alpha: _isPressed ? 0.08 : 0.14),
                   blurRadius: _isPressed ? 8 : 14,
                   offset: Offset(0, _isPressed ? 2 : 5),
                 ),
@@ -139,7 +141,8 @@ class _AnimatedButtonState extends State<AnimatedButton>
                       height: 22,
                       child: CircularProgressIndicator(
                         strokeWidth: 2.5,
-                        valueColor: AlwaysStoppedAnimation<Color>(txtColor.withValues(alpha: 0.9)),
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                            txtColor.withValues(alpha: 0.9)),
                       ),
                     )
                   : Row(
@@ -151,7 +154,7 @@ class _AnimatedButtonState extends State<AnimatedButton>
                         ],
                         Text(
                           widget.label,
-                          style: GoogleFonts.plusJakartaSans(
+                          style: GoogleFonts.manrope(
                             fontSize: widget.fontSize,
                             fontWeight: FontWeight.w600,
                             letterSpacing: 0.2,
