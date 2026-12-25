@@ -164,7 +164,9 @@ class _HabitsScreenState extends State<HabitsScreen>
                     _buildHabitStat(
                         context,
                         Icons.percent_rounded,
-                        '${(completedToday / (activeHabits.isEmpty ? 1 : activeHabits.length) * 100).toStringAsFixed(0)}%',
+                        activeHabits.isEmpty
+                            ? '—'
+                            : '${(completedToday / activeHabits.length * 100).toStringAsFixed(0)}%',
                         'Rate',
                         AppColors.primary),
                   ],
@@ -263,22 +265,16 @@ class _HabitsScreenState extends State<HabitsScreen>
                   size: 34, color: AppColors.primary),
             ),
             const SizedBox(height: 16),
-            Text('Your routine starts with one habit',
+            Text('No habits yet',
                 softWrap: true,
                 textAlign: TextAlign.center,
-                style: GoogleFonts.manrope(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: -0.3,
-                    color: AppThemeColors.text(context))),
+                style: AppType.h2(context)),
             const SizedBox(height: 6),
-            Text('Create your first habit to begin',
+            Text('Add your first habit.',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
-                style: GoogleFonts.manrope(
-                    fontSize: 14,
-                    color: AppThemeColors.textSecondary(context))),
+                style: AppType.bodySmall(context)),
             const SizedBox(height: 22),
             ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 220),
