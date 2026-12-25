@@ -199,13 +199,24 @@ class _TasksScreenState extends State<TasksScreen>
                   controller: _tabController,
                   children: [
                     _buildTaskList(
-                        _filterTasks(todayTasks, _selectedCategory), appState),
+                      _filterTasks(todayTasks, _selectedCategory),
+                      appState,
+                      emptyTitle: 'No quests for today',
+                      emptySubtitle: 'Add a quest or pick one from Pending.',
+                    ),
                     _buildTaskList(
-                        _filterTasks(pendingTasks, _selectedCategory),
-                        appState),
+                      _filterTasks(pendingTasks, _selectedCategory),
+                      appState,
+                      emptyTitle: 'No pending quests',
+                      emptySubtitle: 'Add your next quest.',
+                    ),
                     _buildTaskList(
-                        _filterTasks(completedTasks, _selectedCategory),
-                        appState),
+                      _filterTasks(completedTasks, _selectedCategory),
+                      appState,
+                      emptyTitle: 'Nothing completed yet',
+                      emptySubtitle: 'Completed quests will appear here.',
+                      showAdd: false,
+                    ),
                   ],
                 ),
               ),
@@ -221,7 +232,13 @@ class _TasksScreenState extends State<TasksScreen>
     return tasks.where((t) => t.category == category).toList();
   }
 
-  Widget _buildTaskList(List<TaskModel> tasks, AppState appState) {
+  Widget _buildTaskList(
+    List<TaskModel> tasks,
+    AppState appState, {
+    required String emptyTitle,
+    required String emptySubtitle,
+    bool showAdd = true,
+  }) {
     if (tasks.isEmpty) {
       return Center(
         child: Column(
@@ -239,45 +256,47 @@ class _TasksScreenState extends State<TasksScreen>
             ),
             const SizedBox(height: 16),
             Text(
-              'No quests yet',
+              emptyTitle,
               textAlign: TextAlign.center,
               style: AppType.h2(context),
             ),
             const SizedBox(height: 6),
             Text(
-              'Add your first quest.',
+              emptySubtitle,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
               style: AppType.bodySmall(context),
             ),
-            const SizedBox(height: 22),
-            ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 220),
-              child: SizedBox(
-                width: double.infinity,
-                height: 54,
-                child: GestureDetector(
-                  onTap: () {
-                    HapticFeedback.mediumImpact();
-                    _showAddTask(appState);
-                  },
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: AppColors.primary,
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                    child: Center(
-                      child: Text('+ New Quest',
-                          style: GoogleFonts.manrope(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.white)),
+            if (showAdd) ...[
+              const SizedBox(height: 22),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 220),
+                child: SizedBox(
+                  width: double.infinity,
+                  height: 54,
+                  child: GestureDetector(
+                    onTap: () {
+                      HapticFeedback.mediumImpact();
+                      _showAddTask(appState);
+                    },
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: AppColors.primary,
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: Center(
+                        child: Text('+ New Quest',
+                            style: GoogleFonts.manrope(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w700,
+                                color: Colors.white)),
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
+            ],
           ],
         ),
       );
