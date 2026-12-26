@@ -90,7 +90,15 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       ),
       body: Consumer<AppState>(
         builder: (context, appState, _) {
-          return ListView(
+          return RefreshIndicator(
+            onRefresh: () async {
+              await appState.refresh();
+              setState(() {
+                _notifications = _buildNotifications(appState);
+                _cleared = false;
+              });
+            },
+            child: ListView(
             padding: AppLayout.pagePadding,
             children: [
               const _SectionHead('Today'),
@@ -181,7 +189,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               ),
               const SizedBox(height: AppLayout.xl),
             ],
-          );
+          ),
+        );
         },
       ),
     );
