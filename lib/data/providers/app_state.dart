@@ -402,6 +402,19 @@ class AppState extends ChangeNotifier {
     }
   }
 
+  /// Re-reads cached data from the Hive boxes and notifies listeners.
+  /// Used by pull-to-refresh on list screens so the UI picks up any
+  /// externally-written changes without re-opening the stores.
+  Future<void> refresh() async {
+    _tasks = _taskBox.values.toList();
+    _tasks.removeWhere((t) => t.title == 'Plan your first week');
+    _habits = _habitBox.values.toList();
+    _currentUser = _userBox.get('current');
+    loadAiConversations();
+    loadNotifications();
+    notifyListeners();
+  }
+
   Future<void> _openAccountBoxes() => _store.openAccount(_activeUid, rpg);
 
   Future<void> _closeAccountBoxes() => _store.closeAccount(rpg);

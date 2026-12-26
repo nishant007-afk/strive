@@ -302,15 +302,20 @@ class _TasksScreenState extends State<TasksScreen>
       );
     }
 
-    return ListView.builder(
-      padding: AppLayout.pagePadding,
-      itemCount: tasks.length,
-      itemBuilder: (context, index) {
-        final task = tasks[index];
-        return Column(
-          children: [
-            Slidable(
-              key: Key(task.id),
+    return RefreshIndicator(
+      onRefresh: () async {
+        await appState.refresh();
+        if (mounted) setState(() {});
+      },
+      child: ListView.builder(
+        padding: AppLayout.pagePadding,
+        itemCount: tasks.length,
+        itemBuilder: (context, index) {
+          final task = tasks[index];
+          return Column(
+            children: [
+              Slidable(
+                key: Key(task.id),
               endActionPane: ActionPane(
                 motion: const ScrollMotion(),
                 children: [
@@ -359,6 +364,7 @@ class _TasksScreenState extends State<TasksScreen>
           ],
         );
       },
+    ),
     );
   }
 

@@ -307,16 +307,21 @@ class _HabitsScreenState extends State<HabitsScreen>
       );
     }
 
-    return ListView.builder(
-      padding: AppLayout.pagePadding,
-      itemCount: habits.length,
-      itemBuilder: (context, index) {
-        final habit = habits[index];
-        final isSelected = _selectedHabitIds.contains(habit.id);
-        final wasCompleted = habit.isCompletedToday;
-        return Column(
-          children: [
-            HabitCard(
+    return RefreshIndicator(
+      onRefresh: () async {
+        await appState.refresh();
+        if (mounted) setState(() {});
+      },
+      child: ListView.builder(
+        padding: AppLayout.pagePadding,
+        itemCount: habits.length,
+        itemBuilder: (context, index) {
+          final habit = habits[index];
+          final isSelected = _selectedHabitIds.contains(habit.id);
+          final wasCompleted = habit.isCompletedToday;
+          return Column(
+            children: [
+              HabitCard(
               habit: habit,
               isSelected: isSelected,
               isSelectionMode: _isSelectionMode,
@@ -348,6 +353,7 @@ class _HabitsScreenState extends State<HabitsScreen>
           ],
         );
       },
+    ),
     );
   }
 
