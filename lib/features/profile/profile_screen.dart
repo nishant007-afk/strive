@@ -61,6 +61,7 @@ class ProfileScreen extends StatelessWidget {
                 _StatBento(
                   level: level,
                   streak: user?.currentStreak ?? 0,
+                  longestStreak: user?.longestStreak ?? 0,
                   questsDone: user?.totalTasksCompleted ?? 0,
                   xpTotal: user?.totalXp ?? 0,
                 ).animate().fadeIn(duration: 450.ms).slideY(begin: 0.1, end: 0),
@@ -332,17 +333,20 @@ class _Hero extends StatelessWidget {
 class _StatBento extends StatelessWidget {
   final int level;
   final int streak;
+  final int longestStreak;
   final int questsDone;
   final int xpTotal;
 
   const _StatBento({
     required this.level,
     required this.streak,
+    required this.longestStreak,
     required this.questsDone,
     required this.xpTotal,
   });
 
-  Widget _cell(BuildContext context, String label, String value) {
+  Widget _cell(BuildContext context, String label, String value,
+      {String? note}) {
     return Expanded(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -354,6 +358,10 @@ class _StatBento extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: Text(value, style: AppType.number(context, size: 24)),
           ),
+          if (note != null) ...[
+            const SizedBox(height: 2),
+            Text(note, style: AppType.caption(context)),
+          ],
         ],
       ),
     );
@@ -364,7 +372,8 @@ class _StatBento extends StatelessWidget {
     return Row(
       children: [
         _cell(context, 'Level', '$level'),
-        _cell(context, 'Streak', '$streak'),
+        _cell(context, 'Streak', '$streak',
+            note: longestStreak > streak ? 'Best $longestStreak' : null),
         _cell(context, 'Quests', '$questsDone'),
         _cell(context, 'XP', '$xpTotal'),
       ],
