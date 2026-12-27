@@ -14,6 +14,7 @@ import '../../core/services/sync_service.dart';
 import '../../core/services/notification_service.dart';
 import '../../core/services/auth_service.dart';
 import '../../core/services/xp_engine.dart';
+import '../../core/services/habit_streak.dart';
 import '../../core/services/sync_coordinator.dart';
 import '../repositories/hive_store.dart';
 
@@ -53,6 +54,7 @@ class AppState extends ChangeNotifier {
   bool _habitReminders = true;
   bool _dailyMotivation = true;
   bool _aiInsights = true;
+  int _streakFreeze = 0;
   int _unreadNotificationCount = 3;
   // AI conversation history
   List<Map<String, dynamic>> _aiConversations = [];
@@ -96,6 +98,8 @@ class AppState extends ChangeNotifier {
   bool get habitReminders => _habitReminders;
   bool get dailyMotivation => _dailyMotivation;
   bool get aiInsights => _aiInsights;
+  bool get streakFreeze => _streakFreeze > 0;
+  int get streakFreezeCredits => _streakFreeze;
 
   List<TaskModel> get todayTasks {
     final now = DateTime.now();
@@ -375,6 +379,7 @@ class AppState extends ChangeNotifier {
     _habitReminders = _settingsBox.get('habitReminders', defaultValue: true);
     _dailyMotivation = _settingsBox.get('dailyMotivation', defaultValue: true);
     _aiInsights = _settingsBox.get('aiInsights', defaultValue: true);
+    _streakFreeze = _settingsBox.get('streakFreeze', defaultValue: 0) as int;
     _unreadNotificationCount = _settingsBox.get('unreadCount', defaultValue: 0);
     notificationsCleared =
         _settingsBox.get('notificationsCleared', defaultValue: false);
@@ -718,6 +723,20 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Activates the streak freeze (one credit, costs [AppConstants.coinsPerStreakFreeze])
+  /// or cancels it.
+  Future<void> setStreakFreeze(bool value) async {
+    if (value && _streakFreeze < 1) {
+      if ((_currentUser?.coins ?? 0) < AppConstants.coinsPerStreakFreeze) return;
+      _currentUser!.coins -= AppConstants.coinsPerStreakFreeze;
+      await _userBox.put('current', _currentUser!);
+      _streakFreeze = 1;
+    }
+    if (!value) _streakFreeze = 0;
+    await _settingsBox.put('streakFreeze', _streakFreeze);
+    notifyListeners();
+  }
+
   // Notification count
   void markNotificationsRead() {
     _unreadNotificationCount = 0;
@@ -887,14 +906,18 @@ class AppState extends ChangeNotifier {
         habit.todayCount++;
         habit.totalCompletions++;
 
-        final yesterday = now.subtract(const Duration(days: 1));
-        final completedYesterday = habit.completionHistory.any((date) =>
-            date.year == yesterday.year &&
-            date.month == yesterday.month &&
-            date.day == yesterday.day);
-
-        if (completedYesterday || habit.currentStreak == 0) {
+        final streakResult = HabitStreak.decide(
+          history: habit.completionHistory,
+          today: now,
+          previousStreak: habit.currentStreak,
+          freezeCredits: _streakFreeze,
+        );
+        if (streakResult.continues) {
           habit.currentStreak++;
+        }
+        if (streakResult.freezeConsumed > 0) {
+          _streakFreeze -= streakResult.freezeConsumed;
+          await _settingsBox.put('streakFreeze', _streakFreeze);
         }
 
         if (habit.currentStreak > habit.longestStreak) {

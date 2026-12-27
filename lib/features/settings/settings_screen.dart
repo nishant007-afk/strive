@@ -113,6 +113,11 @@ class SettingsScreen extends StatelessWidget {
                       _hairline(context),
                       _buildSwitchRow('Insights', appState.aiInsights,
                           (v) => appState.setAiInsights(v), context),
+                      _hairline(context),
+                      _buildSwitchRow('Streak Freeze',
+                          appState.streakFreeze,
+                          (v) => appState.setStreakFreeze(v),
+                          context),
                     ],
                   ),
                 ),
@@ -287,7 +292,7 @@ class SettingsScreen extends StatelessWidget {
             height: 46,
             decoration: BoxDecoration(
               color: selected ? AppColors.primary : Colors.transparent,
-              borderRadius: BorderRadius.circular(999),
+              borderRadius: BorderRadius.circular(AppRadius.pill),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -321,7 +326,7 @@ class SettingsScreen extends StatelessWidget {
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
         color: AppThemeColors.border(context).withValues(alpha: 0.45),
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: BorderRadius.circular(AppRadius.pill),
       ),
       child: Row(
         children: [
@@ -398,7 +403,7 @@ class SettingsScreen extends StatelessWidget {
       context: context,
       builder: (dialogContext) => AlertDialog(
         backgroundColor: AppThemeColors.card(dialogContext),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg)),
         title: Text('Clear All Data?',
             style: GoogleFonts.manrope(
                 fontSize: 18,
@@ -442,7 +447,7 @@ class SettingsScreen extends StatelessWidget {
       context: context,
       builder: (dialogContext) => AlertDialog(
         backgroundColor: AppThemeColors.card(dialogContext),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg)),
         title: Text('Delete Account?',
             style: GoogleFonts.manrope(
                 fontSize: 18,
@@ -734,13 +739,13 @@ class _SuggestionsPage extends StatelessWidget {
               fillColor: AppThemeColors.card(context),
               contentPadding: const EdgeInsets.all(16),
               border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(AppRadius.lg),
                   borderSide: BorderSide.none),
               enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(AppRadius.lg),
                   borderSide: BorderSide.none),
               focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(AppRadius.lg),
                   borderSide: BorderSide.none),
               hintStyle: GoogleFonts.manrope(
                   color: AppThemeColors.textTertiary(context)),

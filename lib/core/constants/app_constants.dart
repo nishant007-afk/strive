@@ -29,6 +29,7 @@ class AppConstants {
   static const int coinsPerHabit = 3;
   static const int coinsPerStreak7 = 50;
   static const int coinsPerStreak30 = 200;
+  static const int coinsPerStreakFreeze = 25;
 
   // Categories
   static const List<String> categories = [

@@ -67,7 +67,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 style: TextButton.styleFrom(
                   backgroundColor: _accent.withValues(alpha: 0.10),
                   shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(999)),
+                      borderRadius: BorderRadius.circular(AppRadius.pill)),
                 ),
                 onPressed: () {
                   setState(() {
@@ -183,6 +183,16 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       subtitle: 'Patterns your Coach spots in your week.',
                       value: appState.aiInsights,
                       onChanged: (v) => appState.setAiInsights(v),
+                    ),
+                    Divider(
+                        height: 1,
+                        thickness: 1,
+                        color: AppThemeColors.border(context)),
+                    _ToggleRow(
+                      title: 'Streak Freeze',
+                      subtitle: 'Skip one missed day per habit streak.',
+                      value: appState.streakFreeze,
+                      onChanged: (v) => appState.setStreakFreeze(v),
                     ),
                   ],
                 ),
