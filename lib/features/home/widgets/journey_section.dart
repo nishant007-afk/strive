@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../core/data/strive_rpg.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_layout.dart';
 import '../../../core/theme/app_theme_colors.dart';
 
 /// Active-journey card for the Today screen in the DailyFlutterUI style:
