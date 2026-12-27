@@ -195,7 +195,6 @@ class AppSurface extends StatelessWidget {
       decoration: BoxDecoration(
         color: color ?? AppThemeColors.card(context),
         borderRadius: BorderRadius.circular(borderRadius),
-        border: Border.all(color: AppThemeColors.border(context), width: 1),
         boxShadow: showShadow
             ? [
                 BoxShadow(

@@ -99,100 +99,76 @@ class TodayHeader extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 6),
-        AppSurface(
-          borderRadius: AppRadius.xl,
-          padding: const EdgeInsets.all(AppLayout.xl),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
+        const SizedBox(height: 10),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          firstName.isEmpty
-                              ? _greeting()
-                              : '${_greeting()}, $firstName',
-                          style: AppType.h1(context).copyWith(fontSize: 28),
-                        ),
-                        const SizedBox(height: 10),
-                        Wrap(
-                          spacing: 12,
-                          runSpacing: 8,
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          children: [
-                            GestureDetector(
-                              behavior: HitTestBehavior.opaque,
-                              onTap: () => Navigator.push(context,
-                                  SlideUpRoute(page: const LeagueScreen())),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Icon(Icons.shield_outlined,
-                                      size: 14,
-                                      color: AppThemeColors.textTertiary(context)),
-                                  const SizedBox(width: 5),
-                                  Text(
-                                    StriveRpg.rankLabel(level),
-                                    style: AppType.bodySmall(context),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            if (streak > 0)
-                              Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  const Icon(
-                                      Icons.local_fire_department_rounded,
-                                      size: 15,
-                                      color: AppColors.accent),
-                                  const SizedBox(width: 4),
-                                  Text(
-                                    '$streak day streak',
-                                    style: AppType.bodySmall(context),
-                                  ),
-                                ],
-                              ),
-                          ],
-                        ),
-                      ],
-                    ),
+                  Text(
+                    firstName.isEmpty
+                        ? _greeting()
+                        : ', ',
+                    style: AppType.h1(context).copyWith(fontSize: 30),
                   ),
-                  const SizedBox(width: 16),
-                  DailyRing(
-                    pct: ringPct,
-                    xpToday: xpToday,
-                    size: 108,
-                    showGlow: false,
-                    centerText: total > 0 ? '$doneCount/$total' : '0',
-                    centerLabel: 'Quests',
+                  const SizedBox(height: 10),
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 8,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => Navigator.push(context,
+                            SlideUpRoute(page: const LeagueScreen())),
+                        child: Text(
+                          StriveRpg.rankLabel(level),
+                          style: AppType.bodySmall(context).copyWith(
+                            color: AppThemeColors.textSecondary(context),
+                          ),
+                        ),
+                      ),
+                      if (streak > 0)
+                        Text(
+                          ' day streak',
+                          style: AppType.bodySmall(context).copyWith(
+                            color: AppColors.accent,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                    ],
                   ),
                 ],
               ),
-              const SizedBox(height: 20),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(AppRadius.pill),
-                child: LinearProgressIndicator(
-                  value: xpProgress,
-                  backgroundColor: AppThemeColors.border(context),
-                  valueColor:
-                      const AlwaysStoppedAnimation<Color>(AppColors.primary),
-                  minHeight: 6,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Level $level · ${user?.currentXp ?? 0}/${XpEngine.xpForLevel(level)} XP'
-                '${xpToday > 0 ? ' · +$xpToday today' : ''}',
-                style: AppType.caption(context),
-              ),
-            ],
+            ),
+            const SizedBox(width: 16),
+            DailyRing(
+              pct: ringPct,
+              xpToday: xpToday,
+              size: 104,
+              showGlow: false,
+              centerText: total > 0 ? '/' : '0',
+              centerLabel: total > 0 ? 'done' : '',
+            ),
+          ],
+        ),
+        const SizedBox(height: 20),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(AppRadius.pill),
+          child: LinearProgressIndicator(
+            value: xpProgress,
+            backgroundColor: AppThemeColors.border(context),
+            valueColor:
+                const AlwaysStoppedAnimation<Color>(AppColors.primary),
+            minHeight: 5,
           ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          'Level  · / XP',
+          style: AppType.caption(context),
         ),
       ],
     ).animate().fadeIn(duration: 400.ms).slideY(

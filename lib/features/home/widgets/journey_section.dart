@@ -4,7 +4,6 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../core/data/strive_rpg.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_layout.dart';
 import '../../../core/theme/app_theme_colors.dart';
 
 /// Active-journey card for the Today screen in the DailyFlutterUI style:
@@ -25,10 +24,9 @@ class JourneySection extends StatelessWidget {
   Widget build(BuildContext context) {
     final current = program;
     if (current == null) {
-      return AppSurface(
-        borderRadius: AppRadius.xl,
-        padding: const EdgeInsets.all(20),
+      return GestureDetector(
         onTap: onTap,
+        behavior: HitTestBehavior.opaque,
         child: Row(
           children: [
             Expanded(
@@ -56,17 +54,9 @@ class JourneySection extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(width: 12),
-            Container(
-              width: 36,
-              height: 36,
-              decoration: BoxDecoration(
-                color: AppColors.primary.withValues(alpha: 0.10),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(Icons.arrow_forward_rounded,
-                  size: 18, color: AppColors.primary),
-            ),
+            const SizedBox(width: 8),
+            Icon(Icons.arrow_forward_rounded,
+                size: 18, color: AppThemeColors.textTertiary(context)),
           ],
         ),
       ).animate(delay: 260.ms).fadeIn(duration: 420.ms).slideY(
@@ -84,10 +74,9 @@ class JourneySection extends StatelessWidget {
     final totalMissions = StriveRpg.missionsOf(current['id'] as String).length;
     final doneMissions = (current['doneMissionIdx'] as List).length;
 
-    return AppSurface(
-      borderRadius: AppRadius.xl,
-      padding: const EdgeInsets.all(20),
+    return GestureDetector(
       onTap: onTap,
+      behavior: HitTestBehavior.opaque,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -113,49 +102,35 @@ class JourneySection extends StatelessWidget {
                 '$percent%',
                 softWrap: true,
                 style: GoogleFonts.manrope(
-                  fontSize: 26,
+                  fontSize: 22,
                   fontWeight: FontWeight.w700,
-                  letterSpacing: -0.8,
+                  letterSpacing: -0.6,
                   height: 1.0,
                   color: AppColors.primary,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 14),
           ClipRRect(
             borderRadius: BorderRadius.circular(AppRadius.pill),
             child: LinearProgressIndicator(
               value: progress,
-              minHeight: 8,
+              minHeight: 6,
               backgroundColor: AppThemeColors.border(context),
               valueColor:
                   const AlwaysStoppedAnimation<Color>(AppColors.primary),
             ),
           ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Text(
-                phase,
-                softWrap: true,
-                style: GoogleFonts.manrope(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: AppThemeColors.textTertiary(context),
-                ),
-              ),
-              const Spacer(),
-              Text(
-                '$doneMissions/$totalMissions done',
-                softWrap: true,
-                style: GoogleFonts.manrope(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                  color: AppThemeColors.textTertiary(context),
-                ),
-              ),
-            ],
+          const SizedBox(height: 8),
+          Text(
+            '$phase · $doneMissions/$totalMissions',
+            softWrap: true,
+            style: GoogleFonts.manrope(
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
+              color: AppThemeColors.textTertiary(context),
+            ),
           ),
         ],
       ),
