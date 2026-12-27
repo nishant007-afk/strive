@@ -8,7 +8,6 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_layout.dart';
 import '../../core/theme/app_theme_colors.dart';
 import '../../data/providers/app_state.dart';
-import '../../widgets/strive_logo.dart';
 import '../home/home_screen.dart';
 import '../onboarding/onboarding_screen.dart';
 
@@ -444,15 +443,21 @@ class _SignupScreenState extends State<SignupScreen> {
                 Container(
                   width: 44,
                   height: 44,
-                  padding: const EdgeInsets.all(6),
                   decoration: BoxDecoration(
                     color: Colors.white.withValues(alpha: 0.14),
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(
                         color: Colors.white.withValues(alpha: 0.20)),
                   ),
-                  child: const StriveLogo(
-                      size: 32, borderRadius: 8, showGlow: false),
+                  alignment: Alignment.center,
+                  child: Text(
+                    'S',
+                    style: GoogleFonts.manrope(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white,
+                    ),
+                  ),
                 ),
                 const SizedBox(height: 14),
                 Text(
