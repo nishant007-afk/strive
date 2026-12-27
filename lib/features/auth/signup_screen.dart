@@ -377,153 +377,173 @@ class _SignupScreenState extends State<SignupScreen> {
   bool _motionOk(BuildContext context) =>
       !MediaQuery.of(context).disableAnimations;
 
-  // ── Layout: rounded brand block up top, form card riding under it ──
+  // ── Layout: hero image + clean form (DailyFlutterUI-style structure) ──
   @override
   Widget build(BuildContext context) {
     final animate = _motionOk(context);
     final bottomInset = MediaQuery.paddingOf(context).bottom;
+    final screenH = MediaQuery.sizeOf(context).height;
+    final heroH = (screenH * 0.36).clamp(260.0, 360.0);
 
-    Widget hero = _hero(context);
-    if (animate) {
-      hero = hero
-          .animate()
-          .fadeIn(duration: 320.ms, curve: Curves.easeOut)
-          .slideY(begin: 0.04, curve: Curves.easeOutCubic);
-    }
+    final title = _verifyMode
+        ? 'Verify your email'
+        : _resetMode
+            ? 'Reset your\npassword'
+            : _isSignUp
+                ? 'Start your\nnext chapter.'
+                : 'Good habits.\nReal progress.';
+    final heroSub = _verifyMode
+        ? 'Enter the code we sent to your email.'
+        : _resetMode
+            ? (_resetSent
+                ? 'Enter the code and choose a new password.'
+                : 'We\'ll send a reset code to your email.')
+            : _isSignUp
+                ? 'Build routines that actually stick.'
+                : 'Show up for yourself, one day at a time.';
 
-    Widget card = Container(
-      padding: const EdgeInsets.fromLTRB(22, 24, 22, 24),
-      decoration: BoxDecoration(
-        color: AppThemeColors.isDark(context)
-            ? AppColors.darkSurface
-            : AppColors.lightSurface,
-        borderRadius: BorderRadius.circular(AppRadius.xl),
-        border: Border.all(color: AppThemeColors.border(context)),
-      ),
-      child: _form(context),
-    );
-    if (animate) {
-      card = card
-          .animate(delay: 60.ms)
-          .fadeIn(duration: 320.ms, curve: Curves.easeOut)
-          .slideY(begin: 0.03, curve: Curves.easeOutCubic);
-    }
-
-    return Scaffold(
-      backgroundColor: AppThemeColors.background(context),
-      body: SafeArea(
-        bottom: false,
-        child: SingleChildScrollView(
-          physics: const BouncingScrollPhysics(),
-          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-          padding: EdgeInsets.only(bottom: 28 + bottomInset),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(
-                    AppLayout.pageHorizontal, 12, AppLayout.pageHorizontal, 0),
-                child: hero,
-              ),
-              Transform.translate(
-                offset: const Offset(0, -16),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: AppLayout.pageHorizontal),
-                  child: card,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  /// Brand block: the wordmark plus one plain line about the app, with a
-  /// single quiet ring motif. No fabricated stats or fake UI.
-  Widget _hero(BuildContext context) {
-    return Container(
-      clipBehavior: Clip.antiAlias,
-      padding: const EdgeInsets.fromLTRB(24, 24, 24, 44),
-      decoration: BoxDecoration(
-        color: AppColors.primary,
-        borderRadius: BorderRadius.circular(AppRadius.xl),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
+    Widget hero = SizedBox(
+      height: heroH,
+      child: Stack(
+        fit: StackFit.expand,
         children: [
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(5),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(AppRadius.md),
-                ),
-                child: const StriveLogo(
-                    size: 28, borderRadius: 8, showGlow: false),
-              ),
-              const SizedBox(width: 12),
-              Text(
-                'Strive',
-                style: GoogleFonts.manrope(
-                  fontSize: 26,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: -0.7,
-                  color: Colors.white,
-                ),
-              ),
-            ],
+          Image.network(
+            'https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=1000&q=80',
+            fit: BoxFit.cover,
+            errorBuilder: (_, __, ___) => Container(
+              color: AppColors.primary,
+            ),
           ),
-          const SizedBox(height: 16),
-          Text(
-            'Habits, quests, and a coach.',
-            style: GoogleFonts.manrope(
-              fontSize: 13,
-              color: Colors.white.withValues(alpha: 0.80),
+          Container(
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color(0x1A141C22),
+                  Color(0x66141C22),
+                  Color(0xCC141C22),
+                ],
+                stops: [0.0, 0.45, 1.0],
+              ),
+            ),
+          ),
+          Positioned(
+            left: 24,
+            right: 24,
+            bottom: 24,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.16),
+                    borderRadius: BorderRadius.circular(AppRadius.pill),
+                    border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.20)),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const StriveLogo(
+                          size: 18, borderRadius: 5, showGlow: false),
+                      const SizedBox(width: 8),
+                      Text(
+                        'Strive',
+                        style: GoogleFonts.manrope(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 0.4,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Text(
+                  title,
+                  style: GoogleFonts.manrope(
+                    fontSize: 34,
+                    height: 1.1,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: -1.0,
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  heroSub,
+                  style: GoogleFonts.manrope(
+                    fontSize: 14,
+                    height: 1.5,
+                    color: Colors.white.withValues(alpha: 0.84),
+                  ),
+                ),
+              ],
             ),
           ),
         ],
       ),
     );
+    if (animate) {
+      hero = hero.animate().fadeIn(duration: 320.ms, curve: Curves.easeOut);
+    }
+
+    Widget form = Padding(
+      padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            _verifyMode
+                ? 'Verification code'
+                : _resetMode
+                    ? (_resetSent ? 'New password' : 'Reset code')
+                    : _isSignUp
+                        ? 'Create account'
+                        : 'Sign in',
+            style: AppType.h1(context).copyWith(fontSize: 28),
+          ),
+          const SizedBox(height: 18),
+          _form(context),
+        ],
+      ),
+    );
+    if (animate) {
+      form = form
+          .animate(delay: 60.ms)
+          .fadeIn(duration: 320.ms, curve: Curves.easeOut)
+          .slideY(begin: 0.02, curve: Curves.easeOutCubic);
+    }
+
+    return Scaffold(
+      backgroundColor: AppThemeColors.background(context),
+      body: SingleChildScrollView(
+        physics: const BouncingScrollPhysics(),
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        padding: EdgeInsets.only(bottom: 28 + bottomInset),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            hero,
+            form,
+          ],
+        ),
+      ),
+    );
   }
 
-  // ── Form inside the rising card ──────────────────────────────────
+  // -- Form fields and actions ----------------------------------
   Widget _form(BuildContext context) {
-    final heading = _verifyMode
-        ? 'Verify your email'
-        : _resetMode
-            ? 'Reset password'
-            : _isSignUp
-                ? 'Create your account'
-                : 'Welcome back';
-    final subheading = _verifyMode
-        ? (_emailController.text.trim().isEmpty
-            ? 'Enter the code from your email'
-            : 'Code sent to ${_emailController.text.trim()}')
-        : _resetMode
-            ? (_resetSent
-                ? 'Enter the code and choose a new password'
-                : 'Enter your account email')
-            : '';
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          heading,
-          style: AppType.h1(context),
-        ),
-        if (subheading.isNotEmpty) ...[
-          const SizedBox(height: 6),
-          Text(
-            subheading,
-            style: AppType.bodySmall(context),
-          ),
-        ],
-        const SizedBox(height: 22),
+        _miniLabel(context, 'Email address'),
+        const SizedBox(height: 8),
         _field(
           context,
           TextField(
@@ -536,7 +556,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 fontSize: 14.5, color: AppThemeColors.text(context)),
             decoration: _decoration(
               context,
-              'Email address',
+              'you@example.com',
               prefixIcon: Icons.alternate_email_rounded,
             ),
           ),
@@ -573,6 +593,8 @@ class _SignupScreenState extends State<SignupScreen> {
         ],
         if (!_verifyMode && (!_resetMode || _resetSent)) ...[
           const SizedBox(height: 14),
+          _miniLabel(context, _resetMode ? 'New password' : 'Password'),
+          const SizedBox(height: 8),
           _field(
             context,
             TextField(
@@ -585,7 +607,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   fontSize: 14.5, color: AppThemeColors.text(context)),
               decoration: _decoration(
                 context,
-                _resetMode ? 'New password' : 'Password',
+                _resetMode ? 'Enter a new password' : 'Enter your password',
                 prefixIcon: Icons.lock_outline_rounded,
                 suffixIcon: IconButton(
                   onPressed: () =>
@@ -662,11 +684,7 @@ class _SignupScreenState extends State<SignupScreen> {
           ),
         ],
         if (!_verifyMode && !_resetMode) ...[
-          const SizedBox(height: 22),
-          _divider(context),
-          const SizedBox(height: 16),
-          _socialRow(context),
-          const SizedBox(height: 22),
+          const SizedBox(height: 20),
           _modeLink(context),
         ],
       ],
@@ -746,10 +764,10 @@ class _SignupScreenState extends State<SignupScreen> {
                     _info = null;
                   }),
           child: Text(
-            'Forgot Password?',
+            'Forgot password?',
             style: GoogleFonts.manrope(
               fontSize: 12.5,
-              fontWeight: FontWeight.w700,
+              fontWeight: FontWeight.w600,
               color: AppColors.primary,
             ),
           ),
@@ -815,97 +833,6 @@ class _SignupScreenState extends State<SignupScreen> {
     );
   }
 
-  Widget _divider(BuildContext context) {
-    Widget line() => Expanded(
-          child: Container(height: 1, color: AppThemeColors.border(context)),
-        );
-    return Row(
-      children: [
-        line(),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14),
-          child: Text(
-            'Or continue with',
-            style: GoogleFonts.manrope(
-              fontSize: 12,
-              fontWeight: FontWeight.w500,
-              color: AppThemeColors.textTertiary(context),
-            ),
-          ),
-        ),
-        line(),
-      ],
-    );
-  }
-
-  Widget _socialRow(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(
-          child: _socialButton(
-            context,
-            label: 'Google',
-            mark: const SizedBox(
-              width: 18,
-              height: 18,
-              child: CustomPaint(painter: _GoogleMarkPainter()),
-            ),
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: _socialButton(
-            context,
-            label: 'Apple',
-            mark: Icon(Icons.apple,
-                size: 19, color: AppThemeColors.text(context)),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _socialButton(BuildContext context,
-      {required String label, required Widget mark}) {
-    return SizedBox(
-      height: 52,
-      child: OutlinedButton(
-        onPressed: _busy
-            ? null
-            : () => setState(() {
-                  _error = null;
-                  _info = '$label sign in is not available yet. '
-                      'Use your email and password.';
-                }),
-        style: OutlinedButton.styleFrom(
-          backgroundColor: AppThemeColors.isDark(context)
-              ? AppColors.darkCardElevated
-              : const Color(0xFFF1EDE4),
-          foregroundColor: AppThemeColors.text(context),
-          side: BorderSide(color: AppThemeColors.border(context), width: 1),
-          shape: const StadiumBorder(),
-          elevation: 0,
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            mark,
-            const SizedBox(width: 9),
-            Text(
-              label,
-              style: GoogleFonts.manrope(
-                fontSize: 13.5,
-                fontWeight: FontWeight.w600,
-                color: AppThemeColors.text(context),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   Widget _modeLink(BuildContext context) {
     return Center(
       child: GestureDetector(
@@ -930,7 +857,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 ),
               ),
               TextSpan(
-                text: _isSignUp ? 'Sign In' : 'Sign Up',
+                text: _isSignUp ? 'Sign in' : 'Sign up',
                 style: GoogleFonts.manrope(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
@@ -981,12 +908,12 @@ class _SignupScreenState extends State<SignupScreen> {
 
   Widget _submitButton(BuildContext context) {
     final label = _verifyMode
-        ? 'Verify Email'
+        ? 'Verify email'
         : _resetMode
-            ? (_resetSent ? 'Reset Password' : 'Send Reset Code')
+            ? (_resetSent ? 'Reset password' : 'Send reset code')
             : _isSignUp
-                ? 'Create Account'
-                : 'Log In';
+                ? 'Create account'
+                : 'Log in';
     final enabled = !_busy && _formValid;
     final isDark = AppThemeColors.isDark(context);
 
@@ -1026,55 +953,6 @@ class _SignupScreenState extends State<SignupScreen> {
     );
   }
 }
-
-/// Four-colour Google "G" mark, painted at any size.
-class _GoogleMarkPainter extends CustomPainter {
-  const _GoogleMarkPainter();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final s = size.shortestSide;
-    final center = Offset(size.width / 2, size.height / 2);
-    final radius = s * 0.38;
-    final stroke = s * 0.18;
-    final rect = Rect.fromCircle(center: center, radius: radius);
-
-    void arc(double start, double sweep, Color color) {
-      canvas.drawArc(
-        rect,
-        start,
-        sweep,
-        false,
-        Paint()
-          ..color = color
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = stroke,
-      );
-    }
-
-    arc(-1.5708, 1.5708, const Color(0xFF4285F4));
-    arc(1.5708, 1.5708, const Color(0xFF34A853));
-    arc(3.1416, 1.5708, const Color(0xFFFBBC05));
-    arc(4.7124, 1.5708, const Color(0xFFEA4335));
-
-    canvas.drawRect(
-      Rect.fromLTWH(
-        center.dx,
-        center.dy - stroke / 2,
-        radius * 0.92,
-        stroke,
-      ),
-      Paint()..color = const Color(0xFF4285F4),
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
-/// Eight-box verification code entry. The real text field is transparent and
-/// sits over the boxes, so typing, pasting and backspace all behave natively
-/// while the boxes render the digits.
 class _OtpCodeField extends StatelessWidget {
   final TextEditingController controller;
 
