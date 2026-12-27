@@ -450,13 +450,10 @@ class _SignupScreenState extends State<SignupScreen> {
                         color: Colors.white.withValues(alpha: 0.20)),
                   ),
                   alignment: Alignment.center,
-                  child: Text(
-                    'S',
-                    style: GoogleFonts.manrope(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white,
-                    ),
+                  child: const Icon(
+                    Icons.arrow_outward_rounded,
+                    color: Colors.white,
+                    size: 22,
                   ),
                 ),
                 const SizedBox(height: 14),
