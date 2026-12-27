@@ -241,63 +241,46 @@ class _TasksScreenState extends State<TasksScreen>
   }) {
     if (tasks.isEmpty) {
       return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              width: 80,
-              height: 80,
-              decoration: BoxDecoration(
-                color: AppColors.primary.withValues(alpha: 0.10),
-                shape: BoxShape.circle,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 32),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(Icons.task_alt_rounded,
+                  size: 36, color: AppThemeColors.textTertiary(context)),
+              const SizedBox(height: 14),
+              Text(
+                emptyTitle,
+                textAlign: TextAlign.center,
+                style: AppType.title(context),
               ),
-              child: Icon(Icons.task_alt_rounded,
-                  size: 32, color: AppColors.primary),
-            ),
-            const SizedBox(height: 16),
-            Text(
-              emptyTitle,
-              textAlign: TextAlign.center,
-              style: AppType.h2(context),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              emptySubtitle,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
-              style: AppType.bodySmall(context),
-            ),
-            if (showAdd) ...[
-              const SizedBox(height: 22),
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 220),
-                child: SizedBox(
-                  width: double.infinity,
-                  height: 54,
-                  child: GestureDetector(
-                    onTap: () {
-                      HapticFeedback.mediumImpact();
-                      _showAddTask(appState);
-                    },
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: AppColors.primary,
-                        borderRadius: BorderRadius.circular(AppRadius.pill),
-                      ),
-                      child: Center(
-                        child: Text('+ New Quest',
-                            style: GoogleFonts.manrope(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w700,
-                                color: Colors.white)),
-                      ),
+              const SizedBox(height: 6),
+              Text(
+                emptySubtitle,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: AppType.bodySmall(context),
+              ),
+              if (showAdd) ...[
+                const SizedBox(height: 16),
+                TextButton(
+                  onPressed: () {
+                    HapticFeedback.mediumImpact();
+                    _showAddTask(appState);
+                  },
+                  child: Text(
+                    'Add a quest',
+                    style: GoogleFonts.manrope(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.primary,
                     ),
                   ),
                 ),
-              ),
+              ],
             ],
-          ],
+          ),
         ),
       );
     }
