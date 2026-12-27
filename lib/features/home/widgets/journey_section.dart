@@ -26,7 +26,7 @@ class JourneySection extends StatelessWidget {
     final current = program;
     if (current == null) {
       return AppSurface(
-        borderRadius: 24,
+        borderRadius: AppRadius.xl,
         padding: const EdgeInsets.all(20),
         onTap: onTap,
         child: Row(
@@ -85,7 +85,7 @@ class JourneySection extends StatelessWidget {
     final doneMissions = (current['doneMissionIdx'] as List).length;
 
     return AppSurface(
-      borderRadius: 24,
+      borderRadius: AppRadius.xl,
       padding: const EdgeInsets.all(20),
       onTap: onTap,
       child: Column(
@@ -124,7 +124,7 @@ class JourneySection extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           ClipRRect(
-            borderRadius: BorderRadius.circular(999),
+            borderRadius: BorderRadius.circular(AppRadius.pill),
             child: LinearProgressIndicator(
               value: progress,
               minHeight: 8,
@@ -147,12 +147,11 @@ class JourneySection extends StatelessWidget {
               ),
               const Spacer(),
               Text(
-                '$doneMissions/$totalMissions DONE',
+                '$doneMissions/$totalMissions done',
                 softWrap: true,
                 style: GoogleFonts.manrope(
                   fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.0,
+                  fontWeight: FontWeight.w600,
                   color: AppThemeColors.textTertiary(context),
                 ),
               ),

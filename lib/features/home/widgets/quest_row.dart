@@ -155,7 +155,7 @@ class _QuestRowState extends State<QuestRow> {
       context: context,
       backgroundColor: AppThemeColors.surface(context),
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
       ),
       builder: (sheetContext) {
         return Column(
