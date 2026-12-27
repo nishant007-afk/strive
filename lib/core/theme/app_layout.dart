@@ -65,10 +65,10 @@ class AppType {
       );
 
   static TextStyle h2(BuildContext context) => GoogleFonts.manrope(
-        fontSize: 20,
-        height: 1.2,
+        fontSize: 18,
+        height: 1.25,
         fontWeight: FontWeight.w600,
-        letterSpacing: -0.4,
+        letterSpacing: -0.3,
         color: AppThemeColors.text(context),
       );
 
@@ -153,8 +153,9 @@ class SectionTitle extends StatelessWidget {
             child: Text(
               title,
               style: GoogleFonts.manrope(
-                fontSize: 13,
+                fontSize: 12,
                 fontWeight: FontWeight.w600,
+                letterSpacing: 0.1,
                 color: AppThemeColors.textTertiary(context),
               ),
             ),

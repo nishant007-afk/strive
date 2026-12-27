@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../core/theme/app_colors.dart';
-import '../core/theme/app_layout.dart';
 import '../core/theme/app_theme_colors.dart';
 
 class EmptyState extends StatelessWidget {
@@ -25,75 +24,55 @@ class EmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(40),
+        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 40),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // Icon
-            Container(
-              width: 100,
-              height: 100,
-              decoration: BoxDecoration(
-                color: AppThemeColors.card(context),
-                shape: BoxShape.circle,
-              ),
-              child: Center(
-                child: Icon(icon, size: 44, color: AppColors.primary),
-              ),
-            )
+            Icon(icon, size: 40, color: AppThemeColors.textTertiary(context))
                 .animate()
-                .scale(
-                  begin: const Offset(0.5, 0.5),
-                  end: const Offset(1, 1),
-                  duration: 600.ms,
-                  curve: Curves.elasticOut,
-                )
-                .then()
-                .shimmer(duration: 1200.ms),
+                .fadeIn(duration: 300.ms),
 
-            const SizedBox(height: 24),
+            const SizedBox(height: 16),
 
-            // Title
             Text(
               title,
               style: GoogleFonts.manrope(
-                fontSize: 20,
+                fontSize: 18,
                 fontWeight: FontWeight.w600,
                 color: AppThemeColors.text(context),
               ),
               textAlign: TextAlign.center,
-            ).animate().fadeIn(delay: 200.ms).slideY(begin: 0.1),
+            ).animate().fadeIn(delay: 120.ms).slideY(begin: 0.04),
 
-            const SizedBox(height: 8),
+            const SizedBox(height: 6),
 
-            // Subtitle
             Text(
               subtitle,
               style: GoogleFonts.manrope(
-                fontSize: 14,
+                fontSize: 13,
                 color: AppThemeColors.textSecondary(context),
                 height: 1.5,
               ),
               textAlign: TextAlign.center,
-            ).animate().fadeIn(delay: 300.ms),
+            ).animate().fadeIn(delay: 180.ms),
 
-            // Action button
             if (actionLabel != null && onAction != null) ...[
-              const SizedBox(height: 24),
-              ElevatedButton.icon(
+              const SizedBox(height: 20),
+              TextButton(
                 onPressed: onAction,
-                icon: const Icon(Icons.add_rounded, size: 18),
-                label: Text(actionLabel!),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary,
-                  foregroundColor: Colors.white,
+                style: TextButton.styleFrom(
+                  foregroundColor: AppColors.primary,
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(AppRadius.md),
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                ),
+                child: Text(
+                  actionLabel!,
+                  style: GoogleFonts.manrope(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
-              ).animate().fadeIn(delay: 400.ms).slideY(begin: 0.1),
+              ).animate().fadeIn(delay: 240.ms),
             ],
           ],
         ),
