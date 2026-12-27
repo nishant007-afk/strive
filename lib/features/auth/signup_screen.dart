@@ -383,7 +383,7 @@ class _SignupScreenState extends State<SignupScreen> {
     final animate = _motionOk(context);
     final bottomInset = MediaQuery.paddingOf(context).bottom;
     final screenH = MediaQuery.sizeOf(context).height;
-    final heroH = (screenH * 0.36).clamp(260.0, 360.0);
+    final heroH = (screenH * 0.34).clamp(250.0, 340.0);
 
     final title = _verifyMode
         ? 'Verify your email'
@@ -404,9 +404,14 @@ class _SignupScreenState extends State<SignupScreen> {
 
     Widget hero = SizedBox(
       height: heroH,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
+      child: ClipRRect(
+        borderRadius: const BorderRadius.only(
+          bottomLeft: Radius.circular(28),
+          bottomRight: Radius.circular(28),
+        ),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
           Image.network(
             'https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=1000&q=80',
             fit: BoxFit.cover,
@@ -437,31 +442,17 @@ class _SignupScreenState extends State<SignupScreen> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+                  width: 44,
+                  height: 44,
+                  padding: const EdgeInsets.all(6),
                   decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.16),
-                    borderRadius: BorderRadius.circular(AppRadius.pill),
+                    color: Colors.white.withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(14),
                     border: Border.all(
                         color: Colors.white.withValues(alpha: 0.20)),
                   ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const StriveLogo(
-                          size: 18, borderRadius: 5, showGlow: false),
-                      const SizedBox(width: 8),
-                      Text(
-                        'Strive',
-                        style: GoogleFonts.manrope(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0.4,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ],
-                  ),
+                  child: const StriveLogo(
+                      size: 32, borderRadius: 8, showGlow: false),
                 ),
                 const SizedBox(height: 14),
                 Text(
@@ -488,13 +479,24 @@ class _SignupScreenState extends State<SignupScreen> {
           ),
         ],
       ),
+    ),
     );
     if (animate) {
       hero = hero.animate().fadeIn(duration: 320.ms, curve: Curves.easeOut);
     }
 
+    final formSubtitle = _verifyMode
+        ? 'Enter the 6-digit code from your email.'
+        : _resetMode
+            ? (_resetSent
+                ? 'Choose a new password for your account.'
+                : 'We\'ll send a reset code to your email.')
+            : _isSignUp
+                ? 'A few details to get you started.'
+                : 'Welcome back. Pick up where you left off.';
+
     Widget form = Padding(
-      padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
+      padding: const EdgeInsets.fromLTRB(24, 26, 24, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -508,7 +510,16 @@ class _SignupScreenState extends State<SignupScreen> {
                         : 'Sign in',
             style: AppType.h1(context).copyWith(fontSize: 28),
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 6),
+          Text(
+            formSubtitle,
+            style: GoogleFonts.manrope(
+              fontSize: 14,
+              height: 1.5,
+              color: AppThemeColors.textSecondary(context),
+            ),
+          ),
+          const SizedBox(height: 22),
           _form(context),
         ],
       ),
