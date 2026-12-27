@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:google_fonts/google_fonts.dart';
-import '../../../core/theme/app_theme_colors.dart';
 
 import '../../../widgets/strive_logo.dart';
 import '../onboarding_widgets.dart';
@@ -34,23 +32,11 @@ class BasicsStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return OnboardingScrollable([
-      Row(
-        children: [
-          const StriveLogo(size: 30, borderRadius: 9, showGlow: false),
-          const SizedBox(width: 10),
-          Text(
-            'STRIVE',
-            style: GoogleFonts.manrope(
-              fontSize: 11,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 3.2,
-              color: AppThemeColors.textSecondary(context),
-            ),
-          ),
-        ],
-      ).animate().fadeIn(duration: 400.ms),
+      const StriveLogo(size: 40, borderRadius: 12, showGlow: false)
+          .animate()
+          .fadeIn(duration: 400.ms),
       const SizedBox(height: 28),
-      const OnboardingEyebrow('Step 01 · About you')
+      const OnboardingEyebrow('Step 1 · About you')
           .animate()
           .fadeIn(delay: 80.ms),
       const SizedBox(height: 14),

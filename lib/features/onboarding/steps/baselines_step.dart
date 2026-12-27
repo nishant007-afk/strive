@@ -59,7 +59,7 @@ class BaselinesStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return OnboardingScrollable([
-      const OnboardingEyebrow('Step 03 · Starting point'),
+      const OnboardingEyebrow('Step 3 · Starting point'),
       const SizedBox(height: 14),
       const OnboardingHeadline('Be honest about\ntoday.'),
       const SizedBox(height: 12),

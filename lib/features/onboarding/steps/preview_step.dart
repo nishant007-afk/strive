@@ -118,7 +118,7 @@ class PreviewStep extends StatelessWidget {
         .where((t) => t.isNotEmpty)
         .toList();
     return OnboardingScrollable([
-      const OnboardingEyebrow('Step 04 · Preview'),
+      const OnboardingEyebrow('Step 4 · Preview'),
       const SizedBox(height: 14),
       const OnboardingHeadline('Your path,\nat a glance.'),
       const SizedBox(height: 12),

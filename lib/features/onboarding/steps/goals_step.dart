@@ -40,7 +40,7 @@ class GoalsStep extends StatelessWidget {
   Widget build(BuildContext context) {
     final selected = kFocusAreas.where(selectedFocusAreas.contains).toList();
     return OnboardingScrollable([
-      const OnboardingEyebrow('Step 02 · Your focus'),
+      const OnboardingEyebrow('Step 2 · Your focus'),
       const SizedBox(height: 14),
       const OnboardingHeadline('What do you want\nto improve?'),
       const SizedBox(height: 12),
