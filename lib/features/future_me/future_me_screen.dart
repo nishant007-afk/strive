@@ -276,7 +276,7 @@ class _FutureMeScreenState extends State<FutureMeScreen> {
     return Container(
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: BorderRadius.circular(AppRadius.pill),
         color: AppThemeColors.border(context).withValues(alpha: 0.45),
       ),
       child: Row(
@@ -292,7 +292,7 @@ class _FutureMeScreenState extends State<FutureMeScreen> {
                 height: 44,
                 decoration: BoxDecoration(
                   color: selected ? _accent : Colors.transparent,
-                  borderRadius: BorderRadius.circular(999),
+                  borderRadius: BorderRadius.circular(AppRadius.pill),
                 ),
                 alignment: Alignment.center,
                 child: Text(

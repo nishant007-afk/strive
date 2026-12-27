@@ -424,7 +424,7 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: AppThemeColors.card(context),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(AppRadius.xl),
         border: Border.all(color: AppThemeColors.border(context), width: 1),
       ),
       child: Row(
@@ -515,7 +515,7 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
             padding: const EdgeInsets.symmetric(
                 horizontal: AppLayout.lg, vertical: AppLayout.xl),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(24),
+              borderRadius: BorderRadius.circular(AppRadius.xl),
               border:
                   Border.all(color: AppThemeColors.border(context), width: 1),
             ),
@@ -553,7 +553,7 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
     return Stack(
       children: [
         ClipRRect(
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(AppRadius.xl),
           child: Image.file(
             File(_photoPath!),
             height: 240,
@@ -616,7 +616,7 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
           disabledBackgroundColor:
               AppThemeColors.border(context).withValues(alpha: 0.4),
           shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.pill)),
         ),
         child: _analyzing
             ? Row(
@@ -792,7 +792,7 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
       constraints: const BoxConstraints(minHeight: 32),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: BorderRadius.circular(AppRadius.pill),
         border: Border.all(
             color: AppThemeColors.textTertiary(context).withValues(alpha: 0.45),
             width: 0.5),
@@ -887,15 +887,15 @@ class _OutfitCheckScreenState extends State<OutfitCheckScreen> {
           contentPadding:
               const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppRadius.lg),
             borderSide: BorderSide.none,
           ),
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppRadius.lg),
             borderSide: BorderSide.none,
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppRadius.lg),
             borderSide: BorderSide.none,
           ),
         ),

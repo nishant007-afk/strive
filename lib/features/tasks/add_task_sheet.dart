@@ -8,6 +8,7 @@ import '../../data/models/task_model.dart';
 import '../../data/providers/app_state.dart';
 import '../../core/theme/app_theme_colors.dart';
 import '../../widgets/animated_overlay.dart';
+import 'package:strive/core/theme/app_layout.dart';
 
 class AddTaskSheet extends StatefulWidget {
   final TaskModel? editTask;
@@ -139,7 +140,7 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
                                 color: isSelected
                                     ? color.withValues(alpha: 0.15)
                                     : AppThemeColors.card(context),
-                                borderRadius: BorderRadius.circular(999),
+                                borderRadius: BorderRadius.circular(AppRadius.pill),
                                 border: Border.all(
                                   color: isSelected
                                       ? color
@@ -187,7 +188,7 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
                               color: isSelected
                                   ? color.withValues(alpha: 0.15)
                                   : AppThemeColors.card(context),
-                              borderRadius: BorderRadius.circular(999),
+                              borderRadius: BorderRadius.circular(AppRadius.pill),
                               border: Border.all(
                                 color: isSelected
                                     ? color
@@ -229,7 +230,7 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
                                 color: isSelected
                                     ? AppColors.primary.withValues(alpha: 0.15)
                                     : AppThemeColors.card(context),
-                                borderRadius: BorderRadius.circular(999),
+                                borderRadius: BorderRadius.circular(AppRadius.pill),
                                 border: Border.all(
                                   color: isSelected
                                       ? AppColors.primary
@@ -263,7 +264,7 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
                             horizontal: 12, vertical: 6),
                         decoration: BoxDecoration(
                           color: AppColors.accent.withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(999),
+                          borderRadius: BorderRadius.circular(AppRadius.pill),
                         ),
                         child: TweenAnimationBuilder<double>(
                           tween: Tween(end: _getXpForDifficulty().toDouble()),
@@ -388,7 +389,7 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primary,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(999),
+                      borderRadius: BorderRadius.circular(AppRadius.pill),
                     ),
                   ),
                   child: TweenAnimationBuilder<double>(
@@ -446,15 +447,15 @@ class _AddTaskSheetState extends State<AddTaskSheet> {
             filled: true,
             fillColor: AppThemeColors.card(context),
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(AppRadius.lg),
               borderSide: BorderSide(color: AppThemeColors.border(context)),
             ),
             enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(AppRadius.lg),
               borderSide: BorderSide(color: AppThemeColors.border(context)),
             ),
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(AppRadius.lg),
               borderSide: const BorderSide(color: AppColors.primary, width: 2),
             ),
             hintStyle: GoogleFonts.manrope(

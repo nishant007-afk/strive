@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme_colors.dart';
+import 'package:strive/core/theme/app_layout.dart';
 
 /// Shared building blocks for the onboarding step widgets.
 /// Styling comes from the theme tokens: warm paper surfaces, hairline
@@ -254,15 +255,15 @@ class OnboardingField extends StatelessWidget {
               const BoxConstraints(minWidth: 48, minHeight: 24),
           contentPadding: const EdgeInsets.symmetric(horizontal: 16),
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppRadius.lg),
             borderSide: BorderSide(color: AppThemeColors.border(context)),
           ),
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppRadius.lg),
             borderSide: BorderSide(color: AppThemeColors.border(context)),
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppRadius.lg),
             borderSide: const BorderSide(color: AppColors.primary, width: 1.4),
           ),
         ),
@@ -328,7 +329,7 @@ class OnboardingPanel extends StatelessWidget {
       padding: padding,
       decoration: BoxDecoration(
         color: AppThemeColors.card(context),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(color: AppThemeColors.border(context)),
       ),
       child: Column(
@@ -452,7 +453,7 @@ class _FlowChipState extends State<FlowChip>
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           decoration: BoxDecoration(
             color: selected ? AppColors.primary : AppThemeColors.card(context),
-            borderRadius: BorderRadius.circular(999),
+            borderRadius: BorderRadius.circular(AppRadius.pill),
             border: Border.all(
               color:
                   selected ? AppColors.primary : AppThemeColors.border(context),
@@ -517,7 +518,7 @@ class OnboardingChoiceTile extends StatelessWidget {
         padding: const EdgeInsets.all(13),
         decoration: BoxDecoration(
           color: selected ? AppColors.primary : AppThemeColors.card(context),
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
           border: Border.all(
             color:
                 selected ? AppColors.primary : AppThemeColors.border(context),

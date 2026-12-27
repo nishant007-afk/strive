@@ -102,7 +102,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             decoration: BoxDecoration(
               color: AppColors.danger.withValues(alpha: 0.95),
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppRadius.md),
             ),
             child: Row(
               children: [
@@ -581,7 +581,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(999),
+            borderRadius: BorderRadius.circular(AppRadius.pill),
           ),
         ),
         child: Row(
@@ -940,7 +940,7 @@ class _ResultScreenState extends State<_ResultScreen> {
                       backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(999),
+                        borderRadius: BorderRadius.circular(AppRadius.pill),
                       ),
                     ),
                     child: Row(
@@ -980,7 +980,7 @@ class _ResultScreenState extends State<_ResultScreen> {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppThemeColors.card(context),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(color: AppThemeColors.border(context)),
       ),
       child: Row(
@@ -991,7 +991,7 @@ class _ResultScreenState extends State<_ResultScreen> {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               color: AppColors.primary.withValues(alpha: 0.18),
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppRadius.md),
             ),
             child: Text(
               '${index + 1}',
@@ -1042,7 +1042,7 @@ class _ResultScreenState extends State<_ResultScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(
               color: AppThemeColors.border(context).withValues(alpha: 0.4),
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(AppRadius.sm),
             ),
             child: Text(
               '$days d',

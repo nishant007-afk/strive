@@ -86,7 +86,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: active ? _accent : Colors.transparent,
-            borderRadius: BorderRadius.circular(999),
+            borderRadius: BorderRadius.circular(AppRadius.pill),
           ),
           child: Text(
             label,
@@ -165,7 +165,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
             Container(
               decoration: BoxDecoration(
                 color: AppThemeColors.card(context),
-                borderRadius: BorderRadius.circular(999),
+                borderRadius: BorderRadius.circular(AppRadius.pill),
                 border:
                     Border.all(color: AppThemeColors.border(context), width: 1),
               ),
@@ -200,7 +200,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
                 color: AppThemeColors.border(context).withValues(alpha: 0.45),
-                borderRadius: BorderRadius.circular(999),
+                borderRadius: BorderRadius.circular(AppRadius.pill),
               ),
               child: Row(
                 children: [
@@ -320,7 +320,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                     decoration: BoxDecoration(
                       color: _accent.withValues(alpha: 0.10),
-                      borderRadius: BorderRadius.circular(999),
+                      borderRadius: BorderRadius.circular(AppRadius.pill),
                     ),
                     child: Text(
                       area,
@@ -350,7 +350,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 14, vertical: 8),
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(999),
+                        borderRadius: BorderRadius.circular(AppRadius.pill),
                         border: Border.all(
                             color: AppThemeColors.border(context), width: 1),
                       ),
@@ -404,7 +404,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
                   decoration: BoxDecoration(
                     color: _accent.withValues(alpha: 0.10),
-                    borderRadius: BorderRadius.circular(999),
+                    borderRadius: BorderRadius.circular(AppRadius.pill),
                   ),
                   child: Text(
                     '${templates.length}',
@@ -450,7 +450,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                           ? null
                           : () => _addProgram(
                               appState, c.id as String, c.title as String),
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
                       child: Container(
                         width: double.infinity,
                         padding: const EdgeInsets.symmetric(
@@ -488,7 +488,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                             color:
                                                 _accent.withValues(alpha: 0.10),
                                             borderRadius:
-                                                BorderRadius.circular(999),
+                                                BorderRadius.circular(AppRadius.pill),
                                           ),
                                           child: Text(
                                             'FOR YOU',
@@ -691,11 +691,11 @@ class _CustomProgramSheetState extends State<_CustomProgramSheet> {
       fillColor: AppThemeColors.card(context),
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         borderSide: BorderSide.none,
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         borderSide: const BorderSide(color: _accent),
       ),
     );
@@ -776,7 +776,7 @@ class _CustomProgramSheetState extends State<_CustomProgramSheet> {
                   backgroundColor: _accent,
                   disabledBackgroundColor: _accent.withValues(alpha: 0.6),
                   shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(999)),
+                      borderRadius: BorderRadius.circular(AppRadius.pill)),
                 ),
                 child: _busy
                     ? const SizedBox(

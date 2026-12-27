@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme_colors.dart';
+import 'package:strive/core/theme/app_layout.dart';
 
 /// Dismissible notice row used for plan adjust / pace notices on Today.
 class TodayNoticeRow extends StatelessWidget {
@@ -24,7 +25,7 @@ class TodayNoticeRow extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(14, 8, 4, 8),
       decoration: BoxDecoration(
         color: AppColors.warning.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
       ),
       child: Row(
         children: [

@@ -148,7 +148,7 @@ class _HelpTutorialScreenState extends State<HelpTutorialScreen> {
                     BorderSide(color: AppThemeColors.border(context), width: 1),
                 backgroundColor: AppThemeColors.card(context),
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(999)),
+                    borderRadius: BorderRadius.circular(AppRadius.pill)),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,

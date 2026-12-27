@@ -85,7 +85,7 @@ class _AddWardrobeItemPageState extends State<AddWardrobeItemPage> {
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: picked ? Colors.transparent : AppThemeColors.card(context),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(AppRadius.xl),
         border: Border.all(color: AppThemeColors.border(context), width: 1),
       ),
       child: picked
@@ -148,7 +148,7 @@ class _AddWardrobeItemPageState extends State<AddWardrobeItemPage> {
           color: active
               ? activeColor.withValues(alpha: 0.14)
               : AppThemeColors.card(context),
-          borderRadius: BorderRadius.circular(999),
+          borderRadius: BorderRadius.circular(AppRadius.pill),
           border: Border.all(
             color: active ? activeColor : AppThemeColors.border(context),
             width: active ? 1.2 : 0.5,
@@ -308,7 +308,7 @@ class _AddWardrobeItemPageState extends State<AddWardrobeItemPage> {
                 disabledBackgroundColor:
                     AppThemeColors.border(context).withValues(alpha: 0.4),
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(999)),
+                    borderRadius: BorderRadius.circular(AppRadius.pill)),
               ),
               child: Text('Save item',
                   style: GoogleFonts.manrope(

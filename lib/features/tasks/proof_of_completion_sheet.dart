@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme_colors.dart';
+import 'package:strive/core/theme/app_layout.dart';
 
 class ProofOfCompletionSheet extends StatefulWidget {
   final String taskTitle;
@@ -37,7 +38,7 @@ class _ProofOfCompletionSheetState extends State<ProofOfCompletionSheet> {
             height: 4,
             decoration: BoxDecoration(
                 color: AppThemeColors.border(context),
-                borderRadius: BorderRadius.circular(999)),
+                borderRadius: BorderRadius.circular(AppRadius.pill)),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
@@ -96,7 +97,7 @@ class _ProofOfCompletionSheetState extends State<ProofOfCompletionSheet> {
                             horizontal: 8, vertical: 3),
                         decoration: BoxDecoration(
                           color: AppColors.primary.withValues(alpha: 0.10),
-                          borderRadius: BorderRadius.circular(999),
+                          borderRadius: BorderRadius.circular(AppRadius.pill),
                         ),
                         child: Text('Optional',
                             style: GoogleFonts.manrope(
@@ -120,15 +121,15 @@ class _ProofOfCompletionSheetState extends State<ProofOfCompletionSheet> {
                       fillColor: AppThemeColors.card(context),
                       contentPadding: const EdgeInsets.all(16),
                       border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(AppRadius.lg),
                           borderSide: BorderSide(
                               color: AppThemeColors.border(context))),
                       enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(AppRadius.lg),
                           borderSide: BorderSide(
                               color: AppThemeColors.border(context))),
                       focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(AppRadius.lg),
                           borderSide: const BorderSide(
                               color: AppColors.primary, width: 1.5)),
                     ),
@@ -187,7 +188,7 @@ class _ProofOfCompletionSheetState extends State<ProofOfCompletionSheet> {
                         foregroundColor: Colors.white,
                         elevation: 0,
                         shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(999)),
+                            borderRadius: BorderRadius.circular(AppRadius.pill)),
                       ),
                       child: Text('Save proof',
                           style: GoogleFonts.manrope(

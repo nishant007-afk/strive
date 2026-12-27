@@ -6,6 +6,7 @@ import '../../../core/theme/app_theme_colors.dart';
 
 import '../../../core/data/strive_rpg.dart';
 import '../onboarding_widgets.dart';
+import 'package:strive/core/theme/app_layout.dart';
 
 /// Step 2: focus areas, per-area struggles, and specific interests
 /// (all optional except at least one focus area, enforced by the parent).
@@ -127,17 +128,17 @@ class GoalsStep extends StatelessWidget {
                   fillColor: AppThemeColors.card(context),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 16),
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(AppRadius.lg),
                     borderSide:
                         BorderSide(color: AppThemeColors.border(context)),
                   ),
                   enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(AppRadius.lg),
                     borderSide:
                         BorderSide(color: AppThemeColors.border(context)),
                   ),
                   focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(AppRadius.lg),
                     borderSide:
                         const BorderSide(color: AppColors.primary, width: 1.4),
                   ),
@@ -155,7 +156,7 @@ class GoalsStep extends StatelessWidget {
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: AppColors.primary,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(AppRadius.lg),
               ),
               child:
                   const Icon(Icons.add_rounded, color: Colors.white, size: 22),

@@ -224,7 +224,7 @@ class _FocusScreenState extends State<FocusScreen>
                   decoration: BoxDecoration(
                     color:
                         AppThemeColors.border(context).withValues(alpha: 0.45),
-                    borderRadius: BorderRadius.circular(999),
+                    borderRadius: BorderRadius.circular(AppRadius.pill),
                   ),
                   child: Row(
                     children: ['Pomodoro', 'Deep Work'].map((mode) {
@@ -253,7 +253,7 @@ class _FocusScreenState extends State<FocusScreen>
                               color: isSelected
                                   ? AppColors.primary
                                   : Colors.transparent,
-                              borderRadius: BorderRadius.circular(999),
+                              borderRadius: BorderRadius.circular(AppRadius.pill),
                             ),
                             child: Text(
                               mode,
@@ -400,7 +400,7 @@ class _FocusScreenState extends State<FocusScreen>
                         (_isBreak ? AppColors.success : AppColors.primary)
                             .withValues(alpha: 0.35),
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(999)),
+                        borderRadius: BorderRadius.circular(AppRadius.pill)),
                   ),
                   child: Text(
                     _isRunning
@@ -475,7 +475,7 @@ class _FocusScreenState extends State<FocusScreen>
                           color: isSelected
                               ? AppColors.primary
                               : AppThemeColors.card(context),
-                          borderRadius: BorderRadius.circular(999),
+                          borderRadius: BorderRadius.circular(AppRadius.pill),
                           border: Border.all(
                             color: isSelected
                                 ? AppColors.primary

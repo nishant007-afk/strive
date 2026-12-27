@@ -86,7 +86,7 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
       builder: (ctx) => AlertDialog(
         backgroundColor: AppThemeColors.surface(context),
         shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AppRadius.md),
             side:
                 BorderSide(color: AppThemeColors.border(context), width: 0.5)),
         title: Text('Remove exam?',
@@ -349,7 +349,7 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
                   color: _blockColor(context),
-                  borderRadius: BorderRadius.circular(24),
+                  borderRadius: BorderRadius.circular(AppRadius.xl),
                   border: Border.all(
                       color: AppThemeColors.border(context), width: 1),
                 ),
@@ -388,7 +388,7 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
                   padding: const EdgeInsets.fromLTRB(14, 8, 4, 8),
                   decoration: BoxDecoration(
                     color: AppColors.warning.withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(AppRadius.lg),
                   ),
                   child: Row(
                     children: [
@@ -577,7 +577,7 @@ class _AcademicsScreenState extends State<AcademicsScreen> {
                               horizontal: 10, vertical: 5),
                           decoration: BoxDecoration(
                             color: AppColors.accent.withValues(alpha: 0.12),
-                            borderRadius: BorderRadius.circular(999),
+                            borderRadius: BorderRadius.circular(AppRadius.pill),
                           ),
                           child: Text('+${studyQuests[i]['xp']} XP',
                               style: GoogleFonts.manrope(

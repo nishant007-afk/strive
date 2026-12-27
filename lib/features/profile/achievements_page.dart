@@ -222,7 +222,7 @@ class AchievementsPage extends StatelessWidget {
                             padding: const EdgeInsets.all(24),
                             decoration: BoxDecoration(
                               color: AppThemeColors.card(dialogContext),
-                              borderRadius: BorderRadius.circular(24),
+                              borderRadius: BorderRadius.circular(AppRadius.xl),
                             ),
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
@@ -300,7 +300,7 @@ class AchievementsPage extends StatelessWidget {
                                       foregroundColor: Colors.white,
                                       shape: RoundedRectangleBorder(
                                         borderRadius:
-                                            BorderRadius.circular(999),
+                                            BorderRadius.circular(AppRadius.pill),
                                       ),
                                     ),
                                     child: Text(

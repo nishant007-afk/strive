@@ -72,7 +72,7 @@ class _TasksScreenState extends State<TasksScreen>
                               horizontal: 14, vertical: 8),
                           decoration: BoxDecoration(
                             color: AppColors.primary.withValues(alpha: 0.10),
-                            borderRadius: BorderRadius.circular(999),
+                            borderRadius: BorderRadius.circular(AppRadius.pill),
                           ),
                           child: Text(
                             '${pendingTasks.length} pending',
@@ -121,7 +121,7 @@ class _TasksScreenState extends State<TasksScreen>
                     controller: _tabController,
                     indicator: BoxDecoration(
                       color: AppColors.primary,
-                      borderRadius: BorderRadius.circular(999),
+                      borderRadius: BorderRadius.circular(AppRadius.pill),
                     ),
                     indicatorSize: TabBarIndicatorSize.tab,
                     labelColor: Colors.white,
@@ -165,7 +165,7 @@ class _TasksScreenState extends State<TasksScreen>
                             color: isSelected
                                 ? AppColors.primary
                                 : AppThemeColors.card(context),
-                            borderRadius: BorderRadius.circular(999),
+                            borderRadius: BorderRadius.circular(AppRadius.pill),
                             border: Border.all(
                               color: isSelected
                                   ? AppColors.primary
@@ -283,7 +283,7 @@ class _TasksScreenState extends State<TasksScreen>
                     child: Container(
                       decoration: BoxDecoration(
                         color: AppColors.primary,
-                        borderRadius: BorderRadius.circular(999),
+                        borderRadius: BorderRadius.circular(AppRadius.pill),
                       ),
                       child: Center(
                         child: Text('+ New Quest',
@@ -325,7 +325,7 @@ class _TasksScreenState extends State<TasksScreen>
                     foregroundColor: Colors.white,
                     icon: Icons.edit_rounded,
                     label: 'Edit',
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                   ),
                   SlidableAction(
                     onPressed: (_) => _postponeTask(appState, task),
@@ -333,7 +333,7 @@ class _TasksScreenState extends State<TasksScreen>
                     foregroundColor: Colors.white,
                     icon: Icons.schedule_rounded,
                     label: 'Postpone',
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                   ),
                   SlidableAction(
                     onPressed: (_) => _deleteTask(appState, task),
@@ -341,7 +341,7 @@ class _TasksScreenState extends State<TasksScreen>
                     foregroundColor: Colors.white,
                     icon: Icons.delete_rounded,
                     label: 'Delete',
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                   ),
                 ],
               ),

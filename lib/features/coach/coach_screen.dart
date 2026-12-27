@@ -438,7 +438,7 @@ class _SocialMissionsScreenState extends State<SocialMissionsScreen> {
                 children: [
                   Expanded(
                     child: ClipRRect(
-                      borderRadius: BorderRadius.circular(999),
+                      borderRadius: BorderRadius.circular(AppRadius.pill),
                       child: LinearProgressIndicator(
                         value: _progress,
                         minHeight: 7,
@@ -562,7 +562,7 @@ class _MissionRow extends StatelessWidget {
             decoration: BoxDecoration(
               color:
                   (done ? AppColors.success : _accent).withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(999),
+              borderRadius: BorderRadius.circular(AppRadius.pill),
             ),
             child: Text('+$xp XP',
                 softWrap: false,

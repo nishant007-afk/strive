@@ -5,6 +5,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme_colors.dart';
 import '../../../data/models/habit_model.dart';
+import 'package:strive/core/theme/app_layout.dart';
 
 class HabitCard extends StatefulWidget {
   final HabitModel habit;
@@ -45,7 +46,7 @@ class _HabitCardState extends State<HabitCard> {
           color: widget.isSelected
               ? AppColors.primary.withValues(alpha: 0.08)
               : AppThemeColors.card(context),
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
           border: Border.all(
             color: widget.isSelected
                 ? AppColors.primary.withValues(alpha: 0.4)
@@ -86,7 +87,7 @@ class _HabitCardState extends State<HabitCard> {
                   color: isCompleted
                       ? AppColors.mintEmerald
                       : AppThemeColors.surface(context),
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(AppRadius.lg),
                   border: Border.all(
                     color: isCompleted
                         ? AppColors.mintEmerald.withValues(alpha: 0.4)
@@ -134,7 +135,7 @@ class _HabitCardState extends State<HabitCard> {
                               horizontal: 9, vertical: 4),
                           decoration: BoxDecoration(
                             color: AppColors.warning.withValues(alpha: 0.14),
-                            borderRadius: BorderRadius.circular(999),
+                            borderRadius: BorderRadius.circular(AppRadius.pill),
                           ),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
@@ -176,7 +177,7 @@ class _HabitCardState extends State<HabitCard> {
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               decoration: BoxDecoration(
                 color: AppColors.primary.withValues(alpha: 0.10),
-                borderRadius: BorderRadius.circular(999),
+                borderRadius: BorderRadius.circular(AppRadius.pill),
               ),
               child: Text(
                 '+${widget.habit.xpReward} XP',

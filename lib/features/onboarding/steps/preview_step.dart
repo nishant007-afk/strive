@@ -5,6 +5,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme_colors.dart';
 
 import '../onboarding_widgets.dart';
+import 'package:strive/core/theme/app_layout.dart';
 
 /// Step 4: program preview. Summarizes every choice made in the previous
 /// steps before Coach builds the path (the analyzing/results screens that
@@ -42,7 +43,7 @@ class PreviewStep extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 14),
         decoration: BoxDecoration(
           color: AppThemeColors.card(context),
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
           border: Border.all(color: AppThemeColors.border(context)),
         ),
         child: Column(
@@ -95,7 +96,7 @@ class PreviewStep extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
             decoration: BoxDecoration(
               color: AppThemeColors.border(context).withValues(alpha: 0.35),
-              borderRadius: BorderRadius.circular(999),
+              borderRadius: BorderRadius.circular(AppRadius.pill),
             ),
             child: Text(
               value,
@@ -128,7 +129,7 @@ class PreviewStep extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: AppThemeColors.card(context),
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
           border: Border.all(color: AppThemeColors.border(context)),
         ),
         child: Row(
@@ -252,7 +253,7 @@ class PreviewStep extends StatelessWidget {
                           horizontal: 9, vertical: 3),
                       decoration: BoxDecoration(
                         color: AppColors.primary.withValues(alpha: 0.16),
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(AppRadius.sm),
                       ),
                       child: Text(
                         '${entry.value}',

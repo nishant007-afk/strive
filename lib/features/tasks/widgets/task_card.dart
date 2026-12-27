@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme_colors.dart';
 import '../../../data/models/task_model.dart';
+import 'package:strive/core/theme/app_layout.dart';
 
 class TaskCard extends StatefulWidget {
   final TaskModel task;
@@ -45,7 +46,7 @@ class _TaskCardState extends State<TaskCard>
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: BorderRadius.circular(AppRadius.pill),
       ),
       child: Text(
         label,
@@ -72,7 +73,7 @@ class _TaskCardState extends State<TaskCard>
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: AppThemeColors.card(context),
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
           border: Border.all(color: AppThemeColors.border(context), width: 1),
         ),
         child: Row(
@@ -139,7 +140,7 @@ class _TaskCardState extends State<TaskCard>
                             horizontal: 10, vertical: 5),
                         decoration: BoxDecoration(
                           color: AppColors.primary.withValues(alpha: 0.10),
-                          borderRadius: BorderRadius.circular(999),
+                          borderRadius: BorderRadius.circular(AppRadius.pill),
                         ),
                         child: Text(
                           '+${widget.task.xpForTask} XP',
@@ -180,7 +181,7 @@ class _TaskCardState extends State<TaskCard>
                                 ? AppColors.danger.withValues(alpha: 0.12)
                                 : AppThemeColors.border(context)
                                     .withValues(alpha: 0.45),
-                            borderRadius: BorderRadius.circular(999),
+                            borderRadius: BorderRadius.circular(AppRadius.pill),
                           ),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,

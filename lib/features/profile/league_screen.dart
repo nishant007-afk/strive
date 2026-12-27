@@ -170,7 +170,7 @@ class _CurrentLeagueSection extends StatelessWidget {
 
           // Progress rail to next league
           ClipRRect(
-            borderRadius: BorderRadius.circular(999),
+            borderRadius: BorderRadius.circular(AppRadius.pill),
             child: LinearProgressIndicator(
               value: progress,
               minHeight: 7,
@@ -285,7 +285,7 @@ class _LeagueRow extends StatelessWidget {
                 if (unlocked && !isCurrent) ...[
                   const SizedBox(height: 10),
                   ClipRRect(
-                    borderRadius: BorderRadius.circular(999),
+                    borderRadius: BorderRadius.circular(AppRadius.pill),
                     child: LinearProgressIndicator(
                       value: _leagueFill(league, level),
                       backgroundColor: AppThemeColors.border(context),
@@ -303,7 +303,7 @@ class _LeagueRow extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               decoration: BoxDecoration(
                 color: AppColors.success.withValues(alpha: 0.14),
-                borderRadius: BorderRadius.circular(999),
+                borderRadius: BorderRadius.circular(AppRadius.pill),
               ),
               child: Text('CURRENT',
                   style: GoogleFonts.manrope(

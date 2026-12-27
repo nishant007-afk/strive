@@ -1142,7 +1142,7 @@ class _AiCoachScreenState extends State<AiCoachScreen>
                 padding: const EdgeInsets.only(right: 20),
                 decoration: BoxDecoration(
                     color: AppColors.danger,
-                    borderRadius: BorderRadius.circular(12)),
+                    borderRadius: BorderRadius.circular(AppRadius.md)),
                 child: const Icon(Icons.delete_rounded, color: Colors.white),
               ),
               onDismissed: (_) => appState.deleteAiConversation(index),
@@ -1157,7 +1157,7 @@ class _AiCoachScreenState extends State<AiCoachScreen>
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
                           color: AppColors.primary.withValues(alpha: 0.15),
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(AppRadius.md),
                         ),
                         child: const Icon(Icons.support_agent_rounded,
                             color: AppColors.primary, size: 20),

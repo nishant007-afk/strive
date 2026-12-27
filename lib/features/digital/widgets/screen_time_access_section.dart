@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme_colors.dart';
+import 'package:strive/core/theme/app_layout.dart';
 
 /// Screen-time access row: checking spinner, grant-access CTA, or the
 /// connected state with a manual sync action.
@@ -66,7 +67,7 @@ class ScreenTimeAccessSection extends StatelessWidget {
                 foregroundColor: Colors.white,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(999)),
+                    borderRadius: BorderRadius.circular(AppRadius.pill)),
               ),
               child: Text('Allow access',
                   style: GoogleFonts.manrope(

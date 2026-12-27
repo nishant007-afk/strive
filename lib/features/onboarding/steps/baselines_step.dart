@@ -5,6 +5,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme_colors.dart';
 
 import '../onboarding_widgets.dart';
+import 'package:strive/core/theme/app_layout.dart';
 
 const List<String> kScreenTimeOptions = ['<1h', '1-2h', '2-4h', '4-6h', '6h+'];
 const List<String> kSleepOptions = ['Under 5h', '5-6h', '6-7h', '7-8h', '8h+'];
@@ -124,7 +125,7 @@ class _BaselineCard extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
       decoration: BoxDecoration(
         color: AppThemeColors.card(context),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(color: AppThemeColors.border(context)),
       ),
       child: Column(
@@ -151,7 +152,7 @@ class _BaselineCard extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
                 decoration: BoxDecoration(
                   color: AppColors.primary.withValues(alpha: 0.18),
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(AppRadius.sm),
                 ),
                 child: Text(
                   '${value.round()}',

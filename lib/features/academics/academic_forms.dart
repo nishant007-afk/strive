@@ -56,7 +56,7 @@ class _FormShell extends StatelessWidget {
                 disabledBackgroundColor:
                     AppThemeColors.border(context).withValues(alpha: 0.4),
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12)),
+                    borderRadius: BorderRadius.circular(AppRadius.md)),
               ),
               child: Text(saveLabel,
                   style: GoogleFonts.manrope(
@@ -78,10 +78,10 @@ InputDecoration _fieldDecoration(String hint, BuildContext context) =>
       fillColor: AppThemeColors.card(context),
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.md),
           borderSide: BorderSide(color: AppThemeColors.border(context))),
       focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.md),
           borderSide: const BorderSide(color: AppColors.primary, width: 1.4)),
     );
 
@@ -167,13 +167,13 @@ class _ExamFormPageState extends State<ExamFormPage> {
         _fieldLabel(context, 'Date'),
         InkWell(
           onTap: _pickDate,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.md),
           child: Container(
             constraints: const BoxConstraints(minHeight: 48),
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             decoration: BoxDecoration(
               color: AppThemeColors.card(context),
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppRadius.md),
               border:
                   Border.all(color: AppThemeColors.border(context), width: 0.5),
             ),
@@ -274,7 +274,7 @@ class _SubjectFormPageState extends State<SubjectFormPage> {
                     color: _grade == g
                         ? _gradeColor(g).withValues(alpha: 0.15)
                         : AppThemeColors.card(context),
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(AppRadius.lg),
                     border: Border.all(
                       color: _grade == g
                           ? _gradeColor(g)
@@ -363,7 +363,7 @@ class _AddStudyQuestPageState extends State<AddStudyQuestPage> {
                     color: _difficulty == d
                         ? AppColors.study.withValues(alpha: 0.15)
                         : Colors.transparent,
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(AppRadius.lg),
                     border: Border.all(
                       color: _difficulty == d
                           ? AppColors.study

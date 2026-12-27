@@ -84,11 +84,11 @@ class _NewFocusAreaPageState extends State<NewFocusAreaPage> {
                   contentPadding:
                       const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                   enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
                       borderSide:
                           BorderSide(color: AppThemeColors.border(context))),
                   focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
                       borderSide: const BorderSide(
                           color: AppColors.primary, width: 1.4)),
                 ),
@@ -111,7 +111,7 @@ class _NewFocusAreaPageState extends State<NewFocusAreaPage> {
                               horizontal: 12, vertical: 10),
                           decoration: BoxDecoration(
                             color: AppThemeColors.card(context),
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(AppRadius.md),
                             border: Border.all(
                                 color: AppThemeColors.border(context),
                                 width: 0.5),
@@ -148,7 +148,7 @@ class _NewFocusAreaPageState extends State<NewFocusAreaPage> {
                 disabledBackgroundColor:
                     AppThemeColors.border(context).withValues(alpha: 0.4),
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12)),
+                    borderRadius: BorderRadius.circular(AppRadius.md)),
               ),
               child: Text('Save',
                   style: GoogleFonts.manrope(

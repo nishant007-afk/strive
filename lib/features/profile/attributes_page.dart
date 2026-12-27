@@ -231,7 +231,7 @@ class AttributesPage extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
             decoration: BoxDecoration(
               color: deltaColor.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(999),
+              borderRadius: BorderRadius.circular(AppRadius.pill),
             ),
             child: Text('${delta >= 0 ? '+' : ''}$delta%',
                 softWrap: false,

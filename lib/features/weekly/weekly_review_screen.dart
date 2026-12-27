@@ -335,7 +335,7 @@ class WeeklyReviewScreen extends StatelessWidget {
                                     : dayXp[d] == 0
                                         ? AppThemeColors.border(context)
                                         : _accent.withValues(alpha: 0.35),
-                                borderRadius: BorderRadius.circular(999),
+                                borderRadius: BorderRadius.circular(AppRadius.pill),
                               ),
                             ),
                             const SizedBox(height: 10),

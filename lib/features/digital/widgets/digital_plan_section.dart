@@ -224,7 +224,7 @@ class DigitalPlanSection extends StatelessWidget {
                     disabledForegroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(999)),
+                        borderRadius: BorderRadius.circular(AppRadius.pill)),
                   ),
                   child: Text('Create plan',
                       style: GoogleFonts.manrope(
@@ -266,7 +266,7 @@ class DigitalPlanSection extends StatelessWidget {
                 disabledBackgroundColor:
                     AppColors.primary.withValues(alpha: 0.6),
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(999)),
+                    borderRadius: BorderRadius.circular(AppRadius.pill)),
               ),
               child: planBusy
                   ? const SizedBox(

@@ -46,12 +46,12 @@ class CoachComposer extends StatelessWidget {
           for (final chip in chips)
             InkWell(
               onTap: () => onQuickSend(chip),
-              borderRadius: BorderRadius.circular(999),
+              borderRadius: BorderRadius.circular(AppRadius.pill),
               child: Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(999),
+                  borderRadius: BorderRadius.circular(AppRadius.pill),
                   border: Border.all(
                       color: AppThemeColors.border(context), width: 1),
                 ),

@@ -53,7 +53,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
       builder: (ctx) => AlertDialog(
         backgroundColor: AppThemeColors.surface(context),
         shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppRadius.lg),
             side:
                 BorderSide(color: AppThemeColors.border(context), width: 0.5)),
         title: Text('Remove item?',
@@ -185,7 +185,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
             height: 56,
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppRadius.md),
               border:
                   Border.all(color: AppThemeColors.border(context), width: 0.5),
             ),
@@ -228,7 +228,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
             height: 48,
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppRadius.md),
               border:
                   Border.all(color: AppThemeColors.border(context), width: 0.5),
             ),
@@ -335,7 +335,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                             horizontal: 24, vertical: 14),
                         elevation: 0,
                         shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(999)),
+                            borderRadius: BorderRadius.circular(AppRadius.pill)),
                       ),
                     ),
                   ],
@@ -376,7 +376,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                               color: active
                                   ? AppColors.primary.withValues(alpha: 0.10)
                                   : AppThemeColors.card(context),
-                              borderRadius: BorderRadius.circular(999),
+                              borderRadius: BorderRadius.circular(AppRadius.pill),
                               border: Border.all(
                                 color: active
                                     ? AppColors.primary

@@ -630,7 +630,7 @@ class _DigitalControlScreenState extends State<DigitalControlScreen>
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(999)),
+                        borderRadius: BorderRadius.circular(AppRadius.pill)),
                   ),
                   child: Text('Save today',
                       style: GoogleFonts.manrope(

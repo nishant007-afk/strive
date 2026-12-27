@@ -522,7 +522,7 @@ class _SkincareScreenState extends State<SkincareScreen> {
                               AppThemeColors.border(context)
                                   .withValues(alpha: 0.4),
                           shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(999)),
+                              borderRadius: BorderRadius.circular(AppRadius.pill)),
                         ),
                         child: Text('Build my routine',
                             style: GoogleFonts.manrope(

@@ -109,7 +109,7 @@ class _HubTile extends StatelessWidget {
     return Material(
       color: AppThemeColors.card(context),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(AppRadius.xl),
         side: BorderSide(color: AppThemeColors.border(context), width: 1),
       ),
       elevation: AppThemeColors.isDark(context) ? 0 : 1,

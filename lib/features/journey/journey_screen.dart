@@ -51,7 +51,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
       builder: (dialogContext) => AlertDialog(
         backgroundColor: AppThemeColors.card(dialogContext),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.md),
           side: BorderSide(
               color: AppThemeColors.border(dialogContext), width: 0.5),
         ),
@@ -339,7 +339,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
             decoration: BoxDecoration(
               color: stateColor.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(999),
+              borderRadius: BorderRadius.circular(AppRadius.pill),
             ),
             child: Text(
               task.state,
@@ -443,7 +443,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
                 decoration: BoxDecoration(
                   color: _accent.withValues(alpha: 0.10),
-                  borderRadius: BorderRadius.circular(999),
+                  borderRadius: BorderRadius.circular(AppRadius.pill),
                 ),
                 child: Text(
                   'Lv $level',
@@ -459,7 +459,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
           ),
           const SizedBox(height: 12),
           ClipRRect(
-            borderRadius: BorderRadius.circular(999),
+            borderRadius: BorderRadius.circular(AppRadius.pill),
             child: LinearProgressIndicator(
               value: progress,
               minHeight: 6,
@@ -580,7 +580,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
                             : (done
                                 ? AppColors.success.withValues(alpha: 0.35)
                                 : AppThemeColors.border(context)),
-                        borderRadius: BorderRadius.circular(999),
+                        borderRadius: BorderRadius.circular(AppRadius.pill),
                       ),
                     ),
                   ),
@@ -797,7 +797,7 @@ class _ProgramRow extends StatelessWidget {
           ),
           const SizedBox(height: 14),
           ClipRRect(
-            borderRadius: BorderRadius.circular(999),
+            borderRadius: BorderRadius.circular(AppRadius.pill),
             child: LinearProgressIndicator(
               value: progress,
               minHeight: 7,

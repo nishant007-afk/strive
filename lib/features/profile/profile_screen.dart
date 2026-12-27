@@ -164,7 +164,7 @@ class ProfileScreen extends StatelessWidget {
                                   horizontal: 14, vertical: 8),
                               decoration: BoxDecoration(
                                 color: _accent.withValues(alpha: 0.08),
-                                borderRadius: BorderRadius.circular(999),
+                                borderRadius: BorderRadius.circular(AppRadius.pill),
                                 border: Border.all(
                                     color: AppThemeColors.border(context),
                                     width: 1),
@@ -477,7 +477,7 @@ class _AttributeRow extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
                 decoration: BoxDecoration(
                   color: _accent.withValues(alpha: 0.10),
-                  borderRadius: BorderRadius.circular(999),
+                  borderRadius: BorderRadius.circular(AppRadius.pill),
                 ),
                 child: Text(
                   'Lv $level',
@@ -496,7 +496,7 @@ class _AttributeRow extends StatelessWidget {
             children: [
               Expanded(
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(999),
+                  borderRadius: BorderRadius.circular(AppRadius.pill),
                   child: LinearProgressIndicator(
                     value: progress,
                     minHeight: 6,
@@ -564,7 +564,7 @@ class _ProgramLine extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(
               color: _accent.withValues(alpha: 0.10),
-              borderRadius: BorderRadius.circular(999),
+              borderRadius: BorderRadius.circular(AppRadius.pill),
             ),
             child: Text(
               '$percent%',

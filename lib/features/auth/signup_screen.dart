@@ -950,7 +950,7 @@ class _SignupScreenState extends State<SignupScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(color: color.withValues(alpha: 0.28)),
       ),
       child: Row(
@@ -1100,7 +1100,7 @@ class _OtpCodeField extends StatelessWidget {
                       color: isDark
                           ? AppColors.darkCardElevated
                           : const Color(0xFFF1EDE4),
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
                       border: Border.all(
                         color: i == digits.length
                             ? AppColors.primary

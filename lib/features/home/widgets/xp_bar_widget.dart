@@ -6,6 +6,7 @@ import '../../../core/utils/leagues.dart';
 import '../../../core/navigation/route_transitions.dart';
 import '../../../features/profile/league_screen.dart';
 import '../../../data/models/user_model.dart';
+import 'package:strive/core/theme/app_layout.dart';
 
 class XpBarWidget extends StatelessWidget {
   final UserModel? user;
@@ -38,7 +39,7 @@ class XpBarWidget extends StatelessWidget {
                           horizontal: 10, vertical: 4),
                       decoration: BoxDecoration(
                         color: league.color,
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(AppRadius.sm),
                       ),
                       child: Row(
                         children: [
@@ -78,7 +79,7 @@ class XpBarWidget extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           ClipRRect(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(AppRadius.sm),
             child: LinearProgressIndicator(
               value: xpProgress,
               backgroundColor: AppThemeColors.border(context),
