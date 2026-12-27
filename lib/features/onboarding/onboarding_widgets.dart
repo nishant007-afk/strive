@@ -88,7 +88,7 @@ IconData studentStatusIcon(String option) {
   }
 }
 
-/// Small uppercase kicker with a short accent rule.
+/// Small label with a short accent rule.
 class OnboardingEyebrow extends StatelessWidget {
   final String text;
 
@@ -108,12 +108,11 @@ class OnboardingEyebrow extends StatelessWidget {
         ),
         const SizedBox(width: 8),
         Text(
-          text.toUpperCase(),
+          text,
           style: GoogleFonts.manrope(
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: FontWeight.w600,
-            letterSpacing: 0.8,
-            color: AppThemeColors.textSecondary(context),
+            color: AppColors.primary,
           ),
         ),
       ],
